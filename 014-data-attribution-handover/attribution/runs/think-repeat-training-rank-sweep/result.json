@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "original_turns": 7,
+    "source_ranks": 5,
+    "identical_swapped_target_token_arrays": 1,
+    "max_r4_replay_abs_error": 0.003450607122648112
+  },
+  "report": "REPORT.md"
+}

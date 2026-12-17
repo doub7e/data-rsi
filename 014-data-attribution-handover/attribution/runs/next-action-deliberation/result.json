@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "base_strict_valid": 12,
+    "base_strict_correct": 12,
+    "base_strict_both_states_both_orders": 1,
+    "base_loose_valid": 12,
+    "base_loose_correct": 12,
+    "base_loose_both_states_both_orders": 1,
+    "base_truncated": 8,
+    "base_median_tokens": 658.5,
+    "sft_strict_valid": 0,
+    "sft_strict_correct": 0,
+    "sft_strict_both_states_both_orders": 0,
+    "sft_loose_valid": 1,
+    "sft_loose_correct": 1,
+    "sft_loose_both_states_both_orders": 0,
+    "sft_truncated": 20,
+    "sft_median_tokens": 768.0
+  },
+  "independent_tasks": 5,
+  "raw_outputs": "responses.jsonl",
+  "summary": "summary.json"
+}

@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "elementary_queries": 30,
+    "query_scopes": 4,
+    "aggregate_directions": 36,
+    "curvature_turns": 19968,
+    "layers": 252
+  },
+  "score_file": "scores.npz",
+  "qualitative_review_status": "complete",
+  "report": "runs/behavior-scale-equivalent-attribution/REPORT.md"
+}

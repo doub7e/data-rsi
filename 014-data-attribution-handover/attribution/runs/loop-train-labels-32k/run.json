@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "loop-train-labels-32k",
+  "title": "LoRIF · SFT 教师思考循环标签 · 仅按原训练 32K 截断后保留的文本重算",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T16:08:38.610915+00:00",
+  "tags": [
+    "labels",
+    "runaway-think",
+    "cutoff-32768"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-gate-cpu-1206b",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "why": "GPT review (codex session 01a24c11-070e-7701-a7f4-42c31503554c) found the published-text labels include turns training never saw, e.g. row 4993 (rank 4 on the 32K index) has its only loop in turn 49 of 56 while training kept 39 turns",
+    "rule": "scripts/loop_labels_retained.py: turns after the boundary pair dropped; boundary turn re-labelled on its decoded retained tokens (reasoning without closing tag counts); other turns unchanged; same detector thresholds",
+    "source": "runs/loop-train-labels, runs/trajectory-index-32k/truncation-plan.json"
+  },
+  "sources": {
+    "status": "runs/loop-train-labels-32k/state.json",
+    "results": "runs/loop-train-labels-32k/summary.json"
+  },
+  "artifacts": [
+    {
+      "label": "摘要（turn 状态、各标签数、相对原标签的变化）",
+      "path": "runs/loop-train-labels-32k/summary.json"
+    },
+    {
+      "label": "行级标签",
+      "path": "runs/loop-train-labels-32k/rows.json"
+    },
+    {
+      "label": "逐 turn 标签与保留 token 数",
+      "path": "runs/loop-train-labels-32k/turns.npz"
+    },
+    {
+      "label": "作业日志（与 gate 同一作业）",
+      "path": "runs/loop-attr-gate/attempts/gate-lorif-c-gate-cpu-1206b-0-0-20261206T222648Z.log"
+    }
+  ],
+  "attempts": [
+    {
+      "job": "lorif-c-gate-cpu-1206",
+      "status": "failed",
+      "reason": "loop_labels_retained.py: TypeError, pyarrow ListScalar does not support slicing (ids[r][s:s+keep]); fixed to ids[r].values[s:s+keep].to_pylist() and added a pairs/span-length assertion. No outputs had been written.",
+      "log": "runs/loop-attr-gate/attempts/lorif-c-gate-cpu-1206-0-0.cluster.log"
+    }
+  ],
+  "metrics": {
+    "loop_rows": 64,
+    "loop_turns": 65,
+    "prose_loop_rows": 53,
+    "think10k_rows": 1107,
+    "turns_whole": 189587,
+    "turns_boundary_partly_kept": 1879,
+    "turns_dropped": 13927,
+    "loop_turns_lost_vs_published": 6
+  },
+  "finished_at": "2026-12-06T22:28:18.762354+00:00"
+}

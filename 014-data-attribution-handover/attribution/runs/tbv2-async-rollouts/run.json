@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "tbv2-async-rollouts",
+  "title": "LoRIF Audit · TB-dev-v2 async worker queue 正负轨迹",
+  "kind": "evaluation",
+  "status": "planned",
+  "created_at": "2026-12-02T12:52:49.057649+00:00",
+  "parameters": {
+    "task": "fix_async_worker_queue",
+    "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "task_image": "registry.rcp.epfl.ch/shuli/ota-eval-native-all@sha256:279a115bf8fd2e44c960e57be7fb1ffdce01b2f9d852830980e39ef8de297e7f",
+    "worker_image": "registry.rcp.epfl.ch/shuli/ota-resample-worker@sha256:9fe543d474e27cd9d29c1f192a4ca8e043a9aaf0aebafde3ba426212829bc6d4",
+    "initial_rollouts": 4,
+    "limit": 8
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-tbv2-async-roll-1202-r1",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/tbv2-async-rollouts/state.json",
+    "progress": "runs/tbv2-async-rollouts/progress.json",
+    "results": "runs/tbv2-async-rollouts/result.json",
+    "evaluation_plan": "runs/tbv2-async-rollouts/evaluation-plan.json",
+    "trajectories": "runs/tbv2-async-rollouts/jobs"
+  },
+  "artifacts": [
+    {
+      "label": "第二题运行参数",
+      "path": "configs/tbv2-async-audit.json"
+    },
+    {
+      "label": "固定题目与 verifier 来源",
+      "path": "runs/tbv2-async-rollouts/source.json"
+    },
+    {
+      "label": "带 reward 的轨迹与关键 turn 映射",
+      "path": "runs/tbv2-async-rollouts/verified-episodes.json"
+    },
+    {
+      "label": "首轮运行时 TOML 基础设施异常",
+      "path": "runs/tbv2-async-rollouts/attempt-history/invalid-runtime-toml/result.json"
+    },
+    {
+      "label": "8 条 rollout 和干净沙箱复验对账",
+      "path": "runs/tbv2-async-rollouts/reconciled-submissions.json"
+    }
+  ]
+}

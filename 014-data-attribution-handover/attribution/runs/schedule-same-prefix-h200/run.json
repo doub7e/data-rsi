@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "schedule-same-prefix-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "LoRIF · 误读日程括号备注的同前缀自然回复 · H200",
+  "created_at": "2026-12-05T17:28:58.183466+00:00",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "native-tokens",
+    "h200"
+  ],
+  "parameters": {
+    "behavior": "The parser-accepted next action locally chooses a word in the comment as the Alice interval end. The opposite label extracts all four official date pairs correctly. Ungraded actions, rejections and truncation are retained.",
+    "source": "runs/schedule-same-prefix-sampling/matched-audit-pack.json",
+    "index_scope": "h200",
+    "prefix_counts": {
+      "s03-c006": {
+        "sampled": 64,
+        "unknown": 46,
+        "absent": 6,
+        "present": 12
+      },
+      "s04-c007": {
+        "sampled": 64,
+        "unknown": 47,
+        "present": 8,
+        "absent": 9
+      }
+    },
+    "h200_baseline": null
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lf-h200-457d9fd36d17"
+  },
+  "sources": {
+    "status": "runs/schedule-same-prefix-h200/state.json",
+    "progress": "runs/schedule-same-prefix-h200/progress.json",
+    "results": "runs/schedule-same-prefix-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "配对口径和原始 token",
+      "path": "runs/schedule-same-prefix-h200/query-plan.json"
+    },
+    {
+      "label": "全库排名",
+      "path": "runs/schedule-same-prefix-h200/scores.npz"
+    },
+    {
+      "label": "原始训练头尾样本",
+      "path": "runs/schedule-same-prefix-h200/retrieval.json"
+    },
+    {
+      "label": "独立采样比较",
+      "path": "runs/schedule-same-prefix-h200/REPORT.md"
+    },
+    {
+      "label": "真实头尾训练样本解读",
+      "path": "runs/schedule-same-prefix-h200/READBACK.md"
+    },
+    {
+      "label": "同前缀日期错误总览",
+      "path": "runs/schedule-same-prefix-h200/SUMMARY.md"
+    }
+  ]
+}

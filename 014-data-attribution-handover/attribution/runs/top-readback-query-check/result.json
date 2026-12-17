@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "training_turns": 3,
+    "query_variants_including_controls": 14,
+    "max_unedited_replay_abs_error": 0.004086739194993583
+  },
+  "score_changes": "score-changes.json",
+  "report": "REPORT.md"
+}

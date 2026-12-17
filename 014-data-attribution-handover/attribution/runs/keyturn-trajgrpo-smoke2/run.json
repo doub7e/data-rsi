@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-trajgrpo-smoke2",
+  "kind": "training",
+  "created_at": "2026-12-10T08:12:10.883169+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 普通（轨迹级）GRPO 冒烟测试 v2（截断调用不进 loss）· ColdStart-8B LoRA · 基座从头轨迹快照 · 4×H200 · 2 epoch（accum 24，最多 8 步）",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "trajectory-grpo",
+    "smoke",
+    "diagnostic"
+  ],
+  "sources": {
+    "status": "runs/keyturn-trajgrpo-smoke2/out/state.json",
+    "metrics": "runs/keyturn-trajgrpo-smoke2/out/metrics.jsonl",
+    "training_data": "runs/keyturn-trajgrpo-smoke2/data/train.view.jsonl"
+  },
+  "job": {
+    "name": "lorif-c-tg-smoke2-1210",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "purpose": "v1 冒烟测试（keyturn-trajgrpo-smoke）发现截断失控循环占 loss token 约 57–70%、第 3 步 KL 爆炸；v2 与 A 组规则对齐（finish_reason=length 的调用不进 loss，仍作上下文），检查 2 个 epoch 内 KL 与梯度是否稳定。结果不用于结论。",
+    "data": "容器内运行 code/traj_grpo_data.py，对 runs/keyturn-scratch-eval-base 当时已完成的 marker 做快照（训练任务 15 个、结局有分歧的任务才用、轨迹切成只追加链、优势 (r-mean)/(pstdev+1e-4)、通过 = reward==1.0、null 丢弃、截断调用保留在 loss）",
+    "config": "runs/keyturn-trajgrpo-smoke2/train-config.json（同 v1，max_steps 8）",
+    "code": "runs/keyturn-trajgrpo-smoke2/code（Astra 修改截断掩码，session 同 v1；Claude 已审 diff；SHA256SUMS）",
+    "base_cache": "runs/keyturn-trajgrpo-base-cache（按 content_sha1 存 base logprob，正式训练复用）",
+    "resources": "RunAI lorif-c-tg-smoke2-1210：data-rsi-sft@sha256:d15905bb…，h200，4 GPU，32 CPU，256G，large-shm",
+    "previous": "keyturn-trajgrpo-smoke"
+  },
+  "summary": "基础设施与数据通过：81 条轨迹、453 段，截断调用排除 125 万 token 后 loss token 105 万；4×H200 约 14K token/s，8 步 1162 s，无 OOM。训练动态：6/8 步平稳，第 4、7 步出现与 A/B 同类的尖峰（第 7 步 KL 8644、grad 2.4e4）。正式训练按 A 的目标函数进行。",
+  "attempts": [
+    {
+      "job": "lorif-c-tg-smoke2-1210",
+      "submitted_at": "2026-12-10T08:12:11.517401+00:00",
+      "gpu": "4×H200",
+      "entry": "runs/keyturn-trajgrpo-smoke2/code/smoke.sh",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T08:35:56.172127+00:00",
+      "note": "8 步完成（max_steps），81 条轨迹 / 453 个 segment，训练循环 1162 s，无 OOM；job 已删除"
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "配置",
+      "path": "runs/keyturn-trajgrpo-smoke2/train-config.json"
+    },
+    {
+      "label": "代码",
+      "path": "runs/keyturn-trajgrpo-smoke2/code"
+    },
+    {
+      "label": "v1 冒烟测试",
+      "path": "runs/keyturn-trajgrpo-smoke/run.json"
+    }
+  ],
+  "findings": [
+    {
+      "at": "2026-12-10T08:35:56.172127+00:00",
+      "what": "截断掩码后仍有 KL / ratio 尖峰",
+      "detail": "8 步中 6 步平稳（平均 KL 0.0007–0.11，grad norm 0.05–0.65）；第 4 步 ratio_max 1.5e4（负优势 token，PPO 对 r>1+ε 的负优势不截断）grad 47.8；第 7 步平均 k3 KL 8644、单 token 1.7e9（δ≈-21）、grad 2.4e4。两次最大值都在 d0dda5fa-b4e8--r07--seg007 pos 4663。对照：A 组 33 步中 4 步单 token k3 超过 e^10（最大 4.3e5，grad 最大 66）；B 组 8 步超过（最大 7.8e8，第 18 步 grad 8.0e4）。尖峰是 A/B 共用目标函数（k3 KL 无截断、无 dual-clip）的性质，轨迹级不比 B 更严重。",
+      "decision": "正式训练沿用与 A/B 完全相同的目标函数（不加 KL 截断或 dual-clip），保证可比；尖峰照实记录。截断调用不进 loss（与 A 对齐）。"
+    }
+  ],
+  "finished_at": "2026-12-10T08:35:56.172127+00:00",
+  "metrics": {
+    "steps": 8,
+    "tokens_per_s_mean": 13860,
+    "kl_step7": 8643.6,
+    "grad_norm_step7": 23520.7,
+    "kl_max_step7": 1690723968.0,
+    "grad_norm_step4": 47.8,
+    "n_trajectories": 81,
+    "excluded_length_tokens": 1246919,
+    "loss_tokens": 1054155
+  }
+}

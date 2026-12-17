@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "trajectory-index-32k",
+  "title": "LoRIF · B300 轨迹索引按原训练 32K 截断修补（LLaMA-Factory 规则）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T14:01:58.624464+00:00",
+  "tags": [
+    "index",
+    "b300",
+    "fidelity-fix",
+    "cutoff-32768",
+    "runaway-think"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-idx32k-rescore-1206",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "base_index": "runs/trajectory-index/factors (9,437 rows, window 40,960 + overlap 2,048, rank 4, profile trajectory-b300)",
+    "rule": "upstream mlfoundations/llama-factory@d20b866, template qwen3, cutoff_len 32768, mask_history false: pairs in order, later pairs dropped, boundary pair cut by infer_seqlen; every target +4 empty-think tokens when deciding the cut",
+    "rendering_of_kept_tokens": "index rendering (qwen3_nothink pairs, no empty think) so patched rows stay consistent with the 7,558 unchanged rows",
+    "affected_rows": 1879,
+    "kept_target_token_share": 0.9204,
+    "steps": {
+      "plan": "scripts/lf_truncation_plan.py plan (local, done)",
+      "verify": "scripts/lf_truncation_plan.py verify on data-rsi-sft image (real processor, template qwen3, 70 sampled rows, token-for-token)",
+      "patch": "scripts/trajectory_index_32k.py on B300, 2 partitions; reproduction check on unaffected rows first",
+      "rescore": "runs/loop-attr-32k"
+    },
+    "damping": "same rule as the base index (0.5 x trace(G^T G) / dim per layer), recomputed on the patched factors",
+    "jobs": {
+      "verify": "lorif-c-trunc-verify-1206 (Succeeded, 69/69 rows token-identical)",
+      "patch_0": "lorif-c-idx32k-p0-1206 (computation complete 966/966; RunAI Failed exit 2 after the work, same stale-file-handle cause; attempts/patch-0-job-exit.json)",
+      "patch_1": "lorif-c-idx32k-p1-1206 (computation complete 913/913; RunAI Failed exit 2 after the work: runner script replaced mid-run -> stale file handle; attempts/patch-1-job-exit.json)",
+      "rescore": "lorif-c-idx32k-rescore-1206 (Succeeded: finalize 295 shards / 1,879 patched rows, then runs/loop-attr-32k scoring and analysis)"
+    },
+    "config": "configs/trajectory-index-32k.json",
+    "controller": "scripts/idx32k_controller.sh (host-side, detached, flock): waits for both patch jobs, submits lorif-c-idx32k-rescore-1206 (finalize + rescore_index.py --index 32k --rows all), then loop_analysis.py / loop_rank_compare.py / board records; log runs/trajectory-index-32k/controller.log",
+    "job_status_note": "job points at the final (rescore) job; both patch jobs finished their work and then exited 2 (runner script replaced mid-run), see attempts/patch-*-job-exit.json"
+  },
+  "sources": {
+    "status": "runs/trajectory-index-32k/state.json",
+    "progress": [
+      "runs/trajectory-index-32k/patch-0/progress.json",
+      "runs/trajectory-index-32k/patch-1/progress.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "label": "截断计划（每行保留的 token）",
+      "path": "runs/trajectory-index-32k/truncation-plan.json"
+    },
+    {
+      "label": "计划脚本",
+      "path": "scripts/lf_truncation_plan.py"
+    },
+    {
+      "label": "LLaMA-Factory 逐 token 核对（69 行，0 不一致）",
+      "path": "runs/trajectory-index-32k/truncation-verify.json"
+    },
+    {
+      "label": "修补配置",
+      "path": "configs/trajectory-index-32k.json"
+    },
+    {
+      "label": "修补脚本",
+      "path": "scripts/trajectory_index_32k.py"
+    },
+    {
+      "label": "上游 cutoff_len 核验（公开 checkpoint 的 MFU 反解得 32768；valid_targets 均值 7855 vs 32K 预测 7849）",
+      "path": "runs/trajectory-index-32k/upstream-cutoff-check.json"
+    },
+    {
+      "label": "cutoff 核验脚本",
+      "path": "scripts/upstream_cutoff_check.py"
+    },
+    {
+      "label": "复现核对（2+2 未受影响行，cos ≥ 0.9995）",
+      "path": "runs/trajectory-index-32k/reproduction-check-0.json"
+    },
+    {
+      "label": "复现核对 partition 1",
+      "path": "runs/trajectory-index-32k/reproduction-check-1.json"
+    },
+    {
+      "label": "修补后索引 manifest",
+      "path": "runs/trajectory-index-32k/factors/manifest.json"
+    },
+    {
+      "label": "重新打分（runs/loop-attr-32k）",
+      "path": "runs/loop-attr-32k/ranking-comparison.json"
+    }
+  ],
+  "metrics": {
+    "rows": 9437,
+    "patched_rows": 1879,
+    "kept_target_token_share": 0.9204448593619535,
+    "lf_verify_rows": 69,
+    "lf_verify_mismatches": 0,
+    "reproduction_rows": 4,
+    "reproduction_min_cosine": 0.9995074584021202,
+    "patched_nll_mean": 0.315067869922847,
+    "base_nll_mean_same_rows": 0.32736643340325594,
+    "shards": 295
+  },
+  "finished_at": "2026-12-06T15:51:53.520621+00:00"
+}

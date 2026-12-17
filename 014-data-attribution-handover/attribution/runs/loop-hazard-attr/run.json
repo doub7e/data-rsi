@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "loop-hazard-attr",
+  "title": "LoRIF · 思考失控循环 · 关闭风险查询梯度：219 个查询样本的 -log Σ p(</think>)（句号后，前 4,096 token）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T18:25:30.219017+00:00",
+  "tags": [
+    "runaway-think",
+    "attribution",
+    "query-redesign",
+    "hazard",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-hzattr-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-hazard-attr/state.json",
+    "results": "runs/loop-hazard-attr/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "查询包（冻结）",
+      "path": "runs/loop-hazard-attr/query-pack.json"
+    },
+    {
+      "label": "查询梯度元数据",
+      "path": "runs/loop-hazard-attr/grads-b300.json"
+    },
+    {
+      "label": "打分与分析",
+      "path": "runs/loop-hazard-attr-32k/analysis.txt"
+    }
+  ],
+  "parameters": {
+    "why": "runs/loop-hazard: on the one-step arms (local regime) the close hazard on fixed text orders all 6 arms exactly by held-out loop rate (incl. the reasoning-length effect of the random arm), while the old target Q_qnorm misses the length effect (random predicted like the controls, 52 pp fewer loops). So -Hq4 is a behaviourally valid local target; use its gradient as the LoRIF query.",
+    "query": "scripts/hazard_attr.py: per query sample j (219 samples, 11 prefixes, unchanged token ids) L_j = -log sum_{t in W_j} p(\"</think>\" | completion[:t]), W_j = reasoning positions after \".\" within the first 4,096 body tokens; projected gradient as contrast_attr.py (B300 profile); scored with scripts/rescore_index.py --index 32k --rows all --relatif (same index and solve as runs/loop-attr-32k)",
+    "contrast": "loop-promoting score c_i = -(1/11) sum_p mean_{j in p} S_ji (S_ji > 0: upweighting row i lowers L_j, i.e. raises the close hazard); all samples of a prefix, both labels",
+    "prespecified": {
+      "at": "before any gradient was computed",
+      "arm_prediction": "P_arm = 128 * sum_i n_i c_i / sum_i n_i (n_i = trained target tokens)",
+      "local_test": "one-step arms with distinct rows: runs/loop-onestep top, ctrl_a, ctrl_b, random, bottom (+ runs/loop-onestep2 ctrl_c, ctrl_d, band2, ctrl_band2 when evaluated). Criterion: Spearman(P_arm, -dHq4) >= 0.70 AND Spearman(P_arm, held-out loop rate) >= 0.70 over the available arms (>= 5). Reference: the same statistics for the old qnorm contrast. Key check: P(random) < P(ctrl_a), P(ctrl_b) (the length effect).",
+      "retrieval": "descriptive: AUROC for the 64 loop rows (runs/loop-train-labels-32k), think_max-stratified, P@20/100, Spearman with the old qnorm contrast and with think_max",
+      "decision": {
+        "H1": "criterion met -> the hazard-query ranking predicts the effect of training rows on the behaviour incl. the length effect: inspect its top rows (why) and test it causally (one-step top vs matched control)",
+        "H2": "not met -> the length main effect is outside what first-order influence with this query captures; report"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-hzattr-1207",
+      "node_pool": "b300",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "stage": "query gradients (219) + 32K index scoring",
+      "started_at": "2026-12-07T18:48:54Z",
+      "finished_at": "2026-12-07T19:08:58Z",
+      "status": "succeeded",
+      "log": "runs/loop-hazard-attr/attempts/grads-lorif-c-hzattr-1207-0-0-20261207T184854Z.log"
+    }
+  ],
+  "metrics": {
+    "query_samples": 219,
+    "query_prefixes": 11,
+    "gradients_written": 219
+  },
+  "result_note": "梯度 219/219 完成；打分与判定见 runs/loop-hazard-attr-32k（DECISION H1）。"
+}

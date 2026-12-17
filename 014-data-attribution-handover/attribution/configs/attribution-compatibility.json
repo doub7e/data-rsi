@@ -1,0 +1,29 @@
+{
+  "trajectory-b300": {
+    "gpu_family": "B300",
+    "torch_version": "2.13.0+cu130",
+    "cuda_version": "13.0",
+    "attention": "torch Flash SDPA",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "index_granularity": "trajectory",
+    "gradient_checkpointing": false,
+    "model_dtype": "bfloat16",
+    "projection_compute_dtype": "float32",
+    "tf32": false,
+    "query_and_cuda_attribution_require_matching_gpu": true
+  },
+  "turn-h200": {
+    "gpu_family": "H200",
+    "torch_version": "2.8.0+cu128",
+    "cuda_version": "12.8",
+    "attention": "flash_attention_2",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "index_granularity": "assistant_turn",
+    "gradient_checkpointing": true,
+    "model_dtype": "bfloat16",
+    "projection_compute_dtype": "float32",
+    "tf32": false,
+    "query_and_cuda_attribution_require_matching_gpu": true,
+    "scope": "Cancelled partial index: 19,968 stored turns only"
+  }
+}

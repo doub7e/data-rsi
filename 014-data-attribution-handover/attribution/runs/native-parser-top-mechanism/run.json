@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "native-parser-top-mechanism",
+  "title": "LoRIF · 全库前三训练 turn 的推理和动作贡献",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T13:50:28.756788+00:00",
+  "parameters": {
+    "query_run": "behavior-native-parser-attribution",
+    "full_corpus": 19968,
+    "unfiltered_exact_top": [
+      11288,
+      10860,
+      19696
+    ]
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-native-top-mech-1204"
+  },
+  "sources": {
+    "status": "runs/native-parser-top-mechanism/state.json",
+    "progress": "runs/native-parser-top-mechanism/progress.json",
+    "results": "runs/native-parser-top-mechanism/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "训练前后回执及冻结改写",
+      "path": "runs/native-parser-top-mechanism/cases.json"
+    },
+    {
+      "label": "分段及分支得分",
+      "path": "runs/native-parser-top-mechanism/scores.json"
+    },
+    {
+      "label": "结果",
+      "path": "runs/native-parser-top-mechanism/REPORT.md"
+    }
+  ]
+}

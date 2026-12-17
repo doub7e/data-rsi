@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "tbv2-async-attribution",
+  "title": "LoRIF Audit · TB-dev-v2 async worker queue 关键 turn 归因",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T12:52:49.075572+00:00",
+  "parameters": {
+    "task": "fix_async_worker_queue",
+    "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "gpu_family": "H200",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "curvature": {
+      "mode": "tail-corrected",
+      "example_unit": "assistant_turn",
+      "training_set": "all 19968 committed turn factors",
+      "rank": 128,
+      "oversample": 10,
+      "num_power_iterations": 3,
+      "damping_multiplier": 0.5,
+      "seed": 42
+    }
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-tbv2-async-score-1202",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/tbv2-async-attribution/state.json",
+    "progress": "runs/tbv2-async-attribution/progress.json",
+    "results": "runs/tbv2-async-attribution/result.json",
+    "training_data": "runs/tbv2-async-attribution/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "第二题运行参数",
+      "path": "configs/tbv2-async-audit.json"
+    },
+    {
+      "label": "关键 turn 计划",
+      "path": "runs/tbv2-async-attribution/query-plan.json"
+    },
+    {
+      "label": "实际梯度计算口径",
+      "path": "runs/tbv2-async-attribution/query-runtime.json"
+    },
+    {
+      "label": "训练候选与分数",
+      "path": "runs/tbv2-async-attribution/candidate-manifest.json"
+    },
+    {
+      "label": "主观审查",
+      "path": "runs/tbv2-async-attribution/REPORT.md"
+    },
+    {
+      "label": "H200 query 梯度相似度",
+      "path": "runs/tbv2-async-attribution/query-geometry.json"
+    },
+    {
+      "label": "逐层 turn 曲率",
+      "path": "runs/tbv2-async-attribution/curvature-summary.json"
+    }
+  ]
+}

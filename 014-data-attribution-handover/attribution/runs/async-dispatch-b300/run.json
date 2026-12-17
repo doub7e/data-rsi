@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "async-dispatch-b300",
+  "kind": "analysis",
+  "created_at": "2026-12-03T13:58:18.916852+00:00",
+  "status": "planned",
+  "title": "未等待投递的归因 · B300 完整训练轨迹",
+  "parameters": {
+    "frozen_query": "r004 call-00012 writes exact measured submission; missing-await side positive. Other variants are controlled replacements.",
+    "comparison": "held constant prefix, reasoning and all unedited code; unrelated await with same failed enqueue vs functional await; schedule/put_nowait/return to actual awaiting caller",
+    "scopes": "full current target; local store-to-return block; action exact dispatch statement(s)",
+    "hardware": "B300"
+  },
+  "sources": {
+    "status": "runs/async-dispatch-b300/state.json",
+    "progress": "runs/async-dispatch-b300/progress.json",
+    "results": "runs/async-dispatch-b300/result.json",
+    "training_data": "runs/async-dispatch-b300/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "精确差分与对照",
+      "path": "runs/async-dispatch-attribution/query-plan.json"
+    },
+    {
+      "label": "队列投递的实际副作用",
+      "path": "runs/async-dispatch-attribution/controlled-behavior.json"
+    },
+    {
+      "label": "真实源码标签检索报告",
+      "path": "runs/async-dispatch-b300/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-dispatch-b300-v2-1203"
+  }
+}

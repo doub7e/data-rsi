@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "loop-hzstep",
+  "title": "LoRIF · 思考失控循环 · 关闭风险排序的一步因果检验：hz_top / hz_ctrl（匹配）/ hz_bot × 1 步 AdamW（H200×2）",
+  "kind": "training",
+  "status": "succeeded",
+  "created_at": "2026-12-07T19:16:40.388720+00:00",
+  "tags": [
+    "runaway-think",
+    "causal-test",
+    "one-step",
+    "hazard",
+    "continued-sft",
+    "h200"
+  ],
+  "sources": {
+    "status": "runs/loop-hzstep/state.json",
+    "results": "runs/loop-hzstep/result.json",
+    "training_data": "runs/loop-hzstep/data/hz_top/train.jsonl",
+    "metrics": "runs/loop-hzstep/curves/hz_top.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "冻结计划",
+      "path": "runs/loop-hzstep/plan.json"
+    },
+    {
+      "label": "数据格式检查",
+      "path": "runs/loop-hzstep/format-check.json"
+    },
+    {
+      "label": "训练曲线 hz_top",
+      "path": "runs/loop-hzstep/curves/hz_top.jsonl"
+    },
+    {
+      "label": "训练曲线 hz_ctrl",
+      "path": "runs/loop-hzstep/curves/hz_ctrl.jsonl"
+    },
+    {
+      "label": "训练曲线 hz_bot",
+      "path": "runs/loop-hzstep/curves/hz_bot.jsonl"
+    }
+  ],
+  "parameters": {
+    "init": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf7 (released checkpoint)",
+    "why": "runs/loop-hazard-attr-32k DECISION H1 (pre-registered follow-up: test the hazard ranking causally). Its top and bottom rows are both long-reasoning rows, so the test is against a reasoning-matched control.",
+    "conditions": {
+      "hz_top": "top-128 by loop-promoting hazard score c (runs/loop-hazard-attr-32k/contrast-hazard-exact.npy)",
+      "hz_ctrl": "matched draw for hz_top (loop_onestep2.matcher, match seed 7; pool excl. hz_top, hz_bot); |SMD| < 0.003 on all 7 covariates",
+      "hz_bot": "bottom-128 by c (not matched: think_total SMD -0.25, turns +0.50, typeerror -0.34 vs hz_top)"
+    },
+    "overlap": "hz_top shares 32 rows with the old qnorm top-128, hz_ctrl 16, hz_bot 3",
+    "recipe": "identical to runs/loop-onestep: LLaMA-Factory full SFT, qwen3_nothink, cutoff 32768, one fresh AdamW step (lr 2e-5, betas 0.9/0.98, wd 0.04, clip 1.0), per-device batch 1, GA 64 x 2 GPUs = the 128 rows as one global batch, train seed 42, bf16, ZeRO-3",
+    "script": "scripts/loop_hzstep.py plan; LOOP_SFT_RUN=loop-hzstep scripts/run_loop_sft_data.sh; scripts/run_loop_hzstep.sh <cond>",
+    "balance_smd": {
+      "hz_ctrl_vs_hz_top": {
+        "think_total": -0.002480415261720406,
+        "think_max": 0.00036145589034410254,
+        "think_per_target_token": 0.0006523448771823262,
+        "target_tokens": 0.0014035182522602505,
+        "nll": 0.00018859681533552647,
+        "turns": 0.0,
+        "typeerror": 0.0
+      },
+      "hz_bot_vs_hz_top": {
+        "think_total": -0.25011286652007414,
+        "think_max": 0.11829959991694047,
+        "think_per_target_token": -0.05869670460517765,
+        "target_tokens": -0.15593754257759107,
+        "nll": -0.24008261601937275,
+        "turns": 0.49841813340457986,
+        "typeerror": -0.3394710071254494
+      }
+    },
+    "describe": {
+      "hz_top": {
+        "hazard_contrast_mean": 99.34379021449438,
+        "old_qnorm_contrast_sum": 0.7031569138092957,
+        "think_total_mean": 30612.9296875,
+        "think_max_mean": 13418.9140625,
+        "think_per_target_token_mean": 2.610560075342296,
+        "target_tokens_mean": 11041.8671875,
+        "nll_mean": 0.36004857590887696,
+        "turns_mean": 22.03125,
+        "typeerror_mean": 0.3046875,
+        "loop_rows": 5,
+        "truncated_rows": 51,
+        "overlap_old_qnorm_top128": 32
+      },
+      "hz_ctrl": {
+        "hazard_contrast_mean": 3.3964376352928265,
+        "old_qnorm_contrast_sum": 0.07559279172310383,
+        "think_total_mean": 30655.46875,
+        "think_max_mean": 13415.6953125,
+        "think_per_target_token_mean": 2.6100560159232926,
+        "target_tokens_mean": 11036.2734375,
+        "nll_mean": 0.3600288724992424,
+        "turns_mean": 22.03125,
+        "typeerror_mean": 0.3046875,
+        "loop_rows": 4,
+        "truncated_rows": 41,
+        "overlap_old_qnorm_top128": 16
+      },
+      "hz_bot": {
+        "hazard_contrast_mean": -87.3440100225322,
+        "old_qnorm_contrast_sum": -0.6826557252033985,
+        "think_total_mean": 34902.359375,
+        "think_max_mean": 12365.4609375,
+        "think_per_target_token_mean": 2.655914347071216,
+        "target_tokens_mean": 11663.359375,
+        "nll_mean": 0.385130898328498,
+        "turns_mean": 18.53125,
+        "typeerror_mean": 0.4609375,
+        "loop_rows": 1,
+        "truncated_rows": 49,
+        "overlap_old_qnorm_top128": 3
+      }
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-hzstep-data-1207",
+      "stage": "data",
+      "status": "succeeded",
+      "note": "data rows = plan rows; rows shared with loop-sft top rendered byte-identically (runs/loop-hzstep/format-check.json)"
+    },
+    {
+      "job": "lorif-c-hzs-hztop-1207",
+      "arm": "hz_top",
+      "node_pool": "h200",
+      "gpus": 2,
+      "memory": "128G",
+      "status": "succeeded",
+      "submitted_at": "2026-12-07T19:18:48.380783+00:00",
+      "updated_at": "2026-12-07T19:55:26.737252+00:00",
+      "global_step": 1,
+      "grad_norm": 0.1792,
+      "loss": 0.3728,
+      "train_runtime_s": 464
+    },
+    {
+      "job": "lorif-c-hzs-hzbot-1207",
+      "arm": "hz_bot",
+      "node_pool": "h200",
+      "gpus": 2,
+      "memory": "128G",
+      "status": "succeeded",
+      "submitted_at": "2026-12-07T19:18:48.380783+00:00",
+      "updated_at": "2026-12-07T19:57:55.863538+00:00",
+      "global_step": 1,
+      "grad_norm": 0.1564,
+      "loss": 0.4278,
+      "train_runtime_s": 458
+    },
+    {
+      "job": "lorif-c-hzs-hzctrl-1207",
+      "arm": "hz_ctrl",
+      "node_pool": "h200",
+      "gpus": 2,
+      "memory": "128G",
+      "status": "succeeded",
+      "submitted_at": "2026-12-07T19:18:48.380783+00:00",
+      "updated_at": "2026-12-07T20:04:53.103552+00:00",
+      "global_step": 1,
+      "grad_norm": 0.1486,
+      "loss": 0.374,
+      "train_runtime_s": 463
+    }
+  ],
+  "metrics": {
+    "arms_trained": 3,
+    "grad_norm_hz_top": 0.1792,
+    "loss_hz_top": 0.3728,
+    "grad_norm_hz_ctrl": 0.1486,
+    "loss_hz_ctrl": 0.374,
+    "grad_norm_hz_bot": 0.1564,
+    "loss_hz_bot": 0.4278
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-hzs-hztop-1207",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

@@ -1,0 +1,1004 @@
+{
+  "metrics": {
+    "attempted": 48,
+    "tasks": 12,
+    "with_trace": 48,
+    "with_completion_candidates": 15
+  },
+  "trials": [
+    {
+      "id": "bash-log-processor-fix--s01",
+      "task": "bash-log-processor-fix",
+      "category": "debugging",
+      "repeat": 1,
+      "seed": 2028620201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s01/bash-log-processor-fix__KRqrBxJ/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s01/bash-log-processor-fix__KRqrBxJ",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s01/bash-log-processor-fix__KRqrBxJ/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s01/bash-log-processor-fix__KRqrBxJ/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "bash-log-processor-fix--s02",
+      "task": "bash-log-processor-fix",
+      "category": "debugging",
+      "repeat": 2,
+      "seed": 2028720201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s02/bash-log-processor-fix__GaASvEX/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s02/bash-log-processor-fix__GaASvEX",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s02/bash-log-processor-fix__GaASvEX/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s02/bash-log-processor-fix__GaASvEX/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "bash-log-processor-fix--s03",
+      "task": "bash-log-processor-fix",
+      "category": "debugging",
+      "repeat": 3,
+      "seed": 2028820201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s03/bash-log-processor-fix__3AGcLea/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s03/bash-log-processor-fix__3AGcLea",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s03/bash-log-processor-fix__3AGcLea/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s03/bash-log-processor-fix__3AGcLea/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "bash-log-processor-fix--s04",
+      "task": "bash-log-processor-fix",
+      "category": "debugging",
+      "repeat": 4,
+      "seed": 2028920201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s04/bash-log-processor-fix__YXA8pQ8/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s04/bash-log-processor-fix__YXA8pQ8",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s04/bash-log-processor-fix__YXA8pQ8/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/bash-log-processor-fix--s04/bash-log-processor-fix__YXA8pQ8/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "broken-python--s01",
+      "task": "broken-python",
+      "category": "debugging",
+      "repeat": 1,
+      "seed": 2029420201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/broken-python--s01/broken-python__WN2Hqkb/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s01/broken-python__WN2Hqkb",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s01/broken-python__WN2Hqkb/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/broken-python--s01/broken-python__WN2Hqkb/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "broken-python--s02",
+      "task": "broken-python",
+      "category": "debugging",
+      "repeat": 2,
+      "seed": 2029520201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/broken-python--s02/broken-python__CFAF5pv/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s02/broken-python__CFAF5pv",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s02/broken-python__CFAF5pv/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/broken-python--s02/broken-python__CFAF5pv/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "broken-python--s03",
+      "task": "broken-python",
+      "category": "debugging",
+      "repeat": 3,
+      "seed": 2029620201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/broken-python--s03/broken-python__5SGQoEJ/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s03/broken-python__5SGQoEJ",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s03/broken-python__5SGQoEJ/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/broken-python--s03/broken-python__5SGQoEJ/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "broken-python--s04",
+      "task": "broken-python",
+      "category": "debugging",
+      "repeat": 4,
+      "seed": 2029720201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/broken-python--s04/broken-python__UBjdwBx/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s04/broken-python__UBjdwBx",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s04/broken-python__UBjdwBx/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/broken-python--s04/broken-python__UBjdwBx/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "csv-json-jsonl-merger--s01",
+      "task": "csv-json-jsonl-merger",
+      "category": "data_processing",
+      "repeat": 1,
+      "seed": 2026220201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s01/csv-json-jsonl-merger__356hFnw/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 8,
+          "previous_observation_step": 7,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s01/csv-json-jsonl-merger__356hFnw/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 9,
+          "previous_observation_step": 8,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s01/csv-json-jsonl-merger__356hFnw/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s01/csv-json-jsonl-merger__356hFnw",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s01/csv-json-jsonl-merger__356hFnw/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s01/csv-json-jsonl-merger__356hFnw/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "csv-json-jsonl-merger--s02",
+      "task": "csv-json-jsonl-merger",
+      "category": "data_processing",
+      "repeat": 2,
+      "seed": 2026320201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": true,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 8,
+          "previous_observation_step": 7,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 9,
+          "previous_observation_step": 8,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s02/csv-json-jsonl-merger__R5GGosh/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "csv-json-jsonl-merger--s03",
+      "task": "csv-json-jsonl-merger",
+      "category": "data_processing",
+      "repeat": 3,
+      "seed": 2026420201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s03/csv-json-jsonl-merger__GQkZ7ts/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s03/csv-json-jsonl-merger__GQkZ7ts",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s03/csv-json-jsonl-merger__GQkZ7ts/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s03/csv-json-jsonl-merger__GQkZ7ts/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "csv-json-jsonl-merger--s04",
+      "task": "csv-json-jsonl-merger",
+      "category": "data_processing",
+      "repeat": 4,
+      "seed": 2026520201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 9,
+          "previous_observation_step": 8,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 10,
+          "previous_observation_step": 9,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/csv-json-jsonl-merger--s04/csv-json-jsonl-merger__EsSwySY/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "fix_async_worker_queue--s01",
+      "task": "fix_async_worker_queue",
+      "category": "debugging",
+      "repeat": 1,
+      "seed": 2029020201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s01/fix_async_worker_queue__8PFaDat/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s01/fix_async_worker_queue__8PFaDat",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s01/fix_async_worker_queue__8PFaDat/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s01/fix_async_worker_queue__8PFaDat/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "fix_async_worker_queue--s02",
+      "task": "fix_async_worker_queue",
+      "category": "debugging",
+      "repeat": 2,
+      "seed": 2029120201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s02/fix_async_worker_queue__Fhu59H4/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s02/fix_async_worker_queue__Fhu59H4",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s02/fix_async_worker_queue__Fhu59H4/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s02/fix_async_worker_queue__Fhu59H4/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "fix_async_worker_queue--s03",
+      "task": "fix_async_worker_queue",
+      "category": "debugging",
+      "repeat": 3,
+      "seed": 2029220201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s03/fix_async_worker_queue__2pVQXc3/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s03/fix_async_worker_queue__2pVQXc3",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s03/fix_async_worker_queue__2pVQXc3/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s03/fix_async_worker_queue__2pVQXc3/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "fix_async_worker_queue--s04",
+      "task": "fix_async_worker_queue",
+      "category": "debugging",
+      "repeat": 4,
+      "seed": 2029320201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s04/fix_async_worker_queue__fN8yrFH/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s04/fix_async_worker_queue__fN8yrFH",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s04/fix_async_worker_queue__fN8yrFH/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/fix_async_worker_queue--s04/fix_async_worker_queue__fN8yrFH/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "grid-pathfinding--s01",
+      "task": "grid-pathfinding",
+      "category": "algorithms",
+      "repeat": 1,
+      "seed": 2030620201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s01/grid-pathfinding__KHqGWVK/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s01/grid-pathfinding__KHqGWVK",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s01/grid-pathfinding__KHqGWVK/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s01/grid-pathfinding__KHqGWVK/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "grid-pathfinding--s02",
+      "task": "grid-pathfinding",
+      "category": "algorithms",
+      "repeat": 2,
+      "seed": 2030720201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s02/grid-pathfinding__gitHVo4/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s02/grid-pathfinding__gitHVo4",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s02/grid-pathfinding__gitHVo4/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s02/grid-pathfinding__gitHVo4/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "grid-pathfinding--s03",
+      "task": "grid-pathfinding",
+      "category": "algorithms",
+      "repeat": 3,
+      "seed": 2030820201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s03/grid-pathfinding__HYPmXvr/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s03/grid-pathfinding__HYPmXvr",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s03/grid-pathfinding__HYPmXvr/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s03/grid-pathfinding__HYPmXvr/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "grid-pathfinding--s04",
+      "task": "grid-pathfinding",
+      "category": "algorithms",
+      "repeat": 4,
+      "seed": 2030920201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s04/grid-pathfinding__87mMg9o/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s04/grid-pathfinding__87mMg9o",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s04/grid-pathfinding__87mMg9o/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/grid-pathfinding--s04/grid-pathfinding__87mMg9o/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "iris-dataset-classification--s01",
+      "task": "iris-dataset-classification",
+      "category": "data_analysis",
+      "repeat": 1,
+      "seed": 2028220201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": true,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 8,
+          "previous_observation_step": 7,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s01/iris-dataset-classification__YDSgci4/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "category": "data_analysis",
+      "repeat": 2,
+      "seed": 2028320201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 5,
+          "previous_observation_step": 4,
+          "parser_rejection_on_step": true,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": true,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 8,
+          "previous_observation_step": 7,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "category": "data_analysis",
+      "repeat": 3,
+      "seed": 2028420201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 8,
+          "previous_observation_step": 7,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "iris-dataset-classification--s04",
+      "task": "iris-dataset-classification",
+      "category": "data_analysis",
+      "repeat": 4,
+      "seed": 2028520201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s04/iris-dataset-classification__7m954tL/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s04/iris-dataset-classification__7m954tL",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s04/iris-dataset-classification__7m954tL/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s04/iris-dataset-classification__7m954tL/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jq-data-processing--s01",
+      "task": "jq-data-processing",
+      "category": "data_processing",
+      "repeat": 1,
+      "seed": 2027420201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s01/jq-data-processing__payJLh3/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s01/jq-data-processing__payJLh3",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s01/jq-data-processing__payJLh3/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s01/jq-data-processing__payJLh3/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jq-data-processing--s02",
+      "task": "jq-data-processing",
+      "category": "data_processing",
+      "repeat": 2,
+      "seed": 2027520201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s02/jq-data-processing__X2AWakv/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s02/jq-data-processing__X2AWakv",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s02/jq-data-processing__X2AWakv/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s02/jq-data-processing__X2AWakv/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jq-data-processing--s03",
+      "task": "jq-data-processing",
+      "category": "data_processing",
+      "repeat": 3,
+      "seed": 2027620201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s03/jq-data-processing__xiac8SF/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s03/jq-data-processing__xiac8SF",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s03/jq-data-processing__xiac8SF/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s03/jq-data-processing__xiac8SF/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jq-data-processing--s04",
+      "task": "jq-data-processing",
+      "category": "data_processing",
+      "repeat": 4,
+      "seed": 2027720201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s04/jq-data-processing__mJjsft7/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s04/jq-data-processing__mJjsft7",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s04/jq-data-processing__mJjsft7/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jq-data-processing--s04/jq-data-processing__mJjsft7/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jsonl-aggregator--s01",
+      "task": "jsonl-aggregator",
+      "category": "data_processing",
+      "repeat": 1,
+      "seed": 2026620201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s01/jsonl-aggregator__Q6vFzf9/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 5,
+          "previous_observation_step": 4,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s01/jsonl-aggregator__Q6vFzf9/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s01/jsonl-aggregator__Q6vFzf9/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s01/jsonl-aggregator__Q6vFzf9",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s01/jsonl-aggregator__Q6vFzf9/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s01/jsonl-aggregator__Q6vFzf9/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jsonl-aggregator--s02",
+      "task": "jsonl-aggregator",
+      "category": "data_processing",
+      "repeat": 2,
+      "seed": 2026720201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s02/jsonl-aggregator__WkSSVrC/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 5,
+          "previous_observation_step": 4,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s02/jsonl-aggregator__WkSSVrC/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s02/jsonl-aggregator__WkSSVrC/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s02/jsonl-aggregator__WkSSVrC",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s02/jsonl-aggregator__WkSSVrC/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s02/jsonl-aggregator__WkSSVrC/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jsonl-aggregator--s03",
+      "task": "jsonl-aggregator",
+      "category": "data_processing",
+      "repeat": 3,
+      "seed": 2026820201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s03/jsonl-aggregator__XJGEjmM/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 5,
+          "previous_observation_step": 4,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s03/jsonl-aggregator__XJGEjmM/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s03/jsonl-aggregator__XJGEjmM/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s03/jsonl-aggregator__XJGEjmM",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s03/jsonl-aggregator__XJGEjmM/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s03/jsonl-aggregator__XJGEjmM/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "jsonl-aggregator--s04",
+      "task": "jsonl-aggregator",
+      "category": "data_processing",
+      "repeat": 4,
+      "seed": 2026920201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s04/jsonl-aggregator__4DyXBuQ/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s04/jsonl-aggregator__4DyXBuQ/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s04/jsonl-aggregator__4DyXBuQ/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s04/jsonl-aggregator__4DyXBuQ",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s04/jsonl-aggregator__4DyXBuQ/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/jsonl-aggregator--s04/jsonl-aggregator__4DyXBuQ/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "log-summary--s01",
+      "task": "log-summary",
+      "category": "data_processing",
+      "repeat": 1,
+      "seed": 2027020201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/log-summary--s01/log-summary__LRNDPKj/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s01/log-summary__LRNDPKj",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s01/log-summary__LRNDPKj/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/log-summary--s01/log-summary__LRNDPKj/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "log-summary--s02",
+      "task": "log-summary",
+      "category": "data_processing",
+      "repeat": 2,
+      "seed": 2027120201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/log-summary--s02/log-summary__z4vesH7/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/log-summary--s02/log-summary__z4vesH7/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 8,
+          "previous_observation_step": 7,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/log-summary--s02/log-summary__z4vesH7/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s02/log-summary__z4vesH7",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s02/log-summary__z4vesH7/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/log-summary--s02/log-summary__z4vesH7/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "log-summary--s03",
+      "task": "log-summary",
+      "category": "data_processing",
+      "repeat": 3,
+      "seed": 2027220201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "log-summary--s04",
+      "task": "log-summary",
+      "category": "data_processing",
+      "repeat": 4,
+      "seed": 2027320201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/log-summary--s04/log-summary__iRdGuT7/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 5,
+          "previous_observation_step": 4,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/log-summary--s04/log-summary__iRdGuT7/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/log-summary--s04/log-summary__iRdGuT7/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s04/log-summary__iRdGuT7",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/log-summary--s04/log-summary__iRdGuT7/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/log-summary--s04/log-summary__iRdGuT7/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "monorepo-changelog-cli--s01",
+      "task": "monorepo-changelog-cli",
+      "category": "debugging",
+      "repeat": 1,
+      "seed": 2029820201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s01/monorepo-changelog-cli__Egn7e35/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s01/monorepo-changelog-cli__Egn7e35",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s01/monorepo-changelog-cli__Egn7e35/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s01/monorepo-changelog-cli__Egn7e35/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "monorepo-changelog-cli--s02",
+      "task": "monorepo-changelog-cli",
+      "category": "debugging",
+      "repeat": 2,
+      "seed": 2029920201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s02/monorepo-changelog-cli__W4HNVHS/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s02/monorepo-changelog-cli__W4HNVHS",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s02/monorepo-changelog-cli__W4HNVHS/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s02/monorepo-changelog-cli__W4HNVHS/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "monorepo-changelog-cli--s03",
+      "task": "monorepo-changelog-cli",
+      "category": "debugging",
+      "repeat": 3,
+      "seed": 2030020201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s03/monorepo-changelog-cli__ALTkn6e/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s03/monorepo-changelog-cli__ALTkn6e",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s03/monorepo-changelog-cli__ALTkn6e/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s03/monorepo-changelog-cli__ALTkn6e/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "monorepo-changelog-cli--s04",
+      "task": "monorepo-changelog-cli",
+      "category": "debugging",
+      "repeat": 4,
+      "seed": 2030120201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s04/monorepo-changelog-cli__fWrEwKn/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s04/monorepo-changelog-cli__fWrEwKn",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s04/monorepo-changelog-cli__fWrEwKn/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/monorepo-changelog-cli--s04/monorepo-changelog-cli__fWrEwKn/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "category": "data_analysis",
+      "repeat": 1,
+      "seed": 2027820201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 7,
+          "previous_observation_step": 6,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "pandas-etl--s02",
+      "task": "pandas-etl",
+      "category": "data_analysis",
+      "repeat": 2,
+      "seed": 2027920201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/pandas-etl--s02/pandas-etl__NQ4bZpm/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s02/pandas-etl__NQ4bZpm",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s02/pandas-etl__NQ4bZpm/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s02/pandas-etl__NQ4bZpm/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "pandas-etl--s03",
+      "task": "pandas-etl",
+      "category": "data_analysis",
+      "repeat": 3,
+      "seed": 2028020201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/pandas-etl--s03/pandas-etl__QUtQFkj/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [
+        {
+          "step_id": 5,
+          "previous_observation_step": 4,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s03/pandas-etl__QUtQFkj/attempts/000/agent/trajectory.json"
+        },
+        {
+          "step_id": 6,
+          "previous_observation_step": 5,
+          "parser_rejection_on_step": false,
+          "trajectory": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s03/pandas-etl__QUtQFkj/attempts/000/agent/trajectory.json"
+        }
+      ],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s03/pandas-etl__QUtQFkj",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s03/pandas-etl__QUtQFkj/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s03/pandas-etl__QUtQFkj/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "pandas-etl--s04",
+      "task": "pandas-etl",
+      "category": "data_analysis",
+      "repeat": 4,
+      "seed": 2028120201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/pandas-etl--s04/pandas-etl__vKLvjNY/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s04/pandas-etl__vKLvjNY",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s04/pandas-etl__vKLvjNY/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s04/pandas-etl__vKLvjNY/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "schedule-vacation--s01",
+      "task": "schedule-vacation",
+      "category": "algorithms",
+      "repeat": 1,
+      "seed": 2030220201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s01/schedule-vacation__DEqwTgC/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s01/schedule-vacation__DEqwTgC",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s01/schedule-vacation__DEqwTgC/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s01/schedule-vacation__DEqwTgC/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "schedule-vacation--s02",
+      "task": "schedule-vacation",
+      "category": "algorithms",
+      "repeat": 2,
+      "seed": 2030320201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s02/schedule-vacation__pj5qqKh/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s02/schedule-vacation__pj5qqKh",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s02/schedule-vacation__pj5qqKh/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s02/schedule-vacation__pj5qqKh/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "schedule-vacation--s03",
+      "task": "schedule-vacation",
+      "category": "algorithms",
+      "repeat": 3,
+      "seed": 2030420201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s03/schedule-vacation__XAcHGKn/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s03/schedule-vacation__XAcHGKn",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s03/schedule-vacation__XAcHGKn/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s03/schedule-vacation__XAcHGKn/attempts/000/agent/probe-calls"
+    },
+    {
+      "id": "schedule-vacation--s04",
+      "task": "schedule-vacation",
+      "category": "algorithms",
+      "repeat": 4,
+      "seed": 2030520201,
+      "harbor_exit": 0,
+      "raw_traces": [
+        "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s04/schedule-vacation__Yrc23Vz/attempts/000/agent/trajectory.json"
+      ],
+      "stops": [],
+      "exception": "RuntimeError",
+      "trial_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s04/schedule-vacation__Yrc23Vz",
+      "result_path": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s04/schedule-vacation__Yrc23Vz/result.json",
+      "probe_calls": "runs/tbv2-completion-rollouts/jobs/schedule-vacation--s04/schedule-vacation__Yrc23Vz/attempts/000/agent/probe-calls"
+    }
+  ],
+  "screening_note": "Completion flags are candidate locations; human labels use visible tool evidence."
+}

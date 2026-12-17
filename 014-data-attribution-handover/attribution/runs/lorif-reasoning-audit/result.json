@@ -1,0 +1,33 @@
+{
+  "metrics": {
+    "raw_training_candidates": 19968,
+    "b300_trajectory_candidates": 9437,
+    "scored_parser_responses": 71,
+    "actual_linear_matrices_for_projection": 252,
+    "supervised_token_count": 79642069,
+    "nonoverlapping_training_source_pairs": 673,
+    "external_tasks_in_same_trial_main_panel": 5,
+    "fixture_tasks": 5
+  },
+  "reports": {
+    "top-readback": "原始前三名",
+    "top-readback-all-first2": "全 query 的首两个 token",
+    "top-readback-rest-training": "正文排名前三及因果改写",
+    "lorif-exact-heads": "H200 精确曲率和成本",
+    "lorif-rank-calibration": "H200 存储与截断秩",
+    "lorif-b300-exact-calibration": "B300 精确曲率",
+    "lorif-b300-trajectory-rank": "B300 存储秩",
+    "lorif-projection-all-blocks": "完整 252 个矩阵投影",
+    "lorif-projection-rank-joint": "独立来源投影与压缩组合",
+    "sft-thought-supervision": "训练监督全文盘点",
+    "sft-gradient-target-balance": "实际分段训练梯度",
+    "sft-environment-to-action": "首批 48 个训练来源",
+    "sft-observation-confirmation": "另 625 个真实训练来源",
+    "sft-neutral-action-choice": "无理由提示的命令对照",
+    "external-observation-confirm": "旧评测中真实的外部对照",
+    "next-action-outcome-crossover": "五题实际成败",
+    "next-action-deliberation": "实际生成与截断"
+  },
+  "optional_not_executed": "next-action-thought-swap",
+  "index_status": "Current indices left registered; numerical candidates evaluated, no replacement full corpus index."
+}

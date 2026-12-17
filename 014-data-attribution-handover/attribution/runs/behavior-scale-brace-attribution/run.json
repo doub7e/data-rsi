@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-brace-attribution",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:25:04.877458+00:00",
+  "title": "LoRIF · H200 前置花括号最小反事实",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "parser_revision": "2b53c2beea0e06d0a864b9cf81cfc4fbd576f7e4",
+    "sample_input": "all original cohort visible calls + 336 sampled replies",
+    "eligibility": "Natural stop, pinned parser hard rejection, valid final intended action, earlier conflicting brace fragment, explanation-only neutralization restores original exact action. H200 if >=4 contexts and >=2 tasks. Max 2 pairs per context, 4 per task, 24 total, selected by corpus key before ranks."
+  },
+  "sources": {
+    "status": "runs/behavior-scale-brace-attribution/state.json",
+    "progress": "runs/behavior-scale-brace-attribution/progress.json",
+    "results": "runs/behavior-scale-brace-attribution/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结的配对、监督范围与聚合方向",
+      "path": "runs/behavior-scale-brace-attribution/query-plan.json"
+    },
+    {
+      "label": "H200 数值设置",
+      "path": "runs/behavior-scale-brace-attribution/query-runtime.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-brace-counterfactual-h200",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

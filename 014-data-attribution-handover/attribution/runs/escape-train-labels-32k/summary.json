@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-07T04:48:41.738134+00:00",
+  "definition": "Training-side gold labels for invalid JSON escapes, on the supervised text upstream training actually kept.\n\n    escape_labels_retained.py   (CPU job, needs the tokenizer) -> runs/escape-train-labels-32k/{rows.json, turns.jsonl, summary.json}\n\nRetained text (same rule as scripts/loop_labels_retained.py): rows that the LLaMA-Factory cutoff 32768 does not cut\nkeep every assistant message as published; for the 1,879 cut rows (runs/trajectory-index-32k/truncation-plan.json)\nturns before the boundary turn are whole, the boundary turn keeps its first max(0, t_upstream - 4) target tokens of\nthe index rendering (decoded from runs/prepare/rows.arrow), later turns are dropped.\nEach retained target is scanned with scripts/escape_mine.py::scan (literal backslash written '\\\\' = valid\nopportunity; backslash + a character outside \"/bfnrtu = invalid escape).\nPer row: n_invalid, n_valid, invalid_targets, gold (n_invalid > 0), pool (n_invalid + n_valid > 0),\nharness_flagged (a retained target whose next user message reports 'Invalid \\escape'), retained_target_tokens.\n",
+  "rows": 9437,
+  "gold_rows": 136,
+  "pool_rows": 8119,
+  "harness_flagged_rows": 109,
+  "gold_and_flagged": 108,
+  "flagged_not_gold": 1,
+  "invalid_escapes": 434,
+  "valid_opportunities": 146241,
+  "gold_rows_cut_by_32k": 56,
+  "boundary_turns": 1879,
+  "dropped_turns": 13927,
+  "gold_invalid_per_row": {
+    "median": 2.0,
+    "max": 36
+  },
+  "truncation_plan_sha256": "fe9c465cc9e60c65a139782be054a8d500d46694143f047962a520f5dd84690b"
+}

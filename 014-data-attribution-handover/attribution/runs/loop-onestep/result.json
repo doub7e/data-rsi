@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-07T17:09:17.015526+00:00",
+  "arms": {
+    "top": {
+      "global_step": 1,
+      "loss": 0.4048,
+      "grad_norm": 0.16556752778929637,
+      "train_runtime_s": 478.2492
+    },
+    "top_s2": {
+      "global_step": 1,
+      "loss": 0.4048,
+      "grad_norm": 0.16555376594988105,
+      "train_runtime_s": 486.1665
+    },
+    "ctrl_a": {
+      "global_step": 1,
+      "loss": 0.4066,
+      "grad_norm": 0.16411963637163343,
+      "train_runtime_s": 481.5739
+    },
+    "ctrl_b": {
+      "global_step": 1,
+      "loss": 0.4066,
+      "grad_norm": 0.13931518245016866,
+      "train_runtime_s": 483.0186
+    },
+    "random": {
+      "global_step": 1,
+      "loss": 0.2658,
+      "grad_norm": 0.15688268179433476,
+      "train_runtime_s": 395.056
+    },
+    "bottom": {
+      "global_step": 1,
+      "loss": 0.4766,
+      "grad_norm": 0.1525157990325266,
+      "train_runtime_s": 502.8011
+    }
+  },
+  "metrics": {
+    "arms_trained": 6,
+    "grad_norm_ctrl_a": 0.1641,
+    "grad_norm_top": 0.1656,
+    "grad_norm_top_s2": 0.1656,
+    "grad_norm_ctrl_b": 0.1393,
+    "grad_norm_random": 0.1569,
+    "grad_norm_bottom": 0.1525,
+    "loss_ctrl_a": 0.4066,
+    "loss_top": 0.4048,
+    "loss_top_s2": 0.4048,
+    "loss_ctrl_b": 0.4066,
+    "loss_random": 0.2658,
+    "loss_bottom": 0.4766
+  }
+}

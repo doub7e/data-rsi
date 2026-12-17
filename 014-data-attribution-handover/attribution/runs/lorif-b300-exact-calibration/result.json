@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "full_trajectories": 9437,
+    "queries": 4,
+    "layers": 252,
+    "queries_passing_all_gates": 0,
+    "exact_seconds": 421.22784617869183,
+    "rank128_seconds": 15.082331768702716,
+    "exact_seconds_without_first_warmup_layer": 409.1644138866104,
+    "rank128_seconds_without_first_warmup_layer": 3.854556164704263,
+    "max_relative_linear_solve_residual": 2.405292698118428e-13,
+    "max_relative_damping_vs_trace": 3.7126209197153606e-07,
+    "gpu_pod_elapsed_seconds": 474.0
+  },
+  "report": "REPORT.md",
+  "per_query": "metrics.json"
+}

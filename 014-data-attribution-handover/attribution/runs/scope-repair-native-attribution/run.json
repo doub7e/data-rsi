@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "scope-repair-native-attribution",
+  "title": "原始思考与输入覆盖故障的全库 LoRIF 归因",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T12:35:42.545253+00:00",
+  "parameters": {
+    "selection": "Two archived official benchmark fixtures with a crossed measured response to the same two repair operations. In each state the matching operation scored 1 and preserving the broken feature scored 0.",
+    "task_source": "runs/next-action-outcome-crossover/verified-states.json",
+    "fixture_sha256": "ada87dd19a171c10f75460ea28759917c0bd11f456a83f82991a3946b4954d39",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "per_prompt": 16,
+    "temperature": 0.9,
+    "max_tokens": 1536,
+    "format": "The model emits its native thoughts and a Terminus action. Only named repairs implemented and measured in the archived fixtures can be evaluated.",
+    "measure": "Within original matching prompts contrast mean native gradients of passing and failing repairs, using exact H200 curvature over all 19,968 turns. Compare full generated text, first two token IDs, nonempty visible reasoning before the action JSON, and remaining tokens. Primary CSV crosses two states; log-summary only has mixed outcomes in one state."
+  },
+  "sources": {
+    "status": "runs/scope-repair-native-attribution/state.json",
+    "progress": "runs/scope-repair-native-attribution/progress.json",
+    "results": "runs/scope-repair-native-attribution/result.json",
+    "training_data": "runs/scope-repair-native-attribution/review-training.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "REPORT.md",
+      "path": "runs/scope-repair-native-attribution/REPORT.md"
+    },
+    {
+      "label": "scores.npz",
+      "path": "runs/scope-repair-native-attribution/scores.npz"
+    },
+    {
+      "label": "audit-evidence.json",
+      "path": "runs/scope-repair-native-attribution/audit-evidence.json"
+    },
+    {
+      "label": "query-plan.json",
+      "path": "runs/scope-repair-native-attribution/query-plan.json"
+    },
+    {
+      "label": "真实训练样本与模型行为审阅页",
+      "path": "runs/scope-repair-native-attribution/REVIEW.html",
+      "view": "sandboxed-html"
+    },
+    {
+      "label": "同前缀真实回复与算术对照",
+      "path": "runs/scope-repair-native-attribution/OBSERVATIONS.md"
+    },
+    {
+      "label": "log-summary 的全库评分（单一状态）",
+      "path": "runs/scope-repair-native-attribution/scores-single-state.npz"
+    },
+    {
+      "label": "log-summary 召回编号及实际分数",
+      "path": "runs/scope-repair-native-attribution/audit-scores-single-state.json"
+    },
+    {
+      "label": "log-summary 前三真实训练回合及相邻反馈",
+      "path": "runs/scope-repair-native-attribution/log-summary-training-head.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-scope-repair-score-1205-retry"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "completed_comparisons": 3,
+    "h200_natural_action_auc_python_only": 0.6622128807708357,
+    "h200_equivalent_shell_marker_auc_python_only": 0.7009182599294412,
+    "b300_heldout_action_auc_exclusive_python": 0.6767876308293187,
+    "h200_conditional_turns": 1998,
+    "b300_heldout_exclusive_trajectories": 4518
+  },
+  "source_sha256": {
+    "behavior-scale-format-attribution": "a0794900046217d5d18b2a4ba7e9e90da33f921eb402c28fbacbc12a88b1cabf",
+    "behavior-scale-equivalent-attribution": "613448e1edca75c02f828937df9268e6a6f2eb2646f0a3a74a08383ae99b1728",
+    "behavior-scale-b300": "7e5950ef500f80466abf7acc12bffbc6b1ac5585af308eaa388fda6b35a72140"
+  },
+  "report": "runs/behavior-scale-python-specificity/REPORT.md",
+  "qualitative_review_status": "complete"
+}

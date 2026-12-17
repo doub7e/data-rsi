@@ -1,0 +1,14 @@
+{
+  "metrics": {
+    "corpus": 19968,
+    "opportunities": 998,
+    "pass_continue": 728,
+    "pass_stop": 97,
+    "fail_continue": 173,
+    "fail_stop": 0,
+    "manual_target_source_edit_after_fail": 3,
+    "same_test_green_no_other_edit": 1
+  },
+  "labels": "opportunities.json",
+  "strict_review": "Judgment of failed checks against the issue is separate, blind to score."
+}

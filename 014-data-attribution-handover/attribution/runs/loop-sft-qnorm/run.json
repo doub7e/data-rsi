@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "loop-sft-qnorm",
+  "title": "LoRIF · 思考失控循环 · 因果检验 2：qnorm 归因 top-128 vs 推理量匹配对照，继续 SFT（5 组）",
+  "kind": "training",
+  "status": "succeeded",
+  "created_at": "2026-12-06T22:31:08.737490+00:00",
+  "tags": [
+    "causal-check",
+    "continued-sft",
+    "runaway-think",
+    "coldstart",
+    "h200",
+    "qnorm",
+    "matched-control"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-sftq-top-1206",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "init": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf7 (released checkpoint)",
+    "selection": "runs/loop-sft-qnorm/plan.json from runs/loop-attr-32k/contrast-b300-loop-qnorm-full.npy (32K index, exact, qnorm, full scope; passed runs/loop-attr-gate)",
+    "conditions": {
+      "top": "top-128 by qnorm contrast, train seed 42",
+      "top_s2": "same rows, train seed 43",
+      "ctrl_a": "128 rows outside top: greedy 1:1 nearest neighbour on standardised (log target tokens, row NLL, log longest think, log total think), then swap refinement balancing raw means of think total, think max, think per target token, target tokens, NLL, turns, TypeError (match seed 1); train seed 42",
+      "ctrl_a_s2": "same rows as ctrl_a, train seed 43",
+      "ctrl_b": "independent second matched draw excluding top and ctrl_a (match seed 2); train seed 43"
+    },
+    "prespecified_primary": "held-out loop rate mean(top, top_s2) - mean(ctrl_a, ctrl_b) > 0 with paired context-bootstrap 95% interval excluding 0 (same 21 held-out contexts x 24 seeds as loop-sft-eval)",
+    "recipe": "identical to runs/loop-sft: LLaMA-Factory full SFT, qwen3_nothink, assistant content prefixed with the empty think block, cutoff 32768, 2 epochs, global batch 16 (2 GPUs x GA 8), lr 2e-5 constant, AdamW b2 0.98 wd 0.04, ZeRO-3, bf16; seed per condition",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "training_data": "runs/loop-sft-qnorm/data/<condition>/train.jsonl",
+    "balance_smd_raw_top_sd": {
+      "ctrl_a": {
+        "think_total": -0.0025391787226578684,
+        "think_max": 0.0003340569866199123,
+        "think_per_target_token": 0.0018267182820120326,
+        "target_tokens": 0.0023084945046438726,
+        "nll": 0.00010885363880245094,
+        "turns": 0.0,
+        "typeerror": 0.0
+      },
+      "ctrl_b": {
+        "think_total": -0.003915598012530867,
+        "think_max": 0.0009726163202928277,
+        "think_per_target_token": 0.002004320778692511,
+        "target_tokens": 0.0010065657856948873,
+        "nll": -0.0005823455122457948,
+        "turns": 0.0,
+        "typeerror": 0.0
+      }
+    },
+    "design_revision": "v1 (quantile matching on 3 covariates + lower-half arm bot_m) superseded before any training after GPT review (codex session 01a24c11-070e-7701-a7f4-42c31503554c): top kept +4% retained reasoning chars and bot_m shared 80 rows with ctrl_a; see runs/loop-sft-qnorm/plan-v1-superseded.json",
+    "jobs": {
+      "top": "lorif-c-sftq-top-1206",
+      "top_s2": "lorif-c-sftq-tops2-1206",
+      "ctrl_a": "lorif-c-sftq-ctrla-1206",
+      "ctrl_a_s2": "lorif-c-sftq-ctrlas2-1206",
+      "ctrl_b": "lorif-c-sftq-ctrlb-1206"
+    },
+    "controller": "scripts/sftq_controller.sh (log runs/loop-sft-qnorm/controller.log)",
+    "checkpoint_cleanup": {
+      "at": "2026-12-08T04:09:01.427792+00:00",
+      "approved_by": "user (2026-12-08, in conversation)",
+      "deleted": [
+        "runs/loop-sft-qnorm/ckpt/ctrl_a/model-00001-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a/model-00002-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a/model-00003-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a/model-00004-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a_s2/model-00001-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a_s2/model-00002-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a_s2/model-00003-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_a_s2/model-00004-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_b/model-00001-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_b/model-00002-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_b/model-00003-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/ctrl_b/model-00004-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top/model-00001-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top/model-00002-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top/model-00003-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top/model-00004-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top_s2/model-00001-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top_s2/model-00002-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top_s2/model-00003-of-00004.safetensors",
+        "runs/loop-sft-qnorm/ckpt/top_s2/model-00004-of-00004.safetensors"
+      ],
+      "kept": "configs, tokenizer, trainer_log.jsonl, trainer_state.json, training_args.bin, model.safetensors.index.json; evaluation outputs and curves untouched",
+      "reason": "lab scratch at 0 bytes free, sgd-adam-step jobs failing their result writes; linked evaluations (loop-sft-eval / loop-sft-qnorm-eval) succeeded and board-verified, downstream readouts (loop-logprob, loop-hazard models/*.npz) complete, retain_checkpoint unset",
+      "recreate": "retrain with configs/loop-sft-qnorm/<cond>.yaml (scripts/run_loop_sft.sh)"
+    }
+  },
+  "sources": {
+    "status": "runs/loop-sft-qnorm/state.json",
+    "training_data": "runs/loop-sft-qnorm/data/top/train.jsonl",
+    "metrics": "runs/loop-sft-qnorm/curves/top.jsonl",
+    "results": "runs/loop-sft-qnorm/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "条件、匹配与平衡",
+      "path": "runs/loop-sft-qnorm/plan.json"
+    },
+    {
+      "label": "数据摘要",
+      "path": "runs/loop-sft-qnorm/data-summary.json"
+    },
+    {
+      "label": "格式核对（与第一次因果检验的共享行逐字节一致）",
+      "path": "runs/loop-sft-qnorm/format-check.json"
+    },
+    {
+      "label": "训练结果与限制",
+      "path": "runs/loop-sft-qnorm/result.json"
+    },
+    {
+      "label": "训练曲线 top",
+      "path": "runs/loop-sft-qnorm/curves/top.jsonl"
+    },
+    {
+      "label": "训练曲线 top_s2",
+      "path": "runs/loop-sft-qnorm/curves/top_s2.jsonl"
+    },
+    {
+      "label": "训练曲线 ctrl_a",
+      "path": "runs/loop-sft-qnorm/curves/ctrl_a.jsonl"
+    },
+    {
+      "label": "训练曲线 ctrl_a_s2",
+      "path": "runs/loop-sft-qnorm/curves/ctrl_a_s2.jsonl"
+    },
+    {
+      "label": "训练曲线 ctrl_b",
+      "path": "runs/loop-sft-qnorm/curves/ctrl_b.jsonl"
+    }
+  ],
+  "attempts": [
+    {
+      "job": "lorif-c-sftq-data-1206",
+      "status": "succeeded",
+      "note": "built v1 data; superseded before training"
+    }
+  ],
+  "metrics": {
+    "top_train_loss": 0.39500473998486996,
+    "top_s2_train_loss": 0.39396276511251926,
+    "ctrl_a_train_loss": 0.410111578181386,
+    "ctrl_a_s2_train_loss": 0.404410719871521,
+    "ctrl_b_train_loss": 0.3913821894675493,
+    "optimizer_steps": 16
+  }
+}

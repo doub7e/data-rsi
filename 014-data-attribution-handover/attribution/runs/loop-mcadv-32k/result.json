@@ -1,0 +1,260 @@
+{
+  "at": "2026-12-08T08:02:30.051700+00:00",
+  "definition": "General turn-level LoRIF probe with Monte-Carlo advantages (criteria frozen in runs/loop-mcadv/run.json).\n\nOnly a turn-level behaviour label is used: R = 1 if scripts/loop_sft_eval.py::label says 'loop' at the evaluation budget\nE = 12,288 completion tokens (the budget of the 12 one-step arms), else 0 ('act' and 'other' both 0).  No token is named.\n\nTrajectories: the 11 query prefixes of runs/loop-hazard-attr; per prefix 16 of the 48 original resamples\n(runs/loop-resample/samples), drawn uniformly WITHOUT looking at labels (numpy seed 20261208), truncated at E.\nFor trajectory j with checkpoints 0 < t_1 < ... < t_K (t in {512, 2048, 4096}, t < its length):\n    V(0)   = leave-one-out loop rate of its prefix over the other 47 resamples (relabelled at E),\n    V(t_k) = mean R over N = 8 fresh on-policy rollouts from prompt + y[:t_k] (T 0.6, top_p 0.95, top_k 20, budget E - t_k),\n    V(end) = R_j.\nSegment k = [t_k, t_{k+1}) is one macro-action with advantage A_k = V(t_{k+1}) - V(t_k); E[sum_k A_k grad log pi(seg_k)] =\ngrad P(loop) under the sampling policy pi when V is exact.  The query differentiates the ACTUAL decoding policy\n(log pi = log softmax over the top-k/top-p support of z/T; scripts/mcadv_grads.py, scopes 'pi_seg<k>' = grad of\n-sum_{t in seg k} log pi(y_t)); 'nll_seg<k>' (T = 1 token NLL, sum) is the secondary variant.  LoRIF scores are linear in the\nquery, so segments are scored once and weighted afterwards:\n    score_j(i) = sum_k A_k S_(j,k),i      (S > 0: upweighting row i raises sum_{t in seg k} log pi(y_t))\n    c_i = mean over the 11 prefixes of the mean over the prefix's 16 trajectories of score_j(i);  c_i > 0 = loop-promoting.\nReliability (reported before the arm test): row Spearman of the probe from rollouts 0-3 vs 4-7 (value noise) and from the\neven vs odd drawn trajectories of each prefix (trajectory noise).\n\n    mcadv_probe.py pack     (CPU)  -> runs/loop-mcadv/query-pack.json + rollout-plan.json\n    mcadv_probe.py values   (CPU)  -> runs/loop-mcadv/values.json (V, A; also split-half V from rollouts 0-3 / 4-7)\n    mcadv_probe.py evaluate (CPU)  -> runs/loop-mcadv-32k/result.json, result.txt\n",
+  "pred": {
+    "mcadv_pi": {
+      "top": 1575.2937525423752,
+      "ctrl_a": 530.0375051598179,
+      "ctrl_b": 974.6503138274792,
+      "random": 361.0814007918518,
+      "bottom": 211.41183105170379,
+      "ctrl_c": 583.1356540749267,
+      "ctrl_d": 849.8201539537265,
+      "band2": 1075.723410345574,
+      "ctrl_band2": 162.33873338126676,
+      "hz_top": 2197.791224971934,
+      "hz_ctrl": 525.875428483741,
+      "hz_bot": -284.1433783811515
+    },
+    "mcadv_nll": {
+      "top": 12052.336861779753,
+      "ctrl_a": -2269.730726407021,
+      "ctrl_b": -2328.322667935164,
+      "random": -333.59810472040454,
+      "bottom": -15045.883663675977,
+      "ctrl_c": -2565.5129455427013,
+      "ctrl_d": -2604.2247096476285,
+      "band2": 5457.66287252997,
+      "ctrl_band2": -1215.3951710120991,
+      "hz_top": 2591.479276118143,
+      "hz_ctrl": 31.784069829954756,
+      "hz_bot": -3930.5815487998675
+    },
+    "rbase_pi": {
+      "top": 1689.5076956056407,
+      "ctrl_a": 369.03766352520256,
+      "ctrl_b": 750.9743905671062,
+      "random": 412.06961960340226,
+      "bottom": -19.241157947904735,
+      "ctrl_c": 454.2360551465941,
+      "ctrl_d": 858.403408782468,
+      "band2": 1057.367020249642,
+      "ctrl_band2": 34.25183842799103,
+      "hz_top": 1905.3329456222928,
+      "hz_ctrl": 520.5439488053217,
+      "hz_bot": -345.1907625788246
+    },
+    "mcadv_pi_h0": {
+      "top": 1724.0231995101503,
+      "ctrl_a": 600.4113745711126,
+      "ctrl_b": 1049.0724599861774,
+      "random": 386.0824943137015,
+      "bottom": 332.32817653763635,
+      "ctrl_c": 633.0497746665935,
+      "ctrl_d": 905.7253212023711,
+      "band2": 1146.390342101484,
+      "ctrl_band2": 147.9195797477188,
+      "hz_top": 2076.8526220911003,
+      "hz_ctrl": 607.9458417376318,
+      "hz_bot": 11.491044844575704
+    },
+    "mcadv_pi_h1": {
+      "top": 1426.5643055746,
+      "ctrl_a": 459.6636357485235,
+      "ctrl_b": 900.2281676687809,
+      "random": 336.08030727000227,
+      "bottom": 90.49548556577116,
+      "ctrl_c": 533.2215334832597,
+      "ctrl_d": 793.9149867050816,
+      "band2": 1005.0564785896635,
+      "ctrl_band2": 176.75788701481466,
+      "hz_top": 2318.7298278527664,
+      "hz_ctrl": 443.8050152298501,
+      "hz_bot": -579.7778016068785
+    },
+    "mcadv_pi_even": {
+      "top": 1882.9045373031847,
+      "ctrl_a": 495.71716843390493,
+      "ctrl_b": 1134.7779202984993,
+      "random": 203.23617960746557,
+      "bottom": -102.7767885616082,
+      "ctrl_c": 395.3623802068326,
+      "ctrl_d": 843.0747676422196,
+      "band2": 1071.197641206476,
+      "ctrl_band2": -114.57866323297837,
+      "hz_top": 2154.004274752998,
+      "hz_ctrl": 474.4879999964194,
+      "hz_bot": 180.9003543601654
+    },
+    "mcadv_pi_odd": {
+      "top": 1267.682967781566,
+      "ctrl_a": 564.3578418857312,
+      "ctrl_b": 814.522707356459,
+      "random": 518.9266219762383,
+      "bottom": 525.6004506650158,
+      "ctrl_c": 770.9089279430207,
+      "ctrl_d": 856.565540265233,
+      "band2": 1080.2491794846717,
+      "ctrl_band2": 439.2561299955118,
+      "hz_top": 2241.578175190869,
+      "hz_ctrl": 577.2628569710624,
+      "hz_bot": -749.1871111224684
+    },
+    "hazard": {
+      "top": 4136.506094297554,
+      "ctrl_a": 161.4277197416644,
+      "ctrl_b": 896.4502923973064,
+      "random": -468.63713277586004,
+      "bottom": -2061.925952092326,
+      "ctrl_c": 1399.5559850561756,
+      "ctrl_d": -197.13994014865654,
+      "band2": 2564.623768481857,
+      "ctrl_band2": -121.97383775989154,
+      "hz_top": 12486.592860132252,
+      "hz_ctrl": 368.61641844111796,
+      "hz_bot": -10918.996338959265
+    },
+    "sf_pq_full": {
+      "top": 131466.43357487718,
+      "ctrl_a": -23133.55532303584,
+      "ctrl_b": -30242.57257407779,
+      "random": -6252.53717518859,
+      "bottom": -162056.94942715502,
+      "ctrl_c": -29373.53013632108,
+      "ctrl_d": -32432.850742905906,
+      "band2": 57133.92347569717,
+      "ctrl_band2": -11863.485217851266,
+      "hz_top": 34185.17421058539,
+      "hz_ctrl": 1485.3675000405997,
+      "hz_bot": -50184.40449413212
+    }
+  },
+  "heldout_loop_rate": {
+    "band2": 0.9404761904761905,
+    "bottom": 0.5257936507936508,
+    "ctrl_a": 0.8055555555555556,
+    "ctrl_b": 0.8055555555555556,
+    "ctrl_band2": 0.49404761904761907,
+    "ctrl_c": 0.8472222222222222,
+    "ctrl_d": 0.8035714285714286,
+    "hz_bot": 0.021825396825396824,
+    "hz_ctrl": 0.8154761904761905,
+    "hz_top": 0.9623015873015873,
+    "random": 0.2896825396825397,
+    "top": 0.9166666666666666
+  },
+  "tests": {
+    "mcadv_pi": {
+      "rho12": 0.8721554530812412,
+      "rho7_unselected": 0.4504687313477795,
+      "partial12_given_length": 0.8695858982503344,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.2024297758217665,
+      "delta_rho12_vs_hazard": {
+        "mean": -0.028189062380602373,
+        "ci95": [
+          -0.09090909090909083,
+          0.04895104895104896
+        ]
+      },
+      "delta_rho12_vs_sf_pq_full": {
+        "mean": 0.26788950455002464,
+        "ci95": [
+          0.15384615384615385,
+          0.40280271929454925
+        ]
+      }
+    },
+    "mcadv_nll": {
+      "rho12": 0.6409817185295869,
+      "rho7_unselected": -0.198206241793023,
+      "partial12_given_length": 0.8117034382350506,
+      "random_lt_ctrl_a": false,
+      "rows_spearman_vs_hazard": 0.17542527545429248,
+      "delta_rho12_vs_hazard": {
+        "mean": -0.31260992781659,
+        "ci95": [
+          -0.3846153846153847,
+          -0.23467636689334614
+        ]
+      },
+      "delta_rho12_vs_sf_pq_full": {
+        "mean": -0.016531360885962958,
+        "ci95": [
+          -0.028021058733533777,
+          0.006993006993007089
+        ]
+      }
+    },
+    "rbase_pi": {
+      "rho12": 0.8266212326392487,
+      "rho7_unselected": 0.2882999880625789,
+      "partial12_given_length": 0.839198197801993,
+      "random_lt_ctrl_a": false,
+      "rows_spearman_vs_hazard": 0.15064531756824714,
+      "delta_rho12_vs_hazard": {
+        "mean": -0.07209253407946292,
+        "ci95": [
+          -0.14685958214059464,
+          0.006993006993007089
+        ]
+      },
+      "delta_rho12_vs_sf_pq_full": {
+        "mean": 0.2239860328511641,
+        "ci95": [
+          0.11908949961751902,
+          0.35664335664335667
+        ]
+      }
+    },
+    "mcadv_pi_h0": {
+      "rho12": 0.8826633501063164,
+      "rho7_unselected": 0.504524979109513,
+      "partial12_given_length": 0.8804678866477023,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.16633729498780453
+    },
+    "mcadv_pi_h1": {
+      "rho12": 0.8651501883978577,
+      "rho7_unselected": 0.4504687313477795,
+      "partial12_given_length": 0.8639893990855104,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.2189947029433878
+    },
+    "mcadv_pi_even": {
+      "rho12": 0.7810870121972561,
+      "rho7_unselected": 0.3243374865704013,
+      "partial12_given_length": 0.7783074237197745,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.15543973373343958
+    },
+    "mcadv_pi_odd": {
+      "rho12": 0.886165982448008,
+      "rho7_unselected": 0.4504687313477795,
+      "partial12_given_length": 0.8846777946360048,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.14356324250540176
+    },
+    "hazard": {
+      "rho12": 0.9457107322567676,
+      "rho7_unselected": 0.900937462695559,
+      "partial12_given_length": 0.9513781848057121,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 1.0
+    },
+    "sf_pq_full": {
+      "rho12": 0.6584948802380455,
+      "rho7_unselected": -0.10811249552346709,
+      "partial12_given_length": 0.830027527844366,
+      "random_lt_ctrl_a": false,
+      "rows_spearman_vs_hazard": 0.26274077854924693
+    }
+  },
+  "reliability": {
+    "rows_h0_vs_h1": 0.765250175420796,
+    "arms_h0_vs_h1": 0.9860139860139862,
+    "rows_even_vs_odd": 0.07269520526022072,
+    "arms_even_vs_odd": 0.9160839160839163
+  },
+  "decision": "M2"
+}

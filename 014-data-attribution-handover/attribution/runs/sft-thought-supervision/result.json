@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "turns": 205393,
+    "target_tokens": 79642069,
+    "turns_with_tagged_thought": 204902,
+    "recognized_action_turns": 205025,
+    "other_tokens": 12039353,
+    "thought_tokens": 33069662,
+    "analysis_tokens": 12185676,
+    "plan_tokens": 4761996,
+    "command_tokens": 17585382,
+    "sampled_source_rows": 48,
+    "paired_training_sources": 48,
+    "paired_benchmark_sources": 1
+  },
+  "token_share_all": {
+    "other": 0.15116826008123924,
+    "thought": 0.41522856469236125,
+    "analysis": 0.15300551772455837,
+    "plan": 0.05979246973104127,
+    "command": 0.22080518777079988
+  },
+  "per_tagged_turn_thought_share_quantiles": [
+    0.10317460317460317,
+    0.24161073825503357,
+    0.5921032604341904
+  ],
+  "segmentation": "Actual frozen training target IDs. Token midpoint (Unicode); thought = text between leading tags, analysis/plan/command are the actual recognized JSON string interiors. Other includes tags, structure and unrecognized text. Unaligned IDs counted separately."
+}

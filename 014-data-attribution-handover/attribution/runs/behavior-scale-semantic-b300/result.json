@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "completed_experiments": 3,
+    "full_trajectories": 9437,
+    "heldout_trajectories": 8461
+  },
+  "runs": [
+    "behavior-scale-exception-b300",
+    "behavior-scale-verification-b300",
+    "behavior-scale-brace-b300"
+  ]
+}

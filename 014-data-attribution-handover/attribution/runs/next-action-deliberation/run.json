@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "next-action-deliberation",
+  "title": "同五题 · 允许先推理后选择的末尾决定",
+  "kind": "analysis",
+  "created_at": "2026-12-04T01:26:02.601932+00:00",
+  "status": "planned",
+  "parameters": {
+    "base": "b968826d9c46dd6066d109eabc6255188de91218",
+    "sft": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "hardware": "H200",
+    "no_training": true
+  },
+  "sources": {
+    "status": "runs/next-action-deliberation/state.json",
+    "progress": "runs/next-action-deliberation/progress.json",
+    "results": "runs/next-action-deliberation/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "评分前固定协议",
+      "path": "runs/next-action-deliberation/PROTOCOL.md"
+    },
+    {
+      "label": "完整结果",
+      "path": "runs/next-action-deliberation/REPORT.md"
+    },
+    {
+      "label": "固定提示",
+      "path": "runs/next-action-deliberation/panel.json"
+    },
+    {
+      "label": "逐条回复与生成长度",
+      "path": "runs/next-action-deliberation/responses.jsonl"
+    },
+    {
+      "label": "逐条思考中明确选项的证据",
+      "path": "runs/next-action-deliberation/explicit-endorsements.json"
+    },
+    {
+      "label": "实际生成的末尾选择及截断",
+      "path": "runs/next-action-deliberation/native-outcomes.png"
+    }
+  ],
+  "job": {
+    "name": "lorif-deliberation-sft-gram-1204",
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

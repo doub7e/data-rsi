@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "prior_samples_read": 88,
+    "previously_missed_accepted_continuations": 10,
+    "official_pandas_tests_after_natural_fix": 3,
+    "official_pandas_tests_total": 3,
+    "natural_primary_paired_tasks": 2,
+    "partial_corrective_tasks": 1,
+    "controlled_comparison_tasks": 3,
+    "pip_fixture_conditions_verified": 4
+  },
+  "raw_audit": "audit.json",
+  "report": "REPORT.md",
+  "result_note": "Pandas verified by executing raw generated scripts in the isolated task image and original pinned pytest.",
+  "pip_fixture": "runs/behavior-scale-pip-fixture/sandbox-results.json"
+}

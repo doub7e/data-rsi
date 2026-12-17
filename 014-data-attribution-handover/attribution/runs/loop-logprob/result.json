@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-07T18:23:34.275557+00:00",
+  "metrics": {
+    "calib_models": 11,
+    "Q_qnorm_spearman": -0.536,
+    "Q_raw_spearman": -0.627,
+    "Q_held_spearman": -0.673,
+    "B4_spearman": -0.227,
+    "B_loop_spearman": -0.364,
+    "Q_qnorm_tracks": 0,
+    "replay_abs_diff": 0.0,
+    "nll_check_median_abs_diff": 4.897005537185528e-09,
+    "one_Qqnorm_top_minus_ctrl": 0.0004668014647929215,
+    "one_Qqnorm_ctrl_minus_bottom": 0.0007618502380797625,
+    "one_Qqnorm_spearman_pred": 0.9999999999999999,
+    "one_B4_top_minus_ctrl": -1.806,
+    "one_primary_passed": 1,
+    "one_valid": 1,
+    "decision_D1": 1
+  },
+  "analysis": "runs/loop-logprob/analysis.json"
+}

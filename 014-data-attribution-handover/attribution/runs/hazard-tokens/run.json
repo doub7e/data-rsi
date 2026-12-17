@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "hazard-tokens",
+  "title": "LoRIF · 思考失控循环 · 关闭风险分数的逐 token 分解：hz_top / hz_bot 共 256 行（B300，fp32 有限差分）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T19:22:04.252363+00:00",
+  "tags": [
+    "runaway-think",
+    "attribution",
+    "hazard",
+    "why",
+    "token-decomposition",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-hztok-r2-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/hazard-tokens/state.json",
+    "progress": "runs/hazard-tokens/progress.json",
+    "results": "runs/hazard-tokens/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "求解复现检查（check1）",
+      "path": "runs/hazard-tokens/solve.json"
+    },
+    {
+      "label": "eps 校准",
+      "path": "runs/hazard-tokens/calibration.json"
+    },
+    {
+      "label": "分解一致性（check2/3）",
+      "path": "runs/hazard-tokens/check.json"
+    },
+    {
+      "label": "类别分解摘要",
+      "path": "runs/hazard-tokens/analysis.txt"
+    },
+    {
+      "label": "类别分解完整统计",
+      "path": "runs/hazard-tokens/analysis.json"
+    },
+    {
+      "label": "最高贡献窗口原文",
+      "path": "runs/hazard-tokens/examples.json"
+    },
+    {
+      "label": "逐行逐 token 贡献",
+      "path": "runs/hazard-tokens/rows"
+    },
+    {
+      "label": "tau=4 首次尝试的 7 行（弃用，保留）",
+      "path": "runs/hazard-tokens/tau4-attempt"
+    }
+  ],
+  "parameters": {
+    "why": "runs/hazard-why: row-level counts of '.'->'</think>' closings do not explain the hazard score (pre-written directions failed), so the score is decomposed exactly over each row's target tokens",
+    "method": "scripts/hazard_tokens.py: wbar_l = (G_l^T G_l + damping)^{-1} qbar_l (qbar = hazard-contrast-weighted query gradients; same index and damping as runs/loop-hazard-attr-32k). The projected score of any loss equals its directional derivative along v_l = Q wbar_l^T P^T in weight space, so perturbing the 252 projected linear layers by +-eps v and differencing log p(x_t) (fp32, TF32 off) gives each target token's share -D_t/n_i of the row score",
+    "rows": "hz_top (128) and hz_bot (128) of runs/loop-hzstep/plan.json",
+    "checks_prespecified": {
+      "check1": "solve reproduces the stored contrast on all 9,437 rows (max rel diff < 1e-3, r > 0.9999) or the job stops",
+      "check2": "decomposition sum vs the bf16 full-projection score s_full (validates the finite differences): expect r >= 0.99",
+      "check3": "vs the stored rank-4 score: reported (rank-4 storage of 64x64..192x64 projected gradients is lossy)"
+    },
+    "analysis_plan": "scripts/hazard_tokens_analysis.py (CPU): token shares by category (reasoning token right after '.', other reasoning, '</think>' after '.', action text, special tokens), hz_top vs hz_bot, and the highest-share spans as examples"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-hztok-1207",
+      "node_pool": "b300",
+      "status": "failed",
+      "started_at": "2026-12-07T19:22:18Z",
+      "reason": "check1 passed (solve reproduces stored contrast: max rel diff 4.1e-9, r=1.0); then fp32 forward failed: \"No available kernel\" — the memory-efficient SDPA kernel rejects grouped-query inputs (32 q vs 8 kv heads) passed with enable_gqa",
+      "log": "runs/hazard-tokens/attempts/lorif-c-hztok-1207-0-0-20261207T192218Z.log"
+    },
+    {
+      "job": "lorif-c-hztok-r2-1207",
+      "node_pool": "b300",
+      "status": "cancelled",
+      "submitted_at": "2026-12-07T19:30:40.692920+00:00",
+      "change": "transformers told to repeat kv heads before SDPA (use_gqa_in_sdpa -> False); same maths",
+      "reason": "stopped by Claude after 5 rows: calibration picked tau=4 (max |dlogp| 2.9); decomposition sum differed from the bf16 full-projection score by 5-25% on long rows; rows kept in runs/hazard-tokens/tau4-attempt",
+      "updated_at": "2026-12-07T19:41:55.204833+00:00"
+    },
+    {
+      "job": "lorif-c-hztok-r3-1207",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "change": "tighter eps calibration (tau from 1.0 down, row-sum agreement < 0.2%, token r > 0.9999); eps/2 estimate stored for the first 8 rows",
+      "updated_at": "2026-12-07T19:41:55.258810+00:00",
+      "finished_at": "2026-12-07T21:37:32.154186+00:00",
+      "rows": 256,
+      "log": "runs/hazard-tokens/attempts/ (lorif-c-hztok-r3-1207-*.log)"
+    },
+    {
+      "job": "scripts/hazard_tokens_analysis.py (CPU, jump host)",
+      "status": "succeeded",
+      "finished_at": "2026-12-07T21:38:01.916742+00:00"
+    }
+  ],
+  "metrics": {
+    "rows": 256,
+    "pearson_dec_vs_full": 0.9996,
+    "pearson_dec_vs_stored": 0.9492,
+    "hz_top_close_after_dot_pct": -31.6,
+    "hz_top_think_after_dot_pct": 126.7,
+    "hz_top_think_other_pct": 8.4,
+    "hz_top_action_pct": -2.1,
+    "hz_bot_close_after_dot_pct": 109.1,
+    "hz_bot_think_after_dot_pct": -36.4,
+    "hz_bot_think_other_pct": 19.1,
+    "hz_bot_action_pct": -0.6,
+    "check2_pearson_dec_vs_full": 0.9996,
+    "check2_slope": 0.9997,
+    "rank4_vs_full_pearson": 0.949,
+    "rank4_scale_factor": 0.278,
+    "eps": 5.179858463943868e-07
+  },
+  "interpretation": "检查：check1 求解复现存储分数（最大相对差 4e-9）；check2 逐 token 分解之和 vs bf16 全投影分数 r=0.9996、斜率 1.000；存储的 rank-4 分数与全投影 r=0.949、符号 256/256 一致、幅度约为 1/3.6。结论（为什么这些行分数高）：hz_top 行的促循环分数 127% 来自推理中紧跟句号的 token（继续写而不是 </think>），其中 94% 来自 p(</think>) 最高的一档位置（p≥0.03）——即模型本已准备结束思考、训练文本却又接一句 “ I / The / This / Let ...” 的位置；其余 5–7K 推理 token 和动作 token 贡献约为 0。在 p(</think>)≥0.3 的句号后位置，hz_top 每行平均 6.7 次继续写（hz_bot 2.0 次），关闭次数相近（20.3 vs 15.2）。hz_bot 行的抑循环分数 109% 来自“句号→</think>”的关闭 token。原文例子（examples.json）：hz_top 高贡献窗口是结论已完成后的复述，如 “The fix is solid and addresses the original issue completely … My solution meets all the requirements … I'm confident this is the correct resolution”；hz_bot 是短计划后立即关闭。行级的句号/关闭计数解释不了分数（runs/hazard-why），因为只有少数高关闭概率位置起作用。局限：一阶（线性）解释；描述的是 LoRIF 全投影分数，与存储的 rank-4 分数相关 0.95。"
+}

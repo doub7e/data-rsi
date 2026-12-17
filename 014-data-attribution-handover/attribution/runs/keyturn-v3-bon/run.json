@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-v3-bon",
+ "created_at": "2026-12-09T13:15:22.856082+00:00",
+ "kind": "evaluation",
+ "status": "succeeded",
+ "title": "LoRIF · 关键 turn · 定位 v3 改变关键 call 的 context：新关键 turn 重采 24 → 真实环境续跑（条件执行）",
+ "tags": [
+  "keyturn",
+  "continuation",
+  "validation",
+  "localization"
+ ],
+ "sources": {
+  "status": "runs/keyturn-v3-bon/state.json",
+  "progress": "runs/keyturn-v3-bon/progress.json",
+  "results": "runs/keyturn-v3-bon/result.json",
+  "evaluation_plan": "runs/keyturn-v3-bon/evaluation-plan.json",
+  "trajectories": "runs/keyturn-v3-bon/jobs"
+ },
+ "parameters": {
+  "why": "定位 v3 的多数票 K3 与 v1 的 K1 不同的 context 没有现成结局；为忠实评估新流程，在 K3 重采并续跑（只在存在此类 context 时执行）",
+  "protocol": "同 keyturn-val-bon：replay 前缀→候选→policy（ColdStart-8B，T=0.6,top_p=0.95,top_k=20）续跑→原 verifier；通过=reward 1.0；基础设施故障同 seed 补跑",
+  "contexts": "只有 pandas-etl（K1=1→K3=8）；f4c905fc 的 K3=17 因历史不一致无法回放，已排除",
+  "hardware": "serve 在 B300（keyturn-val-bon 的 serve 在 H200；H200 当时满载）"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-v3g-serve-1209",
+   "node_pool": "b300",
+   "stage": "vLLM serve 基座（chatml, MAX_NUM_SEQS=64），供 keyturn-v3-bon 与 keyturn-grpo-eval/base-heldout-bon 共用",
+   "submitted_at": "2026-12-09T13:26:16.693216+00:00",
+   "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+   "status": "cancelled",
+   "finished_at": "2026-12-09T13:27:51.406638+00:00",
+   "note": "CPU 节点满，worker Pending；为避免 GPU 空等先删除 serve，worker 开始运行后重新提交"
+  },
+  {
+   "job": "lorif-c-v3-bon-1209",
+   "node_pool": "default CPU 8/24G, interactive",
+   "stage": "24 个续跑（pandas-etl K3=8），并发 32",
+   "submitted_at": "2026-12-09T13:26:16.693216+00:00",
+   "status": "succeeded",
+   "finished_at": "2026-12-09T13:50:28Z",
+   "note": "24/24 完成，9 个 full pass，0 个 null；job 已删除"
+  },
+  {
+   "job": "lorif-c-v3g-serve-1209",
+   "node_pool": "b300",
+   "stage": "vLLM serve 基座（chatml, MAX_NUM_SEQS=64）第 2 次提交（worker 开始运行后）",
+   "submitted_at": "2026-12-09T13:40:11.893888+00:00",
+   "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+   "note": "与 base-heldout-bon 共用，均完成后删除",
+   "status": "succeeded",
+   "finished_at": "2026-12-09T14:50:48.941802+00:00"
+  }
+ ],
+ "metrics": {
+  "trials": 24,
+  "full_pass": 9,
+  "reward_null": 0,
+  "pass_rate": 0.375
+ },
+ "summary": "pandas-etl 在 localize-v3 的 K3=8 处重采 24 个回复（几乎全部重复原错误：birth_date 用原始 token 拼接），续跑后 9/24 通过（后续 call 中自行修正）。",
+ "artifacts": [
+  {
+   "label": "结果（逐 trial）",
+   "path": "runs/keyturn-v3-bon/result.json"
+  }
+ ],
+ "finished_at": "2026-12-09T13:50:28Z",
+ "job": {
+  "name": "lorif-c-v3-bon-1209",
+  "namespace": "runai-cvlab-shuli"
+ }
+}

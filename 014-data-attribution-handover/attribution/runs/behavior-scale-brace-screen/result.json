@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "responses_scanned": 807,
+    "original_calls": 471,
+    "resamples": 336,
+    "observed_brace_capture": 5,
+    "observed_contexts": 5,
+    "tasks": 2,
+    "selected_pairs": 5,
+    "selected_contexts": 5,
+    "selected_tasks": 2,
+    "h200_eligible": 1
+  },
+  "raw": "natural-cases.json",
+  "counts": {
+    "original": {
+      "accepted": 294,
+      "truncated_or_other_finish": 116,
+      "no_independently_valid_terminal_action": 43,
+      "no_visible_content": 8,
+      "no_first_balanced_fragment": 5,
+      "brace_only_edit_not_sufficient_within_search_budget": 1,
+      "verified_brace_capture": 3,
+      "parser_fragment_not_wholly_before_final_action": 1
+    },
+    "resampled": {
+      "no_independently_valid_terminal_action": 21,
+      "accepted": 290,
+      "truncated_or_other_finish": 15,
+      "no_visible_content": 5,
+      "verified_brace_capture": 2,
+      "no_first_balanced_fragment": 3
+    }
+  }
+}

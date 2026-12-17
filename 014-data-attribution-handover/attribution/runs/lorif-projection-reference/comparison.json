@@ -1,0 +1,1634 @@
+{
+  "per_query": {
+    "dot": {
+      "s42-w0.5": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.48534520191055147,
+          "pearson": 0.733613189833893,
+          "rel_l2": 1.9911266007024788,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.4
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.2074468085106383,
+          "pearson": -0.005453430521710538,
+          "rel_l2": 3.462084296102451,
+          "top10_overlap": 0.1,
+          "bottom10_overlap": 0.3
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.3673469387755102,
+          "pearson": 0.25695190093062836,
+          "rel_l2": 2.259736235209498,
+          "top10_overlap": 0.2,
+          "bottom10_overlap": 0.4
+        }
+      ],
+      "s42-w1": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.38840642640034734,
+          "pearson": 0.726522774111939,
+          "rel_l2": 1.3318412846819938,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.5
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.27453321754233606,
+          "pearson": 0.2066326390160407,
+          "rel_l2": 1.8121012872829372,
+          "top10_overlap": 0.2,
+          "bottom10_overlap": 0.4
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.48632218844984804,
+          "pearson": 0.46537058544316173,
+          "rel_l2": 1.9064404149361387,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.6
+        }
+      ],
+      "s42-w2": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.6080112896222319,
+          "pearson": 0.8697828344323941,
+          "rel_l2": 0.8098059158027533,
+          "top10_overlap": 0.3,
+          "bottom10_overlap": 0.4
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.35052105948762485,
+          "pearson": 0.3830936896502088,
+          "rel_l2": 1.1815336183489245,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.2
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.7174337820234477,
+          "pearson": 0.6195559030399949,
+          "rel_l2": 1.217338034325753,
+          "top10_overlap": 0.7,
+          "bottom10_overlap": 0.7
+        }
+      ],
+      "s42-w4": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.7710594876248372,
+          "pearson": 0.9155419066798008,
+          "rel_l2": 0.6029825148170183,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.5613330438558403,
+          "pearson": 0.6600469342856301,
+          "rel_l2": 0.9444353964271129,
+          "top10_overlap": 0.7,
+          "bottom10_overlap": 0.3
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.8076422058184977,
+          "pearson": 0.8423171924886249,
+          "rel_l2": 0.6298236083608808,
+          "top10_overlap": 0.9,
+          "bottom10_overlap": 0.6
+        }
+      ],
+      "s314-w0.5": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.3862353452019106,
+          "pearson": 0.6119491162403007,
+          "rel_l2": 1.6989974596478046,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.29993486756404686,
+          "pearson": 0.2846607654370709,
+          "rel_l2": 2.794169193153424,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.3
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": -0.011615284411636995,
+          "pearson": 0.15182173287577697,
+          "rel_l2": 1.902654432545427,
+          "top10_overlap": 0.1,
+          "bottom10_overlap": 0.3
+        }
+      ],
+      "s314-w1": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.4876248371689101,
+          "pearson": 0.48278964943380026,
+          "rel_l2": 1.5305315172600997,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.5
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.3570343030829353,
+          "pearson": 0.38527202584201514,
+          "rel_l2": 2.536579627114263,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.4
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.2524967433782023,
+          "pearson": 0.2709000293334977,
+          "rel_l2": 1.2950607213532355,
+          "top10_overlap": 0.3,
+          "bottom10_overlap": 0.3
+        }
+      ],
+      "s314-w2": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.7872340425531915,
+          "pearson": 0.8185969913832687,
+          "rel_l2": 0.8075054522135034,
+          "top10_overlap": 0.8,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.344984802431611,
+          "pearson": 0.44512565661693193,
+          "rel_l2": 1.7902623961886583,
+          "top10_overlap": 0.3,
+          "bottom10_overlap": 0.4
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.5975900998697351,
+          "pearson": 0.6866438422006653,
+          "rel_l2": 0.8035997315052691,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.3
+        }
+      ],
+      "s314-w4": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.8850412505427702,
+          "pearson": 0.8295020445376976,
+          "rel_l2": 0.5870138472245031,
+          "top10_overlap": 0.8,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.528658271819366,
+          "pearson": 0.7236604728821577,
+          "rel_l2": 1.094586746486633,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.843573599652627,
+          "pearson": 0.8561625504008161,
+          "rel_l2": 0.5507024971387191,
+          "top10_overlap": 0.7,
+          "bottom10_overlap": 0.6
+        }
+      ]
+    },
+    "ridge": {
+      "s42-w0.5": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.7094007815892314,
+          "pearson": 0.9658021084848795,
+          "rel_l2": 0.6010282862514975,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.27637863656100736,
+          "pearson": 0.21422010634103833,
+          "rel_l2": 1.5993103017705013,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.3
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.6305905340859749,
+          "pearson": 0.6861016583241453,
+          "rel_l2": 0.8669960098356648,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.7
+        }
+      ],
+      "s42-w1": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.8649587494572298,
+          "pearson": 0.9824954110263721,
+          "rel_l2": 0.43344185286676734,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.4331306990881459,
+          "pearson": 0.41662139963447503,
+          "rel_l2": 1.2946245191509071,
+          "top10_overlap": 0.3,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.7430525401650021,
+          "pearson": 0.8153885407590071,
+          "rel_l2": 0.7363570041573331,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.9
+        }
+      ],
+      "s42-w2": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.9039296569691706,
+          "pearson": 0.9878752997036802,
+          "rel_l2": 0.2104170599528909,
+          "top10_overlap": 0.9,
+          "bottom10_overlap": 0.9
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.7967867998263135,
+          "pearson": 0.7924420516703093,
+          "rel_l2": 0.8436042915334165,
+          "top10_overlap": 0.8,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.7990664350846722,
+          "pearson": 0.8222742037561269,
+          "rel_l2": 0.6332070363153262,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.7
+        }
+      ],
+      "s42-w4": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.905775075987842,
+          "pearson": 0.9899285282559847,
+          "rel_l2": 0.1429650179780994,
+          "top10_overlap": 0.8,
+          "bottom10_overlap": 0.8
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.8146982197134173,
+          "pearson": 0.8299834900939727,
+          "rel_l2": 0.6734041544432666,
+          "top10_overlap": 0.8,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.8665870603560573,
+          "pearson": 0.9146107165726107,
+          "rel_l2": 0.4323457600335989,
+          "top10_overlap": 0.7,
+          "bottom10_overlap": 0.8
+        }
+      ],
+      "s314-w0.5": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.44528875379939203,
+          "pearson": 0.9162718085618868,
+          "rel_l2": 0.49365436996827766,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.3
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.5674120712114633,
+          "pearson": 0.5395478678951864,
+          "rel_l2": 1.3926327999639656,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.6
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.19398610508033,
+          "pearson": 0.30878050952535635,
+          "rel_l2": 1.2440837153676312,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.2
+        }
+      ],
+      "s314-w1": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.5909683022145028,
+          "pearson": 0.944532440576883,
+          "rel_l2": 0.3402465187916397,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.4
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.5947676943117672,
+          "pearson": 0.6176114951430692,
+          "rel_l2": 1.3204848609324211,
+          "top10_overlap": 0.4,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.6044290056448112,
+          "pearson": 0.6750426269340191,
+          "rel_l2": 0.7755389344943849,
+          "top10_overlap": 0.8,
+          "bottom10_overlap": 0.3
+        }
+      ],
+      "s314-w2": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.7894051237516282,
+          "pearson": 0.9766264042701198,
+          "rel_l2": 0.27692717010462675,
+          "top10_overlap": 0.7,
+          "bottom10_overlap": 0.5
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.6551237516283109,
+          "pearson": 0.7310121855560229,
+          "rel_l2": 0.8825255476380666,
+          "top10_overlap": 0.7,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.6709726443768996,
+          "pearson": 0.7218704620734054,
+          "rel_l2": 0.6977217751710136,
+          "top10_overlap": 0.5,
+          "bottom10_overlap": 0.5
+        }
+      ],
+      "s314-w4": [
+        {
+          "query": "full__hard_rejection__mean",
+          "spearman": 0.9284628745115067,
+          "pearson": 0.9916477330578388,
+          "rel_l2": 0.16222443582483145,
+          "top10_overlap": 0.9,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__python_heredoc__mean",
+          "spearman": 0.8760312635692575,
+          "pearson": 0.9007908444289393,
+          "rel_l2": 0.6283339100442334,
+          "top10_overlap": 0.9,
+          "bottom10_overlap": 0.7
+        },
+        {
+          "query": "action__natural__mean",
+          "spearman": 0.8213200173686496,
+          "pearson": 0.8715902245977685,
+          "rel_l2": 0.517078235369281,
+          "top10_overlap": 0.6,
+          "bottom10_overlap": 0.6
+        }
+      ]
+    }
+  },
+  "per_depth": {
+    "0": {
+      "dot": {
+        "s42-w0.5": [
+          {
+            "spearman": 0.6602257924446375,
+            "pearson": 0.9528010968108306,
+            "rel_l2": 0.7662495586347908,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.271168041684759,
+            "pearson": 0.41240314850722154,
+            "rel_l2": 1.4532685496719242,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.9764437689969604,
+            "pearson": 0.9915379194028009,
+            "rel_l2": 0.15508726420871113,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s42-w1": [
+          {
+            "spearman": 0.6377551020408163,
+            "pearson": 0.9436144272948298,
+            "rel_l2": 0.6107203706517286,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.4899044724272688,
+            "pearson": 0.7163326669083095,
+            "rel_l2": 1.173554020141605,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.9856708640903168,
+            "pearson": 0.9944677270985459,
+            "rel_l2": 0.15161497815116845,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s42-w2": [
+          {
+            "spearman": 0.6920321320017369,
+            "pearson": 0.9595062033164695,
+            "rel_l2": 0.2795021632482663,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.7304602692140686,
+            "pearson": 0.8882948110078154,
+            "rel_l2": 0.6288631684758024,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.9941380807642205,
+            "pearson": 0.9958695505536437,
+            "rel_l2": 0.12255668668744446,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s42-w4": [
+          {
+            "spearman": 0.8201259227095093,
+            "pearson": 0.9809574224087376,
+            "rel_l2": 0.23415303234996265,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.8993703864524533,
+            "pearson": 0.9233916800265406,
+            "rel_l2": 0.4208274994191429,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.9
+          },
+          {
+            "spearman": 0.9984802431610943,
+            "pearson": 0.9990209586821784,
+            "rel_l2": 0.05101418429060974,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 1.0
+          }
+        ],
+        "s314-w0.5": [
+          {
+            "spearman": 0.5037993920972644,
+            "pearson": 0.8531722076227621,
+            "rel_l2": 0.5997796317647679,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.2
+          },
+          {
+            "spearman": 0.1993052540165002,
+            "pearson": 0.06442917345491059,
+            "rel_l2": 2.810669100771762,
+            "top10_overlap": 0.2,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.9667824576639167,
+            "pearson": 0.9844324623706213,
+            "rel_l2": 0.18912744671202597,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s314-w1": [
+          {
+            "spearman": 0.5725141120277898,
+            "pearson": 0.9395026887169715,
+            "rel_l2": 0.33703007731123963,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.036799826313504126,
+            "pearson": 0.003553020651611172,
+            "rel_l2": 1.6747508109470217,
+            "top10_overlap": 0.1,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.9852366478506296,
+            "pearson": 0.9922167046952179,
+            "rel_l2": 0.2167541617334104,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s314-w2": [
+          {
+            "spearman": 0.7678028658271819,
+            "pearson": 0.9726245054799428,
+            "rel_l2": 0.2604497370628385,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.37527138514980457,
+            "pearson": 0.7479247667624971,
+            "rel_l2": 0.8266956636099702,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.9935953104646114,
+            "pearson": 0.9969597168587865,
+            "rel_l2": 0.09991964189721142,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 1.0
+          }
+        ],
+        "s314-w4": [
+          {
+            "spearman": 0.7565132435953105,
+            "pearson": 0.9785350601499847,
+            "rel_l2": 0.20478449292737796,
+            "top10_overlap": 0.9,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.4941380807642206,
+            "pearson": 0.817641568225802,
+            "rel_l2": 0.5727505453602065,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.9975032566217976,
+            "pearson": 0.9983011734850029,
+            "rel_l2": 0.1297279131151695,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ]
+      },
+      "ridge": {
+        "s42-w0.5": [
+          {
+            "spearman": 0.5382110290924881,
+            "pearson": 0.82503190688532,
+            "rel_l2": 0.7136423497103103,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.11094224924012157,
+            "pearson": -0.031600676253636946,
+            "rel_l2": 2.1329154103405923,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.2
+          },
+          {
+            "spearman": 0.9460486322188449,
+            "pearson": 0.9684676226613939,
+            "rel_l2": 0.27043212377996007,
+            "top10_overlap": 0.9,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s42-w1": [
+          {
+            "spearman": 0.6762917933130698,
+            "pearson": 0.8233237159224861,
+            "rel_l2": 0.8360444289509722,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.33065566652192796,
+            "pearson": 0.5088281432630777,
+            "rel_l2": 1.3071502100881243,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": 0.9921841076856274,
+            "pearson": 0.9954605571147035,
+            "rel_l2": 0.09866843635309686,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s42-w2": [
+          {
+            "spearman": 0.7951584889274859,
+            "pearson": 0.9357107823306975,
+            "rel_l2": 0.5745620706728034,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.6724924012158054,
+            "pearson": 0.7787385759084788,
+            "rel_l2": 0.714075360422388,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.9901215805471123,
+            "pearson": 0.9961216911018891,
+            "rel_l2": 0.11198414284740414,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.8
+          }
+        ],
+        "s42-w4": [
+          {
+            "spearman": 0.9085974815458098,
+            "pearson": 0.9658692524009235,
+            "rel_l2": 0.3690741804618501,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.8431393834129396,
+            "pearson": 0.915186924626517,
+            "rel_l2": 0.44310381638434265,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.9960920538428136,
+            "pearson": 0.9976388023369408,
+            "rel_l2": 0.07968290984556335,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s314-w0.5": [
+          {
+            "spearman": 0.4725358228397742,
+            "pearson": 0.3164685431994625,
+            "rel_l2": 1.1482624050016796,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.20603560573165436,
+            "pearson": 0.13699340952838426,
+            "rel_l2": 2.423628232792685,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.9793747286148502,
+            "pearson": 0.976537253793477,
+            "rel_l2": 0.22354495717996692,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.8
+          }
+        ],
+        "s314-w1": [
+          {
+            "spearman": 0.6437255753365176,
+            "pearson": 0.8382653267890838,
+            "rel_l2": 0.5348375000477512,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.2280720798957881,
+            "pearson": 0.4095726110217966,
+            "rel_l2": 1.3326040943101205,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.9900130264871906,
+            "pearson": 0.988556181487849,
+            "rel_l2": 0.1634371694183275,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s314-w2": [
+          {
+            "spearman": 0.8279418150238819,
+            "pearson": 0.9439829887083311,
+            "rel_l2": 0.3255288495204663,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.4485453755970473,
+            "pearson": 0.7781385831514255,
+            "rel_l2": 0.8432048770854683,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.9982631350412506,
+            "pearson": 0.9953833736009814,
+            "rel_l2": 0.09638454220771499,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 0.9
+          }
+        ],
+        "s314-w4": [
+          {
+            "spearman": 0.8695180199739471,
+            "pearson": 0.9610445874243987,
+            "rel_l2": 0.2767528691592233,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.6121363438992617,
+            "pearson": 0.8579269555171176,
+            "rel_l2": 0.5707794223010038,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.998588797221016,
+            "pearson": 0.9974280696380718,
+            "rel_l2": 0.08691526721759017,
+            "top10_overlap": 1.0,
+            "bottom10_overlap": 1.0
+          }
+        ]
+      }
+    },
+    "17": {
+      "dot": {
+        "s42-w0.5": [
+          {
+            "spearman": 0.2543421623968737,
+            "pearson": 0.5565702005848391,
+            "rel_l2": 2.5830431498102815,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.2
+          },
+          {
+            "spearman": 0.14437689969604864,
+            "pearson": 0.19003381845000325,
+            "rel_l2": 2.817321529363057,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.4345419018671298,
+            "pearson": 0.3651051658830677,
+            "rel_l2": 3.729163058111783,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.6
+          }
+        ],
+        "s42-w1": [
+          {
+            "spearman": 0.2681285280069475,
+            "pearson": 0.5825726652666103,
+            "rel_l2": 1.9591081747723453,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.2
+          },
+          {
+            "spearman": 0.2915762049500651,
+            "pearson": 0.4395724623335142,
+            "rel_l2": 1.7288282949777907,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.5332175423360833,
+            "pearson": 0.60197182070114,
+            "rel_l2": 3.2381691435862274,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s42-w2": [
+          {
+            "spearman": 0.53006947459835,
+            "pearson": 0.7812654102070554,
+            "rel_l2": 1.2397201490474437,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.44333478072079896,
+            "pearson": 0.5632151570240262,
+            "rel_l2": 0.8926414851936849,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.5984585323491098,
+            "pearson": 0.6267808174332736,
+            "rel_l2": 2.1739030452971715,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s42-w4": [
+          {
+            "spearman": 0.7129830655666521,
+            "pearson": 0.8644840792730357,
+            "rel_l2": 0.9696941760891973,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.5311550151975684,
+            "pearson": 0.7620090885372872,
+            "rel_l2": 0.7298870781025114,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.6900781589231437,
+            "pearson": 0.772841308585178,
+            "rel_l2": 1.1808301409850912,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s314-w0.5": [
+          {
+            "spearman": 0.47405557967868,
+            "pearson": 0.5583329686930795,
+            "rel_l2": 2.257744056847251,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": -0.02312201476335215,
+            "pearson": 0.04003131570240939,
+            "rel_l2": 2.7886096517967394,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.2
+          },
+          {
+            "spearman": -0.10225792444637428,
+            "pearson": -0.13875652877670364,
+            "rel_l2": 2.984767290452214,
+            "top10_overlap": 0.0,
+            "bottom10_overlap": 0.1
+          }
+        ],
+        "s314-w1": [
+          {
+            "spearman": 0.3606165870603561,
+            "pearson": 0.35079930965912814,
+            "rel_l2": 2.026591922619785,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": -0.08011289622231872,
+            "pearson": 0.3046516068948112,
+            "rel_l2": 2.5816891877450123,
+            "top10_overlap": 0.2,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": 0.34769865392965693,
+            "pearson": 0.2677375410699954,
+            "rel_l2": 2.084347653667775,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.3
+          }
+        ],
+        "s314-w2": [
+          {
+            "spearman": 0.6970256187581416,
+            "pearson": 0.7479131721654202,
+            "rel_l2": 0.9635719994400728,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.028875379939209724,
+            "pearson": 0.43238241675894007,
+            "rel_l2": 2.0050209482478873,
+            "top10_overlap": 0.2,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": 0.5240990013026487,
+            "pearson": 0.5184213518644606,
+            "rel_l2": 1.2913226306992374,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.3
+          }
+        ],
+        "s314-w4": [
+          {
+            "spearman": 0.7722535822839774,
+            "pearson": 0.7582534112747065,
+            "rel_l2": 0.705655245705158,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.2915762049500651,
+            "pearson": 0.7554913205106489,
+            "rel_l2": 1.1271262885692512,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.7353452019105514,
+            "pearson": 0.8174574150113196,
+            "rel_l2": 0.9098994213506961,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.7
+          }
+        ]
+      },
+      "ridge": {
+        "s42-w0.5": [
+          {
+            "spearman": 0.5440729483282675,
+            "pearson": 0.8110347892022537,
+            "rel_l2": 1.834602997228972,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.41315675206252717,
+            "pearson": 0.3117480046780833,
+            "rel_l2": 1.4830771375878222,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.2566217976552323,
+            "pearson": 0.2940034710706693,
+            "rel_l2": 1.998837859933073,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.3
+          }
+        ],
+        "s42-w1": [
+          {
+            "spearman": 0.5830438558402085,
+            "pearson": 0.849334803278427,
+            "rel_l2": 1.0664902758911154,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.5412505427702996,
+            "pearson": 0.7046686978135739,
+            "rel_l2": 1.1254481848125653,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.5119409465914024,
+            "pearson": 0.5758008470001981,
+            "rel_l2": 1.746909778460934,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s42-w2": [
+          {
+            "spearman": 0.6546895353886236,
+            "pearson": 0.9019280274344054,
+            "rel_l2": 0.7939880330271238,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.6355840208423794,
+            "pearson": 0.8532467244441131,
+            "rel_l2": 0.5774570488320495,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.6280937907077725,
+            "pearson": 0.6252201789915974,
+            "rel_l2": 1.3789065476818256,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s42-w4": [
+          {
+            "spearman": 0.8768996960486322,
+            "pearson": 0.9476344616905186,
+            "rel_l2": 0.5540720278426088,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.7025618758141555,
+            "pearson": 0.8814549931301422,
+            "rel_l2": 0.5320875044378485,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.7613981762917933,
+            "pearson": 0.8109534501030808,
+            "rel_l2": 0.8711516692278687,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s314-w0.5": [
+          {
+            "spearman": 0.41087711680416844,
+            "pearson": 0.5962542135580441,
+            "rel_l2": 1.2283621075986944,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.25510204081632654,
+            "pearson": 0.35915790563043326,
+            "rel_l2": 1.1828784471863756,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": -0.011398176291793311,
+            "pearson": -0.04331509344694744,
+            "rel_l2": 2.151134281056837,
+            "top10_overlap": 0.1,
+            "bottom10_overlap": 0.1
+          }
+        ],
+        "s314-w1": [
+          {
+            "spearman": 0.4557099435518888,
+            "pearson": 0.5367209285162516,
+            "rel_l2": 1.030494397232406,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.24652627008250105,
+            "pearson": 0.5601872505775889,
+            "rel_l2": 0.9501786674036711,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": 0.41988710377768124,
+            "pearson": 0.32182533177983186,
+            "rel_l2": 1.4771994264897883,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.2
+          }
+        ],
+        "s314-w2": [
+          {
+            "spearman": 0.6572948328267477,
+            "pearson": 0.8161439581391806,
+            "rel_l2": 0.6320441649297006,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.41956144159791575,
+            "pearson": 0.7660615601546716,
+            "rel_l2": 0.7925823508955753,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": 0.5214937038645245,
+            "pearson": 0.571039427607682,
+            "rel_l2": 1.1557183700436409,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.3
+          }
+        ],
+        "s314-w4": [
+          {
+            "spearman": 0.8008033000434216,
+            "pearson": 0.8868547285335544,
+            "rel_l2": 0.4607104722304335,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.9
+          },
+          {
+            "spearman": 0.6821537125488494,
+            "pearson": 0.9316839884040288,
+            "rel_l2": 0.48102424915308095,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.8417281806339556,
+            "pearson": 0.8524982082242358,
+            "rel_l2": 0.715950420513141,
+            "top10_overlap": 0.9,
+            "bottom10_overlap": 0.5
+          }
+        ]
+      }
+    },
+    "35": {
+      "dot": {
+        "s42-w0.5": [
+          {
+            "spearman": 0.7958098132870168,
+            "pearson": 0.8786299346723347,
+            "rel_l2": 0.9712534979562174,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.038862353452019105,
+            "pearson": 0.015141941384715616,
+            "rel_l2": 2.7433896492939214,
+            "top10_overlap": 0.1,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.19127225358228397,
+            "pearson": 0.31283719638161966,
+            "rel_l2": 1.723467846372532,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.2
+          }
+        ],
+        "s42-w1": [
+          {
+            "spearman": 0.8227312201476336,
+            "pearson": 0.9084850154028115,
+            "rel_l2": 0.5203073789679779,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.10497177594442031,
+            "pearson": 0.10267536912283017,
+            "rel_l2": 1.843795833658935,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.2784411636995224,
+            "pearson": 0.4233491049131847,
+            "rel_l2": 1.2264561212194154,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s42-w2": [
+          {
+            "spearman": 0.7695397307859314,
+            "pearson": 0.8842851121116477,
+            "rel_l2": 0.5652260973366421,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.3655015197568389,
+            "pearson": 0.32628217874904925,
+            "rel_l2": 1.3699697003832234,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.4
+          },
+          {
+            "spearman": 0.6042118975249674,
+            "pearson": 0.6237077650666507,
+            "rel_l2": 0.9680440984075136,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.4
+          }
+        ],
+        "s42-w4": [
+          {
+            "spearman": 0.8682153712548849,
+            "pearson": 0.940760633447447,
+            "rel_l2": 0.35831781244643657,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.672818063395571,
+            "pearson": 0.5967409593214504,
+            "rel_l2": 1.0586655935270504,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.7659574468085106,
+            "pearson": 0.7862473381438971,
+            "rel_l2": 0.6447101871316544,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s314-w0.5": [
+          {
+            "spearman": 0.7307859313938341,
+            "pearson": 0.753146074367894,
+            "rel_l2": 0.8706283311932346,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.7128745115067303,
+            "pearson": 0.724448582110547,
+            "rel_l2": 2.0533885636750675,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.39220581849761177,
+            "pearson": 0.38945100366160734,
+            "rel_l2": 2.3170838763966457,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.5
+          }
+        ],
+        "s314-w1": [
+          {
+            "spearman": 0.7716022579244463,
+            "pearson": 0.8400669767323466,
+            "rel_l2": 0.5989342431343098,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.7102692140686061,
+            "pearson": 0.728909852772373,
+            "rel_l2": 1.6813500461434112,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.5030395136778115,
+            "pearson": 0.5966804008954669,
+            "rel_l2": 1.1904987828933167,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.6
+          }
+        ],
+        "s314-w2": [
+          {
+            "spearman": 0.8125271385149804,
+            "pearson": 0.9148252285408561,
+            "rel_l2": 0.4120530877071228,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.5945505861919235,
+            "pearson": 0.609129009765064,
+            "rel_l2": 1.051973958304309,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.4080547112462006,
+            "pearson": 0.4859080175783639,
+            "rel_l2": 1.0336487558556353,
+            "top10_overlap": 0.3,
+            "bottom10_overlap": 0.6
+          }
+        ],
+        "s314-w4": [
+          {
+            "spearman": 0.8785280069474597,
+            "pearson": 0.9357916904742077,
+            "rel_l2": 0.3507243614730443,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.7717108119843682,
+            "pearson": 0.786951841387585,
+            "rel_l2": 0.7440412988229379,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.687798523664785,
+            "pearson": 0.7831637231064407,
+            "rel_l2": 0.663104102101173,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.7
+          }
+        ]
+      },
+      "ridge": {
+        "s42-w0.5": [
+          {
+            "spearman": 0.6898610508033,
+            "pearson": 0.9596778671482991,
+            "rel_l2": 0.43556347494873704,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.4969604863221884,
+            "pearson": 0.42555598593719957,
+            "rel_l2": 1.482277207587636,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.3
+          },
+          {
+            "spearman": 0.7917933130699087,
+            "pearson": 0.8510940190839381,
+            "rel_l2": 0.7723524557439633,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          }
+        ],
+        "s42-w1": [
+          {
+            "spearman": 0.8371689101172384,
+            "pearson": 0.9836467007171458,
+            "rel_l2": 0.3657466937635641,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.5912939643942684,
+            "pearson": 0.4908543161065663,
+            "rel_l2": 1.330098901166484,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.7940729483282675,
+            "pearson": 0.8147834033878685,
+            "rel_l2": 0.9041678382265956,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.6
+          }
+        ],
+        "s42-w2": [
+          {
+            "spearman": 0.8837386018237082,
+            "pearson": 0.9859306677997394,
+            "rel_l2": 0.1869280522943572,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.9
+          },
+          {
+            "spearman": 0.85377768128528,
+            "pearson": 0.8185955334761276,
+            "rel_l2": 0.8239146028156088,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.8686495874945723,
+            "pearson": 0.8261159020087763,
+            "rel_l2": 0.7002229179904356,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.7
+          }
+        ],
+        "s42-w4": [
+          {
+            "spearman": 0.8544290056448112,
+            "pearson": 0.9884745519935543,
+            "rel_l2": 0.15153113645393523,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.8636561007381676,
+            "pearson": 0.872708018391412,
+            "rel_l2": 0.6184295412717457,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.902301346070343,
+            "pearson": 0.8685765513222391,
+            "rel_l2": 0.5362801214893734,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.6
+          }
+        ],
+        "s314-w0.5": [
+          {
+            "spearman": 0.5077073382544507,
+            "pearson": 0.8837303043114264,
+            "rel_l2": 0.5386410851100636,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.5
+          },
+          {
+            "spearman": 0.6118106817194963,
+            "pearson": 0.607970672543505,
+            "rel_l2": 1.2172755760382807,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.3405340859748155,
+            "pearson": 0.3457502409434783,
+            "rel_l2": 1.472644908481236,
+            "top10_overlap": 0.4,
+            "bottom10_overlap": 0.3
+          }
+        ],
+        "s314-w1": [
+          {
+            "spearman": 0.6641337386018237,
+            "pearson": 0.9439716454294946,
+            "rel_l2": 0.3432936661819788,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.7018019973947025,
+            "pearson": 0.7036347249379632,
+            "rel_l2": 1.1621251423126504,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.647524967433782,
+            "pearson": 0.67100996906768,
+            "rel_l2": 0.9077436463650791,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.4
+          }
+        ],
+        "s314-w2": [
+          {
+            "spearman": 0.7391445940078158,
+            "pearson": 0.9794211036344197,
+            "rel_l2": 0.26670813960342893,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.7
+          },
+          {
+            "spearman": 0.6850846721667391,
+            "pearson": 0.7725230637128493,
+            "rel_l2": 0.8534927648122738,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.6
+          },
+          {
+            "spearman": 0.655775075987842,
+            "pearson": 0.6087759818606591,
+            "rel_l2": 0.909371496280006,
+            "top10_overlap": 0.5,
+            "bottom10_overlap": 0.4
+          }
+        ],
+        "s314-w4": [
+          {
+            "spearman": 0.9097915762049501,
+            "pearson": 0.9921934013174696,
+            "rel_l2": 0.17896008228234,
+            "top10_overlap": 0.8,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.9058836300477637,
+            "pearson": 0.9159558249135703,
+            "rel_l2": 0.5879003461281973,
+            "top10_overlap": 0.7,
+            "bottom10_overlap": 0.8
+          },
+          {
+            "spearman": 0.8158923143725575,
+            "pearson": 0.8088795951255067,
+            "rel_l2": 0.6513690068983304,
+            "top10_overlap": 0.6,
+            "bottom10_overlap": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "damping": {
+    "model.layers.0.mlp.down_proj": {
+      "lambda": 0.005889422264682571,
+      "raw_calibration_trace": 12.061536798069906
+    },
+    "model.layers.0.mlp.gate_proj": {
+      "lambda": 0.0013502244486419683,
+      "raw_calibration_trace": 2.765259670818751
+    },
+    "model.layers.0.mlp.up_proj": {
+      "lambda": 0.0017453109931746548,
+      "raw_calibration_trace": 3.574396914021693
+    },
+    "model.layers.0.self_attn.k_proj": {
+      "lambda": 0.0011592610246829674,
+      "raw_calibration_trace": 2.3741665785507173
+    },
+    "model.layers.0.self_attn.o_proj": {
+      "lambda": 0.004737519814394488,
+      "raw_calibration_trace": 9.702440579879912
+    },
+    "model.layers.0.self_attn.q_proj": {
+      "lambda": 0.0016390057554799215,
+      "raw_calibration_trace": 3.356683787222879
+    },
+    "model.layers.0.self_attn.v_proj": {
+      "lambda": 0.005428716904646872,
+      "raw_calibration_trace": 11.118012220716794
+    },
+    "model.layers.17.mlp.down_proj": {
+      "lambda": 0.008508773285082915,
+      "raw_calibration_trace": 17.42596768784981
+    },
+    "model.layers.17.mlp.gate_proj": {
+      "lambda": 0.005612151888926451,
+      "raw_calibration_trace": 11.493687068521371
+    },
+    "model.layers.17.mlp.up_proj": {
+      "lambda": 0.008585006896486625,
+      "raw_calibration_trace": 17.58209412400461
+    },
+    "model.layers.17.self_attn.k_proj": {
+      "lambda": 0.005265065649854482,
+      "raw_calibration_trace": 10.78285445090198
+    },
+    "model.layers.17.self_attn.o_proj": {
+      "lambda": 0.015777604033720957,
+      "raw_calibration_trace": 32.31253306106052
+    },
+    "model.layers.17.self_attn.q_proj": {
+      "lambda": 0.011388121727826592,
+      "raw_calibration_trace": 23.32287329858886
+    },
+    "model.layers.17.self_attn.v_proj": {
+      "lambda": 0.0215111621987647,
+      "raw_calibration_trace": 44.054860183070105
+    },
+    "model.layers.35.mlp.down_proj": {
+      "lambda": 0.011285464726048995,
+      "raw_calibration_trace": 23.112631758948343
+    },
+    "model.layers.35.mlp.gate_proj": {
+      "lambda": 0.007315058076866233,
+      "raw_calibration_trace": 14.981238941422045
+    },
+    "model.layers.35.mlp.up_proj": {
+      "lambda": 0.018583023871306573,
+      "raw_calibration_trace": 38.05803288843586
+    },
+    "model.layers.35.self_attn.k_proj": {
+      "lambda": 0.0003486787406079483,
+      "raw_calibration_trace": 0.7140940607650781
+    },
+    "model.layers.35.self_attn.o_proj": {
+      "lambda": 0.0005363921165887754,
+      "raw_calibration_trace": 1.098531054773812
+    },
+    "model.layers.35.self_attn.q_proj": {
+      "lambda": 0.0003973381183281536,
+      "raw_calibration_trace": 0.8137484663360586
+    },
+    "model.layers.35.self_attn.v_proj": {
+      "lambda": 0.0018753146337291294,
+      "raw_calibration_trace": 3.840644369877257
+    }
+  }
+}

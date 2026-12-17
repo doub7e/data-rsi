@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-think-newline-intervention",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:18:29.582130+00:00",
+  "title": "LoRIF · 只固定第二个生成 token 的重复思考检验",
+  "tags": [
+    "same-prefix",
+    "think",
+    "paired-seeds",
+    "intervention"
+  ],
+  "parameters": {
+    "original_prefixes": [
+      "jsonl-aggregator",
+      "bash-log-processor-fix",
+      "monorepo-changelog-cli"
+    ],
+    "conditions": {
+      "one_lf": 198,
+      "two_lf": 271
+    },
+    "draws_per_arm": 64,
+    "paired_seeds": "same seed in the two raw continuation requests"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-newline-1205"
+  },
+  "sources": {
+    "status": "runs/same-prefix-think-newline-intervention/state.json",
+    "progress": "runs/same-prefix-think-newline-intervention/progress.json",
+    "results": "runs/same-prefix-think-newline-intervention/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结的前缀和试验设置",
+      "path": "runs/same-prefix-think-newline-intervention/plan.json"
+    },
+    {
+      "label": "逐个种子原始对照",
+      "path": "runs/same-prefix-think-newline-intervention/effects.json"
+    },
+    {
+      "label": "请求接口相符性",
+      "path": "runs/same-prefix-think-newline-intervention/bridge.json"
+    },
+    {
+      "label": "行为影响报告",
+      "path": "runs/same-prefix-think-newline-intervention/REPORT.md"
+    },
+    {
+      "label": "后续重复的实际位置",
+      "path": "runs/same-prefix-think-newline-intervention/TIMING.md"
+    },
+    {
+      "label": "逐前缀计数与接口首次分歧",
+      "path": "runs/same-prefix-think-newline-intervention/onset.json"
+    }
+  ]
+}

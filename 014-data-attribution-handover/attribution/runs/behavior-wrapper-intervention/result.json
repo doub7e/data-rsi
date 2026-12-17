@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "paired_turns": 24,
+    "independent_controls": 12,
+    "positive_heredoc_effect": 23,
+    "control_positive_heredoc_effect": 11,
+    "median_heredoc_minus_inline": 6.599503018488576,
+    "control_median_heredoc_minus_inline": 4.535483624319113,
+    "max_abs_refitted_vs_historical": 2.217884684796445e-06,
+    "max_abs_recomputed_original_vs_index": 0.015475265530767501,
+    "control_median_rank_percentile_shift": 82.31921073717949,
+    "uncompressed_control_positive": 11
+  },
+  "source_query": "action__python_heredoc__mean",
+  "per_turn_scores": "scores.json",
+  "report": "REPORT.md"
+}

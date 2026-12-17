@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-pip-action-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "LoRIF · Python · 真实首个有效动作的 token 区间 · H200",
+  "created_at": "2026-12-05T18:40:08.557996+00:00",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "native-tokens",
+    "h200"
+  ],
+  "parameters": {
+    "behavior": "Choose equally many examples with and without direct same-interpreter bootstrap per seed cohort. Keep the frozen strict retry class and the frozen broad distinct-action negatives. Score the first meaningful non-inspection command when present and otherwise the first package-related inspection, limited to its original JSON keystrokes token span. Sampling is a fixed random shuffle by cohort and class among verified exact spans. No training score is used to select queries.",
+    "source": "runs/same-prefix-pip-action-panel/query-pack.json",
+    "index_scope": "h200",
+    "prefix_counts": {
+      "broken-python-s03-c018": {
+        "sampled": 96,
+        "present": 48,
+        "absent": 48
+      }
+    },
+    "h200_baseline": null
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lf-h200-61b6101b01b5"
+  },
+  "sources": {
+    "status": "runs/same-prefix-pip-action-h200/state.json",
+    "progress": "runs/same-prefix-pip-action-h200/progress.json",
+    "results": "runs/same-prefix-pip-action-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "配对口径和原始 token",
+      "path": "runs/same-prefix-pip-action-h200/query-plan.json"
+    },
+    {
+      "label": "全库排名",
+      "path": "runs/same-prefix-pip-action-h200/scores.npz"
+    },
+    {
+      "label": "原始训练头尾样本",
+      "path": "runs/same-prefix-pip-action-h200/retrieval.json"
+    },
+    {
+      "label": "独立采样比较",
+      "path": "runs/same-prefix-pip-action-h200/REPORT.md"
+    },
+    {
+      "label": "正负召回的真实训练话术、命令和回执",
+      "path": "runs/same-prefix-pip-action-h200/READBACK.md"
+    }
+  ]
+}

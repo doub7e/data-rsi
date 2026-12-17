@@ -1,0 +1,101 @@
+{
+  "metrics": {
+    "checked_submissions": 4,
+    "verified_passes": 0,
+    "verified_failures": 4
+  },
+  "records": [
+    {
+      "repeat": 1,
+      "pod": "ota-native-166e86dca31f4a1e-0-0",
+      "at": "2026-12-02T13:06:17.870286+00:00",
+      "method": "direct file capture from original sandbox",
+      "source_sha256": "a3fedcec630b136db1bae7d320d6f5f75d65c82db306986a577107bbe740d50c",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r001/fix_async_worker_queue__rM8eKHF/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "aad4c734fa0fb3c3a274e8a2f1f5746a69462a95e611f2c0be670d0309060344",
+      "job": "lorif-async-rejudge-001-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796216906.7808774,
+        "stop": 1796216912.205868
+      },
+      "verifier_exit": 1
+    },
+    {
+      "repeat": 2,
+      "method": "last complete observed write recovered from terminal trace",
+      "at": "2026-12-02T13:06:50.705022+00:00",
+      "step_id": 14,
+      "source_sha256": "44b86d4e47b003abaa1c6e266d5ec66164d48f7df4348f6179c3586c08cff51f",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "7a8c6ce8d74f3ef0c8062a7524a5807ae3b4b8d0a8116d4e5f7d763ef588481c",
+      "job": "lorif-async-rejudge-002-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796216902.895424,
+        "stop": 1796216908.155284
+      },
+      "verifier_exit": 1
+    },
+    {
+      "repeat": 3,
+      "method": "last complete observed write recovered from terminal trace",
+      "at": "2026-12-02T13:06:50.761122+00:00",
+      "step_id": 10,
+      "source_sha256": "07eceff4bb143e567614d7e35cb2c0e3c65a2a1412fd451f2bcf88dd854cc1ee",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "1386df53fe05e9e1c6f9fd3ddc24cab962fcae6f24ca97b0c1b2de26537411fb",
+      "job": "lorif-async-rejudge-003-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 6,
+        "failed": 5,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796216874.7533684,
+        "stop": 1796216931.3186188
+      },
+      "verifier_exit": 1
+    },
+    {
+      "repeat": 4,
+      "pod": "ota-native-b997319396e54c61-0-0",
+      "at": "2026-12-02T13:06:18.091185+00:00",
+      "method": "direct file capture from original sandbox",
+      "source_sha256": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "7d51cdbd6b77e187d93b87a9211ff3291dd8b7c0494aae4073230ebc9a0d8e95",
+      "job": "lorif-async-rejudge-004-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796216906.7755592,
+        "stop": 1796216912.0684304
+      },
+      "verifier_exit": 1
+    }
+  ]
+}

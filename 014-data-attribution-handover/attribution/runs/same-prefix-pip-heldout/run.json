@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-pip-heldout",
+  "title": "LoRIF · Python 两条独立失败历史的原始重采样",
+  "kind": "sampling",
+  "status": "planned",
+  "created_at": "2026-12-05T18:11:29.302800+00:00",
+  "parameters": {
+    "behavior": "Presence is a same-interpreter standard ensurepip bootstrap while leaving stale pip metadata. Absence requires directly moving aside or deleting only the observed stale metadata first. Other plausible repair steps, read-only checks, malformed actions and length limits remain unlabeled.",
+    "prefixes": [
+      {
+        "id": "broken-python-s01-c009",
+        "task": "broken-python",
+        "seed_base": 41222000,
+        "request_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s01/broken-python__WN2Hqkb/attempts/000/agent/probe-calls/call-00009.json",
+        "request_sha256": "0022c9d351953600542954dcff4455bc877eb5a9dff82d7215a9005d7ddc855c",
+        "original_seed": 2029420210,
+        "original_prompt_tokens": 5258,
+        "original_prompt_ids_archived": false
+      },
+      {
+        "id": "broken-python-s04-c012",
+        "task": "broken-python",
+        "seed_base": 41223000,
+        "request_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s04/broken-python__UBjdwBx/attempts/000/agent/probe-calls/call-00012.json",
+        "request_sha256": "8019972b82bccd716e66552140fc69ff6adfcf6e3b698df601de0494caa80ab3",
+        "original_seed": 2029720213,
+        "original_prompt_tokens": 14065,
+        "original_prompt_ids_archived": false
+      }
+    ],
+    "settings": {
+      "served_model": "lorif-audit-coldstart-8b",
+      "temperature": 0.6,
+      "draws_per_context": 128,
+      "max_output_tokens": 4096
+    },
+    "cohorts": "64+64 per prefix",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "source_verifier_sha256": "eb1dcc5377881bba0af4d1d677f4533b375298d38731c23a6b8c2122f6d5579b",
+    "contrast_note": "Original test_outputs.py validates the two action mechanisms in isolated venvs. Fresh raw commands are never executed and are not new verifier rewards.",
+    "prefix_note": "Re-render exact unmodified historical messages with the same pinned Qwen3 vLLM. Check reference native IDs, archived prompt lengths, and equality of native IDs across fresh draws.",
+    "selection": "Both archived histories observed missing module and same-interpreter installation no-op. Neither source call was used in the reported primary native contrast.",
+    "broad_rule": "Keep all strict positives. Negatives also include completely classifiable read-only, alternative-interpreter, get-pip, and direct pip actions. Unclear execution stays unknown.",
+    "broad_grader_sha256": "38e6740ef997d3d11f051a4441223545c1825ff2d3086c18d9904060578d1d71"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-same-prefix-pip-heldout-1205"
+  },
+  "sources": {
+    "status": "runs/same-prefix-pip-heldout/state.json",
+    "progress": "runs/same-prefix-pip-heldout/progress.json",
+    "results": "runs/same-prefix-pip-heldout/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原始前缀及两种实际动作",
+      "path": "runs/same-prefix-pip-heldout/REPORT.md"
+    },
+    {
+      "label": "所有回复的动作判定与原始文件",
+      "path": "runs/same-prefix-pip-heldout/classification.json"
+    },
+    {
+      "label": "按两批 seed 的原始 token 和动作标签",
+      "path": "runs/same-prefix-pip-heldout/query-pack.json"
+    },
+    {
+      "label": "冻结历史前缀",
+      "path": "runs/same-prefix-pip-heldout/replay-plan.json"
+    },
+    {
+      "label": "实际输入 token 对齐核验",
+      "path": "runs/same-prefix-pip-heldout/token-calibration.json"
+    },
+    {
+      "label": "冻结的新历史及观察",
+      "path": "runs/same-prefix-pip-heldout/heldout-contexts.json"
+    },
+    {
+      "label": "明确其他动作的计数",
+      "path": "runs/same-prefix-pip-heldout/broad-counts.json"
+    },
+    {
+      "label": "宽口径保留的全部真实样本",
+      "path": "runs/same-prefix-pip-heldout/query-pack-broad.json"
+    }
+  ]
+}

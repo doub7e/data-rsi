@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "async-dispatch-failing-function",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T16:54:52.260336+00:00",
+  "title": "训练 turn 16162 · await 是否真的触发预期异常",
+  "parameters": {
+    "at": "2026-12-03T16:54:52.260319+00:00",
+    "selection": "post-hoc case 16162, one of 11 score-blind training edits. Inspect actual history, then use a reviewed offline clean CPU behavioral fixture for raw/await removed/parenthesized; no untrusted source program execution."
+  },
+  "sources": {
+    "status": "runs/async-dispatch-failing-function/state.json",
+    "results": "runs/async-dispatch-failing-function/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原文、回执和任务描述",
+      "path": "runs/async-dispatch-failing-function/original-evidence.json"
+    },
+    {
+      "label": "实测例子",
+      "path": "runs/async-dispatch-failing-function/REPORT.md"
+    }
+  ]
+}

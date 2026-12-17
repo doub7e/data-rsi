@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "top16_reviewed": 16,
+    "top16_unique_sources": 15,
+    "actual_hard_rejections_top16": 0,
+    "recoveries_after_previous_hard_rejection_top16": 6,
+    "accepted_with_warning_top16": 12,
+    "accepted_clean_top16": 4,
+    "directory_or_source_reads_without_previous_rejection_top16": 9,
+    "shell_error_recovery_top16": 1,
+    "verified_same_fragment_repeat_top17": 1,
+    "source_message_hashes_verified": 51
+  },
+  "query": "full__hard_rejection__mean",
+  "manual_review": "REPORT.md",
+  "ordinal_rank_of_first_confirmed_match": 17,
+  "definition": "Strict repeated fragment and repeated parser rejection. Inspect previous, target, and following messages."
+}

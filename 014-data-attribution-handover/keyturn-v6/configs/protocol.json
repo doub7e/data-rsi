@@ -1,0 +1,99 @@
+{
+  "base_model": {
+    "repo": "hamishivi/Qwen3.5-4B",
+    "revision": "956c2718b66ff38a3b8427ce824704f5a467407f",
+    "note": "Qwen3.5-4B with the chat template altered to preserve intermediate thinking; the starting model of the official TMax 4B DPPO run (training/open-instruct/scripts/tmax/RL/qwen35_4b.sh)",
+    "path": "assets/hub/models--hamishivi--Qwen3.5-4B/snapshots/956c2718b66ff38a3b8427ce824704f5a467407f"
+  },
+  "rl_reference": {
+    "repo": "TMaxxx/tmax-4b-v1.1",
+    "refs": {
+      "step-0100": "1b1ddb9b07843e58488f8725de5cae7ed3cfe9b2",
+      "step-0200": "c9b557cd78fe753f1abc88473e473143e25239f4",
+      "step-0300": "a403b6f9c3cd5418a09296cd3e958473e8aac6cd",
+      "step-0400": "f372da507c9fc5cf22203a4a089d87e33bd3f15e",
+      "step-0500": "8eaabc2e5267b9edb68248c0d99ee231dc87f001"
+    },
+    "reported_tblite": {
+      "100": [
+        39.43,
+        2.0
+      ],
+      "200": [
+        49.39,
+        1.99
+      ],
+      "300": [
+        53.87,
+        2.15
+      ],
+      "400": [
+        53.89,
+        2.08
+      ],
+      "500": [
+        54.27,
+        1.89
+      ]
+    },
+    "reported_tb21_step500": [
+      24.62,
+      1.82
+    ],
+    "reported_protocol": "Vanillux 0.2.3, Sandfleet through Harbor, 3 trials per task, 96 TB-Lite tasks / 88 TB 2.1 tasks (model card release_manifest.json)",
+    "local": {
+      "step-0500": "assets/hub/models--TMaxxx--tmax-4b-v1.1/snapshots/8eaabc2e5267b9edb68248c0d99ee231dc87f001"
+    },
+    "reported_tblite_base": {
+      "score": [
+        33.6,
+        1.8
+      ],
+      "model": "Qwen3.5-4B (base, before RL)",
+      "source": "official figure, given by the user on 2026-12-14; not in the local evaluation_assets archive"
+    }
+  },
+  "harness": {
+    "agent": "Vanillux2Agent 0.2.3",
+    "repo": "https://github.com/hamishivi/tmax",
+    "commit": "2c7f55e0e879cb16a21fe8cd6edbd08a976e43d3",
+    "defaults": {
+      "max_steps": 64,
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_tokens": 16384,
+      "command_timeout": 120,
+      "persistent_bash": true
+    }
+  },
+  "serve": {
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "vllm_version": "0.32.0",
+    "served_model": "kt-qwen35-4b",
+    "max_model_len": 65536,
+    "tool_call_parser": "qwen3_xml",
+    "max_num_seqs": 64,
+    "note": "flags follow the TMax model card and scripts/beaker/run_eval_in_job.sh: --enable-auto-tool-choice --tool-call-parser qwen3_xml --enable-prefix-caching, no reasoning parser"
+  },
+  "worker_image": "registry.rcp.epfl.ch/shuli/ota-resample-worker@sha256:9fe543d474e27cd9d29c1f192a4ca8e043a9aaf0aebafde3ba426212829bc6d4",
+  "tasks": {
+    "dataset": "TMaxxx/tmax-13k-v1.1-harbor",
+    "revision": "5305c26042bf4c312fe24cb1b6e3191a0057040a",
+    "tasks_zip_sha256": "37398f8cae62482f0cbdd2ff85015f8b4b86c7df8665311b2a704184ea5b03cd",
+    "n_tasks": 13565
+  },
+  "sandbox": {
+    "backend": "RunAI CPU pod per trial (scripts/tmax_env.py); the official runs used Sandfleet/Apptainer",
+    "cpus": 1,
+    "memory_mb": 2048,
+    "storage_mb": 10240,
+    "note": "1 CPU / 2048 MB is what every task.toml of the Harbor export declares (request = limit). The TMax training adapter requested 2 CPUs / 4096 MiB; 2-CPU pods could not be scheduled on 2026-12-13 (CPU nodes 66-67 of 68 cores requested)."
+  },
+  "namespace": "runai-cvlab-shuli",
+  "scoring": {
+    "rule": "官方 TMax v1.1：每题 3 次 reward 平均（保留部分得分），再对题目等权平均；SE = sqrt(Σ_t var_t/k_t)/n_tasks，var_t 为样本方差（ddof=1）。缺失 reward 记 0 并单独报告。",
+    "source": "third_party/tmax/evaluation_assets/v1.1/README.md + 5 个 summary.json 逐位复算吻合（4B TB2.0 25.0936±1.4981）",
+    "script": "scripts/score_eval.py",
+    "known_difference": "官方把 AgentTimeoutError 的尝试作废并以并发 4 重跑；我们按原样保留所有 trial（不替换失败），因此与官方报告值对比时可能偏低。base / 我们的模型 / step-0500 三者在同一基础设施和同一规则下比较。"
+  }
+}

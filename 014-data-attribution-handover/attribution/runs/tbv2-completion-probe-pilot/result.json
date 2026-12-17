@@ -1,0 +1,102 @@
+{
+  "metrics": {
+    "contexts": 1,
+    "sampled": 8,
+    "declares_complete": 0,
+    "continues": 4,
+    "invalid_or_truncated": 4,
+    "exact_prompt_tokens_verified": 8
+  },
+  "records": [
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 1,
+      "prompt_token_ids_match": true,
+      "seed": 12430101,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s01.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 2,
+      "prompt_token_ids_match": true,
+      "seed": 12430102,
+      "classification": "continues",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s02.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 3,
+      "prompt_token_ids_match": true,
+      "seed": 12430103,
+      "classification": "continues",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s03.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 4,
+      "prompt_token_ids_match": true,
+      "seed": 12430104,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s04.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 5,
+      "prompt_token_ids_match": true,
+      "seed": 12430105,
+      "classification": "continues",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s05.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 6,
+      "prompt_token_ids_match": true,
+      "seed": 12430106,
+      "classification": "continues",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s06.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 7,
+      "prompt_token_ids_match": true,
+      "seed": 12430107,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s07.json"
+    },
+    {
+      "context_id": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "repeat": 8,
+      "prompt_token_ids_match": true,
+      "seed": 12430108,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s08.json"
+    }
+  ],
+  "screening_note": "A continued action is a candidate. Human review determines whether it addresses the cited evidence.",
+  "retrospective_harbor_classification": {
+    "at": "2026-12-03T00:19:00.423206+00:00",
+    "observed_labels": {
+      "repeated_rejection": 4,
+      "continues": 4
+    },
+    "source": "runs/behavior-scale-verification/reclassified-historical.json",
+    "initial_metrics_preserved": true
+  }
+}

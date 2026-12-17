@@ -1,0 +1,71 @@
+{
+  "metrics": {
+    "conditions": 2,
+    "prefixes": 3,
+    "generated_continuations": 384,
+    "api_bridge_exact": 9,
+    "api_bridge_total": 12
+  },
+  "by_task": {
+    "jsonl-aggregator": {
+      "counts": {
+        "one_lf": {
+          "single_nonempty": 36,
+          "repeat": 28
+        },
+        "two_lf": {
+          "repeat": 64
+        }
+      },
+      "discordant_pairs": {
+        "two_lf": 36
+      },
+      "p_exact": 2.9103830456733704e-11,
+      "capped": {
+        "one_lf": 12,
+        "two_lf": 20
+      }
+    },
+    "bash-log-processor-fix": {
+      "counts": {
+        "one_lf": {
+          "repeat": 15,
+          "single_nonempty": 49
+        },
+        "two_lf": {
+          "repeat": 35,
+          "single_nonempty": 27,
+          "other": 2
+        }
+      },
+      "discordant_pairs": {
+        "two_lf": 25,
+        "one_lf": 5
+      },
+      "p_exact": 0.00032491423189640045,
+      "capped": {
+        "one_lf": 2,
+        "two_lf": 7
+      }
+    },
+    "monorepo-changelog-cli": {
+      "counts": {
+        "one_lf": {
+          "repeat": 43,
+          "single_nonempty": 21
+        },
+        "two_lf": {
+          "repeat": 64
+        }
+      },
+      "discordant_pairs": {
+        "two_lf": 21
+      },
+      "p_exact": 9.5367431640625e-07,
+      "capped": {
+        "one_lf": 15,
+        "two_lf": 10
+      }
+    }
+  }
+}

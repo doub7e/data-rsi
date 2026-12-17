@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-norm",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T01:26:38.853805+00:00",
+  "title": "LoRIF · 训练梯度范数对检索方向的影响",
+  "parameters": {
+    "scope": "post hoc sensitivity; frozen LoRIF score divided by unwhitened projected train norm"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-scale-norm-cpu-1203"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-norm/state.json",
+    "results": "runs/behavior-scale-norm/result.json",
+    "progress": "runs/behavior-scale-norm/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "归一化前后检索指标",
+      "path": "runs/behavior-scale-norm/norm-diagnostic.json"
+    }
+  ]
+}

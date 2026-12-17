@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "checked_turns": 3,
+    "index_size": 19968,
+    "max_additivity_residual": 0.0012441449338211896,
+    "max_replay_error": 0.0021987786095556405
+  },
+  "parts": "partition.json"
+}

@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "eligible_sources": 11,
+    "deletion_increases_primary": 10,
+    "deletion_exceeds_neutral_primary": 10,
+    "historical_vs_stored_max_error": 1.2326054275035858e-06
+  }
+}

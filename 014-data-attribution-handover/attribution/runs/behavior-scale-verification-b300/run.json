@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-verification-b300",
+  "kind": "analysis",
+  "title": "LoRIF · B300 全量轨迹 验收是否可证伪 复验",
+  "status": "planned",
+  "created_at": "2026-12-03T00:37:20.191195+00:00",
+  "parameters": {
+    "family": "verification",
+    "profile": "trajectory-b300",
+    "gpu": "NVIDIA B300",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "h200_source": "behavior-scale-verification-attribution",
+    "n_trajectories": 9437,
+    "excluded_h200_rows": 976,
+    "scores_after_excluding_h200_sources": 8461,
+    "shared_job_run": "behavior-scale-semantic-b300"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-verification-b300/state.json",
+    "progress": "runs/behavior-scale-verification-b300/progress.json",
+    "results": "runs/behavior-scale-verification-b300/result.json",
+    "training_data": "runs/behavior-scale-verification-b300/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "冻结的 H200 query 选择",
+      "path": "runs/behavior-scale-verification-b300/selection.json"
+    },
+    {
+      "label": "B300 独立梯度与软件版本",
+      "path": "runs/behavior-scale-verification-b300/query-runtime.json"
+    },
+    {
+      "label": "完整与留出轨迹检索",
+      "path": "runs/behavior-scale-verification-b300/semantic-rank-review.json"
+    },
+    {
+      "label": "人工复查",
+      "path": "runs/behavior-scale-verification-b300/REPORT.md"
+    },
+    {
+      "label": "原库与未见轨迹的等机会 AUC、前后排名和随机对照",
+      "path": "runs/behavior-scale-verification-b300/semantic-summary.csv"
+    }
+  ]
+}

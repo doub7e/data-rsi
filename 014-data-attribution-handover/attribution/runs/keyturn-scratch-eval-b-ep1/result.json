@@ -1,0 +1,3740 @@
+{
+  "metrics": {
+    "trials_done": 144,
+    "trials_planned": 144,
+    "mean_reward_missing_as_zero": 0.3333,
+    "full_pass": 43,
+    "missing_reward": 0
+  },
+  "exceptions": {
+    "None": 105,
+    "AgentTimeoutError": 39
+  },
+  "trials": [
+    {
+      "id": "63a70070-8102--r01",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2050221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r01/63a70070-8102-4261-bfdf-16d15314__tRxaLhY",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:03.396962+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:58:11.772743+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r02",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2050321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r02/63a70070-8102-4261-bfdf-16d15314__GuzPFw3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:50:59.150782+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:59:40.729092+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r03",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2050421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r03/63a70070-8102-4261-bfdf-16d15314__FELBM3Y",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:50:57.339621+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:57:21.499212+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r04",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2050521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r04/63a70070-8102-4261-bfdf-16d15314__7tKXML2",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:50:56.458597+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:57:13.618530+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r05",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2050621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r05/63a70070-8102-4261-bfdf-16d15314__h9jAjXi",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:02:52.500303+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r06",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2050721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r06/63a70070-8102-4261-bfdf-16d15314__GLGR7dC",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:06:41.762481+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r07",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2050821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r07/63a70070-8102-4261-bfdf-16d15314__gkNk4Sk",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:09:18.879343+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r08",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2050921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r08/63a70070-8102-4261-bfdf-16d15314__HiN7A6P",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:18:24.132463+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r09",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2051021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r09/63a70070-8102-4261-bfdf-16d15314__3JCu5zq",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:29:37.618409+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r10",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2051121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r10/63a70070-8102-4261-bfdf-16d15314__pihGNKJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:33:09.813220+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:33:53.485018+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:35:38.357742+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T13:37:01.953538+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 4,
+          "at": "2026-12-10T13:38:34.483022+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 5,
+          "at": "2026-12-10T13:40:19.983363+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r11",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2051221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r11/63a70070-8102-4261-bfdf-16d15314__o3aAvuA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:54.991202+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:42:42.221192+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r12",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2051321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r12/63a70070-8102-4261-bfdf-16d15314__Gv2DMWJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:33.063782+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:44:00.432926+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:46:13.153200+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r13",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2051421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r13/63a70070-8102-4261-bfdf-16d15314__XPfuwp5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:44:06.615337+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r14",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2051521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.3333,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r14/63a70070-8102-4261-bfdf-16d15314__k92kXga",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:46:37.103532+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.3333
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r15",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2051621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r15/63a70070-8102-4261-bfdf-16d15314__pxMkuVL",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:49:27.930400+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r16",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2051721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/63a70070-8102--r16/63a70070-8102-4261-bfdf-16d15314__DUV7DED",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:57:34.326909+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r01",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2051821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r01/7871a8ce-166a-4b02-9268-5ced8412__D93xWTr",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:00.517925+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:05:53.097647+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r02",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2051921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r02/7871a8ce-166a-4b02-9268-5ced8412__tYPy2Ko",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:00.665978+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:08:35.570324+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r03",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2052021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r03/7871a8ce-166a-4b02-9268-5ced8412__UWpzXxE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:02.169808+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:06:01.846076+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:21:18.523818+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r04",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2052121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r04/7871a8ce-166a-4b02-9268-5ced8412__ed7aUEx",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:05.698027+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:12:42.501830+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r05",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2052221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r05/7871a8ce-166a-4b02-9268-5ced8412__3Jso8Pv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:02:22.826603+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:16:54.240448+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r06",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2052321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r06/7871a8ce-166a-4b02-9268-5ced8412__Y8pQ2jR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:04.277532+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r07",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2052421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r07/7871a8ce-166a-4b02-9268-5ced8412__AyAsanA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:31:25.287890+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r08",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2052521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r08/7871a8ce-166a-4b02-9268-5ced8412__Ry2mvGJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:34:21.456406+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:36:28.570562+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r09",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2052621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r09/7871a8ce-166a-4b02-9268-5ced8412__usnQZrg",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:46.276316+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:35:33.613462+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r10",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2052721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r10/7871a8ce-166a-4b02-9268-5ced8412__RK5vhjY",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:44:51.993478+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r11",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2052821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r11/7871a8ce-166a-4b02-9268-5ced8412__4YqoECG",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:44:39.564908+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:54:10.466763+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:01:01.621658+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r12",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2052921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r12/7871a8ce-166a-4b02-9268-5ced8412__d7jAy5s",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:50:12.936205+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r13",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2053021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r13/7871a8ce-166a-4b02-9268-5ced8412__T35tDwU",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:35.764470+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r14",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2053121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r14/7871a8ce-166a-4b02-9268-5ced8412__KqR2Qt9",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:46:29.844802+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:57:19.782329+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:59:13.925666+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r15",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2053221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r15/7871a8ce-166a-4b02-9268-5ced8412__uRZLp2p",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:07:49.498584+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r16",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2053321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/7871a8ce-166a--r16/7871a8ce-166a-4b02-9268-5ced8412__FNM9nbR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:03:30.475191+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:19:40.535902+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r01",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2053421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r01/9f265505-9475-435e-9abf-e46835a7__cWPNqDu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:01.603543+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:02:08.797933+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:33:57.703276+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r02",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2053521000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r02/9f265505-9475-435e-9abf-e46835a7__MAfNZbF",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:04.651790+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:29:08.725984+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r03",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2053621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r03/9f265505-9475-435e-9abf-e46835a7__9ERwtbs",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:50:55.074398+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:00:33.511584+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:33:15.282727+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r04",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2053721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r04/9f265505-9475-435e-9abf-e46835a7__dpEV4eM",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:50:56.479399+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:26:52.783301+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r05",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2053821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r05/9f265505-9475-435e-9abf-e46835a7__WduqnR2",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:02:23.235666+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:33:59.593036+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r06",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2053921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r06/9f265505-9475-435e-9abf-e46835a7__6PpkWHU",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:35:54.322389+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r07",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2054021000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r07/9f265505-9475-435e-9abf-e46835a7__PMk5rPj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:33.296877+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r08",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2054121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r08/9f265505-9475-435e-9abf-e46835a7__B62kjmP",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:45:18.961363+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r09",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2054221000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r09/9f265505-9475-435e-9abf-e46835a7__8rL9LiA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:41:07.956559+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AuthenticationUnavailable",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:12:51.495905+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r10",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2054321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r10/9f265505-9475-435e-9abf-e46835a7__AdGxutF",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:56:44.318186+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AuthenticationUnavailable",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:04:16.101916+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:35:45.367501+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r11",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2054421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r11/9f265505-9475-435e-9abf-e46835a7__TpmRd44",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:34:54.743794+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:05:51.819222+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r12",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2054521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r12/9f265505-9475-435e-9abf-e46835a7__JtxGjxX",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:56:32.027603+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r13",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2054621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r13/9f265505-9475-435e-9abf-e46835a7__ucw5nyj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:38.908676+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:50:25.444708+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:51:43.973080+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T14:22:38.914050+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r14",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2054721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r14/9f265505-9475-435e-9abf-e46835a7__kk36efD",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:15:56.098125+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r15",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2054821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r15/9f265505-9475-435e-9abf-e46835a7__bFs7Byb",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:55:32.149394+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:26:32.706326+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r16",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2054921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/9f265505-9475--r16/9f265505-9475-435e-9abf-e46835a7__d8QFEGU",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:01:14.634519+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:32:19.531200+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r01",
+      "task": "acl-permissions-inheritance",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2055021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r01/acl-permissions-inheritance__XEJWiY8",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:50:56.849406+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:58:17.127867+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r02",
+      "task": "acl-permissions-inheritance",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2055121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r02/acl-permissions-inheritance__TwTsxnj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:52:29.946318+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r03",
+      "task": "acl-permissions-inheritance",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2055221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r03/acl-permissions-inheritance__JZjzeXc",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:02.247357+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:59:24.289184+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r04",
+      "task": "acl-permissions-inheritance",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2055321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r04/acl-permissions-inheritance__2SsQRd7",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:02.487643+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:04:00.515308+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r05",
+      "task": "acl-permissions-inheritance",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2055421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r05/acl-permissions-inheritance__bxGaGHH",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:05:06.513855+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r06",
+      "task": "acl-permissions-inheritance",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2055521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r06/acl-permissions-inheritance__DiJgs2c",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:07:51.406158+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r07",
+      "task": "acl-permissions-inheritance",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2055621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r07/acl-permissions-inheritance__q6GbCsv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:11:32.839465+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r08",
+      "task": "acl-permissions-inheritance",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2055721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r08/acl-permissions-inheritance__h9KMSk5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:26:47.162676+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r09",
+      "task": "acl-permissions-inheritance",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2055821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r09/acl-permissions-inheritance__WtXXeCr",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:33:25.511090+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r10",
+      "task": "acl-permissions-inheritance",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2055921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r10/acl-permissions-inheritance__cZ7U9QX",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:35:02.138775+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r11",
+      "task": "acl-permissions-inheritance",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2056021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r11/acl-permissions-inheritance__HCLrjZ3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:12.414749+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r12",
+      "task": "acl-permissions-inheritance",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2056121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r12/acl-permissions-inheritance__BJrUnYM",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:38:41.779532+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:41:55.822891+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r13",
+      "task": "acl-permissions-inheritance",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2056221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r13/acl-permissions-inheritance__PmUvkxM",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:46:29.885528+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r14",
+      "task": "acl-permissions-inheritance",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2056321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r14/acl-permissions-inheritance__TobKpQW",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:07.208770+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r15",
+      "task": "acl-permissions-inheritance",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2056421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r15/acl-permissions-inheritance__du2mHno",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:52:56.709011+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r16",
+      "task": "acl-permissions-inheritance",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2056521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/acl-permissio--r16/acl-permissions-inheritance__RXnKbbg",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:00:17.610367+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r01",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2056621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r01/af2eb409-fff6-479d-81d6-c29bf13e__YpNmrbZ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:52:28.428728+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r02",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2056721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r02/af2eb409-fff6-479d-81d6-c29bf13e__7wvCxM4",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:00.265244+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:02:01.745161+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:33:01.417346+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r03",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2056821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r03/af2eb409-fff6-479d-81d6-c29bf13e__siJbmwi",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:00.248772+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:05:47.222768+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:36:54.580027+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r04",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2056921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r04/af2eb409-fff6-479d-81d6-c29bf13e__zYFKpko",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:02.409456+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:28:23.950782+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r05",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2057021000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r05/af2eb409-fff6-479d-81d6-c29bf13e__XNPuiuF",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:50.389181+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r06",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2057121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r06/af2eb409-fff6-479d-81d6-c29bf13e__Yj94His",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:22:11.148498+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r07",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2057221000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r07/af2eb409-fff6-479d-81d6-c29bf13e__s4fti7k",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:40:33.570447+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r08",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2057321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r08/af2eb409-fff6-479d-81d6-c29bf13e__t7FYhi9",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:45:16.231211+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r09",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2057421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r09/af2eb409-fff6-479d-81d6-c29bf13e__XmVJngQ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:58:37.196294+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r10",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2057521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r10/af2eb409-fff6-479d-81d6-c29bf13e__V2WSjFm",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:18.253164+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:00:18.621344+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r11",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2057621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r11/af2eb409-fff6-479d-81d6-c29bf13e__bcp9hKS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:41:17.315754+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:07:16.623187+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r12",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2057721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r12/af2eb409-fff6-479d-81d6-c29bf13e__4vinwKQ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:38:36.889390+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:44:59.071619+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r13",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2057821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r13/af2eb409-fff6-479d-81d6-c29bf13e__EhsD4TR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:52:20.263417+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r14",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2057921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r14/af2eb409-fff6-479d-81d6-c29bf13e__XcG6Xso",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:16:45.494219+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r15",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2058021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r15/af2eb409-fff6-479d-81d6-c29bf13e__bqU8cxN",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:52:21.952959+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:53:54.617818+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:01:46.188927+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r16",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2058121000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/af2eb409-fff6--r16/af2eb409-fff6-479d-81d6-c29bf13e__yevp3kV",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:29:26.614954+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r01",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2058221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r01/c3e50747-1d94-4050-ae66-a35c7ecf__TNSnF4H",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:03.642228+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:21:33.300537+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r02",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2058321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r02/c3e50747-1d94-4050-ae66-a35c7ecf__pPwMY6w",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:20:45.603397+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r03",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2058421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r03/c3e50747-1d94-4050-ae66-a35c7ecf__ALMUtm4",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:03.592223+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:29:04.129277+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r04",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2058521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r04/c3e50747-1d94-4050-ae66-a35c7ecf__hhmgpJ5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:26:02.376944+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r05",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2058621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r05/c3e50747-1d94-4050-ae66-a35c7ecf__EsZM6GS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:55.426528+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r06",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2058721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r06/c3e50747-1d94-4050-ae66-a35c7ecf__sYp6nws",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:28.105601+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r07",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2058821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r07/c3e50747-1d94-4050-ae66-a35c7ecf__F2tnbMe",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:41:56.560141+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r08",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2058921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r08/c3e50747-1d94-4050-ae66-a35c7ecf__gS9Unme",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:54:25.709613+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r09",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2059021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r09/c3e50747-1d94-4050-ae66-a35c7ecf__cXPww7Y",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:58:57.317371+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:26:01.724435+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r10",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2059121000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r10/c3e50747-1d94-4050-ae66-a35c7ecf__TqhTzFo",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:46:33.069337+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:53:23.032353+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:24:20.506905+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r11",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2059221000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r11/c3e50747-1d94-4050-ae66-a35c7ecf__R6rGwAv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:06:02.526983+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r12",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2059321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r12/c3e50747-1d94-4050-ae66-a35c7ecf__58TUxHo",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:15.154005+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:53:56.511102+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:24:48.870362+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r13",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2059421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r13/c3e50747-1d94-4050-ae66-a35c7ecf__XdueFNb",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:53:50.528139+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:25:07.182262+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r14",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2059521000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r14/c3e50747-1d94-4050-ae66-a35c7ecf__zkNHnC6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:53:46.335219+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:00:00.149493+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:01:15.068367+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T14:03:12.275032+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 4,
+          "at": "2026-12-10T14:06:19.920993+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 5,
+          "at": "2026-12-10T14:37:41.716074+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r15",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2059621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r15/c3e50747-1d94-4050-ae66-a35c7ecf__LGKpEVv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:55:13.524810+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:26:20.496861+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r16",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2059721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/c3e50747-1d94--r16/c3e50747-1d94-4050-ae66-a35c7ecf__4Szuzq2",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:29:28.834270+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r01",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2059821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r01/cf794b03-f8b8-4469-b70f-86f77ab4__ufQk2YE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:02.261097+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:00:30.091237+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:13:02.319809+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r02",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2059921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r02/cf794b03-f8b8-4469-b70f-86f77ab4__vo5NV6b",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:03.517979+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:06:19.474402+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r03",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2060021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r03/cf794b03-f8b8-4469-b70f-86f77ab4__qVtSE7E",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:01.345969+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:02:58.730416+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r04",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2060121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r04/cf794b03-f8b8-4469-b70f-86f77ab4__GQUAxo3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:27:56.162348+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r05",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2060221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r05/cf794b03-f8b8-4469-b70f-86f77ab4__EV9dPuA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:05:22.840960+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r06",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2060321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r06/cf794b03-f8b8-4469-b70f-86f77ab4__gdY7wMj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:25:45.674050+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r07",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2060421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r07/cf794b03-f8b8-4469-b70f-86f77ab4__63S8jmG",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:24:10.973656+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r08",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2060521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r08/cf794b03-f8b8-4469-b70f-86f77ab4__MDHsCCb",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:31:29.534124+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:34:22.060467+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r09",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2060621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r09/cf794b03-f8b8-4469-b70f-86f77ab4__FNNbquR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:38:36.879520+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r10",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2060721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r10/cf794b03-f8b8-4469-b70f-86f77ab4__bfwTtKd",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:33:31.826085+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:35:23.809608+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:49:57.000954+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r11",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2060821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r11/cf794b03-f8b8-4469-b70f-86f77ab4__4AsBsHF",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:38:50.785052+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r12",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2060921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r12/cf794b03-f8b8-4469-b70f-86f77ab4__sS4N5fm",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:09:13.725025+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r13",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2061021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r13/cf794b03-f8b8-4469-b70f-86f77ab4__GCU5ted",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:53:54.914380+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:55:13.935888+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:59:42.175371+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r14",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2061121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r14/cf794b03-f8b8-4469-b70f-86f77ab4__Ueh3Rt3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:55.416896+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:56:26.881671+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:11:20.776808+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r15",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2061221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r15/cf794b03-f8b8-4469-b70f-86f77ab4__6kBZ3fy",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:15:54.103068+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r16",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2061321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/cf794b03-f8b8--r16/cf794b03-f8b8-4469-b70f-86f77ab4__VCzYa4Q",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:01:08.462950+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:04:56.078929+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r01",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2061421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r01/f4c905fc-4ad8-4509-a669-90eb8299__apFeAij",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:13.782683+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:00:48.328213+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:09:09.192098+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r02",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2061521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r02/f4c905fc-4ad8-4509-a669-90eb8299__oi3r6ez",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:02.355618+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:59:45.355489+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r03",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2061621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r03/f4c905fc-4ad8-4509-a669-90eb8299__KU7HTHw",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:05.253054+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:04:25.308044+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r04",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2061721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r04/f4c905fc-4ad8-4509-a669-90eb8299__zyTzhfo",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:20.308417+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r05",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2061821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r05/f4c905fc-4ad8-4509-a669-90eb8299__Bb3Bkpb",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:10:53.365072+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r06",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2061921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r06/f4c905fc-4ad8-4509-a669-90eb8299__tJUK6wh",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:13.292560+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r07",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2062021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r07/f4c905fc-4ad8-4509-a669-90eb8299__MGJ9bk6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:57.612245+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r08",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2062121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r08/f4c905fc-4ad8-4509-a669-90eb8299__bm9szFW",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:47:54.765159+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:54:25.842252+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r09",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2062221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r09/f4c905fc-4ad8-4509-a669-90eb8299__ZQcPKaD",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:24.251550+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r10",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2062321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r10/f4c905fc-4ad8-4509-a669-90eb8299__3EPrDra",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:04:46.537820+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r11",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2062421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r11/f4c905fc-4ad8-4509-a669-90eb8299__frxXGts",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T15:20:07.485984+00:00",
+          "endpoint": "http://172.16.89.208:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r12",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2062521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r12/f4c905fc-4ad8-4509-a669-90eb8299__Jk3qhxA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:21.699810+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:43:14.633057+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r13",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2062621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r13/f4c905fc-4ad8-4509-a669-90eb8299__AznnvfM",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:45:55.483686+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r14",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2062721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r14/f4c905fc-4ad8-4509-a669-90eb8299__bxhFS5W",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:55:01.599938+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:05:33.926179+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r15",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2062821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r15/f4c905fc-4ad8-4509-a669-90eb8299__6c9dpit",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:58:51.705379+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r16",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2062921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/f4c905fc-4ad8--r16/f4c905fc-4ad8-4509-a669-90eb8299__7jTSZs8",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:23:22.321190+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r01",
+      "task": "sparql-professors-universities",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2063021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r01/sparql-professors-universities__k7GiCtE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:52:36.982357+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r02",
+      "task": "sparql-professors-universities",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2063121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r02/sparql-professors-universities__BRpUDKe",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:00.722141+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:00:39.026856+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r03",
+      "task": "sparql-professors-universities",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2063221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r03/sparql-professors-universities__9xJhaaU",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:03.434332+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:02:55.192603+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r04",
+      "task": "sparql-professors-universities",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2063321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r04/sparql-professors-universities__exGJEnE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:03:44.129328+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r05",
+      "task": "sparql-professors-universities",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2063421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r05/sparql-professors-universities__sijguBn",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:06:12.948309+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r06",
+      "task": "sparql-professors-universities",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2063521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r06/sparql-professors-universities__jctwdeX",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:14:38.557637+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r07",
+      "task": "sparql-professors-universities",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2063621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r07/sparql-professors-universities__APcajTX",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:25:45.076864+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r08",
+      "task": "sparql-professors-universities",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2063721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r08/sparql-professors-universities__cDKDvf8",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:45.294506+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "DownloadVerifierDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:33:40.865703+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:35:49.070446+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r09",
+      "task": "sparql-professors-universities",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2063821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r09/sparql-professors-universities__uiPYcE6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:19.135411+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:34:17.631383+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r10",
+      "task": "sparql-professors-universities",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2063921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r10/sparql-professors-universities__meTYySX",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:35:20.172854+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "DownloadVerifierDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:38:31.178850+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r11",
+      "task": "sparql-professors-universities",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2064021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r11/sparql-professors-universities__zpjN28M",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:03.335612+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:38:38.378657+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:39:33.374549+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T13:42:31.361809+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r12",
+      "task": "sparql-professors-universities",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2064121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r12/sparql-professors-universities__6sDJfSv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:41:40.162682+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r13",
+      "task": "sparql-professors-universities",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2064221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r13/sparql-professors-universities__YQGjrTA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:47:11.634403+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r14",
+      "task": "sparql-professors-universities",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2064321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r14/sparql-professors-universities__TeUKLdC",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:47:58.444993+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:55:51.764531+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r15",
+      "task": "sparql-professors-universities",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2064421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r15/sparql-professors-universities__eMkM3xw",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:57:41.999322+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r16",
+      "task": "sparql-professors-universities",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2064521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-b-ep1/jobs/sparql-profes--r16/sparql-professors-universities__WC9f8z9",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:01:22.979989+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:03:21.908661+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:06:23.795702+00:00",
+          "endpoint": "http://172.16.90.202:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    }
+  ],
+  "score_policy": "missing verifier reward counted as 0 in mean; raw null kept"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "external-observation-pairs",
+  "title": "实际外部 TB 轨迹 · 相同命令后环境观察与真实下一步",
+  "created_at": "2026-12-04T02:08:52.828487+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "parameters": {
+    "source_run": "010-ota-full70-r4/runs/probe",
+    "external_actor": "ota-resample-sft-epoch1",
+    "safe_task_allowlist": [
+      "0c5c",
+      "0e07",
+      "1a87",
+      "1c67",
+      "1d7a",
+      "3dd9",
+      "531e",
+      "67d8",
+      "6920",
+      "82c3",
+      "855e",
+      "8fd8",
+      "9491",
+      "9a05",
+      "amuse-install",
+      "bd1e",
+      "broken-python",
+      "c3e5",
+      "c725",
+      "caf7",
+      "cb5b",
+      "cf79",
+      "d0dd",
+      "d84d",
+      "d8d9",
+      "e1f1",
+      "e803",
+      "e81b",
+      "f194",
+      "f4c9",
+      "flood-monitoring-basic",
+      "gomoku-planner",
+      "hydra-debug-slurm-mode",
+      "jq-data-processing",
+      "jsonl-aggregator",
+      "log-summary",
+      "mlflow-register",
+      "mnist-learning-fix",
+      "pandas-etl",
+      "pandas-sql-query",
+      "png-generation",
+      "recover-accuracy-log",
+      "schedule-vacation",
+      "sparql-professors-universities",
+      "vimscript-vim-quine"
+    ],
+    "eligibility": "same full literal prior command batch incl duration; same observed starting/end cwd; same raw protocol header; distinct observed terminal body and next action at verified real turns",
+    "model_pre": "b968826d9c46dd6066d109eabc6255188de91218",
+    "model_post": "5f497cf74a99f67265ef41a4a91698b3e505c660"
+  },
+  "sources": {
+    "results": "runs/external-observation-pairs/result.json",
+    "status": "runs/external-observation-pairs/state.json",
+    "progress": "runs/external-observation-pairs/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "事前筛选和损失口径",
+      "path": "runs/external-observation-pairs/PROTOCOL.md"
+    },
+    {
+      "label": "覆盖、去重和题面重复风险",
+      "path": "runs/external-observation-pairs/screen.json"
+    },
+    {
+      "label": "逐题实际差异和效应",
+      "path": "runs/external-observation-pairs/task-scores.json"
+    },
+    {
+      "label": "结论与适用范围",
+      "path": "runs/external-observation-pairs/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-tbexternal-cpu-1204"
+  }
+}

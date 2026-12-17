@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "outcome-pip-state-verifier",
+  "title": "LoRIF Audit · 安装记录与实际 Python 模块矛盾 · 原题复验",
+  "kind": "validation",
+  "status": "planned",
+  "created_at": "2026-12-04T13:06:05+00:00",
+  "tags": ["lorif", "tool-feedback", "paired-intervention"],
+  "parameters": {
+    "task": "OpenThoughts-TB-dev-v2/broken-python",
+    "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+    "sandbox_image": "registry.rcp.epfl.ch/shuli/ota-eval-native-all@sha256:dd1a45405937f3e4fd30a2d26f9078aaa3704343a34801aaa684922e8df4137a",
+    "allocation": "1 CPU, 2 GB RAM, no GPU",
+    "conditions": ["metadata_only", "healthy"],
+    "actions": ["retry", "move_then_retry"],
+    "verifier": "original test_outputs.py using the same interpreter, checker dependencies external to subject venv"
+  },
+  "job": {"provider": "runai", "name": "lorif-pip-state-cpu-1204", "namespace": "runai-cvlab-shuli"},
+  "sources": {
+    "status": "runs/outcome-pip-state-verifier/state.json",
+    "progress": "runs/outcome-pip-state-verifier/progress.json",
+    "results": "runs/outcome-pip-state-verifier/result.json"
+  },
+  "artifacts": [
+    {"label": "评分前冻结的口径", "path": "runs/outcome-pip-state-verifier/PROTOCOL.md"},
+    {"label": "复验结果说明", "path": "runs/outcome-pip-state-verifier/REPORT.md"},
+    {"label": "四组终端原始回执和测试结果", "path": "runs/outcome-pip-state-verifier/paired-sandbox-results.json"}
+  ]
+}

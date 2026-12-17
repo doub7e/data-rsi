@@ -1,0 +1,133 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "requirements",
+  "rest_obstacles",
+  "p_rest",
+  "rest_why",
+  "replies"
+ ],
+ "properties": {
+  "requirements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text",
+     "quote",
+     "at_K",
+     "part"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "at_K": {
+      "type": "string",
+      "enum": [
+       "met",
+       "open",
+       "violated",
+       "unknown"
+      ]
+     },
+     "part": {
+      "type": "string",
+      "enum": [
+       "K",
+       "rest"
+      ]
+     }
+    }
+   }
+  },
+  "rest_obstacles": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "p_rest": {
+   "type": "integer"
+  },
+  "rest_why": {
+   "type": "string"
+  },
+  "replies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "executes",
+     "defects",
+     "p_part",
+     "p_rest_reply",
+     "rest_note",
+     "why"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "executes": {
+      "type": "string"
+     },
+     "defects": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "what",
+        "requirement",
+        "symptom",
+        "p_fixed"
+       ],
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "requirement": {
+         "type": "string"
+        },
+        "symptom": {
+         "type": "string",
+         "enum": [
+          "shown",
+          "silent"
+         ]
+        },
+        "p_fixed": {
+         "type": "integer"
+        }
+       }
+      }
+     },
+     "p_part": {
+      "type": "integer"
+     },
+     "p_rest_reply": {
+      "type": "integer"
+     },
+     "rest_note": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "index-0",
+  "title": "LoRIF Audit · H200 索引分片 index-0",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T01:39:55.351517+00:00",
+  "sources": {
+    "status": "runs/index-0/state.json",
+    "progress": "runs/index-0/progress.json",
+    "results": "runs/index-0/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "索引配置",
+      "path": "configs/index.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-audit-index-0-1202a"
+  }
+}

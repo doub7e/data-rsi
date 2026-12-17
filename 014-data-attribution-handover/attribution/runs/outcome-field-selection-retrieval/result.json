@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "H200_all_global_top_positive": 0,
+    "H200_all_global_n": 19968,
+    "H200_all_global_auc": 0.6597385686382531,
+    "H200_all_exclusive_operation_top_positive": 0,
+    "H200_all_exclusive_operation_n": 19,
+    "B300_all_global_top_positive": 0,
+    "B300_all_global_n": 9437,
+    "B300_all_global_auc": 0.39211939552891223,
+    "B300_all_exclusive_operation_top_positive": 3,
+    "B300_all_exclusive_operation_n": 71,
+    "B300_all_exclusive_operation_auc": 0.37142857142857144,
+    "B300_outside_h200_global_top_positive": 0,
+    "B300_outside_h200_global_n": 8461,
+    "B300_outside_h200_global_auc": 0.3902753108348135,
+    "B300_outside_h200_exclusive_operation_top_positive": 3,
+    "B300_outside_h200_exclusive_operation_n": 62,
+    "B300_outside_h200_exclusive_operation_auc": 0.3659574468085106
+  },
+  "primary": "action__natural__mean",
+  "report": "REPORT.md"
+}

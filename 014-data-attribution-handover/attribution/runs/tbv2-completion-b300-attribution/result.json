@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "queries": 8,
+    "contrasts": 3,
+    "curvature_trajectories": 9437,
+    "projected_layers": 252,
+    "two_task_overlap_normal_top20": 13,
+    "three_task_overlap_normal_top20": 10,
+    "pair_overlap_normal_top20": 0,
+    "paired_tasks": 1,
+    "verified_shards": 295
+  },
+  "source_runs": [
+    "tbv2-completion-mean-attribution",
+    "tbv2-completion-attribution"
+  ],
+  "review_queries": [
+    "mean/two_task_confirmed_error_mean",
+    "mean/three_task_error_mean_with_historical_csv",
+    "mean/log-summary--s03",
+    "paired/same_prefix_csv_premature_minus_corrective",
+    "paired/log-summary--s03"
+  ],
+  "raw_scores": "scores.npz",
+  "qualitative_review_status": "completed_for_rank_head",
+  "qualitative_review": "runs/tbv2-completion-b300-attribution/REPORT.md",
+  "comparison": {
+    "h200": {
+      "index_units": "assistant_turn",
+      "examples": 19968,
+      "overlap": [
+        14,
+        11,
+        0
+      ]
+    },
+    "b300": {
+      "index_units": "trajectory",
+      "examples": 9437,
+      "overlap": [
+        13,
+        10,
+        0
+      ]
+    },
+    "order": [
+      "two-task mean",
+      "three-task mean",
+      "same-prefix contrast"
+    ],
+    "score_overlap_normal_control_top_k": 20,
+    "reviewed_at": "2026-12-02T18:45:44.581173+00:00",
+    "notable_boundary_trajectory_index": 3950
+  }
+}

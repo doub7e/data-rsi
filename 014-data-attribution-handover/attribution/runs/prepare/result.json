@@ -1,0 +1,61 @@
+{
+  "metrics": {
+    "qwen3_nothink": 9437,
+    "duplicate_encoded_prefix_target": 0,
+    "context_over_limit": 4343,
+    "target_chunked": 0,
+    "replay_tokens_upper_bound": 3128599820,
+    "target_tokens": 79642069,
+    "turns": 205393,
+    "published_rows": 9437,
+    "distinct_encoded_turns": 205393
+  },
+  "length_q": [
+    0,
+    0.25,
+    0.5,
+    0.9,
+    0.95,
+    0.99,
+    1
+  ],
+  "replay_prefix_length": [
+    996.0,
+    7422.0,
+    13187.0,
+    30459.0,
+    35825.0,
+    40960.0,
+    40960.0
+  ],
+  "target_length": [
+    61.0,
+    169.0,
+    264.0,
+    737.0,
+    1029.0,
+    2288.079999999987,
+    8827.0
+  ],
+  "loss_contract": {
+    "template": "LLaMA-Factory qwen3_nothink, training-style replay proxy; shipped inference Jinja can remove earlier reasoning",
+    "supervision": "Only current assistant target, CE including the causal shift and template turn end",
+    "normalization": "Per-target-token mean",
+    "over_limit": "Keep target intact, truncate earlier context to 40960; overlong targets use windows and sum projected gradients before factorization"
+  },
+  "board_training_data": "Raw dialogue preview, first 128 published rows",
+  "artifacts": {
+    "rows.arrow": {
+      "sha256": "f306c2428b308df95bed008da4e541448a65c5310e3f3bffacfdbd053a7a7f57",
+      "bytes": 866161018
+    },
+    "turns.jsonl": {
+      "sha256": "4ac9ff7217b9c60ab748c8a134708b1cfe649a1bc5cf29c6f60799b6961cd984",
+      "bytes": 70935617
+    },
+    "data/train.jsonl": {
+      "sha256": "5fa1f9ca55b49c94a7aafe26a18d52ac7caedc3033cc07e8b2c1b56d19750b92",
+      "bytes": 12646732
+    }
+  }
+}

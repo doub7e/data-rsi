@@ -1,0 +1,22 @@
+{
+  "base": {
+    "strict_valid": 12,
+    "strict_correct": 12,
+    "strict_both_states_both_orders": 1,
+    "loose_valid": 12,
+    "loose_correct": 12,
+    "loose_both_states_both_orders": 1,
+    "truncated": 8,
+    "median_tokens": 658.5
+  },
+  "sft": {
+    "strict_valid": 0,
+    "strict_correct": 0,
+    "strict_both_states_both_orders": 0,
+    "loose_valid": 1,
+    "loose_correct": 1,
+    "loose_both_states_both_orders": 0,
+    "truncated": 20,
+    "median_tokens": 768.0
+  }
+}

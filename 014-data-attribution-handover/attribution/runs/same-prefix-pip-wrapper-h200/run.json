@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-pip-wrapper-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:27:23.601147+00:00",
+  "title": "LoRIF · Python 相同原始回复 · 命令启动与参数分解",
+  "parameters": {
+    "source": "same-prefix-pip-action-h200",
+    "scope": "all 19968 H200 turns",
+    "rule": "Partition the original first action token span into the first executable and optional Python -m/-c versus its remaining module, arguments and any later shell segments. Both use the same number of original action tokens in the denominator. A split-crossing token is assigned wholly to the payload."
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-pip-wrapper-1205-r2"
+  },
+  "sources": {
+    "status": "runs/same-prefix-pip-wrapper-h200/state.json",
+    "progress": "runs/same-prefix-pip-wrapper-h200/progress.json",
+    "results": "runs/same-prefix-pip-wrapper-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "启动与参数的真实训练召回读回",
+      "path": "runs/same-prefix-pip-wrapper-h200/READBACK.md"
+    },
+    {
+      "label": "当前状态、动作组成和片段口径",
+      "path": "runs/same-prefix-pip-wrapper-h200/STATUS.md"
+    },
+    {
+      "label": "每条命令的具体原始 token 划分",
+      "path": "runs/same-prefix-pip-wrapper-h200/split-plan.json"
+    },
+    {
+      "label": "命令启动与后续参数的独立批次一致性",
+      "path": "runs/same-prefix-pip-wrapper-h200/REPORT.md"
+    },
+    {
+      "label": "全库未经筛选的训练头尾",
+      "path": "runs/same-prefix-pip-wrapper-h200/retrieval.json"
+    },
+    {
+      "label": "全库实际分数",
+      "path": "runs/same-prefix-pip-wrapper-h200/scores.npz"
+    }
+  ]
+}

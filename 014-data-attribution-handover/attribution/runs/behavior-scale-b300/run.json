@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-b300",
+  "title": "LoRIF · 解析错误与命令形式 · B300 全轨迹复验",
+  "created_at": "2026-12-02T23:51:14.209063+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "parameters": {
+    "profile": "trajectory-b300",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "source_h200": "behavior-scale-format-attribution",
+    "curvature_units": "9437 complete trajectories",
+    "query_scope": "frozen H200 tokens and per-scope target spans, independently recomputed on B300"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-behavior-scale-b300"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-b300/state.json",
+    "progress": "runs/behavior-scale-b300/progress.json",
+    "results": "runs/behavior-scale-b300/result.json",
+    "training_data": "runs/behavior-scale-b300/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "冻结的聚合 query",
+      "path": "runs/behavior-scale-b300/selection.json"
+    },
+    {
+      "label": "GPU 与独立梯度回放口径",
+      "path": "runs/behavior-scale-b300/query-runtime.json"
+    },
+    {
+      "label": "全库曲率检查",
+      "path": "runs/behavior-scale-b300/curvature-summary.json"
+    },
+    {
+      "label": "排名完整轨迹",
+      "path": "runs/behavior-scale-b300/candidate-manifest.json"
+    },
+    {
+      "label": "共享前向逐层一致性预检",
+      "path": "runs/behavior-scale-b300/shared-backward-check.json"
+    },
+    {
+      "label": "9437 条轨迹后续 parser 反馈与 heredoc 计数",
+      "path": "runs/behavior-scale-b300/trajectory-labels.jsonl"
+    },
+    {
+      "label": "全库及未入 H200 轨迹检索验证",
+      "path": "runs/behavior-scale-b300/trajectory-rank-review.json"
+    },
+    {
+      "label": "实验结果、分母与限制",
+      "path": "runs/behavior-scale-b300/REPORT.md"
+    }
+  ]
+}

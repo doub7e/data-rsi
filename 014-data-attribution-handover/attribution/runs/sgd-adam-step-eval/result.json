@@ -1,0 +1,393 @@
+{
+  "at": "2026-12-08T06:23:06.267939+00:00",
+  "definition": "Score the loop-rate evaluation of one-step SGD (runs/sgd-adam-step-eval); criteria frozen in its run.json.\n\n    sgd_adam_step_eval.py   -> runs/sgd-adam-step-eval/result.json, result.txt\n\nSGD arms: runs/sgd-adam-step-eval/<arm>/samples (S_round(eta*), scripts/run_sgd_eval.sh).  Adam arms (the evaluated\nLLaMA-Factory checkpoints, same contexts / seeds / sampling / image / B300): runs/loop-onestep-eval (top, ctrl_a, random,\nbottom, base_b300), runs/loop-onestep2-eval (band2, ctrl_band2), runs/loop-hzstep-eval (hz_top, hz_ctrl, hz_bot).\nLabels scripts/loop_sft_eval.py::label.  Paired 21-context bootstrap (10,000 draws, seed 0), the same draws for every\ncontrast.\n",
+  "missing_samples": {},
+  "conditions": {
+    "S:random": {
+      "heldout_loop_rate": 0.34325396825396826,
+      "heldout_ci95": [
+        0.25,
+        0.4424603174603175
+      ],
+      "insample_loop_rate": 0.453125,
+      "n_samples": 696
+    },
+    "S:ctrl_a": {
+      "heldout_loop_rate": 0.7202380952380953,
+      "heldout_ci95": [
+        0.6428571428571429,
+        0.7976190476190477
+      ],
+      "insample_loop_rate": 0.6614583333333334,
+      "n_samples": 696
+    },
+    "S:ctrl_band2": {
+      "heldout_loop_rate": 0.5456349206349206,
+      "heldout_ci95": [
+        0.4424603174603175,
+        0.6468253968253967
+      ],
+      "insample_loop_rate": 0.59375,
+      "n_samples": 696
+    },
+    "S:top": {
+      "heldout_loop_rate": 0.9047619047619048,
+      "heldout_ci95": [
+        0.8412698412698413,
+        0.9523809523809522
+      ],
+      "insample_loop_rate": 0.8541666666666666,
+      "n_samples": 696
+    },
+    "S:bottom": {
+      "heldout_loop_rate": 0.25,
+      "heldout_ci95": [
+        0.15476190476190474,
+        0.35317460317460314
+      ],
+      "insample_loop_rate": 0.4947916666666667,
+      "n_samples": 696
+    },
+    "S:band2": {
+      "heldout_loop_rate": 0.9087301587301587,
+      "heldout_ci95": [
+        0.871031746031746,
+        0.9424603174603176
+      ],
+      "insample_loop_rate": 0.8333333333333334,
+      "n_samples": 696
+    },
+    "S:hz_top": {
+      "heldout_loop_rate": 0.9583333333333334,
+      "heldout_ci95": [
+        0.9146825396825398,
+        0.992063492063492
+      ],
+      "insample_loop_rate": 0.90625,
+      "n_samples": 696
+    },
+    "S:hz_ctrl": {
+      "heldout_loop_rate": 0.736111111111111,
+      "heldout_ci95": [
+        0.6626984126984127,
+        0.8075396825396827
+      ],
+      "insample_loop_rate": 0.7083333333333334,
+      "n_samples": 696
+    },
+    "S:hz_bot": {
+      "heldout_loop_rate": 0.007936507936507936,
+      "heldout_ci95": [
+        0.0,
+        0.021825396825396824
+      ],
+      "insample_loop_rate": 0.046875,
+      "n_samples": 696
+    },
+    "A:top": {
+      "heldout_loop_rate": 0.9166666666666665,
+      "heldout_ci95": [
+        0.8650793650793651,
+        0.9583333333333334
+      ],
+      "insample_loop_rate": 0.8229166666666666,
+      "n_samples": 696
+    },
+    "A:ctrl_a": {
+      "heldout_loop_rate": 0.8055555555555556,
+      "heldout_ci95": [
+        0.7380952380952381,
+        0.8690476190476191
+      ],
+      "insample_loop_rate": 0.765625,
+      "n_samples": 696
+    },
+    "A:random": {
+      "heldout_loop_rate": 0.2896825396825397,
+      "heldout_ci95": [
+        0.21230158730158732,
+        0.3650793650793651
+      ],
+      "insample_loop_rate": 0.5104166666666666,
+      "n_samples": 696
+    },
+    "A:bottom": {
+      "heldout_loop_rate": 0.5257936507936508,
+      "heldout_ci95": [
+        0.4146825396825397,
+        0.634920634920635
+      ],
+      "insample_loop_rate": 0.5572916666666666,
+      "n_samples": 696
+    },
+    "A:base_b300": {
+      "heldout_loop_rate": 0.3551587301587301,
+      "heldout_ci95": [
+        0.27182539682539686,
+        0.4404761904761906
+      ],
+      "insample_loop_rate": 0.5052083333333334,
+      "n_samples": 696
+    },
+    "A:band2": {
+      "heldout_loop_rate": 0.9404761904761905,
+      "heldout_ci95": [
+        0.9047619047619048,
+        0.9722222222222221
+      ],
+      "insample_loop_rate": 0.8489583333333334,
+      "n_samples": 696
+    },
+    "A:ctrl_band2": {
+      "heldout_loop_rate": 0.49404761904761907,
+      "heldout_ci95": [
+        0.38095238095238093,
+        0.609126984126984
+      ],
+      "insample_loop_rate": 0.671875,
+      "n_samples": 696
+    },
+    "A:hz_top": {
+      "heldout_loop_rate": 0.9623015873015872,
+      "heldout_ci95": [
+        0.9285714285714286,
+        0.9880952380952381
+      ],
+      "insample_loop_rate": 0.828125,
+      "n_samples": 696
+    },
+    "A:hz_ctrl": {
+      "heldout_loop_rate": 0.8154761904761904,
+      "heldout_ci95": [
+        0.7380952380952381,
+        0.882936507936508
+      ],
+      "insample_loop_rate": 0.7708333333333334,
+      "n_samples": 696
+    },
+    "A:hz_bot": {
+      "heldout_loop_rate": 0.021825396825396824,
+      "heldout_ci95": [
+        0.001984126984126984,
+        0.049603174603174593
+      ],
+      "insample_loop_rate": 0.046875,
+      "n_samples": 696
+    }
+  },
+  "contrasts": {
+    "ctrl_a-random": {
+      "A": {
+        "diff": 0.5158730158730157,
+        "ci95": [
+          0.43650793650793657,
+          0.5873015873015872
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 21,
+        "contexts_down": 0
+      },
+      "S": {
+        "diff": 0.376984126984127,
+        "ci95": [
+          0.2996031746031746,
+          0.4484126984126984
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 20,
+        "contexts_down": 1
+      },
+      "A-S": {
+        "diff": 0.1388888888888889,
+        "ci95": [
+          0.0654761904761905,
+          0.21626984126984128
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 17,
+        "contexts_down": 3
+      }
+    },
+    "ctrl_a-ctrl_band2": {
+      "A": {
+        "diff": 0.3115079365079365,
+        "ci95": [
+          0.22619047619047622,
+          0.39880952380952384
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 20,
+        "contexts_down": 1
+      },
+      "S": {
+        "diff": 0.17460317460317462,
+        "ci95": [
+          0.11111111111111112,
+          0.24007936507936506
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 18,
+        "contexts_down": 2
+      },
+      "A-S": {
+        "diff": 0.13690476190476192,
+        "ci95": [
+          0.04166666666666669,
+          0.23214285714285718
+        ],
+        "p_le_0": 0.0016,
+        "contexts_up": 15,
+        "contexts_down": 6
+      }
+    },
+    "hz_top-hz_ctrl": {
+      "A": {
+        "diff": 0.14682539682539686,
+        "ci95": [
+          0.0753968253968254,
+          0.22817460317460314
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 15,
+        "contexts_down": 1
+      },
+      "S": {
+        "diff": 0.22222222222222224,
+        "ci95": [
+          0.14484126984126988,
+          0.2996031746031746
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 18,
+        "contexts_down": 1
+      },
+      "A-S": {
+        "diff": -0.07539682539682542,
+        "ci95": [
+          -0.13095238095238096,
+          -0.023809523809523826
+        ],
+        "p_le_0": 0.9982,
+        "contexts_up": 3,
+        "contexts_down": 12
+      }
+    },
+    "hz_ctrl-hz_bot": {
+      "A": {
+        "diff": 0.7936507936507937,
+        "ci95": [
+          0.7202380952380952,
+          0.8591269841269842
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 21,
+        "contexts_down": 0
+      },
+      "S": {
+        "diff": 0.728174603174603,
+        "ci95": [
+          0.6547619047619049,
+          0.8015873015873015
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 21,
+        "contexts_down": 0
+      },
+      "A-S": {
+        "diff": 0.06547619047619048,
+        "ci95": [
+          0.015873015873015886,
+          0.11706349206349206
+        ],
+        "p_le_0": 0.0039,
+        "contexts_up": 11,
+        "contexts_down": 6
+      }
+    },
+    "top-ctrl_a": {
+      "A": {
+        "diff": 0.11111111111111109,
+        "ci95": [
+          0.07341269841269844,
+          0.15277777777777773
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 18,
+        "contexts_down": 0
+      },
+      "S": {
+        "diff": 0.18452380952380953,
+        "ci95": [
+          0.10714285714285714,
+          0.2658730158730158
+        ],
+        "p_le_0": 0.0,
+        "contexts_up": 17,
+        "contexts_down": 3
+      },
+      "A-S": {
+        "diff": -0.07341269841269844,
+        "ci95": [
+          -0.1507936507936508,
+          0.001984126984126977
+        ],
+        "p_le_0": 0.9727,
+        "contexts_up": 5,
+        "contexts_down": 11
+      }
+    }
+  },
+  "primary": {
+    "C_adam": {
+      "diff": 0.5158730158730157,
+      "ci95": [
+        0.43650793650793657,
+        0.5873015873015872
+      ],
+      "p_le_0": 0.0,
+      "contexts_up": 21,
+      "contexts_down": 0
+    },
+    "C_sgd": {
+      "diff": 0.376984126984127,
+      "ci95": [
+        0.2996031746031746,
+        0.4484126984126984
+      ],
+      "p_le_0": 0.0,
+      "contexts_up": 20,
+      "contexts_down": 1
+    },
+    "C_adam_minus_sgd": {
+      "diff": 0.1388888888888889,
+      "ci95": [
+        0.0654761904761905,
+        0.21626984126984128
+      ],
+      "p_le_0": 0.0,
+      "contexts_up": 17,
+      "contexts_down": 3
+    },
+    "equivalence_band": 0.12896825396825393,
+    "label": "reduced",
+    "scope": "fixed data groups ctrl_a vs random"
+  },
+  "secondary_spearman": {
+    "arms": [
+      "random",
+      "ctrl_a",
+      "ctrl_band2",
+      "top",
+      "bottom",
+      "band2",
+      "hz_top",
+      "hz_ctrl",
+      "hz_bot"
+    ],
+    "vs_P_hazard": 0.9833333333333333,
+    "vs_P_old": 0.8499999999999999,
+    "vs_adam_loop_rate": 0.9500000000000001,
+    "vs_minus_dH4_S_round_eta_star": 0.9666666666666667,
+    "eta_star_round": 0.5
+  }
+}

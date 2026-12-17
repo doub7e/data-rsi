@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "loop-hazard-attr-32k",
+  "title": "LoRIF · 思考失控循环 · 关闭风险查询 × 32K 索引：逐行分数、检索与一步臂预测检验",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T18:25:30.232728+00:00",
+  "tags": [
+    "runaway-think",
+    "attribution",
+    "query-redesign",
+    "hazard",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-hzattr-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-hazard-attr-32k/state.json",
+    "results": "runs/loop-hazard-attr-32k/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "查询包（冻结）",
+      "path": "runs/loop-hazard-attr/query-pack.json"
+    },
+    {
+      "label": "分析摘要",
+      "path": "runs/loop-hazard-attr-32k/analysis.txt"
+    },
+    {
+      "label": "完整分析",
+      "path": "runs/loop-hazard-attr-32k/analysis.json"
+    },
+    {
+      "label": "逐行对比分数（exact）",
+      "path": "runs/loop-hazard-attr-32k/contrast-hazard-exact.npy"
+    },
+    {
+      "label": "逐行对比分数（RelatIF）",
+      "path": "runs/loop-hazard-attr-32k/contrast-hazard-relatif.npy"
+    }
+  ],
+  "parameters": {
+    "why": "runs/loop-hazard: on the one-step arms (local regime) the close hazard on fixed text orders all 6 arms exactly by held-out loop rate (incl. the reasoning-length effect of the random arm), while the old target Q_qnorm misses the length effect (random predicted like the controls, 52 pp fewer loops). So -Hq4 is a behaviourally valid local target; use its gradient as the LoRIF query.",
+    "query": "scripts/hazard_attr.py: per query sample j (219 samples, 11 prefixes, unchanged token ids) L_j = -log sum_{t in W_j} p(\"</think>\" | completion[:t]), W_j = reasoning positions after \".\" within the first 4,096 body tokens; projected gradient as contrast_attr.py (B300 profile); scored with scripts/rescore_index.py --index 32k --rows all --relatif (same index and solve as runs/loop-attr-32k)",
+    "contrast": "loop-promoting score c_i = -(1/11) sum_p mean_{j in p} S_ji (S_ji > 0: upweighting row i lowers L_j, i.e. raises the close hazard); all samples of a prefix, both labels",
+    "prespecified": {
+      "at": "before any gradient was computed",
+      "arm_prediction": "P_arm = 128 * sum_i n_i c_i / sum_i n_i (n_i = trained target tokens)",
+      "local_test": "one-step arms with distinct rows: runs/loop-onestep top, ctrl_a, ctrl_b, random, bottom (+ runs/loop-onestep2 ctrl_c, ctrl_d, band2, ctrl_band2 when evaluated). Criterion: Spearman(P_arm, -dHq4) >= 0.70 AND Spearman(P_arm, held-out loop rate) >= 0.70 over the available arms (>= 5). Reference: the same statistics for the old qnorm contrast. Key check: P(random) < P(ctrl_a), P(ctrl_b) (the length effect).",
+      "retrieval": "descriptive: AUROC for the 64 loop rows (runs/loop-train-labels-32k), think_max-stratified, P@20/100, Spearman with the old qnorm contrast and with think_max",
+      "decision": {
+        "H1": "criterion met -> the hazard-query ranking predicts the effect of training rows on the behaviour incl. the length effect: inspect its top rows (why) and test it causally (one-step top vs matched control)",
+        "H2": "not met -> the length main effect is outside what first-order influence with this query captures; report"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-hzattr-1207",
+      "node_pool": "b300",
+      "stage": "rescore_index.py --index 32k --rows all --relatif",
+      "started_at": "2026-12-07T18:54:46Z",
+      "finished_at": "2026-12-07T19:08:58Z",
+      "status": "succeeded",
+      "log": "runs/loop-hazard-attr-32k/attempts/score-lorif-c-hzattr-1207-0-0-20261207T185446Z.log",
+      "rows_scored": 9437,
+      "damping_ratio_median": 1.0094
+    },
+    {
+      "stage": "scripts/hazard_attr_analysis.py (CPU, jump host)",
+      "finished_at": "2026-12-07T19:09:11.490013+00:00",
+      "status": "succeeded"
+    }
+  ],
+  "metrics": {
+    "loop_auroc": 0.602,
+    "loop_auroc_len_strat": 0.57,
+    "spearman_old_qnorm": 0.28,
+    "spearman_think_max": -0.024,
+    "local_rho_dHq4": 0.967,
+    "local_rho_loop_rate": 0.883,
+    "old_qnorm_rho_loop_rate": 0.333,
+    "n_arms": 9
+  },
+  "decision": "H1",
+  "interpretation": "预注册判定 H1：在 5 个一步训练臂上，关闭风险查询的臂预测与 -dHq4 的 Spearman 0.90、与留出循环率的 Spearman 0.80，且 random 臂预测低于两个匹配对照（旧 qnorm 查询为 0.30/0.40，random 未低于对照）。即该查询能捕捉旧查询漏掉的“推理长度”效应。但它对 64 条人工标注循环行的检索很弱（AUROC 0.602，按长度分层 0.570，P@20=0），与旧排序近乎正交（Spearman 0.28，top-128 重叠 32），与 think_max 无关（-0.024）。5 臂 Spearman 只有 n=5，且 random/bottom 两臂与查询设计时已见过的 dHq4 方向一致，故仍需样本外检验：onestep2 四臂（预测 band2 +2565、ctrl_c +1400 高；ctrl_d -197、ctrl_band2 -122 低）。",
+  "interpretation_out_of_sample": "样本外（onestep2 四臂冻结预测：band2 +2565、ctrl_c +1400 高；ctrl_d −197、ctrl_band2 −122 低）。观测循环率 band2 94.0%、ctrl_c 84.7%、ctrl_d 80.4%、ctrl_band2 49.4%：两高臂确实最高；低臂中 ctrl_d 高于预测（与 ctrl_a/b 同水平）。9 臂 Spearman(预测, 留出循环率) = 0.883、Spearman(预测, −dHq4) = 0.967（旧 qnorm 0.333 / 0.417）；预设 ≥0.70 标准仍满足（DECISION H1 不变）。主要偏离：bottom 预测最低但循环率 52.6% 高于 random 29.0%。"
+}

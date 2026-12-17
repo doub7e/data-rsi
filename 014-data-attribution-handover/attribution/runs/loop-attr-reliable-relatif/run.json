@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "loop-attr-reliable-relatif",
+  "title": "LoRIF · 思考失控循环 · 同前缀对比归因 · 可靠行索引（7,558 条）· RelatIF 归一化",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T15:14:46.192063+00:00",
+  "tags": [
+    "attribution",
+    "same-prefix-contrast",
+    "runaway-think",
+    "b300",
+    "reliable-subset",
+    "relatif"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-relatif-reliable-1206",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "question": "Does normalising by self-influence (RelatIF) remove the high-loss bias of runs/loop-attr-reliable and retrieve loop rows?",
+    "query": "unchanged: runs/loop-attr query pack and B300 query gradients",
+    "index_rows": "the 7,558 rows the upstream 32K truncation leaves whole (as runs/loop-attr-reliable)",
+    "scores": {
+      "exact": "same as runs/loop-attr-reliable (recomputed)",
+      "relatif": "exact / sqrt(s_i), s_i = sum_l g_i^T (G^T G + damping)^{-1} g_i  (l-RelatIF, Barshan et al. 2020)",
+      "relatif_theta": "exact / sqrt(t_i), t_i = sum_l ||(G^T G + damping)^{-1} g_i||^2  (theta-RelatIF)"
+    },
+    "solve": "per layer, G^T G and damping (0.5 x trace / dim) from the 7,558 rows",
+    "evaluation": "loop_analysis.py and loop_rank_compare.py for each score, run inside the job",
+    "scripts": "scripts/run_rescore_index.sh, scripts/rescore_index.py --relatif, scripts/loop_analysis.py --score, scripts/loop_rank_compare.py --score"
+  },
+  "sources": {
+    "status": "runs/loop-attr-reliable-relatif/state.json",
+    "progress": "runs/loop-attr-reliable-relatif/progress.json",
+    "results": "runs/loop-attr-reliable-relatif/analysis-b300-loop-relatif.json"
+  },
+  "artifacts": [
+    {
+      "label": "未归一化结果（同一行集）",
+      "path": "runs/loop-attr-reliable/analysis-b300-loop.json"
+    },
+    {
+      "label": "检索分析（AUROC/precision@k/split-half/null）",
+      "path": "runs/loop-attr-reliable-relatif/analysis-b300-loop.json"
+    },
+    {
+      "label": "与原排名（runs/loop-attr）的对比",
+      "path": "runs/loop-attr-reliable-relatif/ranking-comparison.json"
+    },
+    {
+      "label": "打分记录（damping、求解残差、参考复现核对）",
+      "path": "runs/loop-attr-reliable-relatif/scores-b300.json"
+    },
+    {
+      "label": "对比分数（full scope，与 scores-b300.npz index_ids 对齐）",
+      "path": "runs/loop-attr-reliable-relatif/contrast-b300-loop-full.npy"
+    },
+    {
+      "label": "逐样本分数",
+      "path": "runs/loop-attr-reliable-relatif/scores-b300.npz"
+    },
+    {
+      "label": "检索分析（relatif）",
+      "path": "runs/loop-attr-reliable-relatif/analysis-b300-loop-relatif.json"
+    },
+    {
+      "label": "与原排名的对比（relatif）",
+      "path": "runs/loop-attr-reliable-relatif/ranking-comparison-relatif.json"
+    },
+    {
+      "label": "检索分析（relatif_theta）",
+      "path": "runs/loop-attr-reliable-relatif/analysis-b300-loop-relatif_theta.json"
+    },
+    {
+      "label": "与原排名的对比（relatif_theta）",
+      "path": "runs/loop-attr-reliable-relatif/ranking-comparison-relatif_theta.json"
+    }
+  ],
+  "metrics": {
+    "index_rows": 7558,
+    "query_score_rows": 762,
+    "loop_positive_rows": 31,
+    "loop_auroc": 0.5443457317099303,
+    "loop_auroc_length_stratified": 0.4710702523215631,
+    "loop_auroc_within_think10k": 0.4036910669975186,
+    "loop_p_at_20": 0.0,
+    "loop_p_at_100": 0.0,
+    "think_max_baseline_loop_auroc": 0.8918988415896322,
+    "typeerror_auroc": 0.654085210238113,
+    "split_half_spearman": 0.7680800343206081,
+    "split_half_top20_overlap": 5.35,
+    "shuffle_null_loop_auroc_p": 0.17412935323383086,
+    "spearman_vs_loop_attr_common_rows": 0.9756859549260545,
+    "top20_overlap_vs_loop_attr": 12,
+    "top100_overlap_vs_loop_attr": 69,
+    "truncated_rows_share_top20": 0.0,
+    "damping_ratio_median": 0.9047691087500161,
+    "relatif_loop_auroc": 0.544971436163146,
+    "relatif_loop_auroc_length_stratified": 0.4713792855169186,
+    "relatif_loop_p_at_20": 0.0,
+    "relatif_loop_p_at_100": 0.01,
+    "relatif_typeerror_auroc": 0.6638773259991576,
+    "relatif_split_half_spearman": 0.7692887844876806,
+    "relatif_shuffle_null_loop_auroc_p": 0.208955223880597,
+    "relatif_spearman_with_exact": 0.9950021237763833,
+    "relatif_top20_overlap_vs_loop_attr": 7,
+    "relatif_truncated_rows_share_top20": 0.0,
+    "relatif_theta_loop_auroc": 0.5430557519810403,
+    "relatif_theta_loop_auroc_length_stratified": 0.4698814801145154,
+    "relatif_theta_loop_p_at_20": 0.0,
+    "relatif_theta_loop_p_at_100": 0.0,
+    "relatif_theta_typeerror_auroc": 0.6569501226492233,
+    "relatif_theta_split_half_spearman": 0.7693698026070291,
+    "relatif_theta_shuffle_null_loop_auroc_p": 0.21393034825870647,
+    "relatif_theta_spearman_with_exact": 0.998656163912768,
+    "relatif_theta_top20_overlap_vs_loop_attr": 8,
+    "relatif_theta_truncated_rows_share_top20": 0.0
+  },
+  "finished_at": "2026-12-06T15:29:03.424110+00:00"
+}

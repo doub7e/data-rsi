@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-parser-provenance",
+  "title": "LoRIF · 训练目标与历史 parser 反馈核对",
+  "kind": "analysis",
+  "created_at": "2026-12-03T00:14:37.332945+00:00",
+  "status": "planned",
+  "parameters": {
+    "selection": "first five parser-rejected retained turns from distinct published rows",
+    "parser_revision": "2b53c2beea0e06d0a864b9cf81cfc4fbd576f7e4"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-parser-provenance/state.json",
+    "results": "runs/behavior-scale-parser-provenance/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "五条实际 target、下一消息和固定 parser 回放",
+      "path": "runs/behavior-scale-parser-provenance/examples.json"
+    },
+    {
+      "label": "独立诊断 turn 8981",
+      "path": "runs/behavior-scale-parser-provenance/heldout-turn-8981.json"
+    },
+    {
+      "label": "事后复核 · 前后回执明确引用同一个片段",
+      "path": "runs/behavior-scale-parser-provenance/repeated-fragment-audit.json"
+    },
+    {
+      "label": "七个训练 turn 的原始相邻三条消息",
+      "path": "runs/behavior-scale-parser-provenance/same-fragment-source-triplets.json"
+    },
+    {
+      "label": "三种出现方式和排名解释",
+      "path": "runs/behavior-scale-parser-provenance/POSTHOC.md"
+    }
+  ]
+}

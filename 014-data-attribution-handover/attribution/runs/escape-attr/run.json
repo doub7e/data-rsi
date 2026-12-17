@@ -1,0 +1,87 @@
+{
+ "schema_version": 1,
+ "id": "escape-attr",
+ "title": "LoRIF · 非法 JSON 转义 · 最小对查询（模型原回复 vs 只补反斜杠）全库归因 · B300 32K 索引",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-07T04:35:26.208354+00:00",
+ "tags": [
+  "invalid-escape",
+  "attribution",
+  "minimal-pair",
+  "b300",
+  "32k"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-esc-attr-b300-1207",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "query": "per eval model call with an invalid escape (<= 4 per trial, 24 trials): pos = generated reply token for token (served prompt_token_ids + token_ids from probe-calls); neg = same reply with each invalid \\\\X written \\\\\\\\X; placebo = one letter doubled in the analysis string",
+  "scopes": "site (edit windows), full (reply after template empty think), placebo_site",
+  "contrast_prespecified": "PRIMARY: B300 32K index (runs/trajectory-index-32k/factors), exact solve, scope site, per-pair contrast score(pos) - score(neg) on pairs whose neg parses, each pair contrast unit-normalised, pairs averaged within trial, trials equal weight. Secondary: full scope; unnormalised; split halves A/B (task-level); placebo contrast pos - placebo on placebo_site.",
+  "labels": "runs/escape-train-labels-32k/rows.json: gold = >= 1 retained invalid escape; pool = >= 1 retained backslash opportunity",
+  "gate_prespecified": "within the pool: AUROC(gold) >= 0.70 with label-permutation p < 0.01, AND precision@50 >= 5x the pool base rate, AND primary AUROC exceeds the placebo contrast AUROC by >= 0.15, AND exceeds every non-attribution baseline (backslash-opportunity count, retained target tokens, row NLL). Pass -> paired-edit continued-SFT causal test; fail -> report and stop this target.",
+  "pipeline": "scripts/escape_pack.py (CPU) -> scripts/contrast_attr.py b300 (query gradients, base index) -> scripts/rescore_index.py --index 32k -> analysis script (to be written before scores are read)",
+  "scripts": "scripts/run_escape_prep.sh, scripts/escape_pack.py",
+  "pack": "runs/escape-attr/pack-summary.json: 46 pairs (42 with parsing neg = primary), 23 trials, 15 tasks; split A 15 pairs / 5 tasks, B 31 / 10",
+  "prep_job": "lorif-c-escprep-1207 (CPU, succeeded)",
+  "review": {
+   "by": "GPT-6.2-Astra (codex-collab, read-only), reply ~/.cache/codex-collab/runs/20261207-053814-escape-pack-review-1984851/reply.md; every item verified by Claude",
+   "adopted": [
+    "score rows matched to pack samples by order and keyed by (harness, group, label, scope): sample ids of f4c905fc-4ad8--r1 call-00001/00002 repeat across the two harnesses (gradients for both were computed; only the v1 analysis lookup was wrong)",
+    "exact and dot analyses write separate files (v1 runner overwrote exact with dot)",
+    "harness mask added before any score was read: pinned Terminus parser on the harness-visible text rejects pos with Invalid \\escape and accepts neg = 38 pairs / 21 trials (runs/escape-attr/harness-check.json); json mask (42 pairs) stays the pre-specified decision",
+    "gold labels rebuilt with a scanner that ignores reasoning still open at the 32K cut (v1 counted reasoning braces as action text in 5 rows)",
+    "placebo contrast uses the same pair mask as the escape contrast; placebo check made direction-free: AUROC - max(placebo, 1 - placebo) >= 0.15"
+   ],
+   "documented_deviation": "placebo_offset searched a slice, so in 10 pairs (9 primary) the doubled letter falls inside a word (e.g. processed -> prrocessed) instead of at a word start; still a one-letter doubling inside the analysis string, so the control is kept and the pack is not rebuilt",
+   "reviewer_note_on_gate": "the backslash-count baseline alone reaches AUROC ~0.80 in the pool, so the above-baselines check is the binding one; the stratified-by-backslash AUROC is reported"
+  }
+ },
+ "sources": {
+  "status": "runs/escape-attr/state.json",
+  "progress": "runs/escape-attr/progress.json",
+  "results": "runs/escape-attr/pack-summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "查询包摘要",
+   "path": "runs/escape-attr/pack-summary.json"
+  },
+  {
+   "label": "最小对清单（原文上下文、编辑位置、能否解析）",
+   "path": "runs/escape-attr/pairs.json"
+  },
+  {
+   "label": "查询包",
+   "path": "runs/escape-attr/query-pack.json"
+  },
+  {
+   "label": "harness 解析器回放（38 对 harness 级最小对）",
+   "path": "runs/escape-attr/harness-check.json"
+  },
+  {
+   "label": "B300 基础索引分数（中间产物；判定用 32K 索引，见 escape-attr-32k）",
+   "path": "runs/escape-attr/scores-b300.json"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/escape-attr/attempts/b300-lorif-c-esc-attr-b300-1207-0-0-20261207T043752Z.log"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/escape-attr/attempts/pack-lorif-c-escprep-1207-0-0-20261207T043541Z.log"
+  }
+ ],
+ "metrics": {
+  "pairs": 46,
+  "samples": 138,
+  "trials": 23,
+  "tasks": 15,
+  "json_primary_pairs": 42,
+  "harness_pairs": 38,
+  "harness_trials": 21
+ }
+}

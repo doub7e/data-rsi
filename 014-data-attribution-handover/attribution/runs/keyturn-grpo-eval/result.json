@@ -1,0 +1,877 @@
+{
+  "at": "2026-12-09T23:16:24.888496+00:00",
+  "adjudicated": true,
+  "metrics": {
+    "train_base": 0.429,
+    "train_base-val": 0.397,
+    "train_a": 0.479,
+    "train_b": 0.5,
+    "train_a-base": 0.05,
+    "train_b-base": 0.071,
+    "train_a-base-val": 0.082,
+    "train_b-base-val": 0.103,
+    "train_b-a": 0.021,
+    "train_base-base-val": 0.032,
+    "heldout_base": 0.011,
+    "heldout_a": 0.073,
+    "heldout_b": 0.104,
+    "heldout_a-base": 0.062,
+    "heldout_b-base": 0.094,
+    "heldout_b-a": 0.031,
+    "trained_a-base": 0.05,
+    "trained_a-base-val": 0.082,
+    "trained_b-base": 0.058,
+    "trained_b-base-val": 0.097
+  },
+  "summary": {
+    "train|base": {
+      "contexts": 15,
+      "mean_rate": 0.429,
+      "pooled": [
+        103,
+        240
+      ],
+      "truncated": [
+        17,
+        240
+      ]
+    },
+    "train|base-val": {
+      "contexts": 15,
+      "mean_rate": 0.397,
+      "pooled": [
+        143,
+        360
+      ],
+      "truncated": [
+        29,
+        360
+      ]
+    },
+    "train|a": {
+      "contexts": 15,
+      "mean_rate": 0.479,
+      "pooled": [
+        115,
+        240
+      ],
+      "truncated": [
+        17,
+        240
+      ]
+    },
+    "train|b": {
+      "contexts": 15,
+      "mean_rate": 0.5,
+      "pooled": [
+        120,
+        240
+      ],
+      "truncated": [
+        18,
+        240
+      ]
+    },
+    "train|a-base": {
+      "contexts": 15,
+      "mean_diff": 0.05,
+      "ci95_context_bootstrap": [
+        -0.07,
+        0.184
+      ],
+      "wins": 7,
+      "losses": 6
+    },
+    "train|b-base": {
+      "contexts": 15,
+      "mean_diff": 0.071,
+      "ci95_context_bootstrap": [
+        -0.0,
+        0.146
+      ],
+      "wins": 9,
+      "losses": 4
+    },
+    "train|a-base-val": {
+      "contexts": 15,
+      "mean_diff": 0.082,
+      "ci95_context_bootstrap": [
+        -0.024,
+        0.189
+      ],
+      "wins": 9,
+      "losses": 6
+    },
+    "train|b-base-val": {
+      "contexts": 15,
+      "mean_diff": 0.103,
+      "ci95_context_bootstrap": [
+        0.054,
+        0.157
+      ],
+      "wins": 12,
+      "losses": 3
+    },
+    "train|b-a": {
+      "contexts": 15,
+      "mean_diff": 0.021,
+      "ci95_context_bootstrap": [
+        -0.071,
+        0.121
+      ],
+      "wins": 8,
+      "losses": 4
+    },
+    "train|base-base-val": {
+      "contexts": 15,
+      "mean_diff": 0.032,
+      "ci95_context_bootstrap": [
+        -0.043,
+        0.108
+      ],
+      "wins": 9,
+      "losses": 5
+    },
+    "heldout|base": {
+      "contexts": 4,
+      "mean_rate": 0.011,
+      "pooled": [
+        1,
+        96
+      ],
+      "truncated": [
+        5,
+        96
+      ]
+    },
+    "heldout|a": {
+      "contexts": 4,
+      "mean_rate": 0.073,
+      "pooled": [
+        7,
+        96
+      ],
+      "truncated": [
+        6,
+        96
+      ]
+    },
+    "heldout|b": {
+      "contexts": 4,
+      "mean_rate": 0.104,
+      "pooled": [
+        10,
+        96
+      ],
+      "truncated": [
+        10,
+        96
+      ]
+    },
+    "heldout|a-base": {
+      "contexts": 4,
+      "mean_diff": 0.062,
+      "ci95_context_bootstrap": [
+        -0.032,
+        0.219
+      ],
+      "wins": 1,
+      "losses": 1
+    },
+    "heldout|b-base": {
+      "contexts": 4,
+      "mean_diff": 0.094,
+      "ci95_context_bootstrap": [
+        -0.032,
+        0.313
+      ],
+      "wins": 1,
+      "losses": 1
+    },
+    "heldout|b-a": {
+      "contexts": 4,
+      "mean_diff": 0.031,
+      "ci95_context_bootstrap": [
+        0.0,
+        0.094
+      ],
+      "wins": 1,
+      "losses": 0
+    },
+    "trained|a-base": {
+      "contexts": 15,
+      "mean_diff": 0.05,
+      "ci95_context_bootstrap": [
+        -0.075,
+        0.184
+      ],
+      "wins": 7,
+      "losses": 6
+    },
+    "trained|a-base-val": {
+      "contexts": 15,
+      "mean_diff": 0.082,
+      "ci95_context_bootstrap": [
+        -0.025,
+        0.192
+      ],
+      "wins": 9,
+      "losses": 6
+    },
+    "trained|b-base": {
+      "contexts": 14,
+      "mean_diff": 0.058,
+      "ci95_context_bootstrap": [
+        -0.013,
+        0.134
+      ],
+      "wins": 8,
+      "losses": 4
+    },
+    "trained|b-base-val": {
+      "contexts": 14,
+      "mean_diff": 0.097,
+      "ci95_context_bootstrap": [
+        0.043,
+        0.153
+      ],
+      "wins": 11,
+      "losses": 3
+    }
+  },
+  "contexts": {
+    "1a87dfeb-8ebb": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.062,
+        "truncated": 2,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.042,
+        "truncated": 2,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "1d7ab372-5c14": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 4,
+        "null": 0,
+        "rate": 0.25,
+        "truncated": 2,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.083,
+        "truncated": 6,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.188,
+        "truncated": 4,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.062,
+        "truncated": 3,
+        "n_samples": 16
+      }
+    },
+    "43210b08-43ab": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.625,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.417,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.438,
+        "truncated": 1,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 8,
+        "null": 0,
+        "rate": 0.5,
+        "truncated": 2,
+        "n_samples": 16
+      }
+    },
+    "7b5c7cbb-5182": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 1,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.083,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.188,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "949155ae-3b77": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.625,
+        "truncated": 9,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 8,
+        "null": 0,
+        "rate": 0.333,
+        "truncated": 18,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875,
+        "truncated": 8,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.625,
+        "truncated": 6,
+        "n_samples": 16
+      }
+    },
+    "amuse-install": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.062,
+        "truncated": 1,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.042,
+        "truncated": 1,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.125,
+        "truncated": 1,
+        "n_samples": 16
+      }
+    },
+    "analyze-acces": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.125,
+        "truncated": 2,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.458,
+        "truncated": 2,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 12,
+        "null": 0,
+        "rate": 0.75,
+        "truncated": 3,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.438,
+        "truncated": 5,
+        "n_samples": 16
+      }
+    },
+    "broken-python": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.812,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 18,
+        "null": 0,
+        "rate": 0.75,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.938,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "d0dda5fa-b4e8": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.042,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.062,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "d8d92009-1ee1": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 8,
+        "null": 0,
+        "rate": 0.5,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 12,
+        "null": 0,
+        "rate": 0.5,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.688,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.812,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "jsonl-aggrega": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.812,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 22,
+        "null": 0,
+        "rate": 0.917,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.938,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "log-summary": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.938,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 20,
+        "null": 0,
+        "rate": 0.833,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.438,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.938,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "pandas-etl": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 5,
+        "null": 0,
+        "rate": 0.312,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 9,
+        "null": 0,
+        "rate": 0.375,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 12,
+        "null": 0,
+        "rate": 0.75,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 9,
+        "null": 0,
+        "rate": 0.562,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "pandas-sql-qu": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.812,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 19,
+        "null": 0,
+        "rate": 0.792,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875,
+        "truncated": 1,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875,
+        "truncated": 1,
+        "n_samples": 16
+      }
+    },
+    "recover-accur": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 8,
+        "null": 0,
+        "rate": 0.5,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "base-val": {
+        "n": 24,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.292,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.438,
+        "truncated": 0,
+        "n_samples": 16
+      },
+      "b": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.438,
+        "truncated": 0,
+        "n_samples": 16
+      }
+    },
+    "mlflow": {
+      "split": "heldout",
+      "base": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "b": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 24
+      }
+    },
+    "flood": {
+      "split": "heldout",
+      "base": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 24,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.292,
+        "truncated": 0,
+        "n_samples": 24
+      },
+      "b": {
+        "n": 24,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.417,
+        "truncated": 0,
+        "n_samples": 24
+      }
+    },
+    "datacenter": {
+      "split": "heldout",
+      "base": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 1,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 1,
+        "n_samples": 24
+      },
+      "b": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 1,
+        "n_samples": 24
+      }
+    },
+    "css-retry": {
+      "split": "heldout",
+      "base": {
+        "n": 24,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.042,
+        "truncated": 4,
+        "n_samples": 24
+      },
+      "a": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 5,
+        "n_samples": 24
+      },
+      "b": {
+        "n": 24,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0,
+        "truncated": 9,
+        "n_samples": 24
+      }
+    }
+  }
+}

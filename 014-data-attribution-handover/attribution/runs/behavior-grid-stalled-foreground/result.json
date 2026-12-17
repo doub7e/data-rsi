@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "natural_trajectories": 4,
+    "natural_with_accepted_empty_poll": 3,
+    "programs_without_required_file_write": 3,
+    "no_result_after_120s": 3,
+    "correct_at_20s": 0,
+    "correct_at_120s": 0,
+    "finished_with_wrong_answer": 1
+  },
+  "report": "REPORT.md",
+  "conclusion": "Waiting alone is confounded with the invalid or incomplete solver. No GPU attribution advanced."
+}

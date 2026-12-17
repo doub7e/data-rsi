@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-scratch-eval-tfix",
+ "kind": "evaluation",
+ "created_at": "2026-12-11T02:26:37.459379+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 轨迹级 GRPO 修正目标函数（1 epoch）从头评测 · 训练任务 15 + 留出任务 9 · 各 16 次 · Terminus-2 chatml",
+ "tags": [
+  "keyturn",
+  "from-scratch",
+  "evaluation",
+  "offline-fix",
+  "tfix",
+  "grpo",
+  "trajectory-grpo"
+ ],
+ "sources": {
+  "status": "runs/keyturn-scratch-eval-tfix/state.json",
+  "progress": "runs/keyturn-scratch-eval-tfix/progress.json",
+  "results": "runs/keyturn-scratch-eval-tfix/result.json",
+  "evaluation_plan": "runs/keyturn-scratch-eval-tfix/evaluation-plan.json",
+  "trajectories": "runs/keyturn-scratch-eval-tfix/jobs"
+ },
+ "job": {
+  "name": "lorif-c-se-tfix-run-1211",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "model": "runs/keyturn-trajgrpo-fix/out/merged（训练 keyturn-trajgrpo-fix 结束时合并）",
+  "tasks": {
+   "train": [
+    "1a87dfeb-8ebb-4124-b8ee-b76020ca",
+    "1d7ab372-5c14-492c-85da-e2a7e7e3",
+    "43210b08-43ab-4949-a091-a8e1dd83",
+    "7b5c7cbb-5182-4d11-9979-2dfa017e",
+    "949155ae-3b77-483c-96c2-7f0f423c",
+    "amuse-install",
+    "analyze-access-logs",
+    "broken-python",
+    "d0dda5fa-b4e8-4a32-8304-68f5d993",
+    "d8d92009-1ee1-40b2-8c4f-e7b63e31",
+    "jsonl-aggregator",
+    "log-summary",
+    "pandas-etl",
+    "pandas-sql-query",
+    "recover-accuracy-log"
+   ],
+   "heldout": [
+    "63a70070-8102-4261-bfdf-16d15314",
+    "7871a8ce-166a-4b02-9268-5ced8412",
+    "9f265505-9475-435e-9abf-e46835a7",
+    "acl-permissions-inheritance",
+    "af2eb409-fff6-479d-81d6-c29bf13e",
+    "c3e50747-1d94-4050-ae66-a35c7ecf",
+    "cf794b03-f8b8-4469-b70f-86f77ab4",
+    "f4c905fc-4ad8-4509-a669-90eb8299",
+    "sparql-professors-universities"
+   ]
+  },
+  "repeats": 16,
+  "seed_base": 2026121000,
+  "concurrency": 32,
+  "protocol": "每组模型各起一个 vLLM serve（chatml 模板，B300），用 ProbeTerminus2 从第 0 次调用开始完整解题，原 verifier 判定；采样、上下文、agent 超时 1800 s、verifier 超时与 runs/eval-coldstart-chatml 相同（configs/audit-eval.json），仅并发改为 32。任务：训练任务 15 个（A/B 训练所用关键 turn context 的来源任务）+ 留出任务 9 个（TB-dev 中在 eval-coldstart-chatml 70×4 里 0<通过数<4、且不在训练集的全部任务）。每个任务 16 次；trial (task, r) 在各组中用同一 seed，各组只差模型。通过 = reward == 1.0。 tfix 组的计划（items 与 seed）复制自 runs/keyturn-scratch-eval-base/plan.json。",
+  "null_reward_rule": "预先登记（2026-12-10，提交前）：基础设施失败（audit_eval.INFRA、沙箱被抢占、EnvironmentStartTimeoutError）在同一 pass 内同 seed 重跑（keyturn_bon_worker.infra_failure，最多 6 次）。pass 结束后仍为 reward=null 的 trial 归档到 recovery/ 并以同一 seed 再跑一次（fill 1）；若仍以同类错误得到 null，主分析计 0（失败），并报告不做该裁定（排除）的敏感性分析 result-noadj.json。四组规则相同。EnvironmentStartTimeoutError 不是结局，一律重跑。",
+  "protocol_amendments": [
+   "修订（2026-12-10 11:35 UTC，用户批准；依据 runs/verifier-timeout-diagnosis：超时来自 tests/test.sh 现场联网安装卡住，与结局无关）：verifier 阶段的基础设施失败（VerifierTimeoutError；DownloadVerifierDirError 同属 verifier 产物下载失败，一并适用）不再按“重复 null 计 0”，而是以同一 seed 整条重跑（agent + verifier）直到得到判定，最多再跑 5 轮（scripts/scratch_eval_refill.py / scratch_eval_refill.sh，job 名 lorif-c-se-<arm>-rf<k>-1210 / rfs<k>）。其他类型的 null 仍按原规则。四组同一规则。修订前的三组结果保留在 runs/keyturn-scratch-eval/result-3arm.json 与 result-noadj-3arm.json。"
+  ],
+  "code": "scripts/scratch_eval_extra3.py, scripts/run_scratch_eval_extra3.sh, scripts/scratch_eval_controller_extra3.sh（extra2 的副本，job 名以 -1211 结尾）, scripts/offfix_pipeline.sh",
+  "jobs": {
+   "worker": "lorif-c-se-tfix-run-1211",
+   "serve": "lorif-c-se-tfix-serve-1211",
+   "namespace": "runai-cvlab-shuli"
+  },
+  "question": "见分析 keyturn-offline-fix。",
+  "approved": "用户（2026-12-11）：做 RFT 基线和修正目标函数两组；traj-ep1 是解释修正组所需的对照（同目标函数下只训 1 个 epoch）。",
+  "rule": "见 keyturn-offline-fix 的预先登记规则（提交前写入）。",
+  "training_run": "keyturn-trajgrpo-fix",
+  "parent_analysis": "keyturn-offline-fix"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-se-tfix-run-1211",
+   "submitted_at": "2026-12-11T03:11:04.810921+00:00",
+   "stage": "rollouts tfix（24 tasks × 16，并发 32）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T06:12:01.111252+00:00",
+   "note": "done: {'trials_done': 384, 'trials_planned': 384, 'mean_reward_missing_as_zero': 0.4792, 'full_pass': 179, 'missing_reward': 14}; job deleted"
+  },
+  {
+   "job": "lorif-c-se-tfix-serve-1211",
+   "submitted_at": "2026-12-11T03:11:35.693552+00:00",
+   "stage": "vLLM serve tfix（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-trajgrpo-fix/out/merged）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T06:12:07.993112+00:00",
+   "note": "serve deleted after rollouts tfix（24 tasks × 16，并发 32）"
+  },
+  {
+   "job": "lorif-c-se-tfix-fill-1211",
+   "submitted_at": "2026-12-11T06:12:14.718445+00:00",
+   "stage": "fill 1：null 同 seed 重跑（归档于 runs/keyturn-scratch-eval-tfix/recovery/）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T06:46:04.456478+00:00",
+   "note": "done: {'trials_done': 384, 'trials_planned': 384, 'mean_reward_missing_as_zero': 0.4948, 'full_pass': 185, 'missing_reward': 2}; job deleted"
+  },
+  {
+   "job": "lorif-c-se-tfix-serve2-1211",
+   "submitted_at": "2026-12-11T06:12:45.428327+00:00",
+   "stage": "vLLM serve tfix（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-trajgrpo-fix/out/merged）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T06:46:05.241083+00:00",
+   "note": "serve deleted after fill 1：null 同 seed 重跑（归档于 runs/keyturn-scratch-eval-tfix/recovery/）"
+  },
+  {
+   "job": "lorif-c-se-tfix-rf2-1211",
+   "submitted_at": "2026-12-11T06:46:11.660435+00:00",
+   "stage": "refill 2：verifier 基础设施失败同 seed 重跑（修订 2026-12-10）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T06:52:46.415260+00:00",
+   "note": "done: {'trials_done': 384, 'trials_planned': 384, 'mean_reward_missing_as_zero': 0.4974, 'full_pass': 186, 'missing_reward': 0}; job deleted"
+  },
+  {
+   "job": "lorif-c-se-tfix-rfs2-1211",
+   "submitted_at": "2026-12-11T06:46:42.421837+00:00",
+   "stage": "vLLM serve tfix（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-trajgrpo-fix/out/merged）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T06:52:52.400639+00:00",
+   "note": "serve deleted after refill 2：verifier 基础设施失败同 seed 重跑（修订 2026-12-10）"
+  }
+ ],
+ "artifacts": [
+  {
+   "label": "冻结计划",
+   "path": "runs/keyturn-scratch-eval-tfix/plan.json"
+  },
+  {
+   "label": "控制器日志",
+   "path": "runs/keyturn-scratch-eval-tfix/controller.log"
+  },
+  {
+   "label": "结果",
+   "path": "runs/keyturn-scratch-eval-tfix/result.json"
+  },
+  {
+   "label": "全组分析",
+   "path": "runs/keyturn-offline-fix/result.json"
+  }
+ ],
+ "summary": "完成：384/384 有判定（补跑后 0 个 null，seed 与计划一致）。通过率 训练任务 0.613、留出任务 0.271（基座 0.525 / 0.382）；留出 − 基座 -0.111 [-0.181, -0.042]。分析见 keyturn-offline-fix。",
+ "metrics": {
+  "train_pass_rate": 0.6125,
+  "heldout_pass_rate": 0.2708,
+  "all_pass_rate": 0.4844,
+  "trials": 384,
+  "null_after_refills": 0,
+  "heldout_minus_base": -0.1111,
+  "train_minus_base": 0.0875
+ },
+ "findings": [],
+ "updated_at": "2026-12-11T14:41:53.106950+00:00",
+ "started_at": "2026-12-11T03:11:04.810921+00:00",
+ "finished_at": "2026-12-11T06:51:59.024987+00:00"
+}

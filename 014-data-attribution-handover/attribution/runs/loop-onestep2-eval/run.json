@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "loop-onestep2-eval",
+  "title": "LoRIF · 思考失控循环 · 一步检验 II 评测：4 个新一步模型在 21 个留出上下文 × 24 次采样上的循环率（B300，同种子）",
+  "kind": "evaluation",
+  "status": "succeeded",
+  "created_at": "2026-12-07T17:26:25.716135+00:00",
+  "tags": [
+    "causal-check",
+    "runaway-think",
+    "one-step",
+    "evaluation",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-os2eval-ctrlc-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-onestep2-eval/state.json",
+    "results": "runs/loop-onestep2-eval/result.json",
+    "evaluation_plan": "runs/loop-onestep2-eval/evaluation-plan.json",
+    "progress": [
+      "runs/loop-onestep2-eval/ctrl_c/progress.json",
+      "runs/loop-onestep2-eval/ctrl_d/progress.json",
+      "runs/loop-onestep2-eval/band2/progress.json",
+      "runs/loop-onestep2-eval/ctrl_band2/progress.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "label": "判定、配对 bootstrap 与预设主检验",
+      "path": "runs/loop-onestep2-eval/result.json"
+    },
+    {
+      "label": "结果文本摘要",
+      "path": "runs/loop-onestep2-eval/result.txt"
+    },
+    {
+      "label": "评分脚本",
+      "path": "scripts/loop_onestep2_eval.py"
+    },
+    {
+      "label": "逐样本输出（band2 臂；其余臂同目录结构）",
+      "path": "runs/loop-onestep2-eval/band2/samples"
+    }
+  ],
+  "parameters": {
+    "conditions": [
+      "ctrl_c",
+      "ctrl_d",
+      "band2",
+      "ctrl_band2"
+    ],
+    "reused_from_loop_onestep_eval": [
+      "top",
+      "top_s2",
+      "ctrl_a",
+      "ctrl_b",
+      "random",
+      "bottom",
+      "base_b300"
+    ],
+    "contexts": {
+      "heldout": 21,
+      "insample": 12
+    },
+    "samples": {
+      "heldout": 24,
+      "insample": 16
+    },
+    "sampling": "identical to runs/loop-onestep-eval (T 0.6, top_p 0.95, top_k 20, max_tokens 12288, same seeds, B300, same vLLM image)",
+    "prespecified": {
+      "at": "before any loop-onestep2 arm was trained (loop-onestep evals of top_s2, ctrl_b, random, bottom still running)",
+      "primary": "held-out loop rate: top - mean(ctrl_a, ctrl_b, ctrl_c, ctrl_d) > 0 with the paired 21-context bootstrap 95% interval excluding 0, AND top above each of the 4 controls",
+      "dose": "band2 - ctrl_band2 > 0 (interval excluding 0) and smaller than top - mean(4 ctrl): the effect grows with the attribution score",
+      "secondary": "spread of the 4 matched controls (max - min) vs top - mean ctrl; ctrl_d is less balanced (think_max SMD +0.20) and is also reported excluded"
+    },
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-os2eval-ctrlc-1207",
+      "arm": "ctrl_c",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T20:26:57.083978+00:00",
+      "samples": 696
+    },
+    {
+      "job": "lorif-c-os2eval-band2-1207",
+      "arm": "band2",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T20:33:49.866491+00:00",
+      "samples": 696
+    },
+    {
+      "job": "lorif-c-os2eval-ctrlband2-1207",
+      "arm": "ctrl_band2",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T20:56:48.605556+00:00",
+      "samples": 696
+    },
+    {
+      "job": "lorif-c-os2eval-ctrld-1207",
+      "arm": "ctrl_d",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T21:15:50.139723+00:00",
+      "samples": 696
+    }
+  ],
+  "metrics": {
+    "ctrl_c_heldout_loop_percent": 84.72,
+    "ctrl_d_heldout_loop_percent": 80.36,
+    "band2_heldout_loop_percent": 94.05,
+    "ctrl_band2_heldout_loop_percent": 49.4,
+    "top_heldout_loop_percent": 91.67,
+    "top_s2_heldout_loop_percent": 91.27,
+    "ctrl_a_heldout_loop_percent": 80.56,
+    "ctrl_b_heldout_loop_percent": 80.56,
+    "random_heldout_loop_percent": 28.97,
+    "bottom_heldout_loop_percent": 52.58,
+    "base_b300_heldout_loop_percent": 35.52,
+    "primary_top_minus_ctrl4_pp": 10.12,
+    "primary_ci95_low_pp": 6.6,
+    "primary_ci95_high_pp": 13.89,
+    "primary_passed": 1,
+    "dose_band2_minus_ctrl_pp": 44.64,
+    "dose_passed": 0,
+    "control_range_pp": 4.37
+  },
+  "interpretation": "预设主检验通过：留出 top − mean(ctrl_a..d) = +10.1 pp [6.6, 13.9]，20/1 上下文；top 高于每个对照（+6.9 到 +11.3 pp）；4 个匹配对照之间的极差只有 4.4 pp（80.4–84.7%），小于 top 的效应。剂量检验按预设标准未通过：band2 − ctrl_band2 = +44.6 pp [34.7, 54.6]（21/0），远大于而不是小于 top 的差。原因很可能是天花板：top 的匹配对照（长推理行）一步后已有 80–85% 循环，而 band2 行推理较短（think_total 23K vs 40K），其匹配对照只有 49.4%，留出了空间；band2 本身 94.0%，与 top 91.7% 无差（−2.4 pp [−7.9, 2.0]）。结论：旧 qnorm 排序前 312 名在“一步”情形下都显著促进循环，效应大小受天花板限制，不能按排名读剂量。这 4 个臂同时是关闭风险查询的样本外检验：9 臂 Spearman(预测, 循环率) = 0.88（旧 qnorm 0.33），见 runs/loop-hazard-attr-32k。"
+}

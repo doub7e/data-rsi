@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "hazard-why",
+  "title": "LoRIF · 思考失控循环 · 关闭风险查询为何把这些行排在前面：训练目标里的“句号→</think>”结构（CPU 描述性分析）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T19:13:39.300530+00:00",
+  "tags": [
+    "runaway-think",
+    "attribution",
+    "hazard",
+    "why",
+    "cpu"
+  ],
+  "sources": {
+    "status": "runs/hazard-why/state.json",
+    "results": "runs/hazard-why/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "摘要",
+      "path": "runs/hazard-why/summary.txt"
+    },
+    {
+      "label": "完整统计",
+      "path": "runs/hazard-why/summary.json"
+    }
+  ],
+  "parameters": {
+    "script": "scripts/hazard_row_features.py",
+    "input": "runs/prepare/rows.arrow + turns.jsonl, 32K cut per runs/trajectory-index-32k/truncation-plan.json; scores runs/loop-hazard-attr-32k/contrast-hazard-exact.npy",
+    "observed_before": "the hazard top-128 and bottom-128 are both long-reasoning rows (median think_total 28K vs 33K chars; all rows 9.8K), so |c| tracks gradient size and the sign carries the information",
+    "prespecified_directions": {
+      "at": "before the features were computed",
+      "H_close": "loop-promoting score c falls with close_per_dot (= '.'->'</think>' closings per reasoning '.'): Spearman(c, close_per_dot) < 0 and median close_per_dot of the top-128 below the bottom-128",
+      "H_dot": "c rises with dot_per_tok (reasoning '.' positions per trained token)",
+      "note": "descriptive; |rho| over all rows is diluted by the many rows with near-zero c, so also reported within the top decile of |c|"
+    }
+  },
+  "attempts": [
+    {
+      "where": "jump host (light numpy pass)",
+      "status": "succeeded",
+      "started_at": "2026-12-07T19:13:39.300530+00:00",
+      "finished_at": "2026-12-07T19:13:50.291392+00:00"
+    }
+  ],
+  "metrics": {
+    "rho_c_close_per_dot": 0.028,
+    "rho_c_dot_per_tok": 0.038,
+    "rho_c_close_per_tok_topdecile": 0.129,
+    "closes_right_after_dot_share": 0.961,
+    "auroc_top_vs_bottom_close_per_dot": 0.572
+  },
+  "interpretation": "两个预写方向都不成立：c 与 close_per_dot 的 Spearman 为 +0.028（预测为负），top-128 的 close_per_dot 中位数 0.136 反而高于 bottom-128 的 0.114；c 与 dot_per_tok 为 +0.038（≈0）。训练数据 96.1% 的 </think> 紧跟在 \".\" 后（与模型生成形式一致）。结论：行级的“句号/关闭”计数解释不了关闭风险分数；分数取决于各位置上下文与查询上下文的相似度，需要逐 token 分解（见后续）。"
+}

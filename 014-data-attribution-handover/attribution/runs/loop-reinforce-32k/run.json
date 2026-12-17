@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "analysis",
+  "created_at": "2026-12-08T08:09:55.460115+00:00",
+  "tags": [
+    "runaway-think",
+    "turn-level-probe",
+    "reinforce",
+    "scaling",
+    "b300"
+  ],
+  "attempts": [
+    {
+      "job": "lorif-c-reinf-grad-1-1208",
+      "node_pool": "b300",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "stage": "32K index scoring",
+      "status": "succeeded",
+      "finished_at": "2026-12-08T08:30:59Z",
+      "log": "runs/loop-reinforce-32k/attempts/score-lorif-c-reinf-grad-1-1208-0-0-20261208T081753Z.log",
+      "updated_at": "2026-12-08T08:30:59.958805+00:00"
+    }
+  ],
+  "id": "loop-reinforce-32k",
+  "status": "succeeded",
+  "title": "LoRIF · 思考失控循环 · 首段 REINFORCE 探针 × 32K 索引：行级可靠性与一步臂预测",
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-reinf-grad-0-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-reinforce-32k/state.json",
+    "results": "runs/loop-reinforce-32k/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "轨迹包（冻结）",
+      "path": "runs/loop-reinforce/query-pack.json"
+    },
+    {
+      "label": "结果摘要",
+      "path": "runs/loop-reinforce-32k/result.txt"
+    },
+    {
+      "label": "完整结果",
+      "path": "runs/loop-reinforce-32k/result.json"
+    },
+    {
+      "label": "逐行分数（33 上下文）",
+      "path": "runs/loop-reinforce-32k/contrast-all33.npy"
+    },
+    {
+      "label": "打分元数据",
+      "path": "runs/loop-reinforce-32k/scores-b300.json"
+    },
+    {
+      "label": "事后诊断（未预注册）",
+      "path": "runs/loop-reinforce-32k/posthoc.txt"
+    },
+    {
+      "label": "事后诊断 JSON",
+      "path": "runs/loop-reinforce-32k/posthoc.json"
+    }
+  ],
+  "parameters": {
+    "query_run": "runs/loop-reinforce",
+    "evaluation": "scripts/reinforce_probe.py evaluate (CPU)",
+    "prespecified": "see runs/loop-reinforce/run.json",
+    "pack_sha256": "5c7fe6700f45d509430e9136fcdb59230535f2f0a62b379a1561bc73b346b921",
+    "exploratory_post_hoc": "scripts/reinforce_posthoc.py (after result.json): per-trajectory normalisation, weight concentration, cross-sample coherence of score vectors"
+  },
+  "metrics": {
+    "decision_R1_2_R3": 3,
+    "rows_reliability_full_all33": 0.205,
+    "rows_split_half_all33": 0.114,
+    "rows_reliability_full_query11": 0.266,
+    "rho12_all33": 0.739,
+    "rho7_all33": 0.054,
+    "rho12_heldout21": 0.785,
+    "rho12_query11": 0.69,
+    "rows_spearman_vs_hazard_all33": 0.157,
+    "rows_spearman_vs_mcadv_all33": 0.155,
+    "trajectories_for_row_reliability_0p8_projected": 19000,
+    "posthoc_rows_reliability_unit_norm": 0.239,
+    "posthoc_coherence_hazard_same_prefix": 0.64,
+    "posthoc_coherence_hazard_across": 0.552,
+    "posthoc_coherence_pi_seg0_same_context": 0.005
+  },
+  "finished_at": "2026-12-08T08:31:00.004315+00:00",
+  "result_summary": "判定 R3（冻结标准）：1,224 条已有生成上的首段 REINFORCE 探针（A=R−V0，只用轮级标签），行级可靠性（两半轨迹 0.114，Spearman–Brown 全量 0.205）落在登记前预期的 0.2–0.3；按此外推，行级可靠性 0.8 约需 19,000 条轨迹。臂级预测弱于 176 条轨迹的 MC 优势探针：12 臂 ρ 0.739（MC 0.872），7 个未选臂 ρ 0.054（MC 0.450），random<ctrl_a 不成立；只用 21 个留出上下文 ρ12 0.785。与关闭风险查询的行级相关仅 0.157。结论：只用轮级二值结果的通用探针，行级方差是瓶颈；同样的生成预算下，用续写估计价值（MC 优势）比单纯 REINFORCE 更好地保留臂级信号，但两者都远不及关闭风险查询的行级稳定性（0.98）。 事后诊断：逐轨迹归一化只把行级可靠性从 0.205 提到 0.239，前 1% 轨迹只占 3.3% 权重，噪声不是少数极端轨迹造成的。根本原因：每个样本的分数向量之间，关闭风险查询的相关为 0.64（同前缀）/0.55（跨前缀），策略梯度查询为 0.005/0.000。∇log π(y) 对采样的 y 期望为 0，每条轨迹贡献一个近乎正交的向量，信号只在它与结果的小协方差里；关闭风险是模型自身输出的平滑风险的路径导数，各样本方向一致。"
+}

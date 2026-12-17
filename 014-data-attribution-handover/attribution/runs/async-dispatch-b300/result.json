@@ -1,0 +1,36 @@
+{
+  "metrics": {
+    "aggregate_queries": 18,
+    "elementary_turns": 6,
+    "distinct_scope_backwards": 18,
+    "curvature_trajectories": 9437,
+    "projected_layers": 252,
+    "actual_warning_sources": 10,
+    "explicit_discard_sources": 0,
+    "action_warning_auc": 0.6410204731091546
+  },
+  "selected_aggregates": [
+    "full__discard_vs_await__mean",
+    "full__discard_vs_nowait__mean",
+    "full__discard_vs_schedule__mean",
+    "full__unrelated_vs_await__mean",
+    "full__discard_vs_return_bridge__mean",
+    "full__discard_vs_delivered__mean",
+    "local__discard_vs_await__mean",
+    "local__discard_vs_nowait__mean",
+    "local__discard_vs_schedule__mean",
+    "local__unrelated_vs_await__mean",
+    "local__discard_vs_return_bridge__mean",
+    "local__discard_vs_delivered__mean",
+    "action__discard_vs_await__mean",
+    "action__discard_vs_nowait__mean",
+    "action__discard_vs_schedule__mean",
+    "action__unrelated_vs_await__mean",
+    "action__discard_vs_return_bridge__mean",
+    "action__discard_vs_delivered__mean"
+  ],
+  "score_source": "scores.npz",
+  "source_h200": "async-dispatch-attribution",
+  "qualitative_review_status": "pending",
+  "evaluation": "semantic-retrieval.json"
+}

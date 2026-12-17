@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "id": "escape-train-labels-32k",
+ "title": "LoRIF · 非法 JSON 转义 · 训练侧金标：按原训练 32K 截断后实际监督的文本逐行扫描",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-07T04:35:26.208354+00:00",
+ "tags": [
+  "invalid-escape",
+  "gold-labels",
+  "training-side",
+  "32k"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-escrelab-1207",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "rule": "retained supervised text as in scripts/loop_labels_retained.py (cut rows: turns before the boundary whole, boundary turn first max(0, t_upstream-4) index tokens decoded, later turns dropped)",
+  "scanner": "scripts/escape_mine.py::scan",
+  "gold": "row has >= 1 invalid escape in retained targets",
+  "pool": "row has >= 1 backslash opportunity (valid or invalid) in retained targets",
+  "script": "scripts/escape_labels_retained.py",
+  "v2": "scanner ignores reasoning still open at the 32K cut; v1 counted reasoning braces in 5 cut rows (2572, 3025, 4242, 4959, 8503) as action text: gold 141 -> 136, pool unchanged 8,119"
+ },
+ "sources": {
+  "status": "runs/escape-train-labels-32k/state.json",
+  "results": "runs/escape-train-labels-32k/summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "汇总",
+   "path": "runs/escape-train-labels-32k/summary.json"
+  },
+  {
+   "label": "逐行金标（gold / pool / 计数）",
+   "path": "runs/escape-train-labels-32k/rows.json"
+  },
+  {
+   "label": "逐 turn 记录（有机会或 harness 标记的目标）",
+   "path": "runs/escape-train-labels-32k/turns.jsonl"
+  },
+  {
+   "label": "脚本",
+   "path": "scripts/escape_labels_retained.py"
+  },
+  {
+   "label": "v1 输出（已取代）",
+   "path": "runs/escape-train-labels-32k/superseded-v1/summary.json"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/escape-train-labels-32k/attempts/lorif-c-escprep-1207-0-0-20261207T043541Z.log"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/escape-train-labels-32k/attempts/v2-lorif-c-escrelab-1207-0-0-20261207T044643Z.log"
+  }
+ ],
+ "metrics": {
+  "gold_rows": 136,
+  "pool_rows": 8119,
+  "harness_flagged_rows": 109,
+  "gold_and_flagged": 108,
+  "flagged_not_gold": 1,
+  "invalid_escapes": 434,
+  "valid_opportunities": 146241,
+  "gold_rows_cut_by_32k": 56,
+  "gold_invalid_per_row_median": 2.0
+ },
+ "attempts_history": [
+  {
+   "job": "lorif-c-escprep-1207",
+   "outcome": "succeeded; superseded by v2 after review (scanner counted reasoning cut inside <think> as action text)",
+   "outputs": "runs/escape-train-labels-32k/superseded-v1/"
+  }
+ ]
+}

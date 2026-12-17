@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "exact_modules": 252,
+    "curvature_turns": 32,
+    "ranking_turns": 48,
+    "behavior_queries": 3,
+    "production_dot_median_spearman": 0.4068606165870604,
+    "production_ridge_median_spearman": 0.7209075119409466,
+    "production_ridge_median_top10": 0.6
+  },
+  "tables": "comparison.json",
+  "summary": "summary.json"
+}

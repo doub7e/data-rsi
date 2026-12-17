@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "loop-onestep2",
+  "title": "LoRIF · 思考失控循环 · 一步检验 II：再加 2 组匹配对照 + 排名剂量（band2 及其匹配对照），128 行全批次只训 1 步",
+  "kind": "training",
+  "status": "succeeded",
+  "created_at": "2026-12-07T17:26:25.706171+00:00",
+  "tags": [
+    "causal-check",
+    "continued-sft",
+    "runaway-think",
+    "coldstart",
+    "h200",
+    "qnorm",
+    "one-step"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-onestep2-ctrlc-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-onestep2/state.json",
+    "training_data": "runs/loop-onestep2/data/band2/train.jsonl",
+    "results": "runs/loop-onestep2/result.json",
+    "metrics": "runs/loop-onestep2/curves/band2.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "冻结计划（条件、平衡）",
+      "path": "runs/loop-onestep2/plan.json"
+    },
+    {
+      "label": "训练曲线 ctrl_c",
+      "path": "runs/loop-onestep2/curves/ctrl_c.jsonl"
+    },
+    {
+      "label": "训练曲线 ctrl_d",
+      "path": "runs/loop-onestep2/curves/ctrl_d.jsonl"
+    },
+    {
+      "label": "训练曲线 band2",
+      "path": "runs/loop-onestep2/curves/band2.jsonl"
+    },
+    {
+      "label": "训练曲线 ctrl_band2",
+      "path": "runs/loop-onestep2/curves/ctrl_band2.jsonl"
+    }
+  ],
+  "parameters": {
+    "init": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf7 (released checkpoint)",
+    "why": "runs/loop-onestep: one AdamW step moved held-out loop rate 35.5% -> 81% (ctrl_a) / 92% (top); top - ctrl_a +11.1 pp [7.3, 15.3] (interim, 2 of 6 arms). Two matched controls cannot say whether that exceeds the spread between matched draws; nothing tests a dose in the attribution score.",
+    "conditions": {
+      "ctrl_c": "matched to qnorm top-128 (match seed 3), excl. top/ctrl_a/ctrl_b",
+      "ctrl_d": "matched to top (match seed 4), excl. also ctrl_c; think_max SMD +0.20 (long-think pool exhausted)",
+      "band2": "next 128 qnorm-ranked rows unused by any control (ranks 129-312)",
+      "ctrl_band2": "matched to band2 (match seed 5)"
+    },
+    "balance_smd": {
+      "ctrl_c_vs_top": {
+        "think_total": -0.002867540187235414,
+        "think_max": 0.018965122650571747,
+        "think_per_target_token": 0.023071596444815063,
+        "target_tokens": -0.009692567835996327,
+        "nll": -0.02228681047277765,
+        "turns": 0.0,
+        "typeerror": 0.0
+      },
+      "ctrl_d_vs_top": {
+        "think_total": 0.0027519389592951,
+        "think_max": 0.20286394158240265,
+        "think_per_target_token": 0.14102845496316505,
+        "target_tokens": -0.08760231419053456,
+        "nll": -0.13437163511150746,
+        "turns": 0.014786873605489626,
+        "typeerror": -0.015907119074394443
+      },
+      "ctrl_a_vs_top": {
+        "think_total": -0.0025391787226578684,
+        "think_max": 0.0003340569866199123,
+        "think_per_target_token": 0.0018267182820120326,
+        "target_tokens": 0.0023084945046438726,
+        "nll": 0.00010885363880245094,
+        "turns": 0.0,
+        "typeerror": 0.0
+      },
+      "ctrl_b_vs_top": {
+        "think_total": -0.003915598012530867,
+        "think_max": 0.0009726163202928277,
+        "think_per_target_token": 0.002004320778692511,
+        "target_tokens": 0.0010065657856948873,
+        "nll": -0.0005823455122457948,
+        "turns": 0.0,
+        "typeerror": 0.0
+      },
+      "ctrl_band2_vs_band2": {
+        "think_total": -0.003542240721701546,
+        "think_max": 0.0005322338923770873,
+        "think_per_target_token": 0.0008317580131130187,
+        "target_tokens": 0.002320650028574514,
+        "nll": 1.1934027810093221e-06,
+        "turns": 0.0,
+        "typeerror": 0.0
+      }
+    },
+    "describe": {
+      "ctrl_c": {
+        "contrast_sum": -0.38667513740430826,
+        "think_total_mean": 39684.4921875,
+        "think_max_mean": 19505.453125,
+        "think_per_target_token_mean": 2.979943715601812,
+        "target_tokens_mean": 12879.640625,
+        "nll_mean": 0.4028612532420084,
+        "turns_mean": 21.2265625,
+        "typeerror_mean": 0.40625,
+        "loop_rows": 9,
+        "truncated_rows": 50
+      },
+      "ctrl_d": {
+        "contrast_sum": -0.415428884689479,
+        "think_total_mean": 39586.890625,
+        "think_max_mean": 17901.2578125,
+        "think_per_target_token_mean": 2.9042300006079165,
+        "target_tokens_mean": 13192.875,
+        "nll_mean": 0.41277434246148914,
+        "turns_mean": 21.125,
+        "typeerror_mean": 0.4140625,
+        "loop_rows": 4,
+        "truncated_rows": 49
+      },
+      "band2": {
+        "contrast_sum": 0.973968135986359,
+        "think_total_mean": 23030.6171875,
+        "think_max_mean": 8035.5390625,
+        "think_per_target_token_mean": 2.1705985386236835,
+        "target_tokens_mean": 9896.0859375,
+        "nll_mean": 0.3148970913607627,
+        "turns_mean": 21.3203125,
+        "typeerror_mean": 0.21875,
+        "loop_rows": 2,
+        "truncated_rows": 41
+      },
+      "ctrl_band2": {
+        "contrast_sum": -0.10296122091678137,
+        "think_total_mean": 23081.359375,
+        "think_max_mean": 8032.921875,
+        "think_per_target_token_mean": 2.1701311467072983,
+        "target_tokens_mean": 9886.0234375,
+        "nll_mean": 0.3148969904286787,
+        "turns_mean": 21.3203125,
+        "typeerror_mean": 0.21875,
+        "loop_rows": 1,
+        "truncated_rows": 43
+      },
+      "top": {
+        "contrast_sum": 2.024452577112698,
+        "think_total_mean": 39634.6875,
+        "think_max_mean": 19670.890625,
+        "think_per_target_token_mean": 2.9947528271669963,
+        "target_tokens_mean": 12840.671875,
+        "nll_mean": 0.4008901466149837,
+        "turns_mean": 21.2265625,
+        "typeerror_mean": 0.40625,
+        "loop_rows": 9,
+        "truncated_rows": 58
+      },
+      "ctrl_a": {
+        "contrast_sum": -0.21462740437291972,
+        "think_total_mean": 39678.7890625,
+        "think_max_mean": 19667.9765625,
+        "think_per_target_token_mean": 2.9935802999471663,
+        "target_tokens_mean": 12831.390625,
+        "nll_mean": 0.40088051930069923,
+        "turns_mean": 21.2265625,
+        "typeerror_mean": 0.40625,
+        "loop_rows": 6,
+        "truncated_rows": 49
+      },
+      "ctrl_b": {
+        "contrast_sum": -0.2895526262006353,
+        "think_total_mean": 39702.6953125,
+        "think_max_mean": 19662.40625,
+        "think_per_target_token_mean": 2.993466301109076,
+        "target_tokens_mean": 12836.625,
+        "nll_mean": 0.4009416508488357,
+        "turns_mean": 21.2265625,
+        "typeerror_mean": 0.40625,
+        "loop_rows": 5,
+        "truncated_rows": 51
+      }
+    },
+    "recipe": "identical to runs/loop-onestep: one AdamW step (lr 2e-5, b2 0.98, wd 0.04, clip 1.0, ZeRO-3 bf16) on the 128 rows as one global batch, train seed 42",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "outcomes": "runs/loop-onestep2-eval",
+    "jobs": {
+      "ctrl_c": "lorif-c-os2-ctrlc-1207",
+      "ctrl_d": "lorif-c-os2-ctrld-1207",
+      "band2": "lorif-c-os2-band2-1207",
+      "ctrl_band2": "lorif-c-os2-ctrlband2-1207"
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-onestep2-data-1207",
+      "stage": "data",
+      "status": "succeeded",
+      "note": "format check: rows shared with loop-sft top rendered byte-identically; data rows = plan rows"
+    },
+    {
+      "job": "lorif-c-os2-ctrlc-1207",
+      "arm": "ctrl_c",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.1315,
+      "loss": 0.4073,
+      "train_runtime_s": 480,
+      "updated_at": "2026-12-07T19:39:31.117727+00:00"
+    },
+    {
+      "job": "lorif-c-os2-band2-1207",
+      "arm": "band2",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.1544,
+      "loss": 0.3288,
+      "train_runtime_s": 431,
+      "updated_at": "2026-12-07T19:39:31.175760+00:00"
+    },
+    {
+      "job": "lorif-c-os2-ctrlband2-1207",
+      "arm": "ctrl_band2",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T19:44:33.421164+00:00",
+      "global_step": 1,
+      "grad_norm": 0.1623,
+      "loss": 0.3287,
+      "train_runtime_s": 439
+    },
+    {
+      "job": "lorif-c-os2-ctrld-1207",
+      "arm": "ctrl_d",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T19:46:33.502851+00:00",
+      "global_step": 1,
+      "grad_norm": 0.1429,
+      "loss": 0.4194,
+      "train_runtime_s": 482
+    }
+  ],
+  "metrics": {
+    "arms_trained": 4,
+    "grad_norm_ctrl_c": 0.1315,
+    "loss_ctrl_c": 0.4073,
+    "grad_norm_ctrl_d": 0.1429,
+    "loss_ctrl_d": 0.4194,
+    "grad_norm_band2": 0.1544,
+    "loss_band2": 0.3288,
+    "grad_norm_ctrl_band2": 0.1623,
+    "loss_ctrl_band2": 0.3287
+  }
+}

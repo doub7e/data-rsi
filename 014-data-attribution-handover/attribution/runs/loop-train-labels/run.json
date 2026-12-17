@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "id": "loop-train-labels",
+ "title": "LoRIF · SFT 教师思考中的重复循环 · 训练侧检测标签",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-06T07:13:07.336266+00:00",
+ "tags": [
+  "training-data",
+  "detector",
+  "runaway-think",
+  "repetition-loop"
+ ],
+ "parameters": {
+  "data": "OpenThoughts-Agent-SFT-ColdStartForRL-10K@261a70c3 (9,437 rows, 205,393 assistant turns)",
+  "definition": "sentence/line split of the <think> text; dup = fraction of >30-char segments repeating an earlier one",
+  "primary": "loop: dup>=0.3 and think>=3000 chars (71 turns / 70 rows)",
+  "secondary": "prose_loop: most repeated segment is natural language, repeated >=8 times, think>=7000 chars (58 rows); loop_strict dup>=0.5 (17 rows)",
+  "fixed_before_attribution": true,
+  "script": "scripts/loop_labels.py"
+ },
+ "sources": {
+  "status": "runs/loop-train-labels/state.json",
+  "results": "runs/loop-train-labels/summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "摘要",
+   "path": "runs/loop-train-labels/summary.json"
+  },
+  {
+   "label": "行级标签",
+   "path": "runs/loop-train-labels/rows.json"
+  }
+ ]
+}

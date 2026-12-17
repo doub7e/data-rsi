@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "loop-attr-gate",
+  "title": "LoRIF · 思考失控循环 · 因果检验前的检索门槛：保留 token 标签 + qnorm + H200 对齐修正",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T16:08:38.610915+00:00",
+  "tags": [
+    "attribution",
+    "runaway-think",
+    "gate",
+    "query-normalisation",
+    "cutoff-32768"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-gate-cpu-1206b",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "gate_prespecified": "PRIMARY loop-attr-32k / exact / qnorm unit / full scope / labels loop-train-labels-32k: length-stratified AUROC >= 0.60 AND NLL-stratified AUROC (row training loss on retained tokens) >= 0.60 AND label-shuffle p < 0.05 -> run the continued-SFT causal test with this ranking; otherwise stop the loop line, write the report and pick a new target behaviour",
+    "fixes_in_this_run": [
+      "labels restricted to retained tokens (loop-train-labels-32k)",
+      "H200 columns joined by saved turn ids (192 of 19,968 were misaligned)",
+      "loop-only / action-only diagnostics use the contrast prefix weights",
+      "midrank AUROC for ties",
+      "1-based median ranks",
+      "NLL-stratified AUROC"
+    ],
+    "review": "GPT-6.2-Astra (codex-collab) session 01a24c11-070e-7701-a7f4-42c31503554c; reply ~/.cache/codex-collab/runs/20261206-165438-loop-attr-diagnosis-2731677/reply.md",
+    "known_approximation": "the index renders kept tokens without the 4 supervised empty-think tokens per turn (qwen3_nothink rendering for all 9,437 rows); training used them",
+    "scripts": "scripts/run_loop_gate.sh, scripts/loop_labels_retained.py, scripts/loop_analysis.py --labels loop-train-labels-32k, scripts/loop_gate_summary.py"
+  },
+  "sources": {
+    "status": "runs/loop-attr-gate/state.json",
+    "results": "runs/loop-attr-gate/summary.json"
+  },
+  "artifacts": [
+    {
+      "label": "gate 结果与 7 个变体",
+      "path": "runs/loop-attr-gate/summary.json"
+    },
+    {
+      "label": "主分析（32K · exact · qnorm · 保留标签）",
+      "path": "runs/loop-attr-32k/analysis-b300-loop-qnorm-lab32k.json"
+    },
+    {
+      "label": "作业日志",
+      "path": "runs/loop-attr-gate/attempts/gate-lorif-c-gate-cpu-1206b-0-0-20261206T222648Z.log"
+    },
+    {
+      "label": "首次尝试失败记录（pyarrow 切片）",
+      "path": "runs/loop-attr-gate/attempts/lorif-c-gate-cpu-1206-failed.json"
+    },
+    {
+      "label": "GPT 诊断回复",
+      "path": "runs/loop-attr-gate/codex-diagnosis-reply.md"
+    }
+  ],
+  "attempts": [
+    {
+      "job": "lorif-c-gate-cpu-1206",
+      "status": "failed",
+      "reason": "loop_labels_retained.py: TypeError, pyarrow ListScalar does not support slicing (ids[r][s:s+keep]); fixed to ids[r].values[s:s+keep].to_pylist() and added a pairs/span-length assertion. No outputs had been written.",
+      "log": "runs/loop-attr-gate/attempts/lorif-c-gate-cpu-1206-0-0.cluster.log"
+    }
+  ],
+  "metrics": {
+    "gate_passed": 1,
+    "loop_auroc": 0.7014879841032754,
+    "loop_auroc_length_stratified": 0.6725655026437154,
+    "loop_auroc_nll_stratified": 0.6943829140936253,
+    "loop_auroc_within_think10k": 0.7463987323537885,
+    "loop_p_at_20": 0.15,
+    "loop_p_at_100": 0.08,
+    "shuffle_null_p": 0.004975124378109453,
+    "loop_positive_rows": 64,
+    "unnormalised_loop_auroc_length_stratified": 0.4741582049280848,
+    "think_max_baseline_loop_auroc": 0.8807470593726662,
+    "row_nll_baseline_loop_auroc": 0.6974804624986664
+  },
+  "finished_at": "2026-12-06T22:28:18.778796+00:00"
+}

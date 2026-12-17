@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-prompts",
+  "kind": "analysis",
+  "created_at": "2026-12-09T05:54:51.812272+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn · prompt 对照实验：定位 prompt v1 / rubric prompt v1 / 判分 prompt v2 × 模型（Haiku/Sonnet/Opus 5.5、GPT-6.2 Astra 代替 Fable）",
+  "tags": [
+    "keyturn",
+    "prompt-ablation",
+    "localization",
+    "rubric",
+    "agent-judge",
+    "analysis"
+  ],
+  "sources": {
+    "status": "runs/keyturn-prompts/state.json",
+    "results": "runs/keyturn-prompts/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "prompts（localize-v1 / rubric-v1 / judge-v2）",
+      "path": "runs/keyturn-prompts/prompts"
+    },
+    {
+      "label": "渲染的失败轨迹（截断：回复≤8K、输出≤6K 字符）",
+      "path": "runs/keyturn-prompts/episodes"
+    },
+    {
+      "label": "轨迹选择（4 条有参考关键 turn + 6 条额外失败轨迹）",
+      "path": "runs/keyturn-prompts/tasks.json"
+    },
+    {
+      "label": "定位输出",
+      "path": "runs/keyturn-prompts/localize"
+    },
+    {
+      "label": "rubric 输出（oracle 关键 turn）",
+      "path": "runs/keyturn-prompts/rubric"
+    },
+    {
+      "label": "判分批次",
+      "path": "runs/keyturn-prompts/judge-batches.json"
+    },
+    {
+      "label": "判分结果（每个 arm）",
+      "path": "runs/keyturn-prompts/judgments"
+    },
+    {
+      "label": "Astra 任务（brief/输出）",
+      "path": "runs/keyturn-prompts/astra"
+    },
+    {
+      "label": "调用日志（成本/耗时）",
+      "path": "runs/keyturn-prompts/logs"
+    },
+    {
+      "label": "脚本",
+      "path": "scripts/keyturn_prompts.py"
+    },
+    {
+      "label": "拒答后重试审计",
+      "path": "runs/keyturn-reward-2a/refusal-retry-audit.json"
+    }
+  ],
+  "parameters": {
+    "why": "用户（2026-12-09）：先写/优化定位、rubric、打分三个 prompt，再做对照实验；订阅不能用 Fable，用 GPT-6.2 Astra 代替。设定：无原始环境，只有一条失败轨迹；BoN 续跑结果仅作验证。",
+    "localization": "localize-v1，Claude CLI（--effort high，替换系统提示，无工具）haiku/sonnet/opus-5-5 + Astra（codex，effort high）；4 条参考轨迹各 2 次（mlflow=2、flood=3、datacenter=2、css∈{2,3}；datacenter 应判为 insufficient/C），6 条额外失败轨迹各 1 次（种子抽样，看模型间一致性）",
+    "rubric": "rubric-v1，给定 oracle 关键 turn（mlflow 2、flood 3、datacenter 2、css-retry 3），同 4 个模型各写 1 份；输入=完整截断轨迹+判分者所见的精确前缀",
+    "judge": "judge-v2，arm = rubric 来源@判分模型：v3@haiku、v3@sonnet（与旧 judge-v1 Haiku p1 标签对比），{haiku,sonnet,opus,astra}@haiku；每批 ≤6 个候选，所有 arm 同一批次划分",
+    "evaluation": "272 个有环境续跑结果的候选（keyturn-bon：mlflow 30、flood 71、datacenter 140、css-retry 31）；分层加权 AUC（P 权重 1，Nnull/N0 权重=层大小/抽样数）+ 分层 bootstrap 95% CI；决定性动作标签=1/0 的加权通过率；退化项（≥95% 同分）；每次调用成本与耗时",
+    "bon_score": "Σ w·s，s=+1/−1/0，权重 决定性动作 4、决定性 thinking 2、其余 1（与 keyturn-judge 相同）",
+    "seed": 20261209
+  },
+  "attempts": [
+    {
+      "stage": "Astra 18 jobs (codex, effort high, 6 parallel)",
+      "status": "succeeded",
+      "note": "43-113 s/job; only command run was writing out.json (checked in codex logs)"
+    },
+    {
+      "stage": "Claude CLI gen: localize 14×3 + rubric 4×3",
+      "status": "succeeded",
+      "note": "54/54; one opus rubric call returned is_error and succeeded on retry"
+    },
+    {
+      "stage": "judge 6 arms, first pass",
+      "status": "failed",
+      "note": "Claude subscription monthly spend limit hit at ~07:00 CET; processes killed; failed-batch records in judgments/<arm>/failed-spend-limit/"
+    },
+    {
+      "stage": "judge 6 arms, resume after user raised the limit",
+      "status": "succeeded",
+      "note": "272/272 candidates per arm; malformed Haiku JSON retried"
+    }
+  ],
+  "finished_at": "2026-12-09T06:22:01.251198+00:00",
+  "summary": "定位：4 个模型在 4 条参考轨迹 8/8 全中；datacenter 无一判为 insufficient，可观测性全部判 A（标签无信息）；6 条额外轨迹模型间两两完全一致 5-8/10，分歧集中在 36-38 call 的长轨迹。判分（272 个有续跑结果的候选，分层加权 AUC）：mlflow 所有 arm≈1.0（饱和）；datacenter 所有 arm 0.39-0.51（关键 turn 不充分，已知）；flood：rubric v3 0.56-0.66，新 rubric haiku 0.73/opus 0.72/sonnet 0.68/astra 0.58，CI 宽且重叠；css-retry 0.87-0.995，Astra 最低。判分模型：同 rubric v3 下 Sonnet 判分不优于 Haiku。成本：Haiku 判分约 $0.0014/候选；Opus 定位 $0.29、rubric $0.32/轨迹。",
+  "limitations": [
+    "opus@haiku|flood|auc 0.722 may rest on a rubric obtained after a refusal retry (attempt-0 error text not logged). See runs/keyturn-reward-2a/refusal-retry-audit.json."
+  ],
+  "updated_at": "2026-12-09T22:52:05.660247+00:00"
+}

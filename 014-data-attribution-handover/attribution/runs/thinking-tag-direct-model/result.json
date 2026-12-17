@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "coldstart_double_open": 6,
+    "coldstart_empty_then_open": 3,
+    "coldstart_opens_after_close": 5,
+    "coldstart_n": 12,
+    "base_double_open": 0,
+    "base_empty_then_open": 0,
+    "base_opens_after_close": 0,
+    "base_n": 12
+  },
+  "report": "REPORT.md"
+}

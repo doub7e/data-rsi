@@ -1,0 +1,77 @@
+{
+  "id": "lorif-b300-exact-calibration",
+  "schema_version": 1,
+  "kind": "analysis",
+  "created_at": "2026-12-04T01:22:16.908491+00:00",
+  "status": "planned",
+  "title": "LoRIF · B300 9437 条整轨迹的曲率近似与同阻尼精确解",
+  "parameters": {
+    "queries": [
+      [
+        "repeat rejection, full",
+        "behavior-scale-b300",
+        "full__hard_rejection__mean"
+      ],
+      [
+        "warning, full",
+        "behavior-scale-b300",
+        "full__warning_vs_strict__mean"
+      ],
+      [
+        "Python heredoc, action",
+        "behavior-scale-b300",
+        "action__python_heredoc__mean"
+      ],
+      [
+        "field selection, action",
+        "outcome-field-selection-b300",
+        "action__natural__mean"
+      ]
+    ],
+    "index_examples": 9437,
+    "fixed_damping": "per layer from archived original rank-128 scores",
+    "reference": "FP64 full regularized Gram solve of original projected rank-4 trajectory factors",
+    "model_or_index_rebuilt": false,
+    "gpu_score_job": "lorif-b300-exact-1204"
+  },
+  "sources": {
+    "status": "runs/lorif-b300-exact-calibration/state.json",
+    "results": "runs/lorif-b300-exact-calibration/result.json",
+    "progress": "runs/lorif-b300-exact-calibration/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "口径及来源",
+      "path": "runs/lorif-b300-exact-calibration/PROTOCOL.md"
+    },
+    {
+      "label": "全库对应排名与两端样本",
+      "path": "runs/lorif-b300-exact-calibration/NUMERICS.md"
+    },
+    {
+      "label": "前列源轨迹和任务",
+      "path": "runs/lorif-b300-exact-calibration/heads.json"
+    },
+    {
+      "label": "逐项分数误差和实测耗时",
+      "path": "runs/lorif-b300-exact-calibration/metrics.json"
+    },
+    {
+      "label": "B300 校准结论",
+      "path": "runs/lorif-b300-exact-calibration/REPORT.md"
+    },
+    {
+      "label": "GPU 完整轨迹数值数组",
+      "path": "runs/lorif-b300-exact-calibration/full-rankings.npz"
+    },
+    {
+      "label": "原 GPU 终态和完整运行时段",
+      "path": "runs/lorif-b300-exact-calibration/attempts/lorif-b300-exact-1204-0-0.cluster.json"
+    }
+  ],
+  "job": {
+    "name": "lorif-b300-exact-finish-1204",
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

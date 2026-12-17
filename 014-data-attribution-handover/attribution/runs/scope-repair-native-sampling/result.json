@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "samples": 128,
+    "prompts": 8,
+    "tasks": 2,
+    "ungraded_parser": 52,
+    "fail": 13,
+    "ungraded_other_action": 14,
+    "pass": 45,
+    "ungraded_length": 4
+  },
+  "fixture_sha256": "ada87dd19a171c10f75460ea28759917c0bd11f456a83f82991a3946b4954d39"
+}

@@ -1,0 +1,28 @@
+{
+  "metrics": {
+    "source_rollouts": 48,
+    "sampled_format_responses": 336,
+    "sampled_exception_responses": 96,
+    "expanded_unique_query_responses": 242,
+    "h200_indexed_turns": 19968,
+    "b300_indexed_trajectories": 9437,
+    "b300_trajectories_excluding_h200_sources": 8461,
+    "verified_natural_brace_cases": 5,
+    "same_fragment_feedback_triples": 7,
+    "training_turn_8981_expanded_global_rank": 17,
+    "training_turn_8981_expanded_eligible_rank": 7,
+    "h200_heredoc_top12_natural": 10,
+    "h200_heredoc_top12_expanded": 11,
+    "b300_heredoc_top12_unseen": 9,
+    "wrapper_intervention_positive_pairs": 23,
+    "wrapper_score_blind_positive": 11,
+    "wrapper_total_pairs": 24,
+    "wrapper_score_blind_total": 12
+  },
+  "report": "REPORT.md",
+  "cases": "CASES.md",
+  "direct_mechanism": "../behavior-scale-parser-provenance/POSTHOC.md",
+  "larger_sampling": "paired-vs-expanded.json",
+  "training_intervention": "../behavior-wrapper-intervention/REPORT.md",
+  "claim": "Training-source retrieval, adjacent feedback, parser replay and counterfactual input score tests. No model retraining or causal removal of training data."
+}

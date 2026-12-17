@@ -1,0 +1,6 @@
+{
+  "metrics": {
+    "released_gpus": 1
+  },
+  "reason": "No replay or rollout currently pending"
+}

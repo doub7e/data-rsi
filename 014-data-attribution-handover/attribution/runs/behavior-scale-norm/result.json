@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "indexed_turns": 19968,
+    "queries": 19,
+    "norm_min": 0.25943684984623466,
+    "norm_median": 7.218551132265972,
+    "norm_max": 368.13650055324064
+  },
+  "source": "norm-diagnostic.json"
+}

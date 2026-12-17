@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "id": "loop-attr-h200",
+ "title": "LoRIF · 思考失控循环 · 同前缀对比归因 · H200 assistant-turn 索引 (19,968 turns)",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-06T07:13:07.336266+00:00",
+ "tags": [
+  "attribution",
+  "same-prefix-contrast",
+  "runaway-think",
+  "repetition-loop",
+  "h200"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-loop-attr-h200-1206",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "query": "For each resampled prefix: mean projected gradient of looping samples minus mean of samples that close the reasoning and act; averaged over prefixes (runs/loop-resample). Scopes: full reply body, think-only, first 512 body tokens.",
+  "labels": "runs/loop-resample/labels.json (loop = token cap + sentence-dup >= 0.3; non-loop = stop + closed think + parseable JSON); at most 12 per label per prefix",
+  "indexes": {
+   "b300": "runs/trajectory-index/factors (9,437 trajectories, rank 4, mean token NLL)",
+   "h200": "runs/index (19,968 assistant turns, first 972 rows)"
+  },
+  "solve": "per-layer (G^T G + damping)^{-1}, damping from existing curvature summaries (same as earlier same-prefix runs)",
+  "evaluation": "training-side detectors fixed before attribution (runs/loop-train-labels): primary 'loop' (dup>=0.3 & think>=3000 chars, 70 rows); secondary prose_loop / loop_strict / think-length; AUROC, precision@k, length-stratified AUROC, split-half by prefix, 200x within-prefix label-shuffle null, think-length baseline",
+  "script": "scripts/contrast_attr.py, scripts/loop_analysis.py",
+  "note": "same query pack as runs/loop-attr (B300); H200 profile gradients (torch 2.8, FA2) against the retained turn index"
+ },
+ "sources": {
+  "status": "runs/loop-attr-h200/state.json",
+  "progress": "runs/loop-attr-h200/progress.json",
+  "results": "runs/loop-attr-h200/analysis-h200-loop.json"
+ },
+ "artifacts": [
+  {
+   "label": "训练侧循环标签",
+   "path": "runs/loop-train-labels/summary.json"
+  },
+  {
+   "label": "检索分析（AUROC/precision@k/split-half/null）",
+   "path": "runs/loop-attr-h200/analysis-h200-loop.json"
+  },
+  {
+   "label": "对比分数（full scope）",
+   "path": "runs/loop-attr-h200/contrast-h200-loop-full.npy"
+  },
+  {
+   "label": "逐样本分数",
+   "path": "runs/loop-attr-h200/scores-h200.npz"
+  }
+ ],
+ "metrics": {
+  "query_samples": 254,
+  "query_prefixes_loop": 11,
+  "typeerror_auroc": 0.5457,
+  "typeerror_p_at_20": 0.45,
+  "typeerror_p_at_100": 0.25,
+  "typeerror_base_rate": 0.1178,
+  "loop_auroc": 0.6684,
+  "loop_auroc_length_stratified": 0.5492,
+  "split_half_spearman": 0.736,
+  "split_half_top20_overlap": 5.8,
+  "shuffle_null_loop_auroc_p": 0.04477611940298507
+ }
+}

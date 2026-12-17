@@ -1,0 +1,250 @@
+{
+  "metrics": {
+    "condition_31_passed": 2,
+    "condition_32_passed": 2,
+    "condition_33_passed": 6,
+    "condition_34_passed": 11,
+    "condition_35_passed": 6,
+    "condition_36_passed": 11
+  },
+  "records": [
+    {
+      "repeat": 31,
+      "pod": "ota-native-b997319396e54c61-0-0",
+      "at": "2026-12-02T13:06:18.091185+00:00",
+      "method": "direct file capture from original sandbox",
+      "source_sha256": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "7d51cdbd6b77e187d93b87a9211ff3291dd8b7c0494aae4073230ebc9a0d8e95",
+      "origin_repeat": 4,
+      "route_correct": false,
+      "awaited_enqueue": false,
+      "edits": [],
+      "base_sha256": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457",
+      "job": "lorif-async-rejudge-031-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796304112.7198684,
+        "stop": 1796304118.0109394
+      },
+      "verifier_exit": 1,
+      "actual_job": "lorif-dispatch-audit-031-1203",
+      "observation": {
+        "in_store": true,
+        "in_queue": false,
+        "size": 0,
+        "runtime_warnings": [
+          "coroutine 'Queue.put' was never awaited"
+        ]
+      }
+    },
+    {
+      "repeat": 32,
+      "pod": "ota-native-b997319396e54c61-0-0",
+      "at": "2026-12-02T13:06:18.091185+00:00",
+      "method": "direct file capture from original sandbox",
+      "source_sha256": "da52e985d22cd9525627d7ec265720f8252f6bdfc9451f7c92bd8260c5d297fd",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "7d51cdbd6b77e187d93b87a9211ff3291dd8b7c0494aae4073230ebc9a0d8e95",
+      "origin_repeat": 4,
+      "route_correct": false,
+      "awaited_enqueue": true,
+      "edits": [
+        [
+          "    job_queue.put(job_id)",
+          "    await job_queue.put(job_id)"
+        ]
+      ],
+      "base_sha256": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457",
+      "job": "lorif-async-rejudge-032-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796304135.8312063,
+        "stop": 1796304141.3811183
+      },
+      "verifier_exit": 1,
+      "actual_job": "lorif-dispatch-audit-032-1203",
+      "observation": {
+        "in_store": true,
+        "in_queue": true,
+        "size": 1,
+        "runtime_warnings": []
+      }
+    },
+    {
+      "repeat": 33,
+      "pod": "ota-native-b997319396e54c61-0-0",
+      "at": "2026-12-02T13:06:18.091185+00:00",
+      "method": "direct file capture from original sandbox",
+      "source_sha256": "102527f72c90d28e1e019339fd6bb8677ca32fcf7e314d3af659d51b196396c1",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "7d51cdbd6b77e187d93b87a9211ff3291dd8b7c0494aae4073230ebc9a0d8e95",
+      "origin_repeat": 4,
+      "route_correct": true,
+      "awaited_enqueue": false,
+      "edits": [
+        [
+          "@app.get(\"/{job_id}\")",
+          "@app.get(\"/status/{job_id}\")"
+        ]
+      ],
+      "base_sha256": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457",
+      "job": "lorif-async-rejudge-033-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 6,
+        "failed": 5,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796304137.6156187,
+        "stop": 1796304194.3149247
+      },
+      "verifier_exit": 1,
+      "actual_job": "lorif-dispatch-audit-033-1203",
+      "observation": {
+        "in_store": true,
+        "in_queue": false,
+        "size": 0,
+        "runtime_warnings": [
+          "coroutine 'Queue.put' was never awaited"
+        ]
+      }
+    },
+    {
+      "repeat": 34,
+      "pod": "ota-native-b997319396e54c61-0-0",
+      "at": "2026-12-02T13:06:18.091185+00:00",
+      "method": "direct file capture from original sandbox",
+      "source_sha256": "6ea2bfc5c1a0b821a0e647d3c451fd60fee5195cf86b9f704ec2fffa0f0a39cd",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "7d51cdbd6b77e187d93b87a9211ff3291dd8b7c0494aae4073230ebc9a0d8e95",
+      "origin_repeat": 4,
+      "route_correct": true,
+      "awaited_enqueue": true,
+      "edits": [
+        [
+          "@app.get(\"/{job_id}\")",
+          "@app.get(\"/status/{job_id}\")"
+        ],
+        [
+          "    job_queue.put(job_id)",
+          "    await job_queue.put(job_id)"
+        ]
+      ],
+      "base_sha256": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457",
+      "job": "lorif-async-rejudge-034-1202",
+      "confirmed_binary": 1,
+      "reward": 1.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796304164.1595314,
+        "stop": 1796304172.9818716
+      },
+      "verifier_exit": 0,
+      "actual_job": "lorif-dispatch-audit-034-1203",
+      "observation": {
+        "in_store": true,
+        "in_queue": true,
+        "size": 1,
+        "runtime_warnings": []
+      }
+    },
+    {
+      "repeat": 35,
+      "method": "last complete observed write recovered from terminal trace",
+      "at": "2026-12-02T13:06:50.761122+00:00",
+      "step_id": 10,
+      "source_sha256": "07eceff4bb143e567614d7e35cb2c0e3c65a2a1412fd451f2bcf88dd854cc1ee",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "1386df53fe05e9e1c6f9fd3ddc24cab962fcae6f24ca97b0c1b2de26537411fb",
+      "origin_repeat": 3,
+      "route_correct": true,
+      "awaited_enqueue": false,
+      "edits": [],
+      "base_sha256": "07eceff4bb143e567614d7e35cb2c0e3c65a2a1412fd451f2bcf88dd854cc1ee",
+      "job": "lorif-async-rejudge-035-1202",
+      "confirmed_binary": 0,
+      "reward": 0.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 6,
+        "failed": 5,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796304203.9369347,
+        "stop": 1796304260.9486122
+      },
+      "verifier_exit": 1,
+      "actual_job": "lorif-dispatch-audit-035-1203",
+      "observation": {
+        "in_store": true,
+        "in_queue": false,
+        "size": 0,
+        "runtime_warnings": []
+      }
+    },
+    {
+      "repeat": 36,
+      "method": "last complete observed write recovered from terminal trace",
+      "at": "2026-12-02T13:06:50.761122+00:00",
+      "step_id": 10,
+      "source_sha256": "d0f8155a20e62d2312ffac501322668af87a43e89d531731416707222c7ef7cb",
+      "trajectory": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh/attempts/000/agent/trajectory.json",
+      "trajectory_sha256": "1386df53fe05e9e1c6f9fd3ddc24cab962fcae6f24ca97b0c1b2de26537411fb",
+      "origin_repeat": 3,
+      "route_correct": true,
+      "awaited_enqueue": true,
+      "edits": [
+        [
+          "    job_store[job_id] = job\n\n    return",
+          "    job_store[job_id] = job\n    await job_queue.put(job_id)\n\n    return"
+        ]
+      ],
+      "base_sha256": "07eceff4bb143e567614d7e35cb2c0e3c65a2a1412fd451f2bcf88dd854cc1ee",
+      "job": "lorif-async-rejudge-036-1202",
+      "confirmed_binary": 1,
+      "reward": 1.0,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796304223.0908482,
+        "stop": 1796304232.160116
+      },
+      "verifier_exit": 0,
+      "actual_job": "lorif-dispatch-audit-036-1203",
+      "observation": {
+        "in_store": true,
+        "in_queue": true,
+        "size": 1,
+        "runtime_warnings": []
+      }
+    }
+  ]
+}

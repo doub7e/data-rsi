@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "async-dispatch-corpus",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T13:34:53.932489+00:00",
+  "title": "训练语料中的协程投递 · 独立 AST 标签与实际警告",
+  "parameters": {
+    "model": "OpenThinkerAgent-8B-ColdStartSFTForRL",
+    "classification": "Positive direct expression statement of proven coroutine: asyncio standard library known list, asyncio.Queue.put/get on a same-snippet bound variable, or same-snippet unqualified async def. Negative comparison is an awaited call of these callees. Other uses ignored. Statically recognized source form only. Distinct repeated warning observation requiring Python location reported separately. No training code execution. Full published corpus, H200 retained IDs separately.",
+    "gating": "If fewer than 8 independent positive source rows in a pool, attribution metrics on this phenotype are descriptive only. Hash/read candidates before inspecting rankings."
+  },
+  "sources": {
+    "status": "runs/async-dispatch-corpus/state.json",
+    "progress": "runs/async-dispatch-corpus/progress.json",
+    "results": "runs/async-dispatch-corpus/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "判定与分母",
+      "path": "runs/async-dispatch-corpus/REPORT.md"
+    },
+    {
+      "label": "候选编号与代码行",
+      "path": "runs/async-dispatch-corpus/matches.json"
+    },
+    {
+      "label": "警告来自哪一行",
+      "path": "runs/async-dispatch-corpus/warning-excerpts.json"
+    },
+    {
+      "label": "警告审核和关键词对照",
+      "path": "runs/async-dispatch-corpus/warning-adjudication-protocol.json"
+    },
+    {
+      "label": "十个警告来源逐一核查",
+      "path": "runs/async-dispatch-corpus/source-review.json"
+    }
+  ],
+  "job": {
+    "name": "lorif-dispatch-corpus-1203",
+    "namespace": "runai-cvlab-shuli",
+    "provider": "runai"
+  }
+}

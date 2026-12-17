@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "max_rel_damping_delta": 3.735121262467296e-07,
+    "max_rel_direct_solve_residual": 3.5135309420034757e-13,
+    "median_tailvar_over_lambda": 0.6774189369598131,
+    "exact_4query_252layer_compute_seconds": 15.434494656510651,
+    "rank128_4query_252layer_compute_seconds": 5.887375536374748,
+    "verify_load_seconds": 32.291409083642066,
+    "peak_total_allocated_gib": 13.996783256530762,
+    "loaded_index_allocated_gib": 7.382812976837158,
+    "all_extra_queries_diagnostics_included_total_seconds": 83.82457268424332
+  },
+  "exact_first_five": [
+    5776,
+    1443,
+    8683,
+    14645,
+    8981
+  ],
+  "legacy_first_three": [
+    5776,
+    1443,
+    1681
+  ],
+  "report": "REPORT.md"
+}

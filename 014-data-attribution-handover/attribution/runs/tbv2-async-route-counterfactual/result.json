@@ -1,0 +1,34 @@
+{
+  "metrics": {
+    "verified": 1,
+    "reward": 1,
+    "tests_passed": 11
+  },
+  "record": {
+    "repeat": 9,
+    "method": "counterfactual one route literal restored",
+    "at": "2026-12-02T13:08:16.559884+00:00",
+    "step_id": 14,
+    "source_sha256": "d44222c7beef89bbd9f51186d3143515717fd91a928a367223c65fae6b40d239",
+    "trajectory": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed/attempts/000/agent/trajectory.json",
+    "trajectory_sha256": "7a8c6ce8d74f3ef0c8062a7524a5807ae3b4b8d0a8116d4e5f7d763ef588481c",
+    "origin_repeat": 2,
+    "base_source_sha256": "44b86d4e47b003abaa1c6e266d5ec66164d48f7df4348f6179c3586c08cff51f",
+    "changed_old": "@app.get(\"/{job_id}\")",
+    "changed_new": "@app.get(\"/status/{job_id}\")",
+    "job": "lorif-async-rejudge-009-1202",
+    "confirmed_binary": 1,
+    "reward": 1.0,
+    "verifier_summary": {
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1796216917.4695237,
+      "stop": 1796216926.2842615
+    },
+    "verifier_exit": 0
+  }
+}

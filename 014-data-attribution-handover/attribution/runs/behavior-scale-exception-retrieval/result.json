@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "indexed_turns": 19968,
+    "analyzed_queries": 20,
+    "preceding_actual_errors": 1255,
+    "assessable_after_prior_error": 1095,
+    "same_error_reobserved": 31,
+    "directly_verified_local_recoveries": 2,
+    "targeted_diagnosis_proxies": 343
+  },
+  "raw_report": "rank-review.json",
+  "score_source": "behavior-scale-exception-attribution"
+}

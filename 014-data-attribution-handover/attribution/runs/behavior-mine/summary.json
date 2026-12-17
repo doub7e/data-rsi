@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-07T04:16:36.679968+00:00",
+  "definition": "Mine candidate target behaviours: command habits the model shows on TB-dev that only a few training rows support.\n\n    behavior_mine.py   (CPU job) -> runs/behavior-mine/{eval-episodes.jsonl, signatures.json, candidates.json, summary.json}\n\nEval side: runs/eval-coldstart-{chatml,qwen3parser} (70 tasks x 4 repeats each; final attempt of every trial).\nPer episode: the JSON action after the reasoning (json raw_decode from the first '{' after the last '</think>';\nfallback: regex over \"keystrokes\" strings), its commands, durations, task_complete.\nTraining side: the 9,437 published SFT trajectories, every assistant message, same extraction.\n\nCommand signatures (per shell segment split on newlines, '&&', '||', ';', '|'):\n  head      first word after env assignments / sudo / timeout N (+ sub-command for pip, python -m, apt, git, npm, ...)\n  head+flags head plus its sorted option tokens (<= 5)\n  line      the segment with digits -> 0, quoted strings -> S, whitespace collapsed, first 80 chars\n  key:*     special keystrokes (C-c, C-d, C-z, bare q / :q / :wq), long waits (duration >= 30 s), heredocs, sleep N\nPer signature: eval trials and tasks containing it, training rows containing it, and the within-task association with\nreward and AgentTimeoutError (tasks where some repeats show it and some do not; mean over tasks of\n[mean outcome with - mean outcome without]).\n",
+  "trials": 560,
+  "episodes": 11122,
+  "unparsed_episodes": 657,
+  "exceptions": {
+    "chatml:None": 136,
+    "chatml:AgentTimeoutError": 128,
+    "chatml:RuntimeError": 8,
+    "chatml:AddTestsDirError": 3,
+    "chatml:VerifierTimeoutError": 5,
+    "qwen3parser:AgentTimeoutError": 219,
+    "qwen3parser:None": 56,
+    "qwen3parser:VerifierTimeoutError": 3,
+    "qwen3parser:AddTestsDirError": 1,
+    "qwen3parser:ContextBudgetExceededError": 1
+  },
+  "mean_reward": {
+    "chatml": 0.2183304578754579,
+    "qwen3parser": 0.15326083333333332
+  },
+  "signatures_eval_ge4": 616,
+  "narrow_support_candidates": 72,
+  "training_rows": 9437
+}

@@ -1,0 +1,256 @@
+{
+  "at": "2026-12-08T08:50:15.113645+00:00",
+  "definition": "Feasibility of a learned critic for a general (label-only) pathwise query (criteria frozen in runs/loop-critic/run.json).\n\nWhy: label-only policy-gradient queries are variance-limited at the row level (runs/loop-mcadv-32k, runs/loop-reinforce-32k:\nper-trajectory score vectors are orthogonal, E[grad log pi] = 0).  An all-action query\nL_t = -sum_a pi_theta(a|s_t) stopgrad(Qhat(s_t, a)) needs action values for many candidates; a critic on the frozen model's\nhidden states could supply Qhat(s, a) = Vhat(s + a) cheaply.  Before building that, test whether such a critic predicts the\nturn-level outcome beyond the context's base rate.\n\n    critic_probe.py extract  (B300)  -> runs/loop-critic/hidden.npz: for the 1,224 trajectories of runs/loop-reinforce\n                                        (prompt + first <= 512 completion tokens), hidden states at completion prefix lengths\n                                        t in {0, 32, 64, 128, 256, 384, 512} (t <= n; t = 0 is the last prompt token), at the\n                                        final norm (what lm_head reads) and at layer 18 of 36; fp16\n    critic_probe.py analyze  (CPU)   -> runs/loop-critic/result.json, result.txt\n\nCritic: ridge regression of the residual R - V0_loo on the hidden state (standardised features, lambda chosen by inner CV\nfrom a fixed grid), cross-fitted in 5 folds that split trajectories WITHIN each context (so the critic must explain\nwithin-context outcome variation).  Metrics are free of the context base rate (and of the label dependence of the\nleave-one-out V0): pooled within-context Pearson of the cross-fitted prediction with R (both centred per context) and the\nmean per-context AUROC.  Reference: the MC value from 8 rollouts at t = 512 (runs/loop-mcadv), on the same trajectories.\nDecision at t = 512 on that subset (best of the two layers): K1 critic corr >= 0.5 x MC-8 corr and >= 0.2; K2 >= 0.1;\nK3 otherwise; K1/K2 also require the corr to exceed the 95th percentile of a within-context permutation null (hidden states\nshuffled among the context's trajectories, 20 draws, max over the two layers).  Secondary: leave-context-out folds (generalisation to unseen prompts), the curve over t.\n",
+  "by_layer": {
+    "final": {
+      "0": {
+        "within_context": {
+          "within_corr": -0.32744840880011794,
+          "within_ctx_auroc": 0.2674872129443983,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 9.26355723295796e-18,
+          "within_ctx_auroc": 0.5,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "32": {
+        "within_context": {
+          "within_corr": 0.037608598443905725,
+          "within_ctx_auroc": 0.4975510407742146,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.04810112866309685,
+          "within_ctx_auroc": 0.5204369309505926,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "64": {
+        "within_context": {
+          "within_corr": -0.017132252246264,
+          "within_ctx_auroc": 0.46385752067361685,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.06853836392049611,
+          "within_ctx_auroc": 0.5547968411718524,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "128": {
+        "within_context": {
+          "within_corr": -0.05011590996411857,
+          "within_ctx_auroc": 0.466041070419887,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.007168798189019939,
+          "within_ctx_auroc": 0.4908048779940469,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "256": {
+        "within_context": {
+          "within_corr": 0.09480376272128085,
+          "within_ctx_auroc": 0.5518712181946811,
+          "n": 1217,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.1031522808717844,
+          "within_ctx_auroc": 0.6084651668368848,
+          "n": 1217,
+          "contexts_auroc": 33
+        }
+      },
+      "384": {
+        "within_context": {
+          "within_corr": 0.09611160898446146,
+          "within_ctx_auroc": 0.5803785083979861,
+          "n": 1157,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.11324219465910448,
+          "within_ctx_auroc": 0.5865193719905684,
+          "n": 1157,
+          "contexts_auroc": 33
+        }
+      },
+      "512": {
+        "within_context": {
+          "within_corr": 0.2561804213975653,
+          "within_ctx_auroc": 0.6840538320413199,
+          "n": 1121,
+          "contexts_auroc": 33
+        },
+        "on_mc_subset": {
+          "within_corr": 0.20779653382449842,
+          "within_ctx_auroc": 0.669757326007326,
+          "n": 160,
+          "contexts_auroc": 10
+        },
+        "leave_context_out": {
+          "within_corr": 0.28195021541732757,
+          "within_ctx_auroc": 0.7198124503337552,
+          "n": 1121,
+          "contexts_auroc": 33
+        }
+      }
+    },
+    "layer18": {
+      "0": {
+        "within_context": {
+          "within_corr": -0.3101334813810291,
+          "within_ctx_auroc": 0.2726602999376062,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.0,
+          "within_ctx_auroc": 0.5,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "32": {
+        "within_context": {
+          "within_corr": 0.011100646645606985,
+          "within_ctx_auroc": 0.48181925838874823,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": -0.004904074346832908,
+          "within_ctx_auroc": 0.5053405895194841,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "64": {
+        "within_context": {
+          "within_corr": -0.008864939686694507,
+          "within_ctx_auroc": 0.4783127865170291,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.029872454228291538,
+          "within_ctx_auroc": 0.5382570012214355,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "128": {
+        "within_context": {
+          "within_corr": -0.04857078599883249,
+          "within_ctx_auroc": 0.4710233611247301,
+          "n": 1224,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": -0.014343824296268575,
+          "within_ctx_auroc": 0.48739163962938464,
+          "n": 1224,
+          "contexts_auroc": 33
+        }
+      },
+      "256": {
+        "within_context": {
+          "within_corr": 0.10369418888270314,
+          "within_ctx_auroc": 0.5959014995089303,
+          "n": 1217,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.10277280372866746,
+          "within_ctx_auroc": 0.6076210025038249,
+          "n": 1217,
+          "contexts_auroc": 33
+        }
+      },
+      "384": {
+        "within_context": {
+          "within_corr": 0.05254673890711328,
+          "within_ctx_auroc": 0.5656807671894755,
+          "n": 1157,
+          "contexts_auroc": 33
+        },
+        "leave_context_out": {
+          "within_corr": 0.08530998489065686,
+          "within_ctx_auroc": 0.5762382442646432,
+          "n": 1157,
+          "contexts_auroc": 33
+        }
+      },
+      "512": {
+        "within_context": {
+          "within_corr": 0.2079529412121604,
+          "within_ctx_auroc": 0.6175474417123955,
+          "n": 1121,
+          "contexts_auroc": 33
+        },
+        "on_mc_subset": {
+          "within_corr": 0.08967206159577357,
+          "within_ctx_auroc": 0.5480494505494505,
+          "n": 160,
+          "contexts_auroc": 10
+        },
+        "leave_context_out": {
+          "within_corr": 0.14190415543221685,
+          "within_ctx_auroc": 0.6252054835539846,
+          "n": 1121,
+          "contexts_auroc": 33
+        }
+      }
+    }
+  },
+  "reference_mc512": {
+    "within_corr": 0.3680562310176488,
+    "within_ctx_auroc": 0.7511858974358974,
+    "n": 160,
+    "contexts_auroc": 10
+  },
+  "permutation_null": {
+    "draws": [
+      -0.050133347238592876,
+      -0.06057740531092713,
+      0.028588216800636997,
+      -0.02975063445363765,
+      0.06435454493191584,
+      0.06373510501725785,
+      -0.0058742018678788425,
+      -0.04887490726399789,
+      -0.09157724284413896,
+      -0.10745754462752749,
+      -0.05018663581544987,
+      0.010578043414514935,
+      0.17554347519056532,
+      0.06043672784351623,
+      -0.13432368714465023,
+      0.061965589441692254,
+      -0.07900104495945695,
+      0.05165624472750237,
+      -0.11488397027037368,
+      -0.14236812547024094
+    ],
+    "p95": 0.06991399144484839
+  },
+  "decision": "K1",
+  "decision_inputs": {
+    "best_layer": "final",
+    "critic512_within_corr_on_mc_subset": 0.20779653382449842,
+    "mc8_within_corr": 0.3680562310176488,
+    "null_p95": 0.06991399144484839
+  }
+}

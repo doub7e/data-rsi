@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "samples": 192,
+    "present": 39,
+    "absent": 72,
+    "unknown": 81
+  },
+  "source_sha256": "46a45d2713009819b4e3cfe7876bb91f1c71712550153be9046544cd65b5925c"
+}

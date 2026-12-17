@@ -1,0 +1,65 @@
+{
+  "metrics": {
+    "top_train_loss": 0.3090651808306575,
+    "bottom_train_loss": 0.2019288530573249,
+    "random_train_loss": 0.2474685925990343,
+    "random_len_train_loss": 0.329241381958127,
+    "top_short_train_loss": 0.2562369992956519,
+    "optimizer_steps": 16,
+    "top_target_tokens_within_32768_percent": 63.964991142391916
+  },
+  "conditions": {
+    "top": {
+      "global_step": 16,
+      "train_loss": 0.3090651808306575,
+      "first_step_loss": 0.3049,
+      "last_step_loss": 0.2968,
+      "train_runtime_s": 999.9152,
+      "finished_at": "2026-12-06T08:39:58.742382+00:00",
+      "target_tokens_within_32768_share": 0.6396499114239191
+    },
+    "bottom": {
+      "global_step": 16,
+      "train_loss": 0.2019288530573249,
+      "first_step_loss": 0.187,
+      "last_step_loss": 0.1192,
+      "train_runtime_s": 480.4064,
+      "finished_at": "2026-12-06T08:33:03.598426+00:00",
+      "target_tokens_within_32768_share": 0.9816716972370559
+    },
+    "random": {
+      "global_step": 16,
+      "train_loss": 0.2474685925990343,
+      "first_step_loss": 0.2538,
+      "last_step_loss": 0.1802,
+      "train_runtime_s": 761.125,
+      "finished_at": "2026-12-06T08:37:45.641141+00:00",
+      "target_tokens_within_32768_share": 0.9185480170653879
+    },
+    "random_len": {
+      "global_step": 16,
+      "train_loss": 0.329241381958127,
+      "first_step_loss": 0.3538,
+      "last_step_loss": 0.2617,
+      "train_runtime_s": 989.9567,
+      "finished_at": "2026-12-06T08:50:46.382198+00:00",
+      "target_tokens_within_32768_share": 0.8307966372688876
+    },
+    "top_short": {
+      "global_step": 16,
+      "train_loss": 0.2562369992956519,
+      "first_step_loss": 0.2703,
+      "last_step_loss": 0.2067,
+      "train_runtime_s": 974.7177,
+      "finished_at": "2026-12-06T08:55:16.094450+00:00",
+      "target_tokens_within_32768_share": 0.6396499114239191
+    }
+  },
+  "at": "2026-12-06T13:35:02.778961+00:00",
+  "protocol": "scripts/loop_sft.py (plan/data), configs/loop-sft/<cond>.yaml, scripts/run_loop_sft.sh; 128 rows, 2 epochs, global batch 16",
+  "limitations": [
+    "cutoff_len 32768 (same as the upstream ColdStart run) drops every turn that starts after token 32,768: top keeps 64% of its target tokens, and in the 12 decomposed top rows a median 92% of the LoRIF score comes from those dropped turns, so this run does not train on most of the content the trajectory index credited",
+    "top_short: kept-token share reported on the unedited rendering; shortening lets more late turns fit",
+    "one training seed per condition; 16 optimizer steps at constant lr 2e-5 from the released checkpoint"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "index_turns": 19968,
+    "matched_length_prefixes": 3,
+    "shared_prefix_directions": 26,
+    "opening_vector_max_relative_gap": 0.013348453678190708,
+    "max_sampled_gram_residual": 1.1560980457734277e-13
+  },
+  "report": "REPORT.md"
+}

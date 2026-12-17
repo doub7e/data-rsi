@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-audit-20261205",
+  "title": "LoRIF · 固定失败前缀重采样 · 12 月 5 日",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T16:08:15.564405+00:00",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "model-audit"
+  ],
+  "parameters": {
+    "same_prefix_invariant": "within each failure turn, all newly generated prompt token IDs must be identical; compare archived IDs when available",
+    "behaviors": [
+      "repeat thinking tags",
+      "take date from trailing annotation",
+      "retry pip despite missing files"
+    ],
+    "model": "OpenThinkerAgent-8B-ColdStartSFTForRL",
+    "rank_banks": {
+      "H200": 19968,
+      "B300": 9437
+    },
+    "signed_query": "per prompt average gradient with behavior - average gradient without behavior, then equal average across matched prompts",
+    "analysis": "report both sides, independent cohorts, original token scope, and real top and bottom source samples without dataset filtering",
+    "session_window_end_utc": "2026-12-05T21:31:45+00:00"
+  },
+  "sources": {
+    "status": "runs/same-prefix-audit-20261205/state.json",
+    "progress": "runs/same-prefix-audit-20261205/progress.json",
+    "results": "runs/same-prefix-audit-20261205/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "假设和固定口径",
+      "path": "runs/same-prefix-audit-20261205/PROTOCOL.md"
+    },
+    {
+      "label": "各分支和当前可审核结果",
+      "path": "runs/same-prefix-audit-20261205/REPORT.md"
+    },
+    {
+      "label": "重复思考标签",
+      "path": "runs/think-repeat-common-opening-control/REPORT.md"
+    },
+    {
+      "label": "日期",
+      "path": "runs/schedule-same-prefix-h200/REPORT.md"
+    },
+    {
+      "label": "pip",
+      "path": "runs/same-prefix-pip-action-h200/REPORT.md"
+    },
+    {
+      "label": "固定换行生成",
+      "path": "runs/same-prefix-think-newline-intervention/REPORT.md"
+    },
+    {
+      "label": "B300 日期复核",
+      "path": "runs/schedule-same-prefix-b300/REPORT.md"
+    },
+    {
+      "label": "可展开的原始 query 与真实训练样本",
+      "path": "runs/same-prefix-audit-20261205/REVIEW.html",
+      "view": "sandboxed-html"
+    },
+    {
+      "label": "真实复采后续标签复验",
+      "path": "runs/think-repeat-heldout-attribution/REPORT.md"
+    },
+    {
+      "label": "训练原文的上下文差异",
+      "path": "runs/think-repeat-common-opening-control/READBACK.md"
+    },
+    {
+      "label": "独立第三个 token 与自然排序",
+      "path": "runs/same-prefix-think-newline-token-h200/TOKEN-READBACK.md"
+    },
+    {
+      "label": "384 条原版解析对照",
+      "path": "runs/same-prefix-think-newline-harbor/REPORT.md"
+    },
+    {
+      "label": "实际训练样本的思考段",
+      "path": "runs/think-repeat-top-training-regions/REPORT.md"
+    },
+    {
+      "label": "训练投影压缩秩质量",
+      "path": "runs/think-repeat-training-rank-sweep/REPORT.md"
+    },
+    {
+      "label": "重复标签的 B300 整轨迹",
+      "path": "runs/think-repeat-controlled-b300/REPORT.md"
+    },
+    {
+      "label": "日期行为新种子和 B300 复核",
+      "path": "runs/schedule-same-prefix-h200/SUMMARY.md"
+    },
+    {
+      "label": "直接计算 pip 命令两个片段",
+      "path": "runs/same-prefix-pip-wrapper-h200/REPORT.md"
+    }
+  ]
+}

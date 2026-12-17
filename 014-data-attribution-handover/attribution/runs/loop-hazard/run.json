@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "id": "loop-hazard",
+  "title": "LoRIF · 思考失控循环 · 重设查询目标：逐位置收尾概率（积分关闭风险）是否随循环率变化（11 个已有模型 + 6 个一步模型）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T16:16:23.779286+00:00",
+  "tags": [
+    "runaway-think",
+    "diagnostic",
+    "teacher-forced",
+    "query-redesign",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-hz-calib-w0-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-hazard/state.json",
+    "results": "runs/loop-hazard/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "逐模型逐位置 log p(</think>)",
+      "path": "runs/loop-hazard/models"
+    },
+    {
+      "label": "完整分析",
+      "path": "runs/loop-hazard/analysis.json"
+    },
+    {
+      "label": "文本摘要",
+      "path": "runs/loop-hazard/analysis.txt"
+    }
+  ],
+  "parameters": {
+    "why": "runs/loop-logprob decision D1: the attribution target Q_qnorm does not track held-out loop rate over 11 checkpoints (Spearman -0.54; within-group -0.03 / +0.40); Q_raw, Q_held also negative. Only the </think> metrics B4/B_loop followed the two largest behaviour changes (top_short; ctrl_a seed 43 vs 42: B_loop 2.8 nats lower), but their plain mean of log p over all \".\" positions is dominated by positions where closing is impossible. Loop label ~ did not close within the cap (an integrated close hazard).",
+    "scorer": "scripts/loop_hazard.py: per sample, log p(\"</think>\" | completion[:t]) for every reasoning position t = 5..close (close = first </think> at index >= 5, else last index), dot mask completion[t-1] == \".\" (bf16 forward, sdpa flash, fp32 log_softmax)",
+    "sequences": "219 labelled query samples of runs/loop-attr-32k (11 query prefixes) and the 504 base held-out samples of runs/loop-sft-eval/base (21 contexts), fixed for every model",
+    "models": "calib = base + runs/loop-sft {top,bottom,random,random_len,top_short} + runs/loop-sft-qnorm {top,top_s2,ctrl_a,ctrl_a_s2,ctrl_b}; onestep = runs/loop-onestep x6",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "prespecified": {
+      "at": "before any per-position value was computed",
+      "metrics": {
+        "H4": "held-out samples: per sample log sum_{t: dot, t < 4100} p_t (integrated close hazard over the first 4,096 body tokens, after \".\"); mean over the context's samples (all labels), then over the 21 contexts. PRIMARY (behaviour side)",
+        "Hq4": "same on the 219 query samples, units = the 11 query prefixes. PRIMARY (attribution side: the scalar a new query gradient would use)",
+        "H_all": "H4 over the whole reasoning instead of the first 4,096 tokens",
+        "H4_any": "H4 over all positions, not only after \".\"",
+        "C_true": "log p_t at the base sample's own close position (closed held-out samples only)",
+        "H_loop": "log sum over all dot positions of loop-labelled held-out samples (exit opportunities along a loop, incl. pre-loop reasoning)"
+      },
+      "calibration": "same rule as runs/loop-logprob amendment A1: a metric tracks if pooled Spearman(metric, held-out loop rate) over the 11 models <= -0.70 AND within-group Spearman <= -0.50 in both groups (G1 = base + loop-sft x5, G2 = loop-sft-qnorm x5) (higher hazard -> fewer loops). Also reported: paired ctrl_a seed 43 - seed 42 difference with a 10,000-draw unit bootstrap.",
+      "decision": {
+        "G1": "H4 and Hq4 both track -> build a new LoRIF query: gradient of -Hq4 at the released model (rows whose upweighting lowers the close hazard on the query prefixes), then the retrieval gate and a causal test on the new ranking scored by H4 and loop rate",
+        "G2": "H4 tracks, Hq4 does not -> the query prefixes are too few / unlike held-out: enlarge the query sample set before building the query",
+        "G3": "H4 does not track -> no fixed-text teacher-forced handle on the behaviour: loop rate depends on the model's own trajectories; next an on-policy measure"
+      }
+    },
+    "upstream": "runs/loop-logprob/analysis.json (decision D1)"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-hz-calib-w0-1207",
+      "set": "calib",
+      "node_pool": "b300",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-hz-calib-w1-1207",
+      "set": "calib",
+      "node_pool": "b300",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-hz-calib-w2-1207",
+      "set": "calib",
+      "node_pool": "b300",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-hz-one-w0-1207",
+      "set": "onestep",
+      "node_pool": "b300",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-hz-one-w1-1207",
+      "set": "onestep",
+      "node_pool": "b300",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-hz-os2-w0-1207",
+      "set": "onestep2",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "note": "out-of-sample arms ctrl_c, ctrl_d, band2, ctrl_band2 (added after the pre-registered analysis; same code, scored for the hazard-query test)",
+      "updated_at": "2026-12-07T21:29:50.984500+00:00",
+      "models": 4
+    },
+    {
+      "job": "lorif-c-hz-hzs-w0-1207",
+      "set": "hzstep",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "note": "hz_top, hz_ctrl, hz_bot (runs/loop-hzstep); same code",
+      "updated_at": "2026-12-07T22:27:53.562772+00:00",
+      "models": 3
+    }
+  ],
+  "metrics": {
+    "calib_models": 11,
+    "H4_spearman": -0.491,
+    "Hq4_spearman": -0.218,
+    "H_all_spearman": -0.491,
+    "H4_any_spearman": -0.645,
+    "C_true_spearman": -0.745,
+    "H_loop_spearman": -0.418,
+    "H4_pearson": -0.758,
+    "Hq4_pearson": -0.518,
+    "C_true_pearson": -0.901,
+    "H4_A43_minus_A42": -1.007,
+    "H4_top_short_minus_base": 1.129,
+    "tracks_any": 0,
+    "one_H4_top": -3.75,
+    "one_H4_top_s2": -3.751,
+    "one_H4_ctrl_a": -1.623,
+    "one_H4_ctrl_b": -2.094,
+    "one_H4_random": 0.145,
+    "one_H4_bottom": -0.47,
+    "one_Hq4_top": -3.747,
+    "one_Hq4_top_s2": -3.758,
+    "one_Hq4_ctrl_a": -1.415,
+    "one_Hq4_ctrl_b": -2.086,
+    "one_Hq4_random": 0.238,
+    "one_Hq4_bottom": -0.391
+  },
+  "interpretation_calibration": "Pre-registered decision G3 (no metric tracks). Every hazard metric has within-G2 Spearman -0.70 and follows the two largest paired behaviour changes with tight intervals (ctrl_a seed 43 - 42, +26.8 pp loops: H4 -1.01 [-1.14, -0.87], H_loop -1.82; top_short - base, -25.4 pp: H4 +1.13 [+0.86, +1.40], H_loop +2.48); C_true has pooled Spearman -0.745 and Pearson -0.90 but fails within G1 (-0.20). Pooled H4 Spearman -0.49, within G1 -0.20: sft1_random loops less than base (19.2 vs 31.0%) yet has the LOWEST close hazard on base text (H4 -1.29 vs -1.10). Reading: the 16-step checkpoints write different text; teacher-forcing them on the base model's samples is off-policy, so a fixed-text metric cannot rank distant checkpoints. Per-position values reproduce runs/loop-logprob B4/B exactly (diff 0).",
+  "interpretation_onestep": "One-step arms (local): the close hazard on the fixed base samples orders the 6 arms exactly by held-out loop rate: H4 change random +0.15 (29.0%), bottom -0.47 (52.6%), ctrl_a -1.62 / ctrl_b -2.09 (80.6%), top -3.75 / top_s2 -3.75 (91.7 / 91.3%); Hq4 on the query prefixes the same order. So the hazard is a faithful local proxy of the loop rate (including the length effect that Q_qnorm misses); it failed the calibration only across the distant 16-step checkpoints, which write different text.",
+  "interpretation_onestep2": "加入 onestep2 四臂（同代码、样本外）：固定文本关闭风险 H4 仍按留出循环率排序 10 个一步模型：top −4.85 (91.7%)、band2 −4.22 (94.0%)、ctrl_c −3.61 (84.7%)、ctrl_b/ctrl_d/ctrl_a −3.19/−2.81/−2.72 (~80%)、bottom −1.57 (52.6%)、ctrl_band2 −1.45 (49.4%)、base −1.10、random −0.95 (29.0%)。仅 top 与 band2 顺序对调（94.0% vs 91.7%，差在噪声内）。预设的 16 步校准判定（G3）不变。",
+  "interpretation_hzstep": "hzstep 三臂（同代码）：H4 hz_top −8.71、hz_ctrl −2.65、hz_bot +0.83（发布模型 −1.10）；与其留出循环率方向一致（hz_top 96.2%、hz_bot 2.2%；hz_ctrl 见 runs/loop-hzstep-eval）。"
+}

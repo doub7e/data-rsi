@@ -1,0 +1,342 @@
+{
+  "at": "2026-12-07T12:58:41.055231+00:00",
+  "definition": "Second target screen after the invalid-escape line: which eval behaviors carry the performance loss?\n\n    target_screen.py   -> runs/target-screen/summary.json\n\nData: runs/eval-coldstart-{chatml,qwen3parser} (70 tasks x 4 repeats per harness; final attempt of each trial):\nresult.json, per-trial trial.log (harness messages), turns.jsonl (parsed commands per step), episode response.txt.\nOutcome per trial: timeout (AgentTimeoutError), solved (reward >= 1), fail (other).\n1. Harness events per trial by outcome: token-cap hits ('Output length exceeded'), context unwinding, parser warnings\n   and errors; share of failed trials with >= 1 cap hit.\n2. Within task (task x harness pairs with both solved and failed non-timeout trials): per-trial command-category rates\n   per turn, reasoning chars, commands per turn, parse errors; mean solved - failed and the number of tasks each way.\n3. Consecutive identical non-empty command lists (parsed steps) by outcome.\n4. Commands that can stall the terminal (input prompts, REPLs, foreground servers): counts, trials, reward.\n5. Reasoning length of saved replies by outcome (capped generations are not saved as response.txt).\n",
+  "events": {
+    "chatml": {
+      "fail": {
+        "trials": 95,
+        "cap_hit": {
+          "mean": 0.43157894736842106,
+          "trials_with": 25
+        },
+        "context_unwind": {
+          "mean": 0.042105263157894736,
+          "trials_with": 3
+        },
+        "newline_warn": {
+          "mean": 0.4842105263157895,
+          "trials_with": 18
+        },
+        "extra_after_json": {
+          "mean": 4.536842105263158,
+          "trials_with": 30
+        },
+        "invalid_json": {
+          "mean": 0.10526315789473684,
+          "trials_with": 5
+        }
+      },
+      "timeout": {
+        "trials": 111,
+        "cap_hit": {
+          "mean": 2.4504504504504503,
+          "trials_with": 99
+        },
+        "context_unwind": {
+          "mean": 0.5225225225225225,
+          "trials_with": 52
+        },
+        "newline_warn": {
+          "mean": 0.26126126126126126,
+          "trials_with": 20
+        },
+        "extra_after_json": {
+          "mean": 14.72072072072072,
+          "trials_with": 55
+        },
+        "invalid_json": {
+          "mean": 0.8648648648648649,
+          "trials_with": 9
+        }
+      },
+      "solved": {
+        "trials": 46,
+        "cap_hit": {
+          "mean": 0.17391304347826086,
+          "trials_with": 6
+        },
+        "context_unwind": {
+          "mean": 0.043478260869565216,
+          "trials_with": 2
+        },
+        "newline_warn": {
+          "mean": 0.13043478260869565,
+          "trials_with": 5
+        },
+        "extra_after_json": {
+          "mean": 3.108695652173913,
+          "trials_with": 10
+        },
+        "invalid_json": {
+          "mean": 0.021739130434782608,
+          "trials_with": 1
+        }
+      },
+      "failed_trials_with_cap_hit": 124,
+      "failed_trials": 206
+    },
+    "qwen3parser": {
+      "timeout": {
+        "trials": 210,
+        "cap_hit": {
+          "mean": 3.538095238095238,
+          "trials_with": 204
+        },
+        "context_unwind": {
+          "mean": 0.19523809523809524,
+          "trials_with": 41
+        },
+        "newline_warn": {
+          "mean": 0.05714285714285714,
+          "trials_with": 7
+        },
+        "extra_after_json": {
+          "mean": 1.5571428571428572,
+          "trials_with": 95
+        },
+        "invalid_json": {
+          "mean": 0.5761904761904761,
+          "trials_with": 43
+        }
+      },
+      "fail": {
+        "trials": 33,
+        "cap_hit": {
+          "mean": 0.9090909090909091,
+          "trials_with": 15
+        },
+        "context_unwind": {
+          "mean": 0.030303030303030304,
+          "trials_with": 1
+        },
+        "newline_warn": {
+          "mean": 0.09090909090909091,
+          "trials_with": 2
+        },
+        "extra_after_json": {
+          "mean": 2.515151515151515,
+          "trials_with": 28
+        },
+        "invalid_json": {
+          "mean": 0.36363636363636365,
+          "trials_with": 11
+        }
+      },
+      "solved": {
+        "trials": 26,
+        "cap_hit": {
+          "mean": 0.38461538461538464,
+          "trials_with": 6
+        },
+        "context_unwind": {
+          "mean": 0,
+          "trials_with": 0
+        },
+        "newline_warn": {
+          "mean": 0,
+          "trials_with": 0
+        },
+        "extra_after_json": {
+          "mean": 1.0384615384615385,
+          "trials_with": 14
+        },
+        "invalid_json": {
+          "mean": 0.15384615384615385,
+          "trials_with": 4
+        }
+      },
+      "failed_trials_with_cap_hit": 219,
+      "failed_trials": 243
+    }
+  },
+  "within_task": {
+    "pairs": 25,
+    "heredoc_write": {
+      "mean_solved_minus_failed": 0.06679802701677481,
+      "tasks_solved_higher": 16,
+      "tasks_failed_higher": 4
+    },
+    "sed_i": {
+      "mean_solved_minus_failed": -0.007285507864455233,
+      "tasks_solved_higher": 2,
+      "tasks_failed_higher": 2
+    },
+    "py_c": {
+      "mean_solved_minus_failed": -0.007321992056880713,
+      "tasks_solved_higher": 4,
+      "tasks_failed_higher": 6
+    },
+    "run_py": {
+      "mean_solved_minus_failed": 0.027365238220276047,
+      "tasks_solved_higher": 8,
+      "tasks_failed_higher": 7
+    },
+    "tests": {
+      "mean_solved_minus_failed": -0.0017391304347826085,
+      "tasks_solved_higher": 0,
+      "tasks_failed_higher": 1
+    },
+    "background": {
+      "mean_solved_minus_failed": -0.005560387929355237,
+      "tasks_solved_higher": 1,
+      "tasks_failed_higher": 3
+    },
+    "sleep": {
+      "mean_solved_minus_failed": 0.0003846153846153846,
+      "tasks_solved_higher": 1,
+      "tasks_failed_higher": 0
+    },
+    "pip": {
+      "mean_solved_minus_failed": 0.009393129375632027,
+      "tasks_solved_higher": 5,
+      "tasks_failed_higher": 1
+    },
+    "apt": {
+      "mean_solved_minus_failed": -0.0003679720423476206,
+      "tasks_solved_higher": 2,
+      "tasks_failed_higher": 2
+    },
+    "cat_read": {
+      "mean_solved_minus_failed": -0.0474682914164836,
+      "tasks_solved_higher": 10,
+      "tasks_failed_higher": 11
+    },
+    "ls_find": {
+      "mean_solved_minus_failed": -0.03937356108786451,
+      "tasks_solved_higher": 16,
+      "tasks_failed_higher": 7
+    },
+    "grep": {
+      "mean_solved_minus_failed": -0.009958174916411421,
+      "tasks_solved_higher": 5,
+      "tasks_failed_higher": 7
+    },
+    "curl": {
+      "mean_solved_minus_failed": -0.030986714252682974,
+      "tasks_solved_higher": 0,
+      "tasks_failed_higher": 3
+    },
+    "rm": {
+      "mean_solved_minus_failed": 0.004571410875758701,
+      "tasks_solved_higher": 3,
+      "tasks_failed_higher": 0
+    },
+    "turns": {
+      "mean_solved_minus_failed": -2.8133333333333335,
+      "tasks_solved_higher": 11,
+      "tasks_failed_higher": 11
+    },
+    "think_chars": {
+      "mean_solved_minus_failed": 61.65703177708773,
+      "tasks_solved_higher": 13,
+      "tasks_failed_higher": 4
+    },
+    "cmds_per_turn": {
+      "mean_solved_minus_failed": -0.3347698690869468,
+      "tasks_solved_higher": 9,
+      "tasks_failed_higher": 16
+    },
+    "parse_err": {
+      "mean_solved_minus_failed": -0.02540885510752676,
+      "tasks_solved_higher": 5,
+      "tasks_failed_higher": 13
+    }
+  },
+  "repeats": {
+    "chatml": {
+      "fail": {
+        "trials": 103,
+        "trials_with_repeat": 31,
+        "mean_repeat_share": 0.056761446941900974
+      },
+      "timeout": {
+        "trials": 124,
+        "trials_with_repeat": 55,
+        "mean_repeat_share": 0.08931609190989773
+      },
+      "solved": {
+        "trials": 49,
+        "trials_with_repeat": 4,
+        "mean_repeat_share": 0.005560869181099882
+      }
+    },
+    "qwen3parser": {
+      "timeout": {
+        "trials": 204,
+        "trials_with_repeat": 42,
+        "mean_repeat_share": 0.05482251264605061
+      },
+      "fail": {
+        "trials": 34,
+        "trials_with_repeat": 4,
+        "mean_repeat_share": 0.027187028657616893
+      },
+      "solved": {
+        "trials": 27,
+        "trials_with_repeat": 5,
+        "mean_repeat_share": 0.032469135802469136
+      }
+    }
+  },
+  "stall": {
+    "chatml": {
+      "server_foreground": {
+        "commands": 26,
+        "trials": 6,
+        "tasks": 3,
+        "mean_reward": 0.5,
+        "timeouts": 1
+      },
+      "ssh_or_passwd": {
+        "commands": 11,
+        "trials": 2,
+        "tasks": 1,
+        "mean_reward": 0.5,
+        "timeouts": 0
+      },
+      "bare_repl": {
+        "commands": 1,
+        "trials": 1,
+        "tasks": 1,
+        "mean_reward": 0.5,
+        "timeouts": 1
+      }
+    },
+    "qwen3parser": {
+      "server_foreground": {
+        "commands": 18,
+        "trials": 4,
+        "tasks": 2,
+        "mean_reward": 0,
+        "timeouts": 4
+      },
+      "ssh_or_passwd": {
+        "commands": 2,
+        "trials": 1,
+        "tasks": 1,
+        "mean_reward": 1.0,
+        "timeouts": 0
+      }
+    }
+  },
+  "saved_reasoning": {
+    "chatml": {
+      "fail": {
+        "replies": 1807,
+        "median_chars": 250,
+        "p90_chars": 1223
+      },
+      "timeout": {
+        "replies": 5667,
+        "median_chars": 216,
+        "p90_chars": 944
+      },
+      "solved": {
+        "replies": 733,
+        "median_chars": 413,
+        "p90_chars": 1260
+      }
+    },
+    "qwen3parser": {}
+  }
+}

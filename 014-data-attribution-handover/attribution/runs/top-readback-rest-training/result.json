@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "unfiltered_original_winners": 3,
+    "full_pool": 19968,
+    "original_and_rewritten_inputs": 12,
+    "max_rank4_replay_error": 0.00033259168060029154,
+    "max_dense_additivity_residual": 0.0005825168895186028,
+    "max_fixed_basis_parts_vs_historical": 0.00024628423007172495
+  },
+  "report": "REPORT.md",
+  "scores": "scores.json"
+}

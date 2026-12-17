@@ -1,0 +1,30 @@
+{
+  "dataset": "open-thoughts/OpenThoughts-TB-dev-v2",
+  "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+  "task": "csv-json-jsonl-merger",
+  "rollout_repeat_count": 8,
+  "rollout_repeat_limit": 16,
+  "rollout_concurrency": 4,
+  "rollout_seed_base": 12020000,
+  "temperature": 0.6,
+  "max_context": 32768,
+  "max_output_tokens": 16384,
+  "agent_timeout_sec": 900,
+  "verifier_timeout_sec": 900,
+  "served_model": "lorif-audit-coldstart-8b",
+  "serve_image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+  "worker_image": "registry.rcp.epfl.ch/shuli/ota-resample-worker@sha256:9fe543d474e27cd9d29c1f192a4ca8e043a9aaf0aebafde3ba426212829bc6d4",
+  "h200_profile": "turn-h200",
+  "curvature": {
+    "mode": "tail-corrected",
+    "example_unit": "assistant_turn",
+    "training_set": "all 19968 committed turn factors",
+    "rank": 128,
+    "oversample": 10,
+    "num_power_iterations": 3,
+    "damping_multiplier": 0.5,
+    "seed": 42
+  },
+  "query_selection": "Inspect verified 1 and 0 rollouts before reading any ranks. Select actions where subsequent observations expose success or failure. Include a same-prefix alternate only if its meaningful preconditions agree. Keep current turn reasoning in the template loss.",
+  "review": "Compare both sign tails and random matched controls. Deduplicate within a review by source trajectory where possible. Preserve unfiltered scores. No training."
+}

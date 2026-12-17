@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "top-readback-query-check",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T00:23:43.580715+00:00",
+  "title": "LoRIF · 全库前三 · 固定队列动作的 query 端文字干预",
+  "parameters": {
+    "original_score_query": "full__hard_rejection__mean",
+    "fixed_h200_train_turns": [
+      5776,
+      1443,
+      1681
+    ],
+    "source_model": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "experiment_type": "counterfactual model-output text, no weight updates",
+    "hypothesis_formation": "after observing actual top 3 and the 16 queue responses, before inspecting edited scores"
+  },
+  "sources": {
+    "status": "runs/top-readback-query-check/state.json",
+    "progress": "runs/top-readback-query-check/progress.json",
+    "results": "runs/top-readback-query-check/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原句、改写和 parser 结果",
+      "path": "runs/top-readback-query-check/variants.json"
+    },
+    {
+      "label": "单条回复与整个 query 的分数",
+      "path": "runs/top-readback-query-check/score-changes.json"
+    },
+    {
+      "label": "原文重算误差与排序解释",
+      "path": "runs/top-readback-query-check/REPORT.md"
+    },
+    {
+      "label": "8格首两 token 与余下损失",
+      "path": "runs/top-readback-query-whitespace/REPORT.md"
+    },
+    {
+      "label": "完整 Gram 复核同三条训练样本",
+      "path": "runs/top-readback/QUERY-EDITS-EXACT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-rank3-querycounter-h200-1204",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

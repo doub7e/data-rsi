@@ -1,0 +1,170 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "requirements",
+  "faults",
+  "failure_kind",
+  "failure_kind_why",
+  "key_turn",
+  "main_cause",
+  "prefix_blockers",
+  "alternative",
+  "alternative_why",
+  "persistence",
+  "persistence_why",
+  "rest",
+  "rest_needs"
+ ],
+ "properties": {
+  "requirements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text",
+     "quote",
+     "status",
+     "evidence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "met",
+       "violated",
+       "not_done",
+       "unknown"
+      ]
+     },
+     "evidence": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "faults": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "turn",
+     "decision",
+     "quote",
+     "requirements",
+     "evidence",
+     "blocks"
+    ],
+    "properties": {
+     "turn": {
+      "type": "integer"
+     },
+     "decision": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "requirements": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "evidence": {
+      "type": "string",
+      "enum": [
+       "demonstrated",
+       "explicit",
+       "inferred"
+      ]
+     },
+     "blocks": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "probably",
+       "no"
+      ]
+     }
+    }
+   }
+  },
+  "failure_kind": {
+   "type": "string",
+   "enum": [
+    "wrong_decision",
+    "not_finished",
+    "environment",
+    "unstated",
+    "unclear"
+   ]
+  },
+  "failure_kind_why": {
+   "type": "string"
+  },
+  "key_turn": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "main_cause": {
+   "type": "string"
+  },
+  "prefix_blockers": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "alternative": {
+   "type": "string",
+   "enum": [
+    "likely",
+    "possible",
+    "unlikely"
+   ]
+  },
+  "alternative_why": {
+   "type": "string"
+  },
+  "persistence": {
+   "type": "string",
+   "enum": [
+    "likely",
+    "possible",
+    "unlikely"
+   ]
+  },
+  "persistence_why": {
+   "type": "string"
+  },
+  "rest": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "rest_needs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

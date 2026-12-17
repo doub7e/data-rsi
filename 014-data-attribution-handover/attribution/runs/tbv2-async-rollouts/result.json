@@ -1,0 +1,152 @@
+{
+  "task": "fix_async_worker_queue",
+  "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+  "metrics": {
+    "attempted_trials": 8,
+    "verified_episodes": 6,
+    "verified_passes": 0,
+    "verified_failures": 3,
+    "unconfirmed_trials": 5
+  },
+  "records": [
+    {
+      "repeat": 1,
+      "seed_base": 12520000,
+      "harbor_exit": 0,
+      "reward": null,
+      "confirmed_binary": null,
+      "verifier_tests": 0,
+      "verifier_summary": {},
+      "exception": "AuthenticationUnavailable",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r001/fix_async_worker_queue__rM8eKHF",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r001/fix_async_worker_queue__rM8eKHF/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r001/fix_async_worker_queue__rM8eKHF/attempts/000/agent/trajectory.json",
+      "verifier_report": null
+    },
+    {
+      "repeat": 2,
+      "seed_base": 12620000,
+      "harbor_exit": 0,
+      "reward": null,
+      "confirmed_binary": null,
+      "verifier_tests": 0,
+      "verifier_summary": {},
+      "exception": "VerifierRuntimeError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed/attempts/000/agent/trajectory.json",
+      "verifier_report": null
+    },
+    {
+      "repeat": 3,
+      "seed_base": 12720000,
+      "harbor_exit": 0,
+      "reward": null,
+      "confirmed_binary": null,
+      "verifier_tests": 0,
+      "verifier_summary": {},
+      "exception": "VerifierRuntimeError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh/attempts/000/agent/trajectory.json",
+      "verifier_report": null
+    },
+    {
+      "repeat": 4,
+      "seed_base": 12820000,
+      "harbor_exit": 0,
+      "reward": 0.0,
+      "confirmed_binary": 0,
+      "verifier_tests": 11,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796216775.1754787,
+        "stop": 1796216780.4465888
+      },
+      "exception": "AgentTimeoutError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/agent/trajectory.json",
+      "verifier_report": "runs/tbv2-async-rollouts/jobs/r004/fix_async_worker_queue__NQctNJF/attempts/000/verifier/ctrf.json"
+    },
+    {
+      "repeat": 5,
+      "seed_base": 12920000,
+      "harbor_exit": 0,
+      "reward": null,
+      "confirmed_binary": null,
+      "verifier_tests": 0,
+      "verifier_summary": {},
+      "exception": "VerifierTimeoutError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r005/fix_async_worker_queue__wkFbNKL",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r005/fix_async_worker_queue__wkFbNKL/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r005/fix_async_worker_queue__wkFbNKL/attempts/000/agent/trajectory.json",
+      "verifier_report": null
+    },
+    {
+      "repeat": 6,
+      "seed_base": 13020000,
+      "harbor_exit": 0,
+      "reward": 0.0,
+      "confirmed_binary": 0,
+      "verifier_tests": 11,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796217332.6707458,
+        "stop": 1796217337.9101555
+      },
+      "exception": "AgentTimeoutError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r006/fix_async_worker_queue__7sQ2wsV",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r006/fix_async_worker_queue__7sQ2wsV/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r006/fix_async_worker_queue__7sQ2wsV/attempts/000/agent/trajectory.json",
+      "verifier_report": "runs/tbv2-async-rollouts/jobs/r006/fix_async_worker_queue__7sQ2wsV/attempts/000/verifier/ctrf.json"
+    },
+    {
+      "repeat": 7,
+      "seed_base": 13120000,
+      "harbor_exit": 0,
+      "reward": null,
+      "confirmed_binary": null,
+      "verifier_tests": 0,
+      "verifier_summary": {},
+      "exception": "VerifierRuntimeError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r007/fix_async_worker_queue__uZnBbwG",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r007/fix_async_worker_queue__uZnBbwG/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r007/fix_async_worker_queue__uZnBbwG/attempts/000/agent/trajectory.json",
+      "verifier_report": null
+    },
+    {
+      "repeat": 8,
+      "seed_base": 13220000,
+      "harbor_exit": 0,
+      "reward": 0.0,
+      "confirmed_binary": 0,
+      "verifier_tests": 11,
+      "verifier_summary": {
+        "tests": 11,
+        "passed": 2,
+        "failed": 9,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796217329.5152447,
+        "stop": 1796217334.7583206
+      },
+      "exception": "AgentTimeoutError",
+      "trial_path": "runs/tbv2-async-rollouts/jobs/r008/fix_async_worker_queue__Qj68x5n",
+      "result_path": "runs/tbv2-async-rollouts/jobs/r008/fix_async_worker_queue__Qj68x5n/result.json",
+      "trajectory_path": "runs/tbv2-async-rollouts/jobs/r008/fix_async_worker_queue__Qj68x5n/attempts/000/agent/trajectory.json",
+      "verifier_report": "runs/tbv2-async-rollouts/jobs/r008/fix_async_worker_queue__Qj68x5n/attempts/000/verifier/ctrf.json"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "indexed_trajectories": 9437,
+    "shards": 295,
+    "modules": 252,
+    "target_tokens": 79642069,
+    "replay_tokens": 217992649,
+    "factor_GiB": 3.4132044911384583
+  },
+  "manifest": "runs/trajectory-index/factors/manifest.json"
+}

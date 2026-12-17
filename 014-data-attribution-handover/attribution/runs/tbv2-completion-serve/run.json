@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "tbv2-completion-serve",
+  "title": "LoRIF Audit · 跨题过早完成 · ColdStart 8B 推理",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T17:11:25.756352+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e"
+  },
+  "sources": {
+    "status": "runs/tbv2-completion-serve/state.json",
+    "results": "runs/tbv2-completion-serve/result.json",
+    "progress": "runs/tbv2-completion-serve/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "运行配置",
+      "path": "configs/tbv2-completion-audit.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-tbv2-complete-serve-r1",
+    "namespace": "runai-cvlab-shuli",
+    "attempt": 1
+  }
+}

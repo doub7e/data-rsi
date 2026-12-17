@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "outcome-schedule-date-verifier",
+  "title": "LoRIF · 假期排期日期提取 · 原题配对复验",
+  "status": "planned",
+  "kind": "validation",
+  "created_at": "2026-12-05T01:02:40.484372+00:00",
+  "tags": [
+    "lorif",
+    "tool-feedback",
+    "paired-intervention"
+  ],
+  "parameters": {
+    "task": "OpenThoughts-TB-dev-v2/schedule-vacation",
+    "image": "registry.rcp.epfl.ch/shuli/ota-eval-native-all@sha256:9c7fb61e85d5d9f88f7e26672b041b1b11a821fad3ca223b222f9f5b5d68d0ae",
+    "resources": "1 CPU, 2 GB RAM, no GPU"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-schedule-date-cpu-1205"
+  },
+  "sources": {
+    "status": "runs/outcome-schedule-date-verifier/state.json",
+    "progress": "runs/outcome-schedule-date-verifier/progress.json",
+    "results": "runs/outcome-schedule-date-verifier/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原轨迹逐条解读",
+      "path": "runs/outcome-schedule-date-verifier/READBACK.md"
+    },
+    {
+      "label": "配对验证设计与冻结校验",
+      "path": "runs/outcome-schedule-date-verifier/plan.json"
+    },
+    {
+      "label": "原断言和工具输出",
+      "path": "runs/outcome-schedule-date-verifier/paired-results.json"
+    },
+    {
+      "label": "验证结果说明",
+      "path": "runs/outcome-schedule-date-verifier/REPORT.md"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "behavior-grid-stalled-foreground",
+  "kind": "analysis",
+  "title": "LoRIF · 等待前台计算的真实代价",
+  "status": "planned",
+  "created_at": "2026-12-03T13:57:34.520223+00:00",
+  "parameters": {
+    "protocol": "Four natural scripts, equal 20/120-second budgets, original grader.",
+    "benchmark": "grid-pathfinding",
+    "source_trials": 4,
+    "cutoffs_seconds": [
+      20,
+      120
+    ],
+    "fixture": "runs/tbv2-completion-rollouts/tasks/grid-pathfinding",
+    "run_model_authored_code": "four reviewed Python programs only in fresh CPU job with no mounted project data, no arbitrary model shell commands"
+  },
+  "sources": {
+    "status": "runs/behavior-grid-stalled-foreground/state.json",
+    "results": "runs/behavior-grid-stalled-foreground/result.json",
+    "progress": "runs/behavior-grid-stalled-foreground/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "有时限的验收结果与判断",
+      "path": "runs/behavior-grid-stalled-foreground/REPORT.md"
+    },
+    {
+      "label": "四个原始程序与后续动作",
+      "path": "runs/behavior-grid-stalled-foreground/evidence.json"
+    },
+    {
+      "label": "原始 grader 的 8 个独立预算观测",
+      "path": "runs/behavior-grid-stalled-foreground/grid-timings.json"
+    }
+  ]
+}

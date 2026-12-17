@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "train_rows": 9437,
+    "train_assistant_turns": 205393,
+    "candidate_turns": 53,
+    "h200_discarded_sources": 0,
+    "all_discarded_sources": 0
+  },
+  "summary": {
+    "all": {
+      "discarded": {
+        "turns": 0,
+        "sources": 0
+      },
+      "awaited": {
+        "turns": 40,
+        "sources": 22
+      },
+      "warning": {
+        "turns": 16,
+        "sources": 10
+      },
+      "discarded_warning": {
+        "turns": 0,
+        "sources": 0
+      },
+      "queue_discarded": {
+        "turns": 0,
+        "sources": 0
+      }
+    },
+    "h200": {
+      "discarded": {
+        "turns": 0,
+        "sources": 0
+      },
+      "awaited": {
+        "turns": 33,
+        "sources": 17
+      },
+      "warning": {
+        "turns": 8,
+        "sources": 6
+      },
+      "discarded_warning": {
+        "turns": 0,
+        "sources": 0
+      },
+      "queue_discarded": {
+        "turns": 0,
+        "sources": 0
+      }
+    }
+  }
+}

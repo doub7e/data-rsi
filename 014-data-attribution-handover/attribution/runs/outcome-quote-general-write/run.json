@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "outcome-quote-general-write",
+  "kind": "analysis",
+  "title": "LoRIF · 广义带引号的 heredoc 文件写入",
+  "status": "planned",
+  "created_at": "2026-12-03T17:18:20.573Z",
+  "parameters": {
+    "posthoc": true,
+    "protocol": "冻结后读取新指标。H200 19968 turn 以已接受的 quoted cat/tee 写入为阳性，其他接受 turn 为阴性。B300 整轨迹有过一次合格写入为阳性，报告全部、未入 H200 来源、相同接受机会数的 AUC。主比较为冻结的 action 级 observed 差分、positive 单边以及 sensitivity 差分，完整保留其它已存 full/local/action 全部 mean。严格对照为同样写普通文件的独立单行 echo/printf 重定向，对两种方式均出现的样本单列。原始无筛选、限定池、来源去重各报正负前12、匹配随机、全池AUC、首个经核实含待展开表达式写入的原排名。事后扩大被检索行为；不要归为敏感性或训练因果。",
+    "gpu_jobs": 0
+  },
+  "sources": {
+    "status": "runs/outcome-quote-general-write/state.json",
+    "progress": "runs/outcome-quote-general-write/progress.json",
+    "results": "runs/outcome-quote-general-write/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "报告与完整分母",
+      "path": "runs/outcome-quote-general-write/REPORT.md"
+    },
+    {
+      "label": "按范围、样本池及方法的完整结果",
+      "path": "runs/outcome-quote-general-write/by-query.json"
+    }
+  ]
+}

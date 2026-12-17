@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-reward-2a",
+  "created_at": "2026-12-09T21:36:13.189840+00:00",
+  "kind": "analysis",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn 奖励方案离线比较（第二阶段 2A）：定位会话直接打分 vs 新会话（完整轨迹 / 仅前缀）· 组内 Pearson · 现有 75 组回复（base / GRPO-A / GRPO-B）",
+  "tags": [
+    "keyturn",
+    "reward",
+    "offline",
+    "analysis",
+    "hindsight"
+  ],
+  "sources": {
+    "status": "runs/keyturn-reward-2a/state.json",
+    "results": "runs/keyturn-reward-2a/result.json"
+  },
+  "parameters": {
+    "why": "用户（2026-12-09）：按顺序推进——先离线比较奖励方案和 prompt；扩充 context（2B）暂缓（耗时太长），只用现有数据",
+    "plan": "plans/keyturn-phase2.md（末尾 '2A as executed'）；设计经 Astra 审查（session 01a25cb3-fbf5-7ea3-8d58-fae934012edb）",
+    "groups": "75 组 = 前缀 × 回复层：val（keyturn-val 18×24 base 回复）、bt（base-train 15×16）、a / b（GRPO-A/B 15×16）、ho-base/ho-a/ho-b（4 个留出前缀 ×24）；只给 GRPO 可用行（未截断、结局非 null）中两种结局都有的组打分；各层在其续跑 run 完成（含 fill）后才打分",
+    "arms": "d0 = fork 投了该 K 的 localize-v3 会话（score-direct-v1；val 层复用 keyturn-v3-eval 的 o0）；full = 新 Sonnet 会话 + 完整原轨迹（含后续与最终结果）；prefix = 新 Sonnet 会话 + 仅关键 turn 前的前缀。full 与 prefix 用同一中性 prompt（prompts/keyturn/score-fresh-v1.md），只差材料。各组一个固定随机顺序，三臂共用。另从每份输出的 ranking 字段得到 *-rank 分数（免费）",
+    "primary_metric": "组内 Pearson(分数, 结局)，在 GRPO 可用行上；分数为常数记 0；单一结局组排除。次要：AUC、BoN-4/8（所有非 null 行）；基线：随机、回复长度（诊断）",
+    "contrasts": "full − prefix = 给定事后选出的 K 时，原轨迹（原 K 回复 + 后续 + 结果）的价值；d0 − full = 延续定位会话的附加价值；*-rank − *：排序 vs 绝对概率。按 context 聚类 bootstrap",
+    "limits": "全部在样本内的 17 个 TB-dev 任务 + 4 个留出前缀；每层约 8–15 组，只能分出大差异；prefix 臂的 K 本身由事后定位选出；d0 在 jsonl-aggrega、f4c905fc 上是 Haiku 会话",
+    "models": "Claude Sonnet（Claude CLI，effort high）；d0 两组为 Haiku 会话",
+    "refusals": "安全过滤拒答只记录一次，不重试、不改写、不换模型",
+    "code": "scripts/keyturn_reward2a.py；prompts 冻结在 runs/keyturn-reward-2a/prompts/（sha256.json）"
+  },
+  "attempts": [
+    {
+      "at": "2026-12-09T21:42:57.295005+00:00",
+      "what": "scoring round 1: arms d0 (val), full + prefix (val, ho-base); frozen strata val, ho-base; other strata wait for GRPO-eval fills + adjudications",
+      "logs": [
+        "runs/keyturn-reward-2a/logs/score-d0-val.log",
+        "runs/keyturn-reward-2a/logs/score-full-r1.log",
+        "runs/keyturn-reward-2a/logs/score-prefix-r1.log"
+      ]
+    },
+    {
+      "at": "2026-12-09T22:41:01.949723+00:00",
+      "what": "stratum bt frozen (base-train-bon final after fill2) and scored: d0/full/prefix 13 groups each, 0 failures",
+      "logs": [
+        "runs/keyturn-reward-2a/logs/score-d0-bt.log",
+        "runs/keyturn-reward-2a/logs/score-full-bt.log",
+        "runs/keyturn-reward-2a/logs/score-prefix-bt.log"
+      ]
+    },
+    {
+      "at": "2026-12-09T22:49:33.386441+00:00",
+      "what": "strata a, ho-a frozen and scored (d0 11 groups, full/prefix 12). Refusal incident: d0/broken-python|a was stopped by the Sonnet safety classifier; the wrapper misread it as a parse failure and retried (3 internal + 1 manual); the post-retry output is excluded, the group counts as a d0 refusal. Wrapper fixed to fail fast. See plans/keyturn-phase2.md."
+    },
+    {
+      "at": "2026-12-09T23:19:47.109494+00:00",
+      "what": "strata b, ho-b frozen (b-bon adjudications) and scored; d0 had 3 refusals there, recorded once, not retried (wrapper fix works). Final analysis: runs/keyturn-reward-2a/logs/analyze-final.out"
+    }
+  ],
+  "metrics": {
+    "all_d0_pearson": 0.317,
+    "all_d0_auc_eligible": 0.696,
+    "all_d0-rank_pearson": 0.251,
+    "all_d0-rank_auc_eligible": 0.693,
+    "all_full_pearson": 0.335,
+    "all_full_auc_eligible": 0.709,
+    "all_full-rank_pearson": 0.265,
+    "all_full-rank_auc_eligible": 0.715,
+    "all_prefix_pearson": 0.304,
+    "all_prefix_auc_eligible": 0.688,
+    "all_prefix-rank_pearson": 0.242,
+    "all_prefix-rank_auc_eligible": 0.679,
+    "all_r1_pearson": 0.163,
+    "all_r1_auc_eligible": 0.625,
+    "all_length_pearson": 0.076,
+    "all_length_auc_eligible": 0.561,
+    "all_full-prefix_pearson": 0.031,
+    "all_full-prefix_auc_eligible": 0.021,
+    "all_d0-full_pearson": -0.016,
+    "all_d0-full_auc_eligible": 0.0,
+    "all_d0-prefix_pearson": 0.002,
+    "all_d0-prefix_auc_eligible": 0.012,
+    "all_d0-full-sonnet_pearson": -0.002,
+    "all_d0-full-sonnet_auc_eligible": 0.003,
+    "all_d0-prefix-sonnet_pearson": 0.018,
+    "all_d0-prefix-sonnet_auc_eligible": 0.016,
+    "all_d0-r1_pearson": 0.101,
+    "all_d0-r1_auc_eligible": 0.053,
+    "all_full-r1_pearson": 0.087,
+    "all_full-r1_auc_eligible": 0.006,
+    "all_prefix-r1_pearson": 0.079,
+    "all_prefix-r1_auc_eligible": -0.026,
+    "all_d0-rank-d0_pearson": -0.066,
+    "all_d0-rank-d0_auc_eligible": -0.003,
+    "all_full-rank-full_pearson": -0.07,
+    "all_full-rank-full_auc_eligible": 0.006,
+    "all_prefix-rank-prefix_pearson": -0.061,
+    "all_prefix-rank-prefix_auc_eligible": -0.009,
+    "api_cost_usd": 54.89,
+    "groups_scored": 56,
+    "refusals_d0": 4,
+    "refusals_full": 0,
+    "refusals_prefix": 0,
+    "scored_groups_d0": 49,
+    "scored_groups_full": 56,
+    "scored_groups_prefix": 56
+  },
+  "summary_note": "All 7 strata frozen and scored (56 mixed groups, 17 contexts; API $54.9). Within-group Pearson(score, outcome), context-equal: all d0 0.317, full 0.335, prefix 0.304, length 0.076; base-model replies 0.294/0.290/0.234; GRPO-model replies 0.367/0.380/0.370; bt (fresh base samples) 0.372/0.366/0.311. Paired differences all within ±0.05 with CIs crossing 0 (all: full-prefix +0.031 [-0.01,0.08], d0-full -0.016, d0-prefix +0.002). BoN-8 (all): d0 0.564, full 0.542, prefix 0.544, length 0.451, random 0.430. Hindsight adds no measurable value; the prefix-only fresh Sonnet scorer is as good and needs neither the localization session nor the original episode. d0 had 4 safety refusals (fork of a session holding the policy <think> text); full/prefix had 0.",
+  "artifacts": [
+    {
+      "label": "阶段二计划与修订",
+      "path": "plans/keyturn-phase2.md"
+    },
+    {
+      "label": "冻结的组定义（75 组）",
+      "path": "runs/keyturn-reward-2a/groups.json"
+    },
+    {
+      "label": "打分调用日志（含费用）",
+      "path": "runs/keyturn-reward-2a/logs/calls.jsonl"
+    },
+    {
+      "label": "结果（逐组与汇总）",
+      "path": "runs/keyturn-reward-2a/result.json"
+    },
+    {
+      "label": "脚本",
+      "path": "scripts/keyturn_reward2a.py"
+    },
+    {
+      "label": "fresh 打分 prompt",
+      "path": "prompts/keyturn/score-fresh-v1.md"
+    }
+  ],
+  "limitations": [
+    "d0 / broken-python|a: safety-classifier refusal (output excluded; it was retried by mistake before the refusal was recognised)."
+  ],
+  "finished_at": "2026-12-09T23:19:47.109471+00:00"
+}

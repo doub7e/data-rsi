@@ -1,0 +1,138 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-hint",
+ "kind": "analysis",
+ "created_at": "2026-12-08T17:17:38.538053+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · Claude 定位关键 turn · 提示引出的正例（探索性，修订 2）：关键 turn 加一句提示重采样，正例在原始无提示上下文下求梯度（5 上下文 × 192，A100 采样 + B300 梯度）",
+ "tags": [
+  "keyturn",
+  "turn-level-probe",
+  "claude-localization",
+  "hint",
+  "exploratory",
+  "attribution"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-kt-grad-x-1208",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "sources": {
+  "status": "runs/keyturn-hint/state.json",
+  "results": "runs/keyturn-hint/result.json"
+ },
+ "artifacts": [
+  {
+   "label": "提示文本与提示后 prompt",
+   "path": "runs/keyturn-hint/samples"
+  },
+  {
+   "label": "脚本",
+   "path": "scripts/keyturn_hint.py"
+  },
+  {
+   "label": "修订 3（css 提前停采、css 包与提示包合并打分）",
+   "path": "runs/keyturn-probe/amendment-3.json"
+  },
+  {
+   "label": "修订 4（提示分支一步实验门槛，提示分数出现前冻结）",
+   "path": "runs/keyturn-hint/amendment-4.json"
+  },
+  {
+   "label": "提示分支分析（文本）",
+   "path": "runs/keyturn-hint/result.txt"
+  },
+  {
+   "label": "提示样本判分",
+   "path": "runs/keyturn-hint/labels.json"
+  },
+  {
+   "label": "合并打分元数据（提示包 + css 包）",
+   "path": "runs/keyturn-extra-32k/scores-b300.json"
+  },
+  {
+   "label": "原始分析结果（JSON）",
+   "path": "runs/keyturn-hint/result.json"
+  }
+ ],
+ "parameters": {
+  "why": "On-policy pass rates at the key turns are very low (mlflow 6/192 under the frozen rubric; css mostly runs away to the token cap), so the pre-registered on-policy contrast may have no eligible context. Claude, having written the rubric, also writes a one-paragraph hint naming the needed action; hinted resamples that pass the rubric serve as positives, with gradients taken under the original hint-free prompt.",
+  "definition": "scripts/keyturn_hint.py docstring (hint texts in HINTS)",
+  "registered": "amendment 2 of runs/keyturn-probe, written after the mlflow (192) and first 64 css labels were seen and before the flood, datacenter and css-retry labels",
+  "sampling": "same as runs/keyturn-probe (T 0.6, top_p 0.95, top_k 20, max 16384), seed 3800000000 + 1000 i + j, hint appended to the last user message",
+  "query": "Query_H = mean gradient of hinted rubric-passing turns (original prompt) - mean gradient of on-policy rubric-failing turns (runs/keyturn-probe); same scopes, index, reliability analysis; Query_HH = mean gradient of hinted passing turns - mean gradient of hinted failing turns (both under the original prompt; isolates the decision from the hint's effect on style), added at 18:20 before any hinted label was seen",
+  "status_of_result": "exploratory: cannot trigger the keyturn-probe decision; if the keyturn-probe decision is P3 for lack of positives, the one-step arms (if run) use Query_H and are labelled exploratory",
+  "scripts": [
+   "scripts/keyturn_extra_pack.py",
+   "scripts/run_query_grads.sh"
+  ],
+  "amendment_4": "runs/keyturn-hint/amendment-4.json (exploratory arms gate, frozen before any hint score)"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-kt-hint-a-1208",
+   "node_pool": "default (A100-80GB)",
+   "stage": "hinted resampling",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T17:17:38.538053+00:00",
+   "started_at": "2026-12-08T17:18Z",
+   "ended_at": "2026-12-08T18:59Z",
+   "note": "generated 960/960 (5 contexts x 192, one vLLM call, 5957 s on A100); labels: mlflow 192/0/0, css 48/0/144, css-retry 42/10/140, flood 20/169/3, datacenter 72/118/2 (pass/fail/none); job deleted after recording"
+  },
+  {
+   "job": "lorif-c-kt-hgrad-0-1208",
+   "node_pool": "b300",
+   "stage": "gradients shard 0/2 (+32K scoring if last); waits for query-pack.json",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T17:17:56.032663+00:00",
+   "note": "deleted at 18:17 while waiting for the pack (idle B300 holders); to be resubmitted"
+  },
+  {
+   "job": "lorif-c-kt-hgrad-1-1208",
+   "node_pool": "b300",
+   "stage": "gradients shard 1/2 (+32K scoring if last); waits for query-pack.json",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T17:17:56.032682+00:00",
+   "note": "deleted at 18:17 while waiting for the pack (idle B300 holders); to be resubmitted"
+  },
+  {
+   "job": "lorif-c-kt-grad-x-1208",
+   "node_pool": "b300",
+   "stage": "gradients (original prompt) + 32K rescore of runs/keyturn-extra (hint pack 671 + css pack 110) -> runs/keyturn-extra-32k",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T19:13Z",
+   "started_at": "2026-12-08T19:20Z",
+   "ended_at": "2026-12-08T20:11Z",
+   "note": "781/781 gradients + 32K rescore -> runs/keyturn-extra-32k/scores-b300.npz (3,124 query rows; pack sha 430b713a12fc...); job deleted after recording"
+  }
+ ],
+ "metrics": {
+  "mlflow_hint_pass": 192,
+  "mlflow_hint_fail": 0,
+  "mlflow_on_SB": 0.273,
+  "mlflow_H_SB": 0.961,
+  "css_hint_pass": 48,
+  "css_hint_fail": 0,
+  "css_H_SB": 0.356,
+  "css-retry_hint_pass": 42,
+  "css-retry_hint_fail": 10,
+  "css-retry_on_SB": 0.074,
+  "css-retry_H_SB": 0.767,
+  "css-retry_HH_SB": 0.127,
+  "css-retry_style_SB": 0.41,
+  "flood_hint_pass": 20,
+  "flood_hint_fail": 169,
+  "flood_on_SB": 0.174,
+  "flood_H_SB": 0.493,
+  "flood_HH_SB": 0.325,
+  "flood_style_SB": 0.799,
+  "datacenter_hint_pass": 72,
+  "datacenter_hint_fail": 118,
+  "datacenter_on_SB": 0.001,
+  "datacenter_H_SB": 0.739,
+  "datacenter_HH_SB": 0.313,
+  "datacenter_style_SB": 0.753
+ },
+ "decision": "amendment-4 gate (pi_turn SB >= 0.5 and > null max): only mlflow Query_H passes (0.961 vs null max 0.651; no hinted failures, so H cannot separate the decision from the hint style). HH: css-retry 0.127, flood 0.325, datacenter 0.313 (all < 0.5). The style query (hinted fail - on-policy fail) is the reliable part: flood 0.799, datacenter 0.753, css-retry 0.410."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "analysis",
+  "id": "next-action-thought-swap",
+  "title": "五个实测故障 · 把模型自行写出的思考换给另一个状态",
+  "created_at": "2026-12-04T02:26:03.210927+00:00",
+  "status": "planned",
+  "parameters": {
+    "source": "runs/next-action-deliberation/responses.jsonl",
+    "source_sha256": "8eba7523099fa3afd2e8cc0fe86ceecf3c5e9767a3965654b9721113c7f652f3",
+    "tasks": 5,
+    "models": [
+      "Qwen3-8B",
+      "OpenThinkerAgent-8B-ColdStartSFTForRL"
+    ],
+    "hardware": "H200",
+    "primary": "mean log probability per token of the held-out wording of the correct action minus that of the wrong action; matched minus same-task counterstate thought, equal length within order; native 64 tokens primary"
+  },
+  "sources": {
+    "status": "runs/next-action-thought-swap/state.json",
+    "progress": "runs/next-action-thought-swap/progress.json",
+    "results": "runs/next-action-thought-swap/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "事前方案",
+      "path": "runs/next-action-thought-swap/PROTOCOL.md"
+    },
+    {
+      "label": "每组思考来源与去除答复线索",
+      "path": "runs/next-action-thought-swap/frozen.json"
+    },
+    {
+      "label": "实际得分所用思考片段",
+      "path": "runs/next-action-thought-swap/design.json"
+    },
+    {
+      "label": "各题各条件两项动作自然文本的分数",
+      "path": "runs/next-action-thought-swap/scores.json"
+    },
+    {
+      "label": "主结果与具体例子",
+      "path": "runs/next-action-thought-swap/REPORT.md"
+    }
+  ]
+}

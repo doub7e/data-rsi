@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "scope-repair-native-sampling-extra",
+  "title": "输入覆盖故障 · 日志严重度场景的独立补采",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T12:49:36.446592+00:00",
+  "parameters": {
+    "selection": "Initial panel log state10 had zero wrong measured actions. Sample 40 independent new seeds per unchanged prompt before freeze of any gradients. Preserve original results.",
+    "task_source": "runs/next-action-outcome-crossover/verified-states.json",
+    "fixture_sha256": "ada87dd19a171c10f75460ea28759917c0bd11f456a83f82991a3946b4954d39",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "per_prompt": 40,
+    "temperature": 0.9,
+    "max_tokens": 1536,
+    "format": "The model emits its native thoughts and a Terminus action. Only named repairs implemented and measured in the archived fixtures can be evaluated.",
+    "measure": "Balanced successful-minus-unsuccessful gradient by exact prompt, state, then task. Compare full native replies and only the first think segment on the same comparison panel. No source prefilter."
+  },
+  "sources": {
+    "status": "runs/scope-repair-native-sampling-extra/state.json",
+    "progress": "runs/scope-repair-native-sampling-extra/progress.json",
+    "results": "runs/scope-repair-native-sampling-extra/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "prompts.json",
+      "path": "runs/scope-repair-native-sampling-extra/prompts.json"
+    },
+    {
+      "label": "results-by-state.json",
+      "path": "runs/scope-repair-native-sampling-extra/results-by-state.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-scope-repair-extra-1204"
+  }
+}

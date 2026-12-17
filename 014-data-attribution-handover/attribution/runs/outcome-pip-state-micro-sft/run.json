@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "outcome-pip-state-micro-sft",
+  "title": "LoRIF · 原始召回样本的小步 SFT 与独立上下文检验",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T00:50:21.468847+00:00",
+  "tags": [
+    "lorif",
+    "audit",
+    "held-out"
+  ],
+  "parameters": {
+    "source_attribution": "outcome-pip-state-attribution",
+    "training_turns": [
+      {
+        "id": "highest-ranked",
+        "turns": [
+          15806
+        ]
+      },
+      {
+        "id": "passing-test-followup",
+        "turns": [
+          2687
+        ]
+      },
+      {
+        "id": "generic-tool-retry",
+        "turns": [
+          15697
+        ]
+      },
+      {
+        "id": "negative-rank",
+        "turns": [
+          13301
+        ]
+      }
+    ],
+    "checkpoint": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "heldout_histories": [
+      "s02",
+      "s03"
+    ]
+  },
+  "sources": {
+    "status": "runs/outcome-pip-state-micro-sft/state.json",
+    "progress": "runs/outcome-pip-state-micro-sft/progress.json",
+    "results": "runs/outcome-pip-state-micro-sft/result.json"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-pip-state-sft-1205"
+  },
+  "artifacts": [
+    {
+      "label": "冻结的训练样本与独立上下文",
+      "path": "runs/outcome-pip-state-micro-sft/frozen-design.json"
+    },
+    {
+      "label": "真实梯度更新前后的回复损失",
+      "path": "runs/outcome-pip-state-micro-sft/micro-sft-results.json"
+    },
+    {
+      "label": "相对偏好和动作分数",
+      "path": "runs/outcome-pip-state-micro-sft/REPORT.md"
+    }
+  ]
+}

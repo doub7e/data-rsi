@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "loop-sf-query",
+  "title": "LoRIF · 思考失控循环 · 在策略查询：循环率的 score-function 梯度（序列总 log-prob 对比，复用 32K 索引逐样本分数）— 检索与既有 15 臂回溯检验",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T17:06:27.159179+00:00",
+  "tags": [
+    "runaway-think",
+    "attribution",
+    "query-redesign",
+    "score-function",
+    "cpu"
+  ],
+  "sources": {
+    "status": "runs/loop-sf-query/state.json",
+    "results": "runs/loop-sf-query/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "完整分析（检索、回溯 15 臂）",
+      "path": "runs/loop-sf-query/analysis.json"
+    },
+    {
+      "label": "文本摘要",
+      "path": "runs/loop-sf-query/analysis.txt"
+    },
+    {
+      "label": "逐行 SF 对比分数",
+      "path": "runs/loop-sf-query"
+    }
+  ],
+  "parameters": {
+    "why": "runs/loop-logprob (D1) and runs/loop-hazard (G3): no fixed-text scalar ranks the 16-step checkpoints by loop rate, because those checkpoints write different text (off-policy). At the released model theta0 the base samples ARE on-policy, and the exact gradient of the loop rate there is the score function: d/dtheta E_y[loop(y)] = Cov_y(loop, grad log p(y)), log p(y) = SUM over the sampled tokens. The old query used the token-MEAN log p (and qnorm), which is not this gradient: it down-weights the 16K-token loop samples by ~1/16K relative to the score function.",
+    "query": "c_i = sum_p w_p [mean_{j in loop_p} n_j S_ji - mean_{j in act_p} n_j S_ji] / sum_p w_p; S = exact LoRIF scores of runs/loop-attr-32k (token-mean NLL query gradients, 32K index, scope full), n_j = target tokens of sample j (so n_j S_ji is the score of the SUM log p gradient: scores are linear in the query); w_p = L_p (1 - L_p), L_p = loop / (loop + act) over the 48 resamples of prefix p (runs/loop-resample/labels.json). c_i > 0: upweighting row i raises the mean loop rate over the query prefixes (first order). No GPU: re-weights stored score rows.",
+    "approximations": "log p at T = 1, while the samples were drawn at T 0.6, top_p 0.95; the query pack keeps at most 12 samples per label per prefix; samples neither loop nor act are excluded",
+    "prespecified": {
+      "at": "before any SF score was computed",
+      "variants": {
+        "primary": "w_p = L_p (1 - L_p), scope full, exact",
+        "secondary": "equal prefix weights; relatif scores; scope think"
+      },
+      "retrieval": "descriptive, against the 64 loop rows of runs/loop-train-labels-32k: AUROC, think_max-decile stratified AUROC, P@20/100, 200 within-prefix label-shuffle null; reference = old qnorm contrast (AUROC 0.701, stratified 0.673) and think_max (0.881)",
+      "retrospective": "arm prediction P_arm = 128 * sum_i n_i c_i / sum_i n_i over the arm rows (n_i = trained target tokens: training weights rows by tokens) for the 9 existing 16-step arms with unedited rows (runs/loop-sft top, bottom, random, random_len; runs/loop-sft-qnorm top, top_s2, ctrl_a, ctrl_a_s2, ctrl_b; top_short excluded: its rows were edited) vs measured held-out loop rate. Criterion: Spearman(P_arm, loop rate) over the 9 arms >= 0.60. The same statistic for the old qnorm contrast is reported as the reference. One-step arms (runs/loop-onestep) reported when their loop rates exist (vs base_b300).",
+      "decision": {
+        "S1": "criterion met -> causal test of the SF ranking (top-128 SF vs matched control vs bottom-128 SF)",
+        "S2": "not met -> neither the token-mean nor the score-function LoRIF ranking predicts which training rows change the loop rate across the existing arms: stop new attribution variants, report, and test the simplest explanation (reasoning-length exposure) directly"
+      }
+    },
+    "upstream": [
+      "runs/loop-logprob (D1)",
+      "runs/loop-hazard (G3)",
+      "runs/loop-attr-32k scores-b300.npz"
+    ]
+  },
+  "attempts": [],
+  "metrics": {
+    "loop_auroc": 0.677,
+    "loop_auroc_len_strat": 0.666,
+    "p_at_20": 0.1,
+    "shuffle_null_p": 0.009950248756218905,
+    "spearman_vs_old_qnorm": 0.649,
+    "top128_overlap_old": 104,
+    "retro_spearman_16step": 0.233,
+    "retro_spearman_16step_old_qnorm": -0.017
+  },
+  "interpretation": "Pre-registered decision S2. The score-function query retrieves the 64 loop rows no better than the old query (AUROC 0.677, think_max-stratified 0.666, null p 0.010; old 0.701; think_max alone 0.881) and shares 104 of its top 128 rows. Across the 9 existing 16-step arms it predicts loop rate with Spearman +0.23 (old qnorm -0.02), below 0.60. These arms are weak evidence: the same rows trained with seed 42 vs 43 differ by 26.8 pp. What does order them is the reasoning length of the trained rows: G1 arms (think_max 2.9-9.9K chars) 19-33% loops, G2 arms (think_max ~19.7K) 34-61%, and the old top rows with every think cut at 3,000 chars 5.6% (20.2% uncut)."
+}

@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "H200_all_global_top_positive": 0,
+    "H200_all_global_n": 19968,
+    "H200_all_global_auc": 0.5054997789903023,
+    "H200_all_same_quoted_style_sensitive_vs_neutral_top_positive": 0,
+    "H200_all_same_quoted_style_sensitive_vs_neutral_n": 1992,
+    "H200_all_same_quoted_style_sensitive_vs_neutral_auc": 0.5065816689837578,
+    "H200_all_same_sensitive_opportunity_top_positive": 12,
+    "H200_all_same_sensitive_opportunity_n": 77,
+    "B300_all_global_top_positive": 2,
+    "B300_all_global_n": 9437,
+    "B300_all_global_auc": 0.4979919495598156,
+    "B300_all_same_quoted_style_sensitive_vs_neutral_top_positive": 2,
+    "B300_all_same_quoted_style_sensitive_vs_neutral_n": 5759,
+    "B300_all_same_quoted_style_sensitive_vs_neutral_auc": 0.5088486825844085,
+    "B300_all_same_sensitive_opportunity_top_positive": 12,
+    "B300_all_same_sensitive_opportunity_n": 622,
+    "B300_outside_h200_global_top_positive": 2,
+    "B300_outside_h200_global_n": 8461,
+    "B300_outside_h200_global_auc": 0.4932269907583238,
+    "B300_outside_h200_same_quoted_style_sensitive_vs_neutral_top_positive": 2,
+    "B300_outside_h200_same_quoted_style_sensitive_vs_neutral_n": 5133,
+    "B300_outside_h200_same_quoted_style_sensitive_vs_neutral_auc": 0.5040686930710357,
+    "B300_outside_h200_same_sensitive_opportunity_top_positive": 12,
+    "B300_outside_h200_same_sensitive_opportunity_n": 562
+  },
+  "primary": "action__observed__mean",
+  "report": "REPORT.md"
+}

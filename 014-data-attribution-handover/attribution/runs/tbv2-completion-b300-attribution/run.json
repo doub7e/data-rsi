@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "tbv2-completion-b300-attribution",
+  "title": "LoRIF Audit · B300 全量轨迹排名 · 平均与同前缀对比",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T18:37:47.939333+00:00",
+  "parameters": {
+    "profile_id": "trajectory-b300",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "curvature_examples": 9437,
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "dependencies": [
+      "tbv2-completion-mean-attribution",
+      "tbv2-completion-attribution"
+    ],
+    "image_pull_policy": "IfNotPresent"
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-completion-full-b300-r1"
+  },
+  "sources": {
+    "status": "runs/tbv2-completion-b300-attribution/state.json",
+    "progress": "runs/tbv2-completion-b300-attribution/progress.json",
+    "results": "runs/tbv2-completion-b300-attribution/result.json",
+    "training_data": "runs/tbv2-completion-b300-attribution/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "B300 全量索引",
+      "path": "runs/trajectory-index/factors/manifest.json"
+    },
+    {
+      "label": "独立计算的 B300 query 梯度记录",
+      "path": "runs/tbv2-completion-b300-attribution/query-runtime.json"
+    },
+    {
+      "label": "逐轨迹曲率统计",
+      "path": "runs/tbv2-completion-b300-attribution/curvature-summary.json"
+    },
+    {
+      "label": "排名轨迹与随机对照",
+      "path": "runs/tbv2-completion-b300-attribution/candidate-manifest.json"
+    },
+    {
+      "label": "跨索引横向比较",
+      "path": "runs/tbv2-completion-b300-attribution/REPORT.md"
+    }
+  ]
+}

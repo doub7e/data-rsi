@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "training_turns": 19968,
+    "actual_parser_rejections": 790,
+    "exact_full_rejection_replay": 790,
+    "strict_brace_capture_turns": 718,
+    "queries": 4,
+    "local_auc_gold_all": 0.4651,
+    "local_auc_gold_given_actual_rejection": 0.5797,
+    "local_auc_vs_27_known_other_rejections": 0.6675,
+    "local_auc_vs_accepted_brace_controls": 0.4864,
+    "local_positive_tail_hits": 3,
+    "local_negative_tail_hits": 6,
+    "local_absolute_tail_hits": 6,
+    "local_rank_8981": 17829
+  },
+  "rank_evidence": "rank-review.json",
+  "diagnostic_turn": "diagnostic-turn-8981.json"
+}

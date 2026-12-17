@@ -1,0 +1,15 @@
+{
+  "metrics": {
+    "scored_queries": 160,
+    "indexed_turns": 19968,
+    "indexed_trajectories": 976,
+    "post_rejection_known_outcomes": 697,
+    "repeated_rejection_after_rejection": 19,
+    "strict_recovery_after_rejection": 52,
+    "warning_recovery_after_rejection": 626,
+    "recorded_parser_rejections": 790,
+    "known_parser_outcomes": 18002
+  },
+  "source_run": "behavior-scale-format-attribution",
+  "report": "rank-review.json"
+}

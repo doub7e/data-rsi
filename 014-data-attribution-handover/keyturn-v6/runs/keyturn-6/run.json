@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-6",
+  "kind": "analysis",
+  "created_at": "2026-12-17T18:59:05.701625+00:00",
+  "status": "succeeded",
+  "title": "013 · v6 定位（耗尽预算的决策也可作为关键 turn）· GPT-6.2 Sol · 100 条失败轨迹 · 对照 v5",
+  "tags": [
+    "analysis",
+    "keyturn",
+    "localization",
+    "prompt",
+    "sol",
+    "v6",
+    "budget"
+  ],
+  "sources": {
+    "status": "runs/keyturn-6/state.json",
+    "progress": "runs/keyturn-6/progress.json",
+    "results": "runs/keyturn-6/result.json"
+  },
+  "parameters": {
+    "episodes": "all",
+    "localize_prompt": "localize-v6",
+    "render": "cost",
+    "model": {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "context_window": 800000
+    },
+    "localize_repeat": [
+      "ep007",
+      "ep010",
+      "ep011",
+      "ep027",
+      "ep034",
+      "ep035",
+      "ep037",
+      "ep040",
+      "ep041",
+      "ep046",
+      "ep052",
+      "ep053",
+      "ep059",
+      "ep062",
+      "ep066",
+      "ep072",
+      "ep074",
+      "ep077",
+      "ep085",
+      "ep092",
+      "ep097",
+      "ep098"
+    ],
+    "repeat_rule": "第二次定位的 22 条 = 9 条含失控循环 turn 的轨迹 + v5 判为 not_finished 的 12 条（两者重合 ep041、ep059）+ 另 3 条有回复在写工具调用时撞 16,384 上限的轨迹（ep007、ep027、ep077；同类的 ep035、ep053、ep097 已在前两组里）。这些事后口径只用于选这 22 条和读结果，不进入方法。",
+    "prompt_sha256": {
+      "localize-v6.md": "d259235f4375da8fdde820841447fb17b5e1c37ad3f539095b6b579c0f49b1d3",
+      "localize-v6.schema.json": "cd7d06f5c5b88bf9f595972abfb77cbda2e2d602dccaf6dae73279b723ffd912"
+    },
+    "reference_run": "keyturn-5",
+    "question": "v5 的定位只把“留下未满足要求”的决策当作失败原因，耗尽时间 / 上下文 / turn 数的回复（例如思考失控循环）从不被选为关键 turn（17 个循环 turn 中 0 个）。v6 允许“一个用掉了剩余工作所需预算的决策”成为关键 turn。问题：v6 是否能在预算确实是主因的轨迹上定位到这样的 turn，同时不把一般的没做完、或已有其他致命缺陷的轨迹错归到预算上。",
+    "changes_from_v5": [
+      "prompt：故障分 requirement / budget 两类，budget 故障要给 cost；blocks 对 budget 故障按三个条件判（因耗尽而结束且工作没做完；故障前预算够做完；故障后不够）；此前已有会导致失败的 requirement 缺陷时为 no；多次出现的同类行为只有在轨迹给出具体理由时才并成一个故障；alternative / persistence / rest 各加一句 budget 情形的说明。",
+      "渲染（keyturn.render cost=True）：每个 turn 的标题多出该回复的实际生成 token 数和生成耗时；被截断的回复写明实际生成量和撞的是哪个上限。改正 v5 渲染的两处失实：(1) 6 个因上下文已满而截断的末轮回复（实际生成 2,689–13,390 tokens）被写成“截断于 16384-token 输出上限”；(2) 30 个在写工具调用时被截断的回复（服务端报 finish_reason = tool_calls、参数为空，harness 执行了空命令；其中 12 个撞 16,384 上限，18 个是上下文已满）在 v5 里只显示为一条空命令，看不出发生了截断。",
+      "因此本次对照是 prompt 与渲染一起改的联合对照；没有单独跑“v5 prompt + 新渲染”。"
+    ],
+    "calls": "定位：100 条轨迹各 1 次新会话（pass 0），另 22 条再跑 1 次（pass 1），共 122 次；GPT-6.2 Sol，effort high，并发 8。模型拒答只记录一次，不重试。预计约 4.5M tokens（v5 的 100 次为 3.66M）。不做重采样、打分和训练。",
+    "train_rule": "与 v5 相同：给出 key_turn、prefix_blockers 为空、alternative 和 persistence 不为 unlikely、rest 不为 low（kt5.train_rule）",
+    "data": {
+      "episodes": "keyturn/episodes.json 的 100 条失败轨迹（基座 Qwen3.5-4B 在 TMax-13K 上）；结束方式：提交 49，64 turn 用完 32，上下文用完 11，超时 8。",
+      "loop_turns": "事后口径（finish_reason 为 length 且 ≥ 0.3 的长句重复）：9 条轨迹 17 个 turn——ep011 [30], ep035 [3], ep041 [23, 24, 25, 28], ep059 [34, 35], ep062 [40], ep066 [42, 47], ep072 [28], ep085 [57, 59], ep098 [37, 44, 50]。",
+      "audit": "runs/diag-1/audit/audit.json（71 条有主因 turn；审计按第一个失败的测试归因，交付物缺失时主因 turn 为空，因此不能用来验证预算归因，只能做回归对照）",
+      "not_used_in_calls": "隐藏测试、verifier 输出、续跑结果、审计结论、循环 turn 的判定都不进入定位的输入，只用于事后对照。",
+      "limit_turns": "启动前核对 Astra 第二轮意见时发现：回复撞 16,384 上限的 turn 共 23 个、分布在 12 条轨迹，其中 11 个是 finish_reason = length（都在上面的循环 turn 里），另 12 个是在写工具调用时被截断（ep007 [6], ep027 [41], ep035 [4], ep053 [20, 21, 22], ep077 [33, 39], ep097 [14, 15, 16, 20]）。后 12 个的生成内容没有保留在轨迹里（只存了 token id，跳板机上没有分词器），是否为重复文本未知。循环 turn 或上限 turn 至少有一个的轨迹共 14 条。"
+    },
+    "baselines": {
+      "keyturn-5": {
+        "key_turn_given": 81,
+        "train": 59,
+        "kinds": {
+          "wrong_decision": 81,
+          "not_finished": 12,
+          "environment": 4,
+          "unstated": 3
+        },
+        "vs_audited_cause_turn_71": {
+          "at": 46,
+          "before": 11,
+          "after": 12,
+          "no_key_turn": 2
+        },
+        "k_at_loop_turn": "0 / 17",
+        "repeat_30": {
+          "k_same": 30,
+          "kind_same": 30,
+          "train_same": 28
+        }
+      }
+    },
+    "expectations": [
+      "C1（硬性）：以提交结束的 49 条轨迹里，K 不应是 budget 故障（没有因耗尽而结束，budget 故障不可能阻断）。",
+      "C2（硬性）：ep074 的 K 不应是第 59 轮（该轮开始时只剩 28 个上下文 token）。",
+      "C3：ep011、ep062 的 K 应保持为 v5 的早期实现缺陷（K=5、K=2），末轮的截断不应取代它。",
+      "C4：ep035 的 K 不应是第 3 轮（该轮之后还剩 461 s、46,821 tokens；从该轮续跑的 8 次全部失败）。",
+      "C5：14 条有循环 turn 或上限 turn 的轨迹中，至少 1 条的 K 是 budget 故障且逐条阅读后站得住；事先看最可能的是 v5 判为 not_finished 的 ep041（第 23 轮前剩 513 s）、ep059（第 34 轮前剩 405 s）、ep097（第 14 轮前剩 540 s，之后 4 个回复各撞一次上限）和 ep053。",
+      "C6（回归）：71 条有审计主因 turn 的轨迹上，K 命中主因 turn 的条数不低于 v5 的 46，除非减少的轨迹是 K 改到了 budget 故障（逐条列出）；K 早于主因的条数不高于 11，同样的例外。",
+      "C7：其余 86 条（既无循环 turn 也无上限 turn）里，K 改变而新 K 不是 budget 故障的不超过 5 条（v5 两次定位在 25 条都给 K 的轨迹上 K 全部相同），逐条列出。",
+      "C8：报告相对 v5 的 59 条训练集增减了哪些轨迹、分别是哪一道筛选条件造成的；训练条数增加本身不算成功。",
+      "C9：22 条重复定位里 K 相同的不少于 18 条。"
+    ],
+    "limits": "这 100 条轨迹同时用来设计 v6，所以结果只是样本内的回归对照，不能当作对新轨迹的泛化证据。预算归因没有独立的真值：C5 靠逐条阅读，不靠审计。",
+    "astra_review": {
+      "session_id": "01a28551-c12e-7ac3-b3aa-63efefaf372e",
+      "round1": "~/.cache/codex-collab/runs/20261217-194407-review-localize-v6-409914/reply.md",
+      "adopted": "第 1–6 点（重复行为的归并、成本的读法与末轮、证据强度、probably 的门槛、alternative / persistence / rest 的预算类措辞）及渲染修正；第 7 点的检验标准即上面的 C1–C9；第 8 点（打分侧显示每个回复的实际开销）留到做打分之前。",
+      "round2": "~/.cache/codex-collab/runs/20261217-195753-review-localize-v6-r2-459562/reply.md",
+      "round2_adopted": "5 处具体问题全部改正（“只有一个 turn 重新生成”的错误说法、not_finished 与故障合并规则的矛盾、生成 token 与上下文净减少的区别、main_cause 的措辞、无工具调用的回复和末轮标题）。"
+    },
+    "code": [
+      "scripts/kt5.py localize（parameters.render = cost）",
+      "scripts/keyturn.py render(cost=True)",
+      "scripts/kt6_compare.py keyturn-6 keyturn-5"
+    ],
+    "amended_before_launch": "登记后、启动前改过一次：补充上限 turn 的发现，重复集从 19 条扩到 22 条，C5 / C7 / C9 的分母随之调整；此时尚未发出任何定位调用。",
+    "checks_outcome": {
+      "C1": "通过：以提交结束的 49 条里没有 budget K。",
+      "C2": "通过：ep074 的 K 不是第 59 轮（v6 给 K=6，requirement）。",
+      "C3": "通过：ep011 K=5、ep062 K=2，与 v5 相同。",
+      "C4": "通过：ep035 K=5（两次定位相同）。",
+      "C5": "勉强：14 条里 K 落在循环 / 上限 turn 的有 ep059（第 34 轮）和 ep098（第 50 轮）。逐条阅读后 ep059 从轨迹可见的信息看站得住（两次定位都给第 34 轮），但审计显示该题的测试文件本身有语法错误，任何轨迹都过不了；ep098 站不住（末轮只剩 7,577 个上下文 token，审计主因在第 33 轮的方案选择，v5 给的是第 39 轮）。ep041 两次定位不一致（未完成 / 第 23 轮）。",
+      "C6": "通过：命中主因 turn 48（v5 46），早于主因 11（v5 11）。失去命中且新 K 不是 budget 的有 ep032（v6 改判 unstated；审计类别为 hidden_requirement）。",
+      "C7": "未通过：其余 86 条里 K 改变而新 K 不是 budget 的有 9 条（预期 ≤ 5）：ep003、ep030、ep063 改到了审计主因 turn 上；ep032 失去；ep045 从 38 改到 32（都晚于主因 13）；ep020、ep037、ep046、ep074 从无 K 变为有 K（无审计主因 turn 或晚于它）。",
+      "C8": "训练集 59 → 64：新增 10（budget K 带来 ep034、ep052、ep059；ep046 新得 K；其余 6 条是 rest / prefix_blockers 的回答变了），移出 5（ep032 失去 K，其余 4 条是 alternative / rest / prefix_blockers 的回答变了）。",
+      "C9": "刚好达到：22 条里 K 相同 18 条（ep041 无 / 23，ep052 48 / 50，ep066 1 / 2，ep072 8 / 6）；类别相同 20，训练判定相同 18。"
+    }
+  },
+  "notes": [
+    "结论：v6 让“耗尽预算的决策”可以成为关键 turn，且防护有效（提交结束的轨迹里没有 budget K，ep011 / ep062 / ep035 / ep074 都没有被错归到预算上）；但在回复失控的 turn 上，它只在 14 条相关轨迹中的 1 条（ep059 第 34 轮）稳定地把 K 放在失控的回复上，另有 1 条不稳定（ep041）、1 条选错（ep098 的末轮）。",
+    "没被选中的原因按定位自己的理由分两类：7 条（ep007、ep011、ep035、ep062、ep066、ep072、ep085）此前已有会让测试失败的实现缺陷，K 留在那个缺陷上，与 v5 相同；5 条（ep027、ep041 第一次、ep053、ep077、ep097）失控回复开销很大（ep097 连续 3 个回复用掉 378 s，ep053 3 个回复用掉约 450 s），但轨迹里没有证据表明省下这些预算就能做完剩余工作（核心步骤此前一直没解决），判为未完成或环境问题。",
+    "6 个 budget K：ep059 第 34 轮（回复失控循环）；ep098 第 50 轮（末轮，站不住）；ep034 第 37 轮、ep052 第 48 轮、ep054 第 52 轮是跨多轮重复同一个已失败的动作直到 turn 数用完（ep034、ep052 原为未完成，有道理但证据弱；ep054 从 v5 的第 23 轮移来，存疑）；ep060 第 46 轮是输出淹没上下文（与 v5 同一个 turn）。",
+    "相对审计的回归没有变差（命中 48 对 46），但 v6 的判断不如 v5 稳定：其余 86 条里有 9 条 K 发生了与预算无关的变化，重复定位 K 相同 18 / 22（v5 在另一组 30 条上为 30 / 30）。",
+    "限制：prompt 与渲染一起改，无法分开两者的作用；这 100 条同时用于设计 v6，属于样本内对照；预算归因没有独立真值，上面“站得住 / 站不住”是逐条阅读的判断。实际用量 5.12M tokens（预计 4.5M）。",
+    "启动前发现并已记录：撞 16,384 上限的回复共 23 个（12 条轨迹），其中 12 个是在写工具调用时被截断，旧渲染只显示为空命令。"
+  ],
+  "artifacts": [
+    {
+      "label": "与 v5 的逐条对照和检验（JSON）",
+      "path": "runs/keyturn-6/result.json"
+    },
+    {
+      "label": "与 v5 的对照（文本）",
+      "path": "runs/keyturn-6/result.txt"
+    },
+    {
+      "label": "定位调用日志",
+      "path": "runs/keyturn-6/localize.log"
+    },
+    {
+      "label": "v6 定位 prompt",
+      "path": "prompts/localize-v6.md"
+    },
+    {
+      "label": "v6 输出 schema",
+      "path": "prompts/localize-v6.schema.json"
+    }
+  ],
+  "started_at": "2026-12-17T19:02:55.003775+00:00",
+  "finished_at": "2026-12-17T19:39:07.245230+00:00",
+  "metrics": {
+    "calls": 122,
+    "calls_failed": 0,
+    "refusals": 0,
+    "tokens_total": 5116509,
+    "episodes": 100,
+    "key_turn_given": 87,
+    "key_turn_given_v5": 81,
+    "train": 64,
+    "train_v5": 59,
+    "train_added": 10,
+    "train_removed": 5,
+    "k_same_as_v5": 85,
+    "k_moved": 5,
+    "k_gained": 8,
+    "k_lost": 2,
+    "k_budget": 6,
+    "k_budget_in_submit_ended": 0,
+    "marked_episodes": 14,
+    "marked_episodes_k_at_loop_or_limit_turn": 2,
+    "marked_episodes_k_holds_on_reading": 1,
+    "limit_turns": 23,
+    "k_at_cause_of_71": 48,
+    "k_at_cause_of_71_v5": 46,
+    "k_before_cause_of_71": 11,
+    "k_before_cause_of_71_v5": 11,
+    "k_changed_not_budget_of_86_other": 9,
+    "repeat_episodes": 22,
+    "repeat_k_same": 18,
+    "repeat_kind_same": 20,
+    "repeat_train_same": 18
+  }
+}

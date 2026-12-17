@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "sgd-adam-step-eval",
+  "title": "LoRIF · 思考失控循环 · 一步 SGD（bf16 舍入，eta*）9 组留出循环率 vs 一步 Adam（B300）",
+  "kind": "evaluation",
+  "status": "succeeded",
+  "created_at": "2026-12-08T00:31:41.765975+00:00",
+  "tags": [
+    "runaway-think",
+    "one-step",
+    "optimizer",
+    "sgd-vs-adam",
+    "evaluation",
+    "b300"
+  ],
+  "sources": {
+    "status": "runs/sgd-adam-step-eval/state.json",
+    "results": "runs/sgd-adam-step-eval/result.json",
+    "evaluation_plan": "runs/sgd-adam-step-eval/evaluation-plan.json",
+    "progress": [
+      "runs/sgd-adam-step-eval/random/progress.json",
+      "runs/sgd-adam-step-eval/ctrl_a/progress.json",
+      "runs/sgd-adam-step-eval/ctrl_band2/progress.json",
+      "runs/sgd-adam-step-eval/top/progress.json",
+      "runs/sgd-adam-step-eval/bottom/progress.json",
+      "runs/sgd-adam-step-eval/band2/progress.json",
+      "runs/sgd-adam-step-eval/hz_top/progress.json",
+      "runs/sgd-adam-step-eval/hz_ctrl/progress.json",
+      "runs/sgd-adam-step-eval/hz_bot/progress.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "label": "评分结果文本",
+      "path": "runs/sgd-adam-step-eval/result.txt"
+    },
+    {
+      "label": "评分结果（逐组循环率、配对 bootstrap 对比、主判定、Spearman）",
+      "path": "runs/sgd-adam-step-eval/result.json"
+    },
+    {
+      "label": "每组模型构建记录（梯度复算、改动比例）",
+      "path": "runs/sgd-adam-step-eval/builds"
+    }
+  ],
+  "parameters": {
+    "depends_on": "runs/sgd-adam-step (eta*_round by the pre-registered M-matching rule; phase 1 validity V1-V5)",
+    "model": "S_round(eta*) = bf16(theta - eta* g) of each arm, built in the pod by scripts/sgd_adam_step.py build (gradient recomputed; build record compares ||g|| with phase 1) on pod-local disk (scratch ~190 GB free); not kept",
+    "eta": 0.5,
+    "protocol": "identical to runs/loop-hzstep-eval: same frozen resample plan (21 held-out contexts x 24 + 12 in-sample x 16, T 0.6, top_p 0.95, top_k 20, max_tokens 12288, same seeds), vLLM image sha256:6ee13335..., B300, chatml harness, label scripts/loop_sft_eval.py::label, paired 21-context bootstrap (10,000 draws, seed 0). Runner scripts/run_sgd_eval.sh",
+    "reused": "Adam (LLaMA-Factory checkpoint) loop rates of the same 9 arms and base_b300 from runs/loop-onestep-eval, loop-onestep2-eval, loop-hzstep-eval",
+    "prespecified": {
+      "primary": "C = loop(ctrl_a) - loop(random) per held-out context. Paired bootstrap of C_Adam - C_SGD and C_SGD. persists: CI of C_SGD > 0 and C_Adam - C_SGD CI includes 0; reduced: both C_SGD CI > 0 and C_Adam - C_SGD CI > 0; absent: C_SGD CI inside +-0.25 C_Adam; reversed: C_SGD CI < 0",
+      "secondary": "same for ctrl_a - ctrl_band2; hz_top - hz_ctrl, hz_ctrl - hz_bot, top - ctrl_a under SGD; Spearman over the 9 arms of the SGD loop rate with P_hazard, P_old, the Adam loop rate, and -dH4(S_round(eta*)) from phase 1",
+      "scope": "fixed data groups (random vs ctrl_a differ in composition beyond reasoning length)"
+    },
+    "eta_provenance": "eta*_round = 0.5 by the frozen M-matching rule (median over the 9 arms of M(S_round(eta)) closest in log to median M(A_round) = 0.0384; M_S(0.25) = 0.0255, M_S(0.5) = 0.0498, log distance 0.41 vs 0.26). Computed 2026-12-08 from runs/sgd-adam-step/arms/{random,ctrl_a,top,bottom,hz_top,hz_ctrl}.json and the VAR lines of ctrl_band2/band2/hz_bot in runs/sgd-adam-step/attempts/podlogs-enospc/*w*-r2*.final.log (their arm files were lost to ENOSPC; reruns r3 in progress). The 6 arms with arm files were launched before the formal result.json; to be checked against result.json eta_star after the reruns (relaunch if it differs).",
+    "gradient_precision_note": "S_round uses the gradient of scripts/sgd_adam_step.py (rotary inv_freq fp32, as at inference); the evaluated Adam checkpoints were trained with bf16 inv_freq (runs/sgd-adam-step V2 diagnosis). Phase 1 shows dH4(A_LF) ~= dH4(A_round) on every arm (A_round = Adam step built from the fp32-RoPE gradient), so the gradient precision does not change the Adam step's loop-hazard effect.",
+    "result_summary": "Primary (pre-registered): C = loop(ctrl_a) - loop(random), 21 held-out contexts x 24, paired bootstrap. Adam +51.6 pts [43.7, 58.7], SGD (S_round, eta* 0.5) +37.7 [30.0, 44.8], Adam - SGD +13.9 [6.5, 21.6] -> label \"reduced\": the long-vs-random loop effect is present under one SGD step (73% of Adam's), Adam adds ~14 pts. ctrl_a - ctrl_band2: Adam +31.2 [22.6, 39.9], SGD +17.5 [11.1, 24.0], A-S +13.7 [4.2, 23.2] (SGD 56%). Hazard-selected contrasts are not reduced by SGD: hz_top - hz_ctrl Adam +14.7, SGD +22.2 (A-S -7.5 [-13.1, -2.4]); hz_ctrl - hz_bot Adam +79.4, SGD +72.8; top - ctrl_a Adam +11.1, SGD +18.5. Per-arm SGD vs Adam held-out loop: hz_top 95.8/96.2, band2 90.9/94.0, top 90.5/91.7, hz_ctrl 73.6/81.5, ctrl_a 72.0/80.6, ctrl_band2 54.6/49.4, random 34.3/29.0, bottom 25.0/52.6, hz_bot 0.8/2.2 (base 35.5). SGD loop rates rank the 9 arms like P_hazard (Spearman 0.983), the Adam loop rates (0.950) and phase-1 -dH4(S_round) (0.967). Conclusion: the one-step loop effect is in the data's gradient direction, not created by Adam; Adam amplifies the part carried by the long control rows (ctrl_a, hz_ctrl, bottom) but not the part carried by the hazard-ranked rows. Caveats: fixed data groups (random vs ctrl_a differ in composition beyond reasoning length); SGD uses the fp32-RoPE gradient while the Adam checkpoints were trained with bf16 RoPE (runs/sgd-adam-step amendment_4; phase-1 dH4 shows this does not change the Adam step's effect); eta* fixed before the band2/ctrl_band2/hz_bot arm files were rewritten, confirmed by result.json (eta*_round 0.5); 3 jobs (top, hz_top, hz_ctrl) were preempted once before sampling and resumed, no sample lost or duplicated."
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-sgdeval-random-1208",
+      "arm": "random",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:10:24.786418+00:00",
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/random/attempts/lorif-c-sgdeval-random-1208-0-0.final.log",
+      "preliminary": "held-out loop rate 34.3% (Adam 29.0%, base_b300 35.5%); in-sample 45.3%"
+    },
+    {
+      "job": "lorif-c-sgdeval-ctrla-1208",
+      "arm": "ctrl_a",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:22:43.253346+00:00",
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/ctrl_a/attempts/lorif-c-sgdeval-ctrla-1208-0-0.final.log",
+      "preliminary": "held-out loop rate 72.0% (Adam 80.6%); in-sample 66.1%"
+    },
+    {
+      "job": "lorif-c-sgdeval-top-1208",
+      "arm": "top",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:57:56.859931+00:00",
+      "preemptions": [
+        "pod 0-0 preempted 2026-12-08 ~04:48Z (Killing by scheduler; RunAI recreated pod 0-1; resample resumes from per-sample files, build redone)"
+      ],
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/top/attempts/lorif-c-sgdeval-top-1208-0-1.final.log",
+      "preliminary": "held-out loop rate 90.5% (Adam 91.7%); in-sample 85.4%"
+    },
+    {
+      "job": "lorif-c-sgdeval-bottom-1208",
+      "arm": "bottom",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:12:00.235529+00:00",
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/bottom/attempts/lorif-c-sgdeval-bottom-1208-0-0.final.log",
+      "preliminary": "held-out loop rate 25.0% (Adam 52.6%); in-sample 49.5%"
+    },
+    {
+      "job": "lorif-c-sgdeval-hztop-1208",
+      "arm": "hz_top",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:59:23.362010+00:00",
+      "preemptions": [
+        "pod 0-0 preempted 2026-12-08 ~04:48Z (Killing by scheduler; RunAI recreated pod 0-1; resample resumes from per-sample files, build redone)"
+      ],
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/hz_top/attempts/lorif-c-sgdeval-hztop-1208-0-1.final.log",
+      "preliminary": "hz_top SGD (np.float64(95.8), np.float64(90.6), 696) Adam (np.float64(96.2), np.float64(82.8), 696)"
+    },
+    {
+      "job": "lorif-c-sgdeval-hzctrl-1208",
+      "arm": "hz_ctrl",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:46:03.241696+00:00",
+      "preemptions": [
+        "pod 0-0 preempted 2026-12-08 ~04:48Z (Killing by scheduler; RunAI recreated pod 0-1; resample resumes from per-sample files, build redone)"
+      ],
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/hz_ctrl/attempts/lorif-c-sgdeval-hzctrl-1208-0-1.final.log",
+      "preliminary": "held-out loop rate 73.6% (Adam 81.5%); in-sample 70.8%"
+    },
+    {
+      "job": "lorif-c-sgdeval-hzbot-1208",
+      "arm": "hz_bot",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T05:40:20.896185+00:00",
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/hz_bot/attempts/lorif-c-sgdeval-hzbot-1208-0-0.final.log",
+      "preliminary": "held-out loop rate 0.8% (Adam 2.2%); in-sample 4.7%"
+    },
+    {
+      "job": "lorif-c-sgdeval-band2-1208",
+      "arm": "band2",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T06:22:15.616593+00:00",
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/band2/attempts/lorif-c-sgdeval-band2-1208-0-0.final.log",
+      "preliminary": "band2 SGD (np.float64(90.9), np.float64(83.3), 696) Adam (np.float64(94.0), np.float64(84.9), 696)"
+    },
+    {
+      "job": "lorif-c-sgdeval-ctrlband2-1208",
+      "arm": "ctrl_band2",
+      "eta": 0.5,
+      "status": "succeeded",
+      "node_pool": "b300",
+      "updated_at": "2026-12-08T06:07:05.093071+00:00",
+      "samples": 696,
+      "failures": 0,
+      "pod_log": "runs/sgd-adam-step-eval/ctrl_band2/attempts/lorif-c-sgdeval-ctrlband2-1208-0-0.final.log",
+      "preliminary": "ctrl_band2 SGD (np.float64(54.6), np.float64(59.4), 696) Adam (np.float64(49.4), np.float64(67.2), 696)"
+    }
+  ],
+  "metrics": {
+    "loop_heldout_S_random": 34.3,
+    "loop_heldout_S_ctrl_a": 72.0,
+    "loop_heldout_S_ctrl_band2": 54.6,
+    "loop_heldout_S_top": 90.5,
+    "loop_heldout_S_bottom": 25.0,
+    "loop_heldout_S_band2": 90.9,
+    "loop_heldout_S_hz_top": 95.8,
+    "loop_heldout_S_hz_ctrl": 73.6,
+    "loop_heldout_S_hz_bot": 0.8,
+    "loop_heldout_A_random": 29.0,
+    "loop_heldout_A_ctrl_a": 80.6,
+    "loop_heldout_A_ctrl_band2": 49.4,
+    "loop_heldout_A_top": 91.7,
+    "loop_heldout_A_bottom": 52.6,
+    "loop_heldout_A_band2": 94.0,
+    "loop_heldout_A_hz_top": 96.2,
+    "loop_heldout_A_hz_ctrl": 81.5,
+    "loop_heldout_A_hz_bot": 2.2,
+    "loop_heldout_base_b300": 35.5,
+    "C_ctrl_a_random_adam_pts": 51.6,
+    "C_ctrl_a_random_sgd_pts": 37.7,
+    "C_adam_minus_sgd_pts": 13.9,
+    "primary_label": "reduced",
+    "spearman_sgd_loop_vs_P_hazard": 0.983,
+    "spearman_sgd_loop_vs_adam_loop": 0.95,
+    "samples_per_arm": 696,
+    "arms": 9,
+    "failed_samples": 0
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-sgdeval-random-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "finished_at": "2026-12-08T06:23:27.385090+00:00"
+}

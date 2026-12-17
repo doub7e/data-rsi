@@ -1,0 +1,111 @@
+{
+ "schema_version": 1,
+ "id": "loop-sft-qnorm-eval",
+ "title": "LoRIF · 思考失控循环 · 因果检验 2 评测：qnorm top vs 匹配对照在留出循环前缀上的失控率",
+ "kind": "evaluation",
+ "status": "succeeded",
+ "created_at": "2026-12-06T22:33:43.953808+00:00",
+ "tags": [
+  "causal-check",
+  "runaway-think",
+  "same-prefix",
+  "heldout",
+  "qnorm",
+  "matched-control"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-sftqeval-top-1206",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "conditions": [
+   "top",
+   "top_s2",
+   "ctrl_a",
+   "ctrl_a_s2",
+   "ctrl_b"
+  ],
+  "reused_from_loop_sft_eval": [
+   "base",
+   "random",
+   "random_len"
+  ],
+  "contexts": {
+   "heldout": 21,
+   "insample": 12
+  },
+  "samples": {
+   "heldout": 24,
+   "insample": 16
+  },
+  "sampling": "temperature 0.6, top_p 0.95, top_k 20, max_tokens 12288, same seeds for every condition (identical to runs/loop-sft-eval)",
+  "heldout_rule": "runs/loop-sft/eval-heldout-contexts.json",
+  "metric": "loop rate = share of samples that reach the cap with sentence-dup>=0.3; also action rate and completion tokens",
+  "prespecified_primary": "held-out loop rate mean(top, top_s2) - mean(ctrl_a, ctrl_b) > 0 with paired context-bootstrap 95% interval excluding 0",
+  "jobs": {
+   "top": "lorif-c-sftqeval-top-1206",
+   "top_s2": "lorif-c-sftqeval-tops2-1206",
+   "ctrl_a": "lorif-c-sftqeval-ctrla-1206",
+   "ctrl_a_s2": "lorif-c-sftqeval-ctrlas2-1206",
+   "ctrl_b": "lorif-c-sftqeval-ctrlb-1206"
+  },
+  "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+  "secondary": "top-ctrl_a (seed 42); top_s2-ctrl_b and top_s2-ctrl_a_s2 (seed 43); seed effect ctrl_a-ctrl_a_s2; draw effect ctrl_a_s2-ctrl_b; mean of 3 controls; each arm vs base",
+  "interpretation": "Pre-registered primary passed (+10.6 pp [+4.8, +16.7]) but is not robust: ctrl_a trained twice on identical data differs by 26.8 pp (34.1% vs 60.9%), larger than the top-control gap; the context bootstrap excludes training-seed variance. With all three control trainings, TOP-CTRL3 = +4.0 pp [-1.6, +9.7]; same-seed top_s2-ctrl_a_s2 = -8.1 pp. Arms vs the released model: top +19.4, top_s2 +21.8, ctrl_b +16.9, ctrl_a_s2 +29.9 pp, but ctrl_a only +3.2 pp [-3.0, 9.7] (corrected 2026-12-07; earlier text said every arm +10-30 pp). The length evidence is from runs/loop-sft-eval: shortening long thinks in the top rows -14.7 pp [-20.4, -9.1], length-matched random +14.1 pp over uniform random. Verdict: causal effect of the attribution ranking beyond reasoning volume not established.",
+  "followup_review": "GPT-6.2-Astra re-analysis 2026-12-07 (codex session 01a24c11-070e-7701-a7f4-42c31503554c, ~/.cache/codex-collab/runs/20261207-152717-loop-causal-rethink-2427101/reply.md): seed x row-set interaction 24.4 pp [13.9, 33.9]; fully crossed top-ctrl_a +4.1 pp [-1.7, 9.7]; ctrl_a seed 42 vs 43: <=2048-token completions 302 vs 180, cap hits 173 vs 311 of 504 (verified)."
+ },
+ "sources": {
+  "status": "runs/loop-sft-qnorm-eval/state.json",
+  "evaluation_plan": "runs/loop-sft-qnorm-eval/evaluation-plan.json",
+  "progress": [
+   "runs/loop-sft-qnorm-eval/top/progress.json",
+   "runs/loop-sft-qnorm-eval/top_s2/progress.json",
+   "runs/loop-sft-qnorm-eval/ctrl_a/progress.json",
+   "runs/loop-sft-qnorm-eval/ctrl_a_s2/progress.json",
+   "runs/loop-sft-qnorm-eval/ctrl_b/progress.json"
+  ],
+  "results": "runs/loop-sft-qnorm-eval/result.json"
+ },
+ "artifacts": [
+  {
+   "label": "判定、配对 bootstrap 与预设主检验",
+   "path": "runs/loop-sft-qnorm-eval/result.json"
+  },
+  {
+   "label": "结果文本摘要",
+   "path": "runs/loop-sft-qnorm-eval/result.txt"
+  },
+  {
+   "label": "采样计划（top）",
+   "path": "runs/loop-sft-qnorm-eval/top/resample-plan.json"
+  },
+  {
+   "label": "复用的 base / random / random_len 结果来源",
+   "path": "runs/loop-sft-eval/result.json"
+  },
+  {
+   "label": "评分脚本",
+   "path": "scripts/loop_sft_qnorm_eval.py"
+  }
+ ],
+ "metrics": {
+  "top_heldout_loop_percent": 50.39682539682539,
+  "top_s2_heldout_loop_percent": 52.77777777777779,
+  "ctrl_a_heldout_loop_percent": 34.12698412698413,
+  "ctrl_a_s2_heldout_loop_percent": 60.91269841269842,
+  "ctrl_b_heldout_loop_percent": 47.817460317460316,
+  "base_heldout_loop_percent": 30.952380952380953,
+  "top_heldout_act_percent": 48.41269841269842,
+  "top_s2_heldout_act_percent": 45.634920634920626,
+  "ctrl_a_heldout_act_percent": 61.9047619047619,
+  "ctrl_a_s2_heldout_act_percent": 37.103174603174594,
+  "ctrl_b_heldout_act_percent": 49.206349206349195,
+  "primary_top_minus_ctrl_pp": 10.615079365079366,
+  "primary_ci95_low_pp": 4.761904761904762,
+  "primary_ci95_high_pp": 16.66666666666667,
+  "primary_passed": 1,
+  "top_minus_ctrl3_pp": 4.0,
+  "ctrl_a_seed_effect_pp": -26.8
+ }
+}

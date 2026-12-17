@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "cases": 5,
+    "full_error_exact_matches": 5,
+    "visible_error_exact_matches": 0,
+    "visible_accepted": 4,
+    "first_fragment_in_reasoning": 3,
+    "posthoc_eligible": 697,
+    "posthoc_repeat_rejections": 19,
+    "posthoc_same_quoted_error": 7,
+    "posthoc_distinct_source_rows": 5,
+    "posthoc_same_quoted_error_text_verified": 7,
+    "posthoc_benchmark_same_quoted_error": 3
+  },
+  "note": "Execution-time API bytes are unavailable for these published training rows. Replay agreements test compatibility of observed artifacts; they do not identify a specific publisher-side normalization."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "schedule-same-prefix-replicate-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "LoRIF · 同一日程日期错误 s03 独立种子复采 · H200",
+  "created_at": "2026-12-05T19:17:38.084280+00:00",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "native-tokens",
+    "h200"
+  ],
+  "parameters": {
+    "behavior": "The parser-accepted next action locally chooses a word in the comment as the Alice interval end. The opposite label extracts all four official date pairs correctly. Ungraded actions, rejections and truncation are retained.",
+    "source": "runs/schedule-same-prefix-sampling-replicate/matched-audit-pack.json",
+    "index_scope": "h200",
+    "prefix_counts": {
+      "s03-c006": {
+        "sampled": 128,
+        "unknown": 69,
+        "present": 40,
+        "absent": 19
+      }
+    },
+    "h200_baseline": null
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lf-h200-93d442f9900f"
+  },
+  "sources": {
+    "status": "runs/schedule-same-prefix-replicate-h200/state.json",
+    "progress": "runs/schedule-same-prefix-replicate-h200/progress.json",
+    "results": "runs/schedule-same-prefix-replicate-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "配对口径和原始 token",
+      "path": "runs/schedule-same-prefix-replicate-h200/query-plan.json"
+    },
+    {
+      "label": "全库排名",
+      "path": "runs/schedule-same-prefix-replicate-h200/scores.npz"
+    },
+    {
+      "label": "原始训练头尾样本",
+      "path": "runs/schedule-same-prefix-replicate-h200/retrieval.json"
+    },
+    {
+      "label": "独立采样比较",
+      "path": "runs/schedule-same-prefix-replicate-h200/REPORT.md"
+    },
+    {
+      "label": "与原批次 s03 的全库独立对照",
+      "path": "runs/schedule-same-prefix-replicate-h200/against-original-s03.json"
+    },
+    {
+      "label": "开头两 token 的权重与长度",
+      "path": "runs/schedule-same-prefix-replicate-h200/opening-length-diagnostic.json"
+    }
+  ]
+}

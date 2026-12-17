@@ -1,0 +1,6 @@
+{
+  "metrics": {
+    "gpus_released": 1
+  },
+  "served_model": "lorif-audit-coldstart-8b"
+}

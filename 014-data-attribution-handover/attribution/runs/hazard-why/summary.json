@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-07T19:13:50.291392+00:00",
+  "definition": "Why do rows get a large close-hazard LoRIF score?  Token-level closing features of the trained targets\n(runs/hazard-why; descriptive, directions written in run.json before this ran).\n\n    hazard_row_features.py   (CPU, light)  -> runs/hazard-why/{features.npz, summary.json, summary.txt}\n\nTrained target per row = the assistant turns of runs/prepare/rows.arrow (spans runs/prepare/turns.jsonl), cut as the\n32K-patched index cut them (runs/trajectory-index-32k/truncation-plan.json: turns before the boundary turn whole, the\nboundary turn's first max(0, t_upstream - 4) tokens, later turns dropped).  Reasoning = from the turn's '<think>' to\nits '</think>' (or the cut).  In the data the model closes right after '.' (token 13), the form the query measures.\nPer row:\n  T        trained target tokens                 R   reasoning tokens\n  D        '.' tokens inside reasoning            C   '</think>' right after '.'      U  turns closed otherwise / not closed\n  dot_per_tok = D / T, close_per_dot = C / D, close_per_tok = C / T, think_share = R / T\nFirst-order reading of the score (row gradient = token-mean NLL): a '.'->'</think>' target raises p('</think>' | '.')\n(loop-suppressing); a '.'->text target lowers it in proportion to p('</think>') there (loop-promoting).\n",
+  "n_rows": 9437,
+  "turns_opened_share": 0.9974404914256463,
+  "closes_after_dot_share": 0.9605452650652255,
+  "features": {
+    "dot_per_tok": {
+      "spearman_hazard_all": 0.037504616720128475,
+      "spearman_hazard_top_decile_abs": 0.044998746123896656,
+      "spearman_old_qnorm_all": -0.04458837189313192,
+      "median_hz_top128": 0.014568584016903675,
+      "median_hz_bottom128": 0.01443714197280907,
+      "median_all": 0.011612021857923498,
+      "auroc_top_vs_bottom": 0.524627685546875
+    },
+    "close_per_dot": {
+      "spearman_hazard_all": 0.027759488554128596,
+      "spearman_hazard_top_decile_abs": 0.0681953256525933,
+      "spearman_old_qnorm_all": 0.07392350894095559,
+      "median_hz_top128": 0.13632524228683204,
+      "median_hz_bottom128": 0.1143014748577401,
+      "median_all": 0.25,
+      "auroc_top_vs_bottom": 0.572174072265625
+    },
+    "close_per_tok": {
+      "spearman_hazard_all": 0.06030179302005737,
+      "spearman_hazard_top_decile_abs": 0.1288362688869546,
+      "spearman_old_qnorm_all": 0.08141582424626922,
+      "median_hz_top128": 0.0019551861171302268,
+      "median_hz_bottom128": 0.0016841070130209487,
+      "median_all": 0.0028155795401220087,
+      "auroc_top_vs_bottom": 0.60736083984375
+    },
+    "think_share": {
+      "spearman_hazard_all": -0.03189241248979135,
+      "spearman_hazard_top_decile_abs": -0.050498668951317376,
+      "spearman_old_qnorm_all": -0.07485716379532367,
+      "median_hz_top128": 0.5242625485826315,
+      "median_hz_bottom128": 0.5937201873347981,
+      "median_all": 0.3494983277591973,
+      "auroc_top_vs_bottom": 0.4368896484375
+    },
+    "dots_per_close": {
+      "spearman_hazard_all": -0.02781223103117544,
+      "spearman_hazard_top_decile_abs": -0.06816775179016135,
+      "spearman_old_qnorm_all": -0.07389777570394654,
+      "median_hz_top128": 7.336124401913876,
+      "median_hz_bottom128": 8.748888888888889,
+      "median_all": 4.0,
+      "auroc_top_vs_bottom": 0.427825927734375
+    },
+    "T": {
+      "spearman_hazard_all": -0.01421995507568715,
+      "spearman_hazard_top_decile_abs": -0.05918959947574,
+      "spearman_old_qnorm_all": -0.04778766567604957,
+      "median_hz_top128": 11276.0,
+      "median_hz_bottom128": 13094.0,
+      "median_all": 6892.0,
+      "auroc_top_vs_bottom": 0.44757080078125
+    },
+    "D": {
+      "spearman_hazard_all": 0.001908998780632767,
+      "spearman_hazard_top_decile_abs": -0.0184127782955901,
+      "spearman_old_qnorm_all": -0.04599115360307689,
+      "median_hz_top128": 158.5,
+      "median_hz_bottom128": 179.5,
+      "median_all": 76.0,
+      "auroc_top_vs_bottom": 0.46929931640625
+    },
+    "C": {
+      "spearman_hazard_all": 0.024043947199575633,
+      "spearman_hazard_top_decile_abs": 0.12425652564768624,
+      "spearman_old_qnorm_all": 0.016115779267118182,
+      "median_hz_top128": 21.0,
+      "median_hz_bottom128": 18.0,
+      "median_all": 18.0,
+      "auroc_top_vs_bottom": 0.634429931640625
+    },
+    "R": {
+      "spearman_hazard_all": -0.021354350788962084,
+      "spearman_hazard_top_decile_abs": -0.05797000169180554,
+      "spearman_old_qnorm_all": -0.05779902883412624,
+      "median_hz_top128": 5848.0,
+      "median_hz_bottom128": 7091.5,
+      "median_all": 2317.0,
+      "auroc_top_vs_bottom": 0.4368896484375
+    },
+    "U": {
+      "spearman_hazard_all": -0.0516649757749403,
+      "spearman_hazard_top_decile_abs": -0.04020766984172632,
+      "spearman_old_qnorm_all": -0.00445949632570753,
+      "median_hz_top128": 1.0,
+      "median_hz_bottom128": 1.0,
+      "median_all": 1.0,
+      "auroc_top_vs_bottom": 0.482147216796875
+    }
+  }
+}

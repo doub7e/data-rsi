@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "lorif-reasoning-audit",
+  "title": "LoRIF · 前三名解释、数值校准与思考",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T00:23:43.883030+00:00",
+  "parameters": {
+    "protocol": "先解释此前全库前三名；再校准 proj dim、因子存储和曲率截断，最后用真实环境观察与训练目标核查 SFT 思考与下一动作。",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "seed": 42
+  },
+  "sources": {
+    "status": "runs/lorif-reasoning-audit/state.json",
+    "results": "runs/lorif-reasoning-audit/result.json",
+    "progress": "runs/lorif-reasoning-audit/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "事前口径",
+      "path": "runs/lorif-reasoning-audit/PROTOCOL.md"
+    },
+    {
+      "label": "实验报告",
+      "path": "runs/lorif-reasoning-audit/REPORT.md"
+    },
+    {
+      "label": "原始前三名的完整分析",
+      "path": "runs/top-readback/REPORT.md"
+    },
+    {
+      "label": "初始投影校准",
+      "path": "runs/lorif-projection-reference/REPORT.md"
+    },
+    {
+      "label": "存储与曲率秩",
+      "path": "runs/lorif-rank-calibration/REPORT.md"
+    },
+    {
+      "label": "精确前五",
+      "path": "runs/lorif-exact-heads/REPORT.md"
+    },
+    {
+      "label": "首两token全库分解",
+      "path": "runs/top-readback-all-first2/REPORT.md"
+    },
+    {
+      "label": "训练监督分布",
+      "path": "runs/sft-thought-supervision/REPORT.md"
+    },
+    {
+      "label": "下一步行动与原题验收",
+      "path": "runs/next-action-outcome-crossover/REPORT.md"
+    },
+    {
+      "label": "正文排名前三及因果改写",
+      "path": "runs/top-readback-rest-training/REPORT.md"
+    },
+    {
+      "label": "B300 精确曲率",
+      "path": "runs/lorif-b300-exact-calibration/REPORT.md"
+    },
+    {
+      "label": "B300 存储秩",
+      "path": "runs/lorif-b300-trajectory-rank/REPORT.md"
+    },
+    {
+      "label": "完整 252 个矩阵投影",
+      "path": "runs/lorif-projection-all-blocks/REPORT.md"
+    },
+    {
+      "label": "独立来源投影与压缩组合",
+      "path": "runs/lorif-projection-rank-joint/REPORT.md"
+    },
+    {
+      "label": "实际分段训练梯度",
+      "path": "runs/sft-gradient-target-balance/REPORT.md"
+    },
+    {
+      "label": "首批 48 个训练来源",
+      "path": "runs/sft-environment-to-action/REPORT.md"
+    },
+    {
+      "label": "另 625 个真实训练来源",
+      "path": "runs/sft-observation-confirmation/REPORT.md"
+    },
+    {
+      "label": "无理由提示的命令对照",
+      "path": "runs/sft-neutral-action-choice/REPORT.md"
+    },
+    {
+      "label": "旧评测中真实的外部对照",
+      "path": "runs/external-observation-confirm/REPORT.md"
+    },
+    {
+      "label": "实际生成与截断",
+      "path": "runs/next-action-deliberation/REPORT.md"
+    },
+    {
+      "label": "全层宽度图",
+      "path": "runs/lorif-projection-all-blocks/projection.png"
+    },
+    {
+      "label": "环境观察和行动图",
+      "path": "runs/sft-observation-confirmation/environment.png"
+    },
+    {
+      "label": "仅已冻结的附加对照",
+      "path": "runs/next-action-thought-swap/PROTOCOL.md"
+    }
+  ]
+}

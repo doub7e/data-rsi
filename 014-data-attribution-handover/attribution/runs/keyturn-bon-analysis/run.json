@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-bon-analysis",
+ "kind": "analysis",
+ "created_at": "2026-12-09T00:08:39.244969+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 关键 turn Best-of-N 分析 · Haiku judge 分 vs 正则 v2 vs 随机挑选的续跑 pass rate（4 题，分层估计 + bootstrap CI）",
+ "tags": [
+  "keyturn",
+  "best-of-n",
+  "agent-judge",
+  "analysis"
+ ],
+ "sources": {
+  "status": "runs/keyturn-bon-analysis/state.json",
+  "results": "runs/keyturn-bon-analysis/result.json"
+ },
+ "parameters": {
+  "inputs": "runs/keyturn-bon（续跑成败）、runs/keyturn-judge/judge-labels.json（p1 判分）、runs/keyturn-probe/labels.json（正则 v2）",
+  "design": "runs/keyturn-bon/design.json（判分前冻结）",
+  "estimator": "每候选 p_j：续跑过的取自身均值，未续跑（或所有续跑都因基础设施丢失 reward）的取所在层续跑候选的均值；BoN 闭式期望 N=1,2,4,8,16，同分随机；CI：层内对续跑候选做 bootstrap（2000 次），各打分器配对",
+  "scorers": "judge_score（预注册加权和）、judge_action（决定性动作 1/null/0）、regex_v2、random",
+  "depends_on": "keyturn-bon 全部 285 条续跑完成",
+  "analysis_fix_before_data": "2026-12-09：读取任何续跑结果之前修正 analyze()：P 层中所有续跑都缺 reward 的候选此前会被丢出候选池，现改为取层均值；AUC 改为按每次续跑计算（此前对 2 次续跑的均值做四舍五入）；旧版保存在 runs/keyturn-bon/keyturn_bon_select.pre-analyze-fix.py"
+ },
+ "artifacts": [
+  {
+   "label": "分析脚本",
+   "path": "scripts/keyturn_bon_select.py"
+  },
+  {
+   "label": "结果（文本）",
+   "path": "runs/keyturn-bon-analysis/result.txt"
+  },
+  {
+   "label": "datacenter grader 分析",
+   "path": "runs/keyturn-bon-analysis/notes.json"
+  }
+ ],
+ "attempts": [
+  {
+   "stage": "analyze (CPU, local)",
+   "status": "succeeded",
+   "finished_at": "2026-12-09T03:50:53.607255+00:00"
+  }
+ ],
+ "finished_at": "2026-12-09T03:50:53.607255+00:00",
+ "metrics": {
+  "mlflow_random_N16": 0.0182,
+  "mlflow_judge_score_N16": 0.259,
+  "mlflow_regex_N16": 0.2397,
+  "mlflow_auc_judge": 0.981,
+  "flood_random_N16": 0.1409,
+  "flood_judge_score_N16": 0.5245,
+  "flood_regex_N16": 0.3811,
+  "flood_auc_judge": 0.698,
+  "datacenter_random_N16": 0.0538,
+  "datacenter_judge_score_N16": 0.0378,
+  "datacenter_regex_N16": 0.0709,
+  "datacenter_auc_judge": 0.463,
+  "css-retry_random_N16": 0.0052,
+  "css-retry_judge_score_N16": 0.0577,
+  "css-retry_regex_N16": 0.074,
+  "css-retry_auc_judge": 0.861
+ },
+ "summary": "N=16 时按 judge 分挑选 vs 随机挑选的通过率（分层估计）：mlflow 0.259 vs 0.018（judge 判对决定性动作的 6/7 通过，其余 0/26）；flood 0.524 vs 0.141（差值 95% CI [0.18, 0.56]；正则 0.381）；css-retry 0.058 vs 0.005（CI 下界 0，通过的 2 条都是 thinking 正确认出 JS 内联值优先）；datacenter 0.038 vs 0.054（无信号，AUC 0.46）。datacenter 的原因：grader 要求报告的代价 ≤7670，但没有任何整数点的代价 ≤7670（最优整数点 95 70 → 7672.3），只有报告连续最优代价（7670.02 截断为 7670）才能通过；6 条通过的续跑都写了 7670，132 条失败写了 >7670。rubric v3 的 A4 要求报告所选整数点的代价，恰好与此相反。也就是说，关键 turn（平面→球面）是必要条件但远不充分，成败取决于之后的精度约定，属于 C 类（隐藏阈值）。judge 与正则 v2 的差值在 4 个上下文中 CI 均包含 0；judge 的优势主要在 flood 的高 N 段（judge 分细排）以及 mlflow 排除了 2 个正则误判。"
+}

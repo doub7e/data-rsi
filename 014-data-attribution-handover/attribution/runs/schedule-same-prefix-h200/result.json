@@ -1,0 +1,1086 @@
+{
+  "metrics": {
+    "unique_prefixes_scored": 2,
+    "sampled_replies": 128,
+    "labeled_replies_in_query": 35,
+    "training_examples_scored": 19968,
+    "projection_layers": 252,
+    "split_half_gradient_cosine": 0.0013129442227125785,
+    "split_half_score_spearman": 0.0010927949603480797
+  },
+  "query_gradient_norms": {
+    "full": 0.6298872407803613,
+    "first_two": 0.02461372393719252,
+    "opening": 0.11631641502025437,
+    "after_opening": 0.6158392595616106
+  },
+  "disjoint_seed_split": {
+    "full": {
+      "gradient_cosine": 0.0013129442227125785,
+      "spearman": 0.0010927949603480797,
+      "shared_top_20": 0,
+      "shared_bottom_20": 2
+    },
+    "first_two": {
+      "gradient_cosine": -0.954895378211983,
+      "spearman": -0.9164854442019298,
+      "shared_top_20": 0,
+      "shared_bottom_20": 0
+    },
+    "opening": {
+      "gradient_cosine": -0.5311985585210299,
+      "spearman": -0.42051217727240237,
+      "shared_top_20": 0,
+      "shared_bottom_20": 0
+    },
+    "after_opening": {
+      "gradient_cosine": 0.051618326573789494,
+      "spearman": 0.023648129525978407,
+      "shared_top_20": 0,
+      "shared_bottom_20": 2
+    }
+  },
+  "identity": {
+    "profile_id": "turn-h200",
+    "gpu_family": "H200",
+    "torch_version": "2.8.0+cu128",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA H200",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "projection_sha256_by_module": {
+      "model.layers.0.self_attn.q_proj": [
+        "c893e00631e529d67d9d4bf3f2ec3f10bac944fcc44283847a82e8e7adcea7f6",
+        "f8c280d2a88630af152f8a0e29390781102780a6980246064f066fe8be97728a"
+      ],
+      "model.layers.0.self_attn.k_proj": [
+        "c8f53c7713f4019352d82b5a39993873221285297e7c3641627e687cfd895a98",
+        "ac670154739768e5317456da83c95df12349c39eef5593ff2de5eef78ac12c4d"
+      ],
+      "model.layers.0.self_attn.v_proj": [
+        "834e229669c59e39f81ed20a5666211beabbec1c054a647112909710bb3b8c77",
+        "48c47ceb37dfa2593d37910a08b31e972c311b58ec3e329af3c9d90e1cec4e39"
+      ],
+      "model.layers.0.self_attn.o_proj": [
+        "bef8aaa08480a313d85348bf31d4f8d5723bff26e66aad639228e364bb81735d",
+        "b412059dd089b695848b95270d893dd063d235e45add3e36be2977591acd4f51"
+      ],
+      "model.layers.0.mlp.gate_proj": [
+        "cb1ad0ed82bb0e4fbb78951111a5146ebb9670ce5f88465ffa16e1468915764e",
+        "750f509ac113b6477b96008f4933d73808eb57eaf5537dee5d8f43601cca54e1"
+      ],
+      "model.layers.0.mlp.up_proj": [
+        "143d688087842cf50d8e2884e5083543079f67b70cbcb64e560a572cde81f4fc",
+        "825ca2dd11a9d7b8ed1d808d43703d9e2632b5797df39a1a7cffd54840cf604d"
+      ],
+      "model.layers.0.mlp.down_proj": [
+        "046dddc32044452657d4caf303f054dd4fa08fd78cce901ef98453197d433765",
+        "b49d9c8911d3cb9ae889af05e504f4fbde632f14549d22a404ee5b78373b6282"
+      ],
+      "model.layers.1.self_attn.q_proj": [
+        "9f960bb651a84bdef9966a565d8d0231b5baf4429b11dd89df2f85ee1cbed7a6",
+        "1660374ef3484d287047afaf2b9d2d7287c76a8c707f1b02693ed587f074d67a"
+      ],
+      "model.layers.1.self_attn.k_proj": [
+        "72a49220a7148ea7b0d55a771655da0d9b502be3471f9bdb746b0bd020faea9b",
+        "dc3ab3b95b68ff6687c4d4a7f14d185311ca8123ee1fe9e3de12269151c765f7"
+      ],
+      "model.layers.1.self_attn.v_proj": [
+        "80517f08c9971f74a6ba4e1de23acc48dad2610b5fc0cae3e8fe789b153c51ed",
+        "f7ccfa1c2e9ffd25c3abdd48a6d4d172d435be46686b0596a639f81448064fa2"
+      ],
+      "model.layers.1.self_attn.o_proj": [
+        "73fb1d0d10b1ed8113981795bcc9402ca183bd433802c07c3371dd4b374d5466",
+        "3a465b64c4d98f606438783244f4059bbb055fde01863b91eea3599e34170422"
+      ],
+      "model.layers.1.mlp.gate_proj": [
+        "da4f87cfb019205d98d32e89827b94898b26869de6209038b37b5079ce963ed7",
+        "a3c529338326e5713e5a734987afde928ceb4e64e0bb22314e01d15ac2bdcca6"
+      ],
+      "model.layers.1.mlp.up_proj": [
+        "53ddcdf482b3ebd28f2a70c0babed6eb40e491c7c2079b3accc3d78e8a4d0030",
+        "c62c7b0ca35da731bebe338985d19f498b67ad107bf33ee6261d521af9f99158"
+      ],
+      "model.layers.1.mlp.down_proj": [
+        "6922abdaf51cdca58595acce77f56cad706d1e26e48b73e3c4da0391db5d9a47",
+        "115032bb728be01f0c2d4cef1cb1d1ca6311f19790096a42e83218be6943631e"
+      ],
+      "model.layers.2.self_attn.q_proj": [
+        "36d60244f3d519b68366d121028caeedaf546c5f6642b9cd09e5e9f7ab0713f2",
+        "4447142422980350c0fe1136ed426544c17f5391ee3d4bf80d21b3028e050566"
+      ],
+      "model.layers.2.self_attn.k_proj": [
+        "15543fedadc7946157dec89061ae9b350ef57d05090d7cae97946c8e2ab6b7e7",
+        "09193ddd767996b81ae0181b69df906719afdb709e1ab4b2b7199f54f02ea415"
+      ],
+      "model.layers.2.self_attn.v_proj": [
+        "4a92b8330764e982e33535393151471d2b30e6bc75ab4fcaa9fcf8022ae3f58f",
+        "4a7b835b663b55b8b5dd3c0f2bff67ac01d55c32b4d6e78ec4dca1bae654cfd6"
+      ],
+      "model.layers.2.self_attn.o_proj": [
+        "29ea930598cfe11bf899d590521bc439684036c68e2981627fa875816e85d800",
+        "7baadca993bb1d29dfa086afbbf5f6241cee0a4665029d2d9ee235c8d58def31"
+      ],
+      "model.layers.2.mlp.gate_proj": [
+        "5924300c7b309238f9475a870cbe07990b7c1b9d29d59a9580c7828923f0b70a",
+        "ff04733e73b51711ee818396f4c1a76235242db6eafbd021d656598356ec8ae1"
+      ],
+      "model.layers.2.mlp.up_proj": [
+        "d240612591e95dddb90075c1eb0629c5375e882cc464616a29fae1762b8c5ef1",
+        "2bacfa37b23e2311cb4a6cc747eb7c9c4909224217e9f5ed0666f0823d504cab"
+      ],
+      "model.layers.2.mlp.down_proj": [
+        "ddd7c84e215a75732ca34ded39e42daa05b63945d96af689273213da903dd0d3",
+        "cf2960b930894c828a5c909764aaedb1621b303cbfdad0baf64c289f0007bb70"
+      ],
+      "model.layers.3.self_attn.q_proj": [
+        "6550679f1f4a5cfeb4aff33772802039f0997817b62e921ff08d0ad28c5a1f03",
+        "883fb415dc32f916cd6682fb660df7f06902436fdba69fc6c5f7fa9473b92e68"
+      ],
+      "model.layers.3.self_attn.k_proj": [
+        "7b4477f5eb591874845ac28caa68e7f91b74cfb88bd3c619324cc491fccc9131",
+        "01084f25cdf6551d5cedfddf99480f389aa239469681e7c250bd9dc4632f4fa4"
+      ],
+      "model.layers.3.self_attn.v_proj": [
+        "30e024d1889ee458840118ae8f9cd85d7e58f000746c00146a18c748a4326263",
+        "6842faa437a706262e0dbe42bf44e3ffb4f667718a66c7f8d86f299d73ecd40d"
+      ],
+      "model.layers.3.self_attn.o_proj": [
+        "43068b88f93eabe279a0927ac0b904e24ea2a691ab57017f4e17fbc2bcc261b7",
+        "cd25159e0a47752bb58fcdb2f1bda5f2316896f1390e6cdb6955de365b0cfcb9"
+      ],
+      "model.layers.3.mlp.gate_proj": [
+        "f300b32e442c8f1354326236df1d0d3a915f7954158a4cbe5f50d8a40c364d82",
+        "73fda954e66560592f0931ba026c5240b23a070140c879a782f057078579a6b5"
+      ],
+      "model.layers.3.mlp.up_proj": [
+        "ab5a94a9ab2cd675ae5e7b373e6e57c63b7aa7e3d9206c7b326e3dc052e8051d",
+        "5165cf9a3c81fa4302004f60d318970680888c18d4cd1c8ba7c8c2b4c4d826ea"
+      ],
+      "model.layers.3.mlp.down_proj": [
+        "95c7db979946b7e987102ead7dd89a0f7aa1fbab28c39493b1e1fe6b38b94097",
+        "c3a9ac22502dd50d7b1a62858d122c58bca9b2df2a3ac5e69eef5418eea3ef5f"
+      ],
+      "model.layers.4.self_attn.q_proj": [
+        "14a6581848b7de5d8c11a388e14c34205c74e9d83a73d952f6cbae902edce2c1",
+        "91ad6278e4bb5eb4d1e01da35751ea6bf5755581fc3b4775a9a9510bd211dbc4"
+      ],
+      "model.layers.4.self_attn.k_proj": [
+        "f52972b7c55be6de08e9e67958a2beeffb03d7a53588318eba93acb1d8dbed8d",
+        "2ba4b44ecf9de816d6e403e6e704e9d9b2044d0b42a1cd08934323f2b868f2ae"
+      ],
+      "model.layers.4.self_attn.v_proj": [
+        "5e28b1ea8885fe5a20b5dd764740c080fa8f4694045785e2c14ea95b41e0aa21",
+        "ffd14b5b887945860ba8b8b9518e459fdf9edd922d9bd38751f52e8ffdd894eb"
+      ],
+      "model.layers.4.self_attn.o_proj": [
+        "466fa12da541d1f604d7730dfdb494018c19daf686a252afdd61465b7fda5d7e",
+        "b8fb693ba3d4a7c8705a0a6b975eda2291c5ce7b447bacbee343e78b6097dcb3"
+      ],
+      "model.layers.4.mlp.gate_proj": [
+        "1fe0bc8a6d59f5be1e00e5257d7c04aba43f7cc5123460563e1d851ecf5571c4",
+        "cd25e175a45a9847748e4593df8d3e613db7c507182e3e1fe017a2abd6d3f22e"
+      ],
+      "model.layers.4.mlp.up_proj": [
+        "f976d3106a1563df19ee65b52d6b7cf679369a207fbb225d4d063dc9e15e8361",
+        "ce5a05f886240bbadda51acdf1506870dde4cd25fad70e620c5a5a9b33cacee9"
+      ],
+      "model.layers.4.mlp.down_proj": [
+        "a63a14abcbc2e3ffe04359291d9768316d0a5bbed1df053b394780dea451c6cb",
+        "96b386377ff85e4bc682f6e1959aa2e75fefe8fafd37affb1bf652e1c7d46b0b"
+      ],
+      "model.layers.5.self_attn.q_proj": [
+        "6c96afb03dc26919c2ee1a7432aa5f320bab2e1bfbb7e06f0ee7f2c7bbbd8bab",
+        "e090122657f47467c3e539caced9a047c334649487bb0d318c3ef34c33347e4e"
+      ],
+      "model.layers.5.self_attn.k_proj": [
+        "8fabcedc65b568328a44f6342c8c90733e521bae76563491e41efc9186a5c95a",
+        "62af2b1f7a1cd61c8d442a3e7c3db2126ed25dc77629861f6c32a5cc0b1dd959"
+      ],
+      "model.layers.5.self_attn.v_proj": [
+        "d0b971ce32baf74244d3dec0f814a0429dd081b92414c39b6b09709bc4e426fd",
+        "141f9d5a07f301c8b2e80b732b43e29f67297f2217395d045aeedca3098883f7"
+      ],
+      "model.layers.5.self_attn.o_proj": [
+        "244c8c67424c07334b37bce668ddc2f6bd705bb90a8cf6954344b4369fe55a62",
+        "0219aa825349c7d560bb5628ea6661e5792fb4682dac58adce39772ee5e53d34"
+      ],
+      "model.layers.5.mlp.gate_proj": [
+        "d5a068a98891d26b91794f9ad4d0c9258ecd484ce7e730d88236d0b8e762ae07",
+        "2059b75a8aa0dd1931e94f99c05221c04d75957e320cf2b52bb9c51943e87590"
+      ],
+      "model.layers.5.mlp.up_proj": [
+        "ba6120ed28e0292d550a78542a45819e6c1a40d7af7fd9f7caf32174ddaa8657",
+        "a3aecaf98739e5e79f620a89d5435c3ba7f6748d0e27e546bc5a0645e0f8e95b"
+      ],
+      "model.layers.5.mlp.down_proj": [
+        "ad574268f31884e2848d22f9c03c22e2e5b09567e438cf5aa17c5ed47281fa7e",
+        "1cf10da2c4a6b6259bc30c96effda3858b583595b905befedc4b096ce54098a2"
+      ],
+      "model.layers.6.self_attn.q_proj": [
+        "2631a5e0dc07036201c39c178f8759a857f5a1d72705cca3870a701c0df936bc",
+        "bd03fc48993f0420be7b9321cfcd83fac9985f4f9e8c40f8e028a80cf6af6e0c"
+      ],
+      "model.layers.6.self_attn.k_proj": [
+        "5982d35a107e92f36d48753b331706c32b16cf07f782a58caff234650bfeb082",
+        "5e9b81816afc2498cdf9d215e5d9400f03e689b38c69435e8a3ec58ab31a30e1"
+      ],
+      "model.layers.6.self_attn.v_proj": [
+        "f8ca42bc68ba26a3a03127dfe6a9fb3e2d0ea24653d80939225b5f35e2002c72",
+        "ae0b06b16dc57149f08d88435232a13b73117eb4e391a35efc8c05f0b0e52138"
+      ],
+      "model.layers.6.self_attn.o_proj": [
+        "daba330dee744a9421335573355ef42ec5d6bab56f4ebd9d698846ec7f7a576d",
+        "385d7878f9abf0d4df717639ac04a937cbc783544f82235944ddfdc164e1d89d"
+      ],
+      "model.layers.6.mlp.gate_proj": [
+        "9a653402577d69043eb67b73d64aaf19ef243a44b0102cdafdf51be90466a265",
+        "16c4d19dd291520652da0b528f8cb022ae951350e7cf77517c40d3e2472d7be3"
+      ],
+      "model.layers.6.mlp.up_proj": [
+        "9696876b72a177d5c1f45469e5b45339d2e0318c27b6f659e998a1dbf8d62ffc",
+        "62bdd9de9db463d54466dc3cf6eb8672cb6fb905176fe857868fd0b84d5f3929"
+      ],
+      "model.layers.6.mlp.down_proj": [
+        "768c2b2304c6f162f880d1d123328d4276b1dd2ff104a9ec21db842f24f2d5ac",
+        "a5fc686fe588d06280638ef9174ff13c2ba346ad77de0b45ef17019f11d447d8"
+      ],
+      "model.layers.7.self_attn.q_proj": [
+        "98bb7081227b7d351fce5998c0bb8d97e60d8be7b8ca570c43cdd044207d1e13",
+        "43a54592a4b2afb70256e19e7c3b3955246e533e99d939ffe10ff1af85ef44f9"
+      ],
+      "model.layers.7.self_attn.k_proj": [
+        "c146f072d38c20ecf31188b3995b3162b99c77a88d725f31011fd06e2347f4be",
+        "38bc69e1190fbdca5225bbb72164a063cce30eba99c670216a78e821f7bb5c7f"
+      ],
+      "model.layers.7.self_attn.v_proj": [
+        "3ae8f8ca98972b2a8e26ba89030b2b68a96826f71a5586ebfe459e5ed9d4644b",
+        "2a6f587527cc95b89dc77fa67fed6efef7df9ba64ecc086172bab6315079d41a"
+      ],
+      "model.layers.7.self_attn.o_proj": [
+        "9cd458c6e2cb3a801f6b3f4d9f64e2c0ce399cc762b2b6831be12360543f9184",
+        "639c465e0edbe19cd22cfeff98e48de4e8886043d95d11378faeba86a5b4fecf"
+      ],
+      "model.layers.7.mlp.gate_proj": [
+        "b7f1a3b2d9a19683085bd13d9ab3ccc7df761644288c14588ef4e36f8818e860",
+        "0aeb931656ea88b88afbd50baf8287dd53ed241c96067a01f73325a57fb7db0c"
+      ],
+      "model.layers.7.mlp.up_proj": [
+        "922a59e7c27373a4e4adfd57f0daa3c4fe08c5f51ddd6ce294dee085a4dd566f",
+        "031d20bb7593c60bfbfb10025ca0603339f59f6dcea44760d5edac856c3302e3"
+      ],
+      "model.layers.7.mlp.down_proj": [
+        "a65feca900bef9df5f761544f955019065fa3f54acb398216a70fce6a7cd6ffd",
+        "adaef1d75d515bcaaff76e85d46310d03cfb49fca5448580c92e361f7cfdaa72"
+      ],
+      "model.layers.8.self_attn.q_proj": [
+        "f35dfb88315aa29f8e6d681bd66136b1721ff53e28ea01daa0a3849b2a549474",
+        "4da347a05dd966f2108a77a53a3419f9760d6b8a642ed2bb13741662d52d32ef"
+      ],
+      "model.layers.8.self_attn.k_proj": [
+        "bf265650e8322092ae9263fe0f3a6ce9dd3840bed36c399301f56fa6150364a7",
+        "9f6b404fb0df5cde9305f26ec1f83c4431d66610d937f1ecbf290796aa3134c0"
+      ],
+      "model.layers.8.self_attn.v_proj": [
+        "f160cba0afe47019e39bafdaa0052522b855dbdb616329c2820007ab52779025",
+        "d8a1b570499f0f529bf90d007c8aa34ab4b005b27861f8dea80db6d433fdba8d"
+      ],
+      "model.layers.8.self_attn.o_proj": [
+        "64fce06495902cd42212f29a89ae7dae5c4443768f6ff5789116a68f3538adf9",
+        "f2767a90ea230ffa832d4ce48e6a3998e394e3c44043f902493588e1ee1ce3b1"
+      ],
+      "model.layers.8.mlp.gate_proj": [
+        "ac1767ea0fe6d2ee944600786612055f3dfa8078010cf9f9e75667da706a0ec5",
+        "7b9688bbc207517327fbd7dd6fbe57990b76f179883c0a201ff6a1a0aa72a77e"
+      ],
+      "model.layers.8.mlp.up_proj": [
+        "625ec5b7d15188beb6bf8be45d1d6227c571caacee2d8732e06496647cf856c0",
+        "4bab0bccf489029fc58e77e42b7083f836557eccd6fc1fa4d157f7a83b4671a0"
+      ],
+      "model.layers.8.mlp.down_proj": [
+        "2f121e308ce9f5f711cf1ae08008ffbfc22bcca4530eee462f9d8d13fc08373c",
+        "0284f5501ed7b9aa9dd802753372b66e41f29c0b0d0f7dac35e78e4345801352"
+      ],
+      "model.layers.9.self_attn.q_proj": [
+        "b82a1b846a890cfbd9738ea4a6fde6434d53ba08339b7253c63d9b476404ea65",
+        "2669241f6f420945c4aeaafdb1edccf7f861531d2e122525d338596c8e43cc80"
+      ],
+      "model.layers.9.self_attn.k_proj": [
+        "0fba689784a05d6d44d59e4be11d83f64239ec59f5c4b1ea2bdd7c927a5432c2",
+        "dcd3872867b7a328b7e0cf9549aacda085c9bf266d7060c7307d596b46baf3b3"
+      ],
+      "model.layers.9.self_attn.v_proj": [
+        "a96aa9e0a0bc45618ccb450941abd2a187f129c36a1481d6a995c63e4d18b10f",
+        "93a1e3710ab604d861e7219ecc6ab6d682a31f9dec481ec75bf1aee17ef728ce"
+      ],
+      "model.layers.9.self_attn.o_proj": [
+        "0b756f4a8962fc6cccd8a603d0ddb759119b61fe312672add08a6aabec9e6218",
+        "ee65427ae110b478722ec717f091bd820ff45e4ce650e86adee8604ef85b4988"
+      ],
+      "model.layers.9.mlp.gate_proj": [
+        "483f8decfa770155fd270cca5e7b80787011680442d194c127ef418d06ee316a",
+        "fb376e2be1ed9cb940beb50fc994d46485ddcbef9a4b927760ca3b4c07717f37"
+      ],
+      "model.layers.9.mlp.up_proj": [
+        "3ef1e7835d2a4643bd3b2f1c311e8b4edefbac6bfd660d3ee00e4438f8442190",
+        "e7a0dcca0aaa953f7067e5f3a03bd6ec1ef7bad0892039241dd6a197209457f4"
+      ],
+      "model.layers.9.mlp.down_proj": [
+        "5a0df231ee511ba0c28ae2bf350be0406d2b4052e874b1fa8fe226549bfe1324",
+        "273806c28df26597f134bc1a17cea7613c264360c064c1a5f176c9d84fac66c9"
+      ],
+      "model.layers.10.self_attn.q_proj": [
+        "16ced7b596a122c3a27958d7791a08a1f41dbcf7358f68a6c30af60c66b5e29a",
+        "74d39bd150410e9f483a701ade7fc488d12e169e68398209420be00a132134c5"
+      ],
+      "model.layers.10.self_attn.k_proj": [
+        "d9f2ed39b3f0f4df66b8650e48fbae77bd36d323ea9ca5a3a3d94eb463ebbc0b",
+        "2a2aca575581b3930973d3ae01b01354da189744bfe49963b5d22b637ec284a6"
+      ],
+      "model.layers.10.self_attn.v_proj": [
+        "3b401b2afac83bf8e6c97a4bfb991aee3ea1323e67caebdf19c3af4385ebee9c",
+        "74f80e3735aba117b387a2db55c90f26a748adef0c41b13ae219c52083bf674b"
+      ],
+      "model.layers.10.self_attn.o_proj": [
+        "5aa6d35f2d054ede0f2a15257b6339e817b7d596eed024563af726cfdab4ede4",
+        "c9ebde8fd4a69bc2ec05d2d29fde767ad318083c37f8194d025f04aeb3558dcf"
+      ],
+      "model.layers.10.mlp.gate_proj": [
+        "b90ffa4c5d2a08a6a2d6d3f06a1a6e8dade74d777132da4d2cd8a970aa2788a5",
+        "0dd59f55465ba423707d98fd737557439fbb29d75e328af96caff3f05c62b611"
+      ],
+      "model.layers.10.mlp.up_proj": [
+        "2e2834e8dc7e42617f3c4f5fb6526b4f91c90b3aa37f3efbaa440c2ae54952d5",
+        "8a24238dcfde5a3882f054891505eed618334d8f59483c3a3dfb8d21ee65104d"
+      ],
+      "model.layers.10.mlp.down_proj": [
+        "e476310e4a327c5d2b7a487ca5ad50142fca074dca952c29a99ca20e1a3c160d",
+        "4691d7762767d0ab4e46f6d40ddd1ef9176237014a1d4f3a0aec0b99f5f0dfc8"
+      ],
+      "model.layers.11.self_attn.q_proj": [
+        "df217cb2c08584e73fd37b526ff4dfc6aff07bea5f1da5e3d89e5c28398c7036",
+        "bd283f45b932bfe430e9109d8d191b08f1672d5c97040068b08a066d65999c94"
+      ],
+      "model.layers.11.self_attn.k_proj": [
+        "01e41df6b3f3806c30364cb61a426c9f95b63295ee068f2fb28160f2a69b1ce7",
+        "1ab8b28cf06f1bded3d2bd3fa840e5627bcfe9bbd6fb02a87101f522f4ae6da7"
+      ],
+      "model.layers.11.self_attn.v_proj": [
+        "63f9ed392879531bb085627775ad2e42cc9885d3a8bd16de827a095041cfb29f",
+        "f6a9c793d5adf0720e13d631b9865c3d66e4262e787d72cd2ec71db4568d0d0b"
+      ],
+      "model.layers.11.self_attn.o_proj": [
+        "14e03a06a93906a6179332eea8ed1ea1e84a2ccd5cd34d14404285956d8c0227",
+        "591e284225849d87e77440fd343d0aa3f7f919f5668f2615ed27185fd3fcbd3c"
+      ],
+      "model.layers.11.mlp.gate_proj": [
+        "931dd48581c28aa428ec73392e2778cb0ba6da8bb7d59f25e05608f24bdf1d9d",
+        "4e9d83234b99b44168fa262e7ca6e5df0c84d8d13b5609430a403d1f12d1c937"
+      ],
+      "model.layers.11.mlp.up_proj": [
+        "c36df8f01a5d752b56eec1fbd396909bbc05f88aee3d855359143f4982a92052",
+        "0ec6206f537007ce064fc11236c45e0b73ffbeda1bc9eb02eec941fb64faaba6"
+      ],
+      "model.layers.11.mlp.down_proj": [
+        "797dad15a1d466dde5aef2e5333ecb9f8cd2c9e428bf8ea8740fa83b2f5c2ae8",
+        "ab8cea9d16e1c47e311fe3346101f10cdafb94b18af90ca482aa4aee9e4174e0"
+      ],
+      "model.layers.12.self_attn.q_proj": [
+        "0eb619a140f440b11af32c310c3fedb978e083c277fa78e5ea09759914e8a422",
+        "95fcfa6d8fa948759b976d96d583eaa5d04abfc3d4dbaaebc8f6829b0c60a73c"
+      ],
+      "model.layers.12.self_attn.k_proj": [
+        "d7080c6739735e00215a4d74a03622b8bbce9a9aaf8d9df8ef8ce657668dabfb",
+        "63e6c35eb431e1a8a662fcff4911853445c53f38ab5dff8c072fb942fe6dcd7c"
+      ],
+      "model.layers.12.self_attn.v_proj": [
+        "4859075167e4efa5c7631cc0b6b6def9fcf0ec768e79560adcd9266e57de7e99",
+        "ddc45b3d5cdb8fd4c52e8f30de77734ba861719d3cc8f83dbec280b9de294b4b"
+      ],
+      "model.layers.12.self_attn.o_proj": [
+        "e430a7139ad73e5b01673e4bd4039dd5c281ff166ea49c8a4df20929bf691188",
+        "107c871cd88545794ca75998f5f461bba2a1623cbdee31773d2bc6e1d220ed50"
+      ],
+      "model.layers.12.mlp.gate_proj": [
+        "b8d25963c03bdcacd4e8de494024313d3c3eb6ad5ee071ecb515d4a9caa0a543",
+        "4d927ea836e1899119e947bb09c376a73b50884f31756e7b64d7bbb6c2d7cf11"
+      ],
+      "model.layers.12.mlp.up_proj": [
+        "1fc8e080da6d9b41c79221264ebb8b72c62546bd65649dc349ce43cafc7dcef8",
+        "70eed8aea92dc109ce1d7cfba724b21e8fe920201f033c1399a7f608b95f34ef"
+      ],
+      "model.layers.12.mlp.down_proj": [
+        "5690b81890f76a077cc38120547e1fcc1ae9ce8d8468e0630f6be497e4d98dde",
+        "af3081a4caaf1e763e20cac073b6bdaecacf570445c0efeecddc1ae9f778d00b"
+      ],
+      "model.layers.13.self_attn.q_proj": [
+        "34ac198be247a491d2240c69626bc2bb77c210ddb202a77dc9e966cb950d41ea",
+        "1e392bb716c0f9a25732be4e92ff8de7faf412381ddb3368cf81df8c0fb13e7f"
+      ],
+      "model.layers.13.self_attn.k_proj": [
+        "d61f6369167c2753733ec1146cace54cfe643301790d129cf8dd543ee58f9c70",
+        "1097931bad86b6ddfa620726f1f376919bc2a1c325fc90d536e68a3359ecc17e"
+      ],
+      "model.layers.13.self_attn.v_proj": [
+        "e6aa725a0899fa44893493c6f0e9d08bb99011d491e1764f25fe64eb3fd9299d",
+        "68a3dcfd6a902db85d01353acd7449742f06331533b002d355d4b3db767b0deb"
+      ],
+      "model.layers.13.self_attn.o_proj": [
+        "1e32e46f07ec681b4e7c675d4188b2a84652bc1bb3fdad9557c53a11bd483978",
+        "2f8bafc662925485e0d8ac29bae9a764e6d1ee5facdc32dc34123efaad40d9c7"
+      ],
+      "model.layers.13.mlp.gate_proj": [
+        "2eb84875afc6fa48d877e709eedb3ff6f76123fe7b004b6d2d88aa67a13e298d",
+        "6787d92b2d16e8361e73021bfeadf48cd128c9bf52790cc531a6ffc08ca18fcd"
+      ],
+      "model.layers.13.mlp.up_proj": [
+        "ca933988002dfb9e57af93a9ec3a52bcd48c0ccebb09c5d8e130b5816911e7aa",
+        "766a9f811368b599342274d497ce3e2ba95f446e7dad7a1dfaa1a9cfa3cc565c"
+      ],
+      "model.layers.13.mlp.down_proj": [
+        "fb54f589883fbabe49d3e0f3eb48b3b3d9605278e0de24d63dffcc71f1a799f5",
+        "4e8255aaca82c80b16b9cc4f20042f32e3d424c7345803f3e938157cd9258488"
+      ],
+      "model.layers.14.self_attn.q_proj": [
+        "5bd4eed957ef54a3fbcc75d722e62e0a22061d381ad6197b2b923817d0435808",
+        "0c24c05fe430f278a127194033a99ae35146cc8044f6b7f954f23a92a9a3b21a"
+      ],
+      "model.layers.14.self_attn.k_proj": [
+        "2ba65a7f48cafe87e16481ad0852d024d411003406f97c1dce5ff2eed8887e36",
+        "25682e9bad5cb0627601a9769d0f2370d94b8736814e9c46bbcfd2155c584126"
+      ],
+      "model.layers.14.self_attn.v_proj": [
+        "8cec8c1f8a119f5032b847d30f3aca8008a0342d538a7bfbea5d066f95a57129",
+        "ce378585e665d60deaf446a2ba49ae6bd0cac3aaec551a1b1ac9a9b153ddbd89"
+      ],
+      "model.layers.14.self_attn.o_proj": [
+        "c91a84c86f767c9aefe8ddee6de9a4dfe98814df56e12d8a35365ddafa522cc6",
+        "1999bf8947f77054ea1c5fa616d7f11a09c1c17b26816304a1acf4b14b02210e"
+      ],
+      "model.layers.14.mlp.gate_proj": [
+        "ec897cb6d83d5c0a40245f248692642feef93a4e37621a00fb0bee9adb422db9",
+        "dcf8f00c455e8d31de284ce41c8a86fd50221ddb58e0125b82b335cb1e4bf2d3"
+      ],
+      "model.layers.14.mlp.up_proj": [
+        "ea1c1f5036de3f486dcd99e736ea3e329a70ea2b95e5358c58408e8ad39635e9",
+        "f3c0db24ffeefd88f0188615ae8169895c11c57644f28681570f9d3e9215de5d"
+      ],
+      "model.layers.14.mlp.down_proj": [
+        "deaedf73679fe7272a8702e196db48811243d5e086e4b90b179a201438f8f98a",
+        "7e86f78f42c110a12ea6bf20bb872a158973834f6aee4ca2b29cc4f320c0f732"
+      ],
+      "model.layers.15.self_attn.q_proj": [
+        "2b08b9c02092a8735bd0cec39ebce52c98c8f7f6ea613a42e9c626870b376fe9",
+        "57a85f055a1f9b86d32347f5b2f453fdd436e3aa33dc0c3efdacec731476e6c0"
+      ],
+      "model.layers.15.self_attn.k_proj": [
+        "2f7d1487d073533cda580aed8b833ccd91cd2036f3e25268e835d73da01a570a",
+        "10efe928c2228e692829c0bbad319f5a0cc980ddea10d7c77b0b0d182340aebd"
+      ],
+      "model.layers.15.self_attn.v_proj": [
+        "cf0945adcf4073b10b08e0cdc8e0b8dc0e78e6fee8d2eadb07fe4251cf55f51c",
+        "eb71fdb37ffe9db36b959f21344f16a6b397b75684ba0b19a9cb7860430be348"
+      ],
+      "model.layers.15.self_attn.o_proj": [
+        "106d8eb926d1c93b88d9189536ec3c0a14c8ba1f092036af12c681adb9be87b7",
+        "50902813101fb92bea2a0eeba1cec9a83652f95777239ab8bd65f63eb6d40280"
+      ],
+      "model.layers.15.mlp.gate_proj": [
+        "5ddb0664b3113c25a6a7a7657ceb57c4603df3d8251da6a8a4f6c38865bb6ac2",
+        "6b23dcf676c475300ceddb5894b1ece85568fec79ab0ad63137dec6749f599a5"
+      ],
+      "model.layers.15.mlp.up_proj": [
+        "d42f21947305951e1cd99fd7b93a16bf56b32fd2c728fe04f6e0198256fc600b",
+        "4e08ca0f6464a52ad5361a0611b9ef7429557fb8ac65dff6660585ce31215062"
+      ],
+      "model.layers.15.mlp.down_proj": [
+        "c674d9393b51adc17c6ac2bbcdb64b0893a31338e1ad44841edabf41cbded279",
+        "b26afdda1c2e13c1f72fddf0275278b6292acaf57984a61b6f2df9f66ec9c8d3"
+      ],
+      "model.layers.16.self_attn.q_proj": [
+        "f6877a099f4c85a95b28d75f69de7a46ee807be9ce18d4cdc863ba24d86a7473",
+        "530fe8f017a1fbfe302c5965a5d1b46ed47afaae68832b5403fc02f5f8e3a58f"
+      ],
+      "model.layers.16.self_attn.k_proj": [
+        "85af27d7d40462728a7f214a2e383d7ddb653eb73a7da0806b233768ee294cd5",
+        "e326a696f473032811e4a97da387bfac6b4d58cb2cccc66a707b1a32bc039fc0"
+      ],
+      "model.layers.16.self_attn.v_proj": [
+        "a27bb3cf7f0df1bd117aefd84d111a17dc4dad838a281f554b61745def973012",
+        "e55efdc5c046ca66ac53766c0e0877f9d8413f1f2316f210979db48adbb718eb"
+      ],
+      "model.layers.16.self_attn.o_proj": [
+        "ff2b5dd37a13819ed429ca881c38c38f20a6c37ef12c8cf9820a97c169ba910d",
+        "857cb9ad5b1f51c79c20b3177eaea7806b8989c3d1973938f8d25c9c8c8b86bd"
+      ],
+      "model.layers.16.mlp.gate_proj": [
+        "1fb11b9823b6d19e6819bd0f769c091c05708b697886e6ce8d2f40e9f4bd769f",
+        "94db6ae36697dcca8b6066ce2e56cfdb799f5bcde99b052bb7b1411dfe78ed3d"
+      ],
+      "model.layers.16.mlp.up_proj": [
+        "0af9c59c85de46f28b4c727f4a6511b53cbc000a3206078b1cf982d4f1806966",
+        "83eafcd7166a524437f4215788dfe1ec68ccccf6256b01413b5242891411cc06"
+      ],
+      "model.layers.16.mlp.down_proj": [
+        "ad497a22ee19454e8fdc4b3fa77fe6ba76725aa4b041a629ff30f97dd8d2ff18",
+        "5bbe0188530430f9196c0c5182277f376a7f2eb42202a5494aed1876b96e6eb2"
+      ],
+      "model.layers.17.self_attn.q_proj": [
+        "aa4bf50387103f4cf4d05113c6521af68dc23bf7d98e9d2711f3498a21313378",
+        "0a686c8f5a9857165b1b6a6915a72d152ac0722ec9bfba7dd7749683b8623838"
+      ],
+      "model.layers.17.self_attn.k_proj": [
+        "f6065f23fd78ee6a0bf65203564709e0c2c98441538c7c65f35f508ef4e48151",
+        "bb78e39be5c20f572f5304b5cb053378460aa96bc618c72312d3597a390c534d"
+      ],
+      "model.layers.17.self_attn.v_proj": [
+        "fcf32de527f34a942f055b1b328566a88d62ed91f12fc7c4835eafd2d3847d03",
+        "034b78d9c25a742986bbbf152299940974abad8c435757fc66c921bd55722761"
+      ],
+      "model.layers.17.self_attn.o_proj": [
+        "b375377eeb0453d1c264b1e6107b617d4cdb71af020d5da235d6e65ada92e810",
+        "5353747b4810b07a1c7cde8b6c10f41ddafdab87fcc431280c9b5b515c14070b"
+      ],
+      "model.layers.17.mlp.gate_proj": [
+        "35e786318ab102fbf330d6e886e23cb0bf786a08b610e5a21424ce44945a6720",
+        "185e55c43518917774b56185b97a541fdadc504afc7ad677fb24d15624bcdb57"
+      ],
+      "model.layers.17.mlp.up_proj": [
+        "6b1ebe454115848c50f404fc208e137b92d0e53d822b6699382dbedcd6700a99",
+        "45937dbf53bddc80a1ad694e2d6d116c0b93e67cc9b4005a98daa217a208caf0"
+      ],
+      "model.layers.17.mlp.down_proj": [
+        "eaf6676bf4a3053151b31a492ab8ef684a9ad2dcbb0de83fb8d7afa76927bd0e",
+        "c20af09515d21f50adcad1dc38774e181f83902cd3f96739cacc9caaa2805b98"
+      ],
+      "model.layers.18.self_attn.q_proj": [
+        "219a4a65e8199d5fee875e788ad74e7f82186370f15977b7fd47a6290ad2ec5f",
+        "3bf9de1c7163b0babd62a785cd748cae9910c2c8c5827ca391818e181ee71570"
+      ],
+      "model.layers.18.self_attn.k_proj": [
+        "2e28591300fc3f2d08fb3ab1e0b264496d3992ed7481400b9281c7539f322d14",
+        "ef465549ef8e8feeba63ea277e85bfb5fd2f5d395b606997f8326f67a87661df"
+      ],
+      "model.layers.18.self_attn.v_proj": [
+        "da67a9892f26489bcb7983b41d486093a3a28a55c6d06f9817b53aea70f2c816",
+        "ae72838ad0a9b7f7071cbaac5226cdd1148746df985b92bbfad7df6eecf32125"
+      ],
+      "model.layers.18.self_attn.o_proj": [
+        "d1b62813ed76b5f22482c58ecf7fb6257455127d8c8439ac789fe0e4639e2e1d",
+        "98aab77e3f34cb025911d51c720ea8a1dfc6b9cd5443f2576b22bbd537113504"
+      ],
+      "model.layers.18.mlp.gate_proj": [
+        "6b3ab2d1ccc78fc3b65d7b669250764f60094049b309b6823197222b7df83519",
+        "b9588cad129d3057d43c79afe794f38debe4fa9ff237e519c11ab9f5d4084ca3"
+      ],
+      "model.layers.18.mlp.up_proj": [
+        "477f2b17e92d22a9546aaa0e7e0359d7c0cbd07b860b8ad973712c73b72c1468",
+        "dc4f3a09b208882aeb3ed71f9d9c787e9fc362d7185b50897c7f4d53669e7d53"
+      ],
+      "model.layers.18.mlp.down_proj": [
+        "075b8979df1fb2d3cde41f65bbfe9449215e73da3fa6d7b22e2e930b1ddcdf5f",
+        "b9db7e80f233f6f2e6911d1d08205a5256fa86712b336c24d38f0ce16351714b"
+      ],
+      "model.layers.19.self_attn.q_proj": [
+        "85d8bd6545099e213664bbba5b129a549675df91c5f88e4a4b1d2d7d92c50e3d",
+        "50ec3029d642d83f4ff9143c458a39bd1ebb2fdc8cd0e70f812a26bc2d6f4511"
+      ],
+      "model.layers.19.self_attn.k_proj": [
+        "ee40606613ea5e39a40a49876826c36344fa75a7e2a08fde7a1e0bba99aa9d2e",
+        "e3ba70571fd8472f0865082fe9c581a8761ca20f6ac71b3aa94ba4c592978c67"
+      ],
+      "model.layers.19.self_attn.v_proj": [
+        "287a15321ca707944e29aca0c15c4cdecd3d74581b9c28b3d7355276ef71a55b",
+        "6b6bfff589485acda744fc9da493f07ecebba713e8811d91ee7af859574322b3"
+      ],
+      "model.layers.19.self_attn.o_proj": [
+        "66bcb1d4da3d56d0ba98f4a30aa9c8f029643f383193a2e4957693330871ce85",
+        "cabc55d1d59fc7e0eed232fe45d5256d462aa536966353f4cfff9729fe1eac36"
+      ],
+      "model.layers.19.mlp.gate_proj": [
+        "0db755ad26a04d99248df89627032153462947ca1eecd8324ad8a2ee63129409",
+        "195ad69bfd5df8873706627cd1dd48704a0d35595236e823afcf2da7d24df405"
+      ],
+      "model.layers.19.mlp.up_proj": [
+        "a7b66e96d93bd96fc7a38eca6ad9455fb57c35831847d26f138011d18d31d15a",
+        "f256c6e525fac62593a652757f0cab87dbf3db1bd6ae63bd2e4fc0469b22911a"
+      ],
+      "model.layers.19.mlp.down_proj": [
+        "f54d95e0cab3220420a988cb9ad823a6dd69a9e86d5a7113fb1ab9d90483a9a8",
+        "40dd5d07827725d1be77b2c38533f65a01eba450412b52a57c365fe83592610e"
+      ],
+      "model.layers.20.self_attn.q_proj": [
+        "9b70ee4421c1b79b09f34c38a9c60bdb81cb51a3aa00c1c436cb054cde7f583d",
+        "b4c2d5d95c1eeec6d9cce6321456ba4a20abfb469b7fdd519b6fb6b26e093998"
+      ],
+      "model.layers.20.self_attn.k_proj": [
+        "7027dc9e6033623fcd218542a8c78c9a004b87d122a9d794faf3a48404e5d295",
+        "fea7de5d7f6426a605b27171477e32eb21917413d8084ee4bd61c11c35939ab3"
+      ],
+      "model.layers.20.self_attn.v_proj": [
+        "00a770cf16627e482f39ddcc7e938d2be368993daef63686823565343cc4f0c1",
+        "1cb32a75bdbbd4e06d861e697e34d7de917a31d855ce1d83220d06999cd21573"
+      ],
+      "model.layers.20.self_attn.o_proj": [
+        "2ed0e213de970b4d3ac04d73ffc6c608ed53f7d362ce0ae58f087f8a36541cb7",
+        "1073342334a604af32521d6c0a3854614d72c55fe0be9d4084adca154d0596ff"
+      ],
+      "model.layers.20.mlp.gate_proj": [
+        "6b0d1adc4f269f72ffefa6a9e02b6acbc1e447f953470c627f64aee8857c9017",
+        "f0b026c879023be58aed7d5c002c2de2eba6f06f746058b1dd10cbf328ec4048"
+      ],
+      "model.layers.20.mlp.up_proj": [
+        "919456c09609a3e3ac125b2beac221fb74ec602b4ecc3f895ab90cac4e1f6de1",
+        "ffd2c7f9e063e89a7a0b7917185c0f7353a4085d6cfac083c89dda25c848db07"
+      ],
+      "model.layers.20.mlp.down_proj": [
+        "24436d62996e693b118c8a02b465543217b818df27b8f4a76d147bfdb5c47190",
+        "1172dd312b5bd2843faece19092bf05ee3be38ad5afa8bccdf297aff47ec9b7d"
+      ],
+      "model.layers.21.self_attn.q_proj": [
+        "a1bf6c1fa61d9468e277bfc7220a6877c3b9af1769a37d3bdf8d89166a222139",
+        "c499877783330e68ab1041838b9a0639bd05d06dda1e992feebd46bf4bf65d2c"
+      ],
+      "model.layers.21.self_attn.k_proj": [
+        "f921cd12dce4d9d206e067e9efc87cc4b4f4629757d95e7cb214defda5b7c5ee",
+        "dc80cbe04bffdf2794a3323e314b981ead0b7f1d0fefc5b8af198269686ba080"
+      ],
+      "model.layers.21.self_attn.v_proj": [
+        "85758b7a1cc9a3673081fa7db9fe9005bbfb9d22816dda854ebba482008bab06",
+        "429dfad82c77f406dde5cdd9c5ada15dadf6f727ad6edcbd206109c06d34b0ec"
+      ],
+      "model.layers.21.self_attn.o_proj": [
+        "2d650deab9e4ce89c8fc12b64f1f66ae0eb33c25e7c128d088721af0a2809aca",
+        "7c76b7506643597b1947f45b50515c2c878489e92081ca06694d8373008058bd"
+      ],
+      "model.layers.21.mlp.gate_proj": [
+        "039bb7281e4a2255aee8bf729be6548fba5375e6c3387c3b9f733d28a5321952",
+        "efdc5e4cbba003bf923a34d93e49cfaaa2b245dab87cc36e8b434b82bb446758"
+      ],
+      "model.layers.21.mlp.up_proj": [
+        "f4092bb8b08cbd82cb7886af4c579be2986cde6182bf9215cdf1e0cc802f5db9",
+        "a7bb455c4b74cff6c39f47a286ba7a9e2dd0541af57f8e26f267209afa0115ef"
+      ],
+      "model.layers.21.mlp.down_proj": [
+        "d1a8158c4db80c34994bdb3287550c7b7bd72a700316534e30ae98b0f26bffae",
+        "f153b8a89bf5c2dfe07be7cb5002134905e4c2bc596016d145e51d72950ce86a"
+      ],
+      "model.layers.22.self_attn.q_proj": [
+        "b7ef6357da7be6bb30ea7d043b796fb36030a85a1e91675b42eb8439196a067a",
+        "0db30be148396dbd7679a0ca864e58e751e678795cfea43d4b9112ee93ec1e99"
+      ],
+      "model.layers.22.self_attn.k_proj": [
+        "5a12f6252640d767bdb32a42837e8c4b22aefca53279b18ee1e637dc85bf8668",
+        "e9d10cab4bf9c5f45bdb98d4b4f555190c0339a06d820f161d0b8dc17de06edb"
+      ],
+      "model.layers.22.self_attn.v_proj": [
+        "149d9612e2cd30a411c0d33d99b94db35b53e901dc4a6c3bc2728405afa180c8",
+        "ffc6451e279a9b0c4ed37f6b63b5d28346eec23d8eb7a51de421219816af7055"
+      ],
+      "model.layers.22.self_attn.o_proj": [
+        "9b5d3b5e6ea20ca883a0b6a92e3ff403b18ad1b243071154573c5872825d463b",
+        "74e1b3030182769c8165b0ae57b8cc3436bf06c9378dfb2b1b5583eebe1815aa"
+      ],
+      "model.layers.22.mlp.gate_proj": [
+        "df63e1ac06ede623fc945969564eaa7a8f43286eb8f9599f20bd95883be251f5",
+        "a5847fc4060d9463567a06872d096d87712df3cfff24f68894a070b175ebe492"
+      ],
+      "model.layers.22.mlp.up_proj": [
+        "00080403ca1d945c7ec25d447a61748e085e3ad606b509f9c5f3b744c610f666",
+        "8c639a60fca2472f9c86deb4132710674d01e4fd559c0a2f4e942f7615f7a535"
+      ],
+      "model.layers.22.mlp.down_proj": [
+        "91d70c3a58ba124ebf6dc3140c54bad5a7fb292a7adb189dc2cfc7c9b0402648",
+        "8dd06e337aa8729df97b68d014a9f5ca33ddcd1cb9ff0b64e343bd25455b5632"
+      ],
+      "model.layers.23.self_attn.q_proj": [
+        "d41d91604e911bddb158eb221b6febcff111ed04879544a412d1f463b7c5b4a8",
+        "509aca6cd8ca96ab8306cec924a0ac628f9b89a8cde73135d76ab0c36a576b03"
+      ],
+      "model.layers.23.self_attn.k_proj": [
+        "52b49e6f8f6125ff86f6725c7f72a2fe184e57f7d5a24fd16d79b0c3bd65faaa",
+        "1d891f3c8cd680c9c25a2270cd0862290ee17c4af17b4e29b71c315642e9551b"
+      ],
+      "model.layers.23.self_attn.v_proj": [
+        "1aa387c8e210fcb35fe3d3c114a337da41b5109068e31729ae7405d6b080b6a0",
+        "72142a6716549280e11e3df695554a492e95458814192ba174f749b674260cb0"
+      ],
+      "model.layers.23.self_attn.o_proj": [
+        "d4976aca627d064e05abdaaabcbd5d6a671f708463d29b855a87f7993f670823",
+        "e46ed2100d5b417fd37dcb224761f40ed3117caaffc0e2d75e0dd99644273275"
+      ],
+      "model.layers.23.mlp.gate_proj": [
+        "43a9f075fe79f462398a158c87e94ee6e10c7fff78da6943432b4211590ffd4c",
+        "8ef64892ea46b7f026d4ce4bb7cf8301e93892952c2fe7c079bad46ed00dce15"
+      ],
+      "model.layers.23.mlp.up_proj": [
+        "d985a734d18bf5ad7bd92fb068c51734639489a72cd27822a248aed40d284bb6",
+        "24939918e30d95a45d1939220e3a414b80152b4b450cc5e344018fbe59614783"
+      ],
+      "model.layers.23.mlp.down_proj": [
+        "c77ff9f791dc45b255fa28f38a27e7e1aabc4d18e622ff154e2d5b207ebd2556",
+        "103bf1b486435e9b1ca2bc51b6c3d3bfc2503ca2c5dd2084746894ba1024605e"
+      ],
+      "model.layers.24.self_attn.q_proj": [
+        "ac5da9efceb0847444801afe1a20c9afec5ffc2893a241785881461b20343877",
+        "209b86f76e86ddaaa314940f886bc845e851f5b1b0dffde925f99a634fed59c6"
+      ],
+      "model.layers.24.self_attn.k_proj": [
+        "88819111009946a71ba8edb5ec894ed907851234bd8a66d748d9f21abbb59b45",
+        "8278930675c783e6de75745e55d1db6c1615f1eca1abeacfd417e3d168b18aab"
+      ],
+      "model.layers.24.self_attn.v_proj": [
+        "904c0601c4a43944b93564c56b1d976000aa28f02150e44df7486888bd81f059",
+        "1ea2d7a7203947b2c63cae5492c69627cd473df97103551207247ae1e71f7ede"
+      ],
+      "model.layers.24.self_attn.o_proj": [
+        "bd070b36a784badd6e8a8ed33f80eb024c37206d844caf86dc15244461fb7abc",
+        "dfb4fd3cebabd9a0176e1f9ce47d52f21f7ea0668f57dc34a41df9643c66edd9"
+      ],
+      "model.layers.24.mlp.gate_proj": [
+        "cf329d8fc1cbfca4a9eff28d9e72323edbf323c3374b7a94c734fef677a5a134",
+        "18a13f564ce0651995e4ca6dc0ff2e97419e96a10d500fba526a6c72bf02813d"
+      ],
+      "model.layers.24.mlp.up_proj": [
+        "d3ef33549b5d8e1a3990967b0ef701d69a87bbb65fda87842178e8450d4f6e30",
+        "7190795e01a9d525fb21130cbc0b94e7004b6257c45bcf470910b476e5e2b6e6"
+      ],
+      "model.layers.24.mlp.down_proj": [
+        "9dd6c9f64437d85f5296df8600fc5df36edbb80ac1da59e5fb7578cbdabba24e",
+        "48a0b581a0eb2a25b2c4faf62c70a3ea91dd38ba531c1e19ed9389efc76330c0"
+      ],
+      "model.layers.25.self_attn.q_proj": [
+        "5b5223ccc929e9b5d78ff992b6fe7478945bdcb82b1aa524f2092fc32007bd69",
+        "6609f1f0894506e7561ddfabfbea327c3de63b3ab4ce03abc868fa98e9109b96"
+      ],
+      "model.layers.25.self_attn.k_proj": [
+        "40b33d69923f4887f6479f3a59678a8258c38aa99de59ee25aa3ce5b752ac251",
+        "537abf4f3e2f6bbbeabb7a096a93531b3861bcdaab6b3b2d1ec8c25686d2f20e"
+      ],
+      "model.layers.25.self_attn.v_proj": [
+        "7b67460f99eb91c5825e3fa501ccabf0cde48dd33203ea7fd7cea3f31817d891",
+        "732652dad83d27dce01540ec990a2776f2d3642e4f3605b3d5a452d393d09fc1"
+      ],
+      "model.layers.25.self_attn.o_proj": [
+        "63e585b40982e83fc4288b874afb9ee21ed583e6ea8794de283abfb39ef3f8c6",
+        "03d14ec64e9e4c29aaaf9986ca24b174773abd73d64f5bf1f6b30e30d07414c7"
+      ],
+      "model.layers.25.mlp.gate_proj": [
+        "2cbfca7ed17228afb2bcafc5ac96d95ade43978669be04a17d11627dc82233a6",
+        "35aef0f9066e0ac8bb8feb7e3c0b8b9d4515f0751e152d348dfe61d37f3d59d6"
+      ],
+      "model.layers.25.mlp.up_proj": [
+        "89a5b0b52115ce541e7ab0c5c2bd2db2bb15af591adabf4fcf61e4143ef7ecce",
+        "3ed691692301ffe79ad143d47827575805d6dbe7d624f53aecbad7f98c448858"
+      ],
+      "model.layers.25.mlp.down_proj": [
+        "16a6b8c74c7be1e2392f2e2eb76c5056cf3a00567521b3298de8898c8134a77e",
+        "3a5dcb8cb9049a23d21a5e802453fd44a62a76b5573b6ce885044da5406c0b96"
+      ],
+      "model.layers.26.self_attn.q_proj": [
+        "465d2e98947804c2ea832f24d108a7e6407a64b3c2626495e5c537ebe900003d",
+        "825b5cad53370557f041c889f9fedef664f74eb1ab62595925780741db2ee0e0"
+      ],
+      "model.layers.26.self_attn.k_proj": [
+        "e8e807266a216e16e08b02fd53ec70523359158e243115262ecdcba07ae5252f",
+        "99446afd99595680845460d40d7a51f65934162b87b8f681305f30b1a8f42c4a"
+      ],
+      "model.layers.26.self_attn.v_proj": [
+        "bc1310e760b987e3e72f907f32dc23648f949c0b790fcc5e4e3e01a59136e2f8",
+        "f56a25f2b26be186a9a2b593521acaec1d46c3fb7cb3022cffb0f71308b848f8"
+      ],
+      "model.layers.26.self_attn.o_proj": [
+        "3bc1dac171dab73b7999bd7d1b58104ac82879f2fd2ff8cc293040698dd42dba",
+        "97c8272d50ecc542b0659ed3bc48d48aeace151fde4bff8106f5f859d0a95cdd"
+      ],
+      "model.layers.26.mlp.gate_proj": [
+        "5d88cb69706b6ccb6f1985d43349e702c008a8a83bfdbba1914713002ff9f7f7",
+        "a5bddceda41ef620c6ee050866c2de471a5683ed8dd0130f3a068c046438b7d7"
+      ],
+      "model.layers.26.mlp.up_proj": [
+        "815a785f6b45bd46928441424f5fa9e81cc7d39323d9a4a75624aa2dada3bee1",
+        "0449db62c50023a30cc7d8ec642d55deaab04e153666ed5d754af1e549ceaf98"
+      ],
+      "model.layers.26.mlp.down_proj": [
+        "31302ee58b47c55aabddd69a8c3b816c4eda39f4ad75244df8d29a6bd2681350",
+        "9eca43849af96dd007befb7232d067079e5f843a96fe9c7dd72102ad847f7319"
+      ],
+      "model.layers.27.self_attn.q_proj": [
+        "751177d2d5b6f1a5f06ea6db8517ec20d6f671420e45ab0865880f087965a262",
+        "bd321160545d6ad46e3afa0fa6c7accf601e7a821d29b9d097eb0eeb8960d0e9"
+      ],
+      "model.layers.27.self_attn.k_proj": [
+        "ff95de7be70acf2f22f7ec83fec4f51c46d6056e192510f5e4214e7808adbe4e",
+        "ba79c5c696d04a7da2fa34f8b88578e1cb9c583f938c08cd5b858cc7a9c610a9"
+      ],
+      "model.layers.27.self_attn.v_proj": [
+        "da56551b0252a1f0569089d1b0332752dc6e69931a9810e899cc51bf496127b2",
+        "ae6e60a19c0752732284a1ba861ed6dff8cac57b9bb4741f151ab5b554f0a778"
+      ],
+      "model.layers.27.self_attn.o_proj": [
+        "76798edc08b69e12f36301146d66e59fda2e4e4538224083f9b380b68484738e",
+        "1786336405605885b294bc179cbdae8da3ee392d2c12f287c1dd0059cd23f746"
+      ],
+      "model.layers.27.mlp.gate_proj": [
+        "84c1d9a2a556d41d5ee85fb0dc1aef6d2a39f44afb62cb5ac32171f995ff661f",
+        "15e99c0ca02329f1d5fc6e236c9a2e718ea919f8e1fd4accace484e89832c2d1"
+      ],
+      "model.layers.27.mlp.up_proj": [
+        "267e074f65d70374334c6c617dd80074eb1398e696de4e915e35ec1b1521168a",
+        "f087bd98e32606b055849cee64777441144e78fee72a15917a695cc5d45369c2"
+      ],
+      "model.layers.27.mlp.down_proj": [
+        "07a24deaec856c028e3fa7c98065f80251333969f908f256e0cdcbd4bddfc186",
+        "10f6a8c237392b6c12918e8ee7a8b511c48932cb23c384b49b1c9c6d39b65fff"
+      ],
+      "model.layers.28.self_attn.q_proj": [
+        "ac5ef8a3efad9a49e839eb41612ca4833c843e1bcda8409e8f6ca59b6ace55a6",
+        "de79079677ba6605efc4efc4ae3e6059fcbad5a6def01c3eee6aeb0840add3f7"
+      ],
+      "model.layers.28.self_attn.k_proj": [
+        "13ae2696453b2839f53164fc65fddb4b537f9c36971b5d21742cb7e9040a1f75",
+        "52bbac018237968e0780a165d1e5bd3198d7a486199119c9edbacd0ad8a97982"
+      ],
+      "model.layers.28.self_attn.v_proj": [
+        "a016037b027cc71cef3a2e59d3b15cb32dda243e857478a716fdb094aeb0db24",
+        "369ab8454ff14a91ead236a5fbbf5fe654a8f8ec5ec3cf7aab885d1cd62dcb8e"
+      ],
+      "model.layers.28.self_attn.o_proj": [
+        "eb3e2c7cccfd450bed06b58b9c12f7ec6310435650a7fa2798ca0df71bf496a8",
+        "272dc81335a6b250fd434f5561687250b554ea35508e4b725b9dae225633e06a"
+      ],
+      "model.layers.28.mlp.gate_proj": [
+        "ee877b816e62c5c8e6447ad630eeee911957186551490206192d79d3619d97b0",
+        "1f5dd78056075e57adf1b1fca4b5e64ed94e74b8788f1fb0508748237c0eb652"
+      ],
+      "model.layers.28.mlp.up_proj": [
+        "eb3be28d2740f458862e8a52470c6f6813c39d446fa66c0dfae881e0460582b4",
+        "5970bc77d1a3d55119efb1d8bba15be4e11b387d1b7f348c2cc1c1d4eae8f598"
+      ],
+      "model.layers.28.mlp.down_proj": [
+        "5e5e99a607212a6522958a2d1018093431f102c10d0f01850bdabcfa5ff3375a",
+        "eced4b494b031d356e7fd1255eea8ffab07e8a35e7a73c054f47e4e005ed80a4"
+      ],
+      "model.layers.29.self_attn.q_proj": [
+        "befbe840bf03fa7871d0c178c7407d95a627cfeb3c51b0caabd40b61058029bb",
+        "1b1ff247da1445b4a7febf74fc5ed44a1087c907da237a9a3f1a365f083f4d94"
+      ],
+      "model.layers.29.self_attn.k_proj": [
+        "bc56a4ce12f3f9fa67be6d27b887a4fae203be1554f642e814a879cdb548249b",
+        "a5435465172e9888ce4ff0801797617d7c27feee112a17976346ea7f88b9ef10"
+      ],
+      "model.layers.29.self_attn.v_proj": [
+        "e2181a1ae9b9c4c430352a852c1ea62b97aea994cf992da1f1a2c537f1208fd2",
+        "45d0bac52b145a990f5d9fba1bb08886a699c420549d734ded740334d3e8938f"
+      ],
+      "model.layers.29.self_attn.o_proj": [
+        "eb235523dd9622291a3c8c2f9bc44db59215b72fe0af4606db7b0a53d9b74f11",
+        "c4a8151f14c485b77bf45ffcfffe3cdd0ea89e679c99f19ee6d73ad6b14d8352"
+      ],
+      "model.layers.29.mlp.gate_proj": [
+        "93587d0ddbb598271ab9c10ed62d93b089096393126a584b610c7711b996aa32",
+        "10fb07ccbd3956cf5f2ead6febf98e918e8b1550f85b45cfc71142fdfe09aea9"
+      ],
+      "model.layers.29.mlp.up_proj": [
+        "1b37dd7af594c0cda2cd384254ed2e6f97d0b42873c5724fcd58aaabb6bae87b",
+        "b7363d9cd6d2d5afddc77b8a3b014bc211b8b4dc3084b7d3ca06124cea7a8ee2"
+      ],
+      "model.layers.29.mlp.down_proj": [
+        "a7b5a3de09481f072c11c1131d54c030cfcaa4c0b97bb5f98bc1ca3f8354744f",
+        "fc4cb7d0cbd0cc01e20ee86dd51ec4508d5bd3577ebc908412ed8428e82f4dca"
+      ],
+      "model.layers.30.self_attn.q_proj": [
+        "7ab37cc990f926e6306210f4413434f6e3a082420f317b1dc66013fca51e329a",
+        "86890029fb8b8c0e3fdb8a69b9952cadedc58490c1c11be54499a9d652a6b48a"
+      ],
+      "model.layers.30.self_attn.k_proj": [
+        "49546c4c53338e370d49a9816957bea6150b0b7fdb651f6add8c2d03cf233491",
+        "2372301cbf4bd926c19ca86cd7ee814fb040b18921d177e46337db63dc9c20ca"
+      ],
+      "model.layers.30.self_attn.v_proj": [
+        "a13ee4405f5e80abf420e3d70625f9650b34b2485f2ad70f6ff7de666b001410",
+        "81e996aeb4f8e709b54a2568273457068dbcf20dfe00af73f828f007f7977359"
+      ],
+      "model.layers.30.self_attn.o_proj": [
+        "30acc8311b2447d4fd6f75054e92313e5391e0b59839e270ccd1786207b04574",
+        "e5d75b75ccc0c903b8cc69039381aa0e6806bfad1aab7b787def285c79e87c6f"
+      ],
+      "model.layers.30.mlp.gate_proj": [
+        "fae29ad3912f59e949a6e0c5b5d311b6f71a70e65e19165f84151f83cf97b6ef",
+        "dcb1a288e4fd1df2e5b138415a2b3a9ba051b51e729885b5fd33e759fd50d6b7"
+      ],
+      "model.layers.30.mlp.up_proj": [
+        "5697120d4ab015b231310a2f91f0fd324d3d541a09a33662e24615897d1471f2",
+        "1e54f5462b45e6773aa395715ee11baff9467694e940f5645bfae3eb22f96b10"
+      ],
+      "model.layers.30.mlp.down_proj": [
+        "068b9886a3de50fcca8ed5b1ac9dfbfa2bd60cbf9eac3e3d965ead4a6e2e4c5b",
+        "ce088ddbd20a4d38bc4ef834a02e4fa536da461c3cad7271538ca024df3cfadc"
+      ],
+      "model.layers.31.self_attn.q_proj": [
+        "ed0d0810bcf3a8183b668ca5e0b4c5f225d6e06a0de4b850b923ced625d74034",
+        "8184b2142c063674f80ac57e13b1bd6d317a5d85cddb4a40dc5bbbadf08caa3c"
+      ],
+      "model.layers.31.self_attn.k_proj": [
+        "ce89a39415d61f2fa29ed67fe36472053685817f5872e18a4bd32dfee2241dec",
+        "d1c02074273f25c3d87c7da9258623deacf9999676d08c5e0ff1f7f6ffcb2b2e"
+      ],
+      "model.layers.31.self_attn.v_proj": [
+        "285b591640593d487ce7d9ce853191e3a6393fc9508e2d765a3d7a4146815fdb",
+        "133751104377edcd8ed54e41c165df84a7be4a445c05a1d2c5ae1df1d0f6e199"
+      ],
+      "model.layers.31.self_attn.o_proj": [
+        "e6eeeff8cff0d4e319022f29071f6fcfe7cc38a3d4c4999d29289d8f57b3f924",
+        "83fdef0e4c6e7cf19d108e1f0f9bae926e34158347c6fde3b05b90af7158024f"
+      ],
+      "model.layers.31.mlp.gate_proj": [
+        "944e2a591874a4a69bdc7ce4010136e4c2be2a121364edaad6dfc758417e37d2",
+        "27f8c91877a1089d6b9b5f13be135c6026e2927987cd80c23a1673447e8d861e"
+      ],
+      "model.layers.31.mlp.up_proj": [
+        "1cd878207567bef42c9afc4c4b8929ea666600494e33d3d0d8a2671bc4fd827f",
+        "d62267324905a10519c3317b0f42328800570bd3588bcc1b759e01e2530159de"
+      ],
+      "model.layers.31.mlp.down_proj": [
+        "ba8cc5f35a0ac52046fff258fc6a77bb3fe5193a7b28f3ee99236eda6bb46934",
+        "654d8e0df4404c7dc00070fec547f098e794e55dc836997ce0f81b4e1b5dcbe2"
+      ],
+      "model.layers.32.self_attn.q_proj": [
+        "736e291f8a1c71ab1809a730a1d91e3df6afcb258f8d4af20d8e2089d7d15b30",
+        "89efee88840f0695c88ca2785ca3282563b76f044baa22b4db0a33d287028889"
+      ],
+      "model.layers.32.self_attn.k_proj": [
+        "003feb223dd66f8e1a8cc44defbe365b313ddaf7f91c1345ce0428bfc4712700",
+        "009fcc95980b2d60050ebfce7f216d4263d51af9744982b4fe3315d5b9377e45"
+      ],
+      "model.layers.32.self_attn.v_proj": [
+        "155e6d9f5b89dbc508f7914591b6e100ed3a8fa3a83caf469594a0d4333657bf",
+        "b32beeb3d59a1350038c64a4ed17cc67e8b8fcd04f5aef726d37bc983a66a0f7"
+      ],
+      "model.layers.32.self_attn.o_proj": [
+        "af44695f842d506d5860ab12c1926f4ef9d4059e3540b7ff0fa872e94ddb2ec4",
+        "388f63d67468ce35c72e144c3bda18d268744de72457563a534e04abb96546b2"
+      ],
+      "model.layers.32.mlp.gate_proj": [
+        "2758c4f6c9c1e401642d71bf98998b60585da1496a820d00b3be68809ce4a824",
+        "8261edae7c1e4ee72bbd26596054526c3f64e2abddabdfdfa28a5b0e0de0d391"
+      ],
+      "model.layers.32.mlp.up_proj": [
+        "71a921a9bb3bb9163453ee3c350324c022bdb315cbe608d7ce2493bd82ab6bb5",
+        "167665c0e349371b763e09019042b0ac1a0e9a61b205c3e9f44dd4360954a643"
+      ],
+      "model.layers.32.mlp.down_proj": [
+        "61100a717e72d36db9a7efc93c338d29f4ebd5f33b23b9251df5b32bbd68d34e",
+        "325054a4407f2ca6d2fa4da9e158dab46aaff3d80c236548573258f3fadaebf9"
+      ],
+      "model.layers.33.self_attn.q_proj": [
+        "f618f7a9b5e05e841caf1f7022ecbfffabd11c8d7f1e930151e7652a07b87ace",
+        "cb01817dda7b2b6694f071c7f791b96e135d082ce6f3f9bae8dee564ff3df849"
+      ],
+      "model.layers.33.self_attn.k_proj": [
+        "4e88ac62f8c72206edcfe6c2698ff0346e4e87e96551fe751681d3470df1a61e",
+        "4b653b0f2f540ad926818bcc9bdfeff388404087f44f7b32b7a44100beaf6fc1"
+      ],
+      "model.layers.33.self_attn.v_proj": [
+        "679807d49065e766dd5765222168f215d78a6fec538b6d31410db923a822308d",
+        "96b845235b7dc7483775010e1254d87e6163167e3d7cc2e2ace49c9e7a4e5509"
+      ],
+      "model.layers.33.self_attn.o_proj": [
+        "dde180f6431dc14a186fffd3d18c34dcb17363d6a25c380f3651a3764e83485f",
+        "8c270a077fc773c317c1c48ceed8671bccd3858daef6b16413434cdd5a4e70ca"
+      ],
+      "model.layers.33.mlp.gate_proj": [
+        "aeb1adce0e3c413c68e7b7af2aef02a5ad277f1414082061f8d763ae0e91c61b",
+        "fe8a8fc68324806bc3a9335743a28dae14d888f43797c0a8f546a7dc82539dce"
+      ],
+      "model.layers.33.mlp.up_proj": [
+        "484aee0b81acc6c9d32fbe6eceb08267a570ff9f44100753cee93146d0026946",
+        "e701899c016ba2859a6edf757aa017ddd94f3585e32bab0e31c1a49f4a0e73fb"
+      ],
+      "model.layers.33.mlp.down_proj": [
+        "620b4d4cad2fb6d32d12cc6fd8dadb0f4f5e8c02904a4b82d642021e726a7599",
+        "e5e70811b8a422e2fa5808d5c6938d42dc3eb10ed0c69d3628fdc0bec529cdfe"
+      ],
+      "model.layers.34.self_attn.q_proj": [
+        "39651dc205fb31473cb610c1a54319ad652aac497e3f7cb67309d4595206f6d6",
+        "d383522b95a1e97499dc957c1965eab20ffb16c6f0353290f2c1416b85fb75a8"
+      ],
+      "model.layers.34.self_attn.k_proj": [
+        "94a40000c139da92494958f2a52309f44786701a81438e52ad17bf89df3e004f",
+        "0d51947fbea0bbe1106a667b495b8fe5a8e8c05fdccb287e79bede2d2f6e6f26"
+      ],
+      "model.layers.34.self_attn.v_proj": [
+        "a6099eb7e6fe35f40f689ca408eba20098ed5f6a289841773d5bdf5dce68a6b4",
+        "3a3be8b202fe7cae3864393df44bcfdf40e6c18613c0119c2b31763bb66e091b"
+      ],
+      "model.layers.34.self_attn.o_proj": [
+        "b5fc6e764b609ecb93af0955be13d900e5d0de8c0e8157bbe50f4ce2ec25ca94",
+        "0e49a973b29290caabe126c2e982f3967b7902792f40be2a4fe5a0f73637a81f"
+      ],
+      "model.layers.34.mlp.gate_proj": [
+        "c6d3af9e029a3363cf0f7160a59613963f7156141f708ec1770e95294179162d",
+        "c07c16fe63b3f04f8eac935d6e22a243f890b63360e23398852293744dd206fd"
+      ],
+      "model.layers.34.mlp.up_proj": [
+        "bc93f5ee242a399ae3a01258d429331f265b4f16bd1294f086e0fa4000fdcd56",
+        "78a6b6483469310d46e58c956fd94eabc1a607c39ef706ca295ca5532401f80c"
+      ],
+      "model.layers.34.mlp.down_proj": [
+        "4e23799ccb7d0f4a7c567a45e12497acd281a968a7f7a22aceb762fc19d24699",
+        "7786a47e775e3c9f93d499c2cae9d6070ae9e707a304cb83f89c2d82489f3445"
+      ],
+      "model.layers.35.self_attn.q_proj": [
+        "838eb9ced27982812ed1eed0479677348fb3062d04117ce36e010577516a1956",
+        "5891d89c6f8d2c6150565302d38e14b41385f2b6ba8c7f274d9e3c7560395773"
+      ],
+      "model.layers.35.self_attn.k_proj": [
+        "a311dc09dbb89a2c72e3423bc6e89044eed29f175c8bb2d752550a19c7676f31",
+        "dabc7c240e55f55aeba3cde9656cf5cd964b496806fae18193e261cb94bdafc0"
+      ],
+      "model.layers.35.self_attn.v_proj": [
+        "e173267cd74972b8be2d24e4fc590be62d35337ce398e0c5a16683f2c19ac9f5",
+        "3cfe8ca262ad025865cbb4d18985f025cb5f2ad3f99fb6beecbcfd76ea2dfc44"
+      ],
+      "model.layers.35.self_attn.o_proj": [
+        "dd81377687dc1666bfdcfbfd696a70a8e71bdc17003de8ac6bd5f81755cf37da",
+        "3d90b61e56c7ce37dd3c5dc0e7319789349df328dad758badbb05cce44c180aa"
+      ],
+      "model.layers.35.mlp.gate_proj": [
+        "c06b9920b80073cff371369b096d1fa71f05b2fcc03f097d5deb9167fed672d2",
+        "164598392f034c7cb70e7f238bcc40b9e7bbb1c70755de40e3003b84904f6704"
+      ],
+      "model.layers.35.mlp.up_proj": [
+        "e0656125a2dc5e147e62271f5c2380ac29f8704a074510f984e1d38b4064bcb3",
+        "587ed4be27421c6d1f14e4c4a072840f05f738c8b01afb5db12444fe94281e9b"
+      ],
+      "model.layers.35.mlp.down_proj": [
+        "f8ff45a90721dc1d57a1f5ae9174048e684c83c2a25a7b1eee40355642f6bc76",
+        "2447028acac8afeb92a5e3ddfebb8c25d3205a2e5decd4e784a37b087e70ac83"
+      ]
+    }
+  },
+  "attention": "flash_attention_2",
+  "score_file_sha256": "c9eadbd10242a6b470dc647ccc63ce9a67c6b7dce52e183177cefbece49a1a4f",
+  "maximum_exact_residual": 2.276201859336797e-13,
+  "rank_vs_dot": {
+    "full": {
+      "spearman": 0.14559963246243515,
+      "shared_top_20": 0,
+      "shared_bottom_20": 0
+    },
+    "first_two": {
+      "spearman": 0.1872738783125241,
+      "shared_top_20": 0,
+      "shared_bottom_20": 0
+    },
+    "opening": {
+      "spearman": 0.19465339122599531,
+      "shared_top_20": 0,
+      "shared_bottom_20": 0
+    },
+    "after_opening": {
+      "spearman": 0.1398552055360199,
+      "shared_top_20": 0,
+      "shared_bottom_20": 0
+    }
+  }
+}

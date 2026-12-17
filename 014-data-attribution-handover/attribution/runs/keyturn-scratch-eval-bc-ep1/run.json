@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-scratch-eval-bc-ep1",
+  "kind": "evaluation",
+  "created_at": "2026-12-10T14:20:04.911932+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn GRPO B-center 第 1 个 epoch 从头评测 · 留出任务 9 × 16 · Terminus-2 chatml · 与 B 第 1 个 epoch 对照",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "from-scratch",
+    "evaluation",
+    "bc-ep1",
+    "advantage-normalization"
+  ],
+  "sources": {
+    "status": "runs/keyturn-scratch-eval-bc-ep1/state.json",
+    "progress": "runs/keyturn-scratch-eval-bc-ep1/progress.json",
+    "results": "runs/keyturn-scratch-eval-bc-ep1/result.json",
+    "evaluation_plan": "runs/keyturn-scratch-eval-bc-ep1/evaluation-plan.json",
+    "trajectories": "runs/keyturn-scratch-eval-bc-ep1/jobs"
+  },
+  "parameters": {
+    "model": "runs/keyturn-grpo-b-center/out/merged-epoch1（adapter-epoch1 合并进基座，scripts/merge_epoch_adapter.py，CPU job lorif-c-bc-merge-1210）",
+    "tasks": {
+      "heldout": [
+        "63a70070-8102-4261-bfdf-16d15314",
+        "7871a8ce-166a-4b02-9268-5ced8412",
+        "9f265505-9475-435e-9abf-e46835a7",
+        "acl-permissions-inheritance",
+        "af2eb409-fff6-479d-81d6-c29bf13e",
+        "c3e50747-1d94-4050-ae66-a35c7ecf",
+        "cf794b03-f8b8-4469-b70f-86f77ab4",
+        "f4c905fc-4ad8-4509-a669-90eb8299",
+        "sparql-professors-universities"
+      ]
+    },
+    "repeats": 16,
+    "seed_base": 2026121000,
+    "concurrency": 32,
+    "protocol": "每组模型各起一个 vLLM serve（chatml 模板，B300），用 ProbeTerminus2 从第 0 次调用开始完整解题，原 verifier 判定；采样、上下文、agent 超时 1800 s、verifier 超时与 runs/eval-coldstart-chatml 相同（configs/audit-eval.json），仅并发改为 32。只跑留出任务 9 个 × 16 次（144 个 trial），items 与 seed 复制自 runs/keyturn-scratch-eval-base/plan.json，对照为同一 seed 的 base 与 B 第 1 个 epoch（b-ep1）。",
+    "null_reward_rule": "预先登记（2026-12-10，提交前）：基础设施失败（audit_eval.INFRA、沙箱被抢占、EnvironmentStartTimeoutError）在同一 pass 内同 seed 重跑（keyturn_bon_worker.infra_failure，最多 6 次）。pass 结束后仍为 reward=null 的 trial 归档到 recovery/ 并以同一 seed 再跑一次（fill 1）；若仍以同类错误得到 null，主分析计 0（失败），并报告不做该裁定（排除）的敏感性分析 result-noadj.json。三组规则相同。EnvironmentStartTimeoutError 不是结局，一律重跑。",
+    "code": "scripts/scratch_eval_extra2.py, scripts/run_scratch_eval_extra2.sh, scripts/scratch_eval_controller_extra2.sh（scratch_eval_controller_extra.sh 的副本，含 2026-12-10 verifier 重跑循环）, scripts/bc_pipeline.sh, scripts/run_merge_bc_epoch1.sh",
+    "jobs": {
+      "worker": "lorif-c-se-bc-ep1-run-1210",
+      "serve": "lorif-c-se-bc-ep1-serve-1210",
+      "namespace": "runai-cvlab-shuli",
+      "merge": "lorif-c-bc-merge-1210"
+    },
+    "protocol_amendments": [
+      "修订（2026-12-10 11:35 UTC，用户批准；依据 runs/verifier-timeout-diagnosis：超时来自 tests/test.sh 现场联网安装卡住，与结局无关）：verifier 阶段的基础设施失败（VerifierTimeoutError；DownloadVerifierDirError 同属 verifier 产物下载失败，一并适用）不再按“重复 null 计 0”，而是以同一 seed 整条重跑（agent + verifier）直到得到判定，最多再跑 5 轮（scripts/scratch_eval_refill.py / scratch_eval_refill.sh，job 名 lorif-c-se-<arm>-rf<k>-1210 / rfs<k>）。其他类型的 null 仍按原规则。四组同一规则。修订前的三组结果保留在 runs/keyturn-scratch-eval/result-3arm.json 与 result-noadj-3arm.json。"
+    ],
+    "question": "B 在留出任务上的下降是否来自组标准差归一化放大打分噪声？对照：同 seed 的 base、B 第 1 个 epoch（主要对比 bc-ep1 − b-ep1）。",
+    "approved": "用户（2026-12-10 约 13:50 UTC）授权 7 小时内由 Claude 自主推进实验；B300 serve 排队超过 1 小时改用 H200 的用户决定（serve_h200_fallback.py）同样适用。",
+    "rule": "预先登记（提交前）：主要对比为留出任务上 bc − b 与 bc-ep1 − b-ep1（任务层 bootstrap 95% CI）；次要为训练任务 bc − b 与各自 − base。假设：若 B 在留出任务上的下降来自组标准差归一化放大打分噪声，则 bc − b > 0 且训练任务上的提升不减。只有 9 个留出任务，CI 约 ±0.1，阴性结果不能排除小效应。",
+    "training_run": "keyturn-grpo-b-center",
+    "parent_analysis": "keyturn-scratch-eval"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-bc-merge-1210",
+      "submitted_at": "2026-12-10T15:01:47.576492+00:00",
+      "stage": "合并 B-center epoch-1 adapter（CPU，scripts/merge_epoch_adapter.py）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T15:03:49.584236+00:00",
+      "note": "完成：runs/keyturn-grpo-b-center/out/merged-epoch1 已写出；job 已删除"
+    },
+    {
+      "job": "lorif-c-se-bc-ep1-run-1210",
+      "submitted_at": "2026-12-10T15:04:00.468617+00:00",
+      "stage": "rollouts bc-ep1（留出 9 tasks × 16，并发 32）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T17:13:32.060432+00:00",
+      "note": "done: {'trials_done': 144, 'trials_planned': 144, 'mean_reward_missing_as_zero': 0.3519, 'full_pass': 47, 'missing_reward': 3}; job deleted"
+    },
+    {
+      "job": "lorif-c-se-bc-ep1-serve-1210",
+      "submitted_at": "2026-12-10T15:04:34.059170+00:00",
+      "stage": "vLLM serve bc-ep1（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b-center/out/merged-epoch1）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T17:13:32.657836+00:00",
+      "note": "serve deleted after rollouts bc-ep1（留出 9 tasks × 16，并发 32）"
+    },
+    {
+      "job": "lorif-c-se-bc-ep1-fill-1210",
+      "submitted_at": "2026-12-10T17:13:39.140134+00:00",
+      "stage": "fill 1：null 同 seed 重跑（归档于 runs/keyturn-scratch-eval-bc-ep1/recovery/）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T17:19:13.090937+00:00",
+      "note": "done: {'trials_done': 144, 'trials_planned': 144, 'mean_reward_missing_as_zero': 0.3657, 'full_pass': 49, 'missing_reward': 0}; job deleted"
+    },
+    {
+      "job": "lorif-c-se-bc-ep1-serve2-1210",
+      "submitted_at": "2026-12-10T17:14:09.995424+00:00",
+      "stage": "vLLM serve bc-ep1（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b-center/out/merged-epoch1）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T17:19:18.914014+00:00",
+      "note": "serve deleted after fill 1：null 同 seed 重跑（归档于 runs/keyturn-scratch-eval-bc-ep1/recovery/）"
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "冻结计划",
+      "path": "runs/keyturn-scratch-eval-bc-ep1/plan.json"
+    },
+    {
+      "label": "控制器日志",
+      "path": "runs/keyturn-scratch-eval-bc-ep1/controller.log"
+    },
+    {
+      "label": "训练",
+      "path": "runs/keyturn-grpo-b-center/run.json"
+    },
+    {
+      "label": "逐 trial 结果",
+      "path": "runs/keyturn-scratch-eval-bc-ep1/result.json"
+    }
+  ],
+  "summary": "完成（pass 1 + fill 1；fill 1 后无 null）：144/144 有判定。留出任务任务等权通过率 0.340（49/144；b-ep1 0.299，base 0.382）。预先登记的主要对比 bc-ep1 − b-ep1 = +0.042 [−0.042, 0.132]（3 胜 3 负）：方向符合“去掉组标准差放大可减轻留出任务下降”，但不显著；bc-ep1 − base = −0.042 [−0.132, 0.042]。提升集中在 af2eb409（3→8）、63a70070（5→8）、c3e50747（5→7）。统计见 runs/keyturn-scratch-eval/result-all.json。",
+  "finished_at": "2026-12-10T17:19:48.394312+00:00",
+  "metrics": {
+    "heldout_mean_rate": 0.3403,
+    "heldout_pass": 49,
+    "trials": 144,
+    "null_after_refill": 0,
+    "heldout_bc_ep1_minus_b_ep1": 0.0417,
+    "heldout_bc_ep1_minus_base": -0.0417
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "behavior-wrapper-intervention",
+  "title": "LoRIF Audit · H200 训练 turn 的命令包装干预",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:37:48.952935+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "profile": "turn-h200",
+    "curvature_examples": 19968,
+    "rank": 4,
+    "selection": "Up to 4 high and 4 low candidates drawn from the action__python_heredoc__mean ranked heads; include prior contrast examples when available; additional seeded length-matched examples chosen without reading their scores. One converted Python command per turn."
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-heredoc-intervention-1203"
+  },
+  "sources": {
+    "status": "runs/behavior-wrapper-intervention/state.json",
+    "results": "runs/behavior-wrapper-intervention/result.json",
+    "progress": "runs/behavior-wrapper-intervention/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "原 turn、修改位置与 AST 校验",
+      "path": "runs/behavior-wrapper-intervention/cases.json"
+    },
+    {
+      "label": "逐项反事实分数",
+      "path": "runs/behavior-wrapper-intervention/scores.json"
+    },
+    {
+      "label": "干预结果报告",
+      "path": "runs/behavior-wrapper-intervention/REPORT.md"
+    },
+    {
+      "label": "冻结实验机制与选样口径",
+      "path": "runs/behavior-wrapper-intervention/PROTOCOL.md"
+    },
+    {
+      "label": "变换后通过的原始数值检验",
+      "path": "runs/behavior-wrapper-intervention/gradient-runtime.json"
+    },
+    {
+      "label": "分层与数值对照",
+      "path": "runs/behavior-wrapper-intervention/paired-summary.json"
+    }
+  ]
+}

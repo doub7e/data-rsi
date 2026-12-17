@@ -1,0 +1,69 @@
+{
+  "metrics": {
+    "native_replies": 96,
+    "training_turns": 19968,
+    "wrapper_split_cosine": 0.6367627646550957,
+    "payload_split_cosine": 0.7081058889680582,
+    "projection_layers": 252,
+    "action_score_replay_max_abs": 0.0
+  },
+  "seed_split": {
+    "wrapper": {
+      "gradient_cosine": 0.6367627646550957,
+      "spearman": 0.6753016072314556,
+      "shared_top_20": 8,
+      "shared_bottom_20": 9,
+      "rank_vs_combined_action": {
+        "spearman": 0.3294547655643753,
+        "shared_top_20": 10,
+        "shared_bottom_20": 6
+      }
+    },
+    "payload": {
+      "gradient_cosine": 0.7081058889680582,
+      "spearman": 0.7239260583611258,
+      "shared_top_20": 6,
+      "shared_bottom_20": 12,
+      "rank_vs_combined_action": {
+        "spearman": 0.933375234691024,
+        "shared_top_20": 10,
+        "shared_bottom_20": 13
+      }
+    },
+    "action_total": {
+      "gradient_cosine": 0.69371222254124,
+      "spearman": 0.7213509909646655,
+      "shared_top_20": 8,
+      "shared_bottom_20": 10,
+      "rank_vs_combined_action": {
+        "spearman": 1.0,
+        "shared_top_20": 20,
+        "shared_bottom_20": 20
+      }
+    }
+  },
+  "direct_vs_subtraction": [
+    {
+      "id": "broken-python-s03-c018-s02",
+      "relative_error": 0.017363127321004868,
+      "cosine": 0.9998495578765869
+    },
+    {
+      "id": "broken-python-s03-c018-s166",
+      "relative_error": 0.03242618963122368,
+      "cosine": 0.9994848370552063
+    },
+    {
+      "id": "broken-python-s03-c018-s364",
+      "relative_error": 0.022441308945417404,
+      "cosine": 0.9997509717941284
+    },
+    {
+      "id": "broken-python-s03-c018-s339",
+      "relative_error": 0.014974426478147507,
+      "cosine": 0.9998903870582581
+    }
+  ],
+  "attention": "flash_attention_2",
+  "direct_payload_backward": true
+}

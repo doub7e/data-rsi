@@ -1,0 +1,3523 @@
+{
+  "metrics": {
+    "trials_done": 144,
+    "trials_planned": 144,
+    "mean_reward_missing_as_zero": 0.3611,
+    "full_pass": 47,
+    "missing_reward": 0
+  },
+  "exceptions": {
+    "None": 114,
+    "AgentTimeoutError": 30
+  },
+  "trials": [
+    {
+      "id": "63a70070-8102--r01",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2050221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r01/63a70070-8102-4261-bfdf-16d15314__hjW2vNR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:37:54.627548+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r02",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2050321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r02/63a70070-8102-4261-bfdf-16d15314__P9ajgV5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:39:23.417284+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r03",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2050421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r03/63a70070-8102-4261-bfdf-16d15314__NrkBe3k",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:14.418579+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:52:49.433309+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r04",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2050521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r04/63a70070-8102-4261-bfdf-16d15314__3ngW2uY",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:13.648805+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:52:30.877061+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r05",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2050621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r05/63a70070-8102-4261-bfdf-16d15314__4rpukr6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:49:47.560711+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:56:12.262632+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r06",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2050721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.3334,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r06/63a70070-8102-4261-bfdf-16d15314__WjbTrXD",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:01:28.109721+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.3334
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r07",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2050821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r07/63a70070-8102-4261-bfdf-16d15314__cVPRwyH",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:08:23.642157+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r08",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2050921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r08/63a70070-8102-4261-bfdf-16d15314__ctF96Lu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:04:20.686180+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r09",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2051021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r09/63a70070-8102-4261-bfdf-16d15314__ygQQDsJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:10:21.665030+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r10",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2051121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r10/63a70070-8102-4261-bfdf-16d15314__VMMA3Ar",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:13:37.926373+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r11",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2051221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r11/63a70070-8102-4261-bfdf-16d15314__LAepRzC",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:24:02.952979+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r12",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2051321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r12/63a70070-8102-4261-bfdf-16d15314__bshhLUJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:25:58.602005+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r13",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2051421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6666,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r13/63a70070-8102-4261-bfdf-16d15314__YMycMQ6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:28:14.683892+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6666
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r14",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2051521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r14/63a70070-8102-4261-bfdf-16d15314__7cHCBat",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:43.058143+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r15",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2051621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r15/63a70070-8102-4261-bfdf-16d15314__TsZ9u5r",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:03.927555+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:38:43.814469+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:41:15.038803+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "63a70070-8102--r16",
+      "task": "63a70070-8102-4261-bfdf-16d15314",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2051721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.6667,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/63a70070-8102--r16/63a70070-8102-4261-bfdf-16d15314__85sxnfk",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:42:14.707072+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.6667
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r01",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2051821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r01/7871a8ce-166a-4b02-9268-5ced8412__Stxh6BJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:56:00.314283+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r02",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2051921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r02/7871a8ce-166a-4b02-9268-5ced8412__qhicBHj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:38.892757+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r03",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2052021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r03/7871a8ce-166a-4b02-9268-5ced8412__NVD5vaz",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:44:52.878541+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r04",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2052121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r04/7871a8ce-166a-4b02-9268-5ced8412__ZPRSEGS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:41:00.659745+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r05",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2052221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r05/7871a8ce-166a-4b02-9268-5ced8412__xZw4TQy",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:15.788232+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:07:49.061079+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:09:42.878239+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r06",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2052321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r06/7871a8ce-166a-4b02-9268-5ced8412__tSWcyUW",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:19:29.085757+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r07",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2052421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r07/7871a8ce-166a-4b02-9268-5ced8412__KtYzPYq",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:02:21.348510+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:11:23.872354+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r08",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2052521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r08/7871a8ce-166a-4b02-9268-5ced8412__7QHvNSB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:10:57.774842+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:18:52.288780+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r09",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2052621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r09/7871a8ce-166a-4b02-9268-5ced8412__cd8DT7S",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:34:56.469380+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r10",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2052721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r10/7871a8ce-166a-4b02-9268-5ced8412__6ew4G6F",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:20:01.346577+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r11",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2052821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r11/7871a8ce-166a-4b02-9268-5ced8412__eevGHus",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:00.542481+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:48:57.944384+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:57:52.606654+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r12",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2052921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r12/7871a8ce-166a-4b02-9268-5ced8412__PeHNssy",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:14.781009+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r13",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2053021000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r13/7871a8ce-166a-4b02-9268-5ced8412__CeE3V9n",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:40.734430+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:33:41.277378+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:04:32.484088+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r14",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2053121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r14/7871a8ce-166a-4b02-9268-5ced8412__UCXGf54",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:41:47.694865+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:49:10.482216+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r15",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2053221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r15/7871a8ce-166a-4b02-9268-5ced8412__munsagR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:42:09.338527+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:00:32.394072+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "7871a8ce-166a--r16",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2053321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/7871a8ce-166a--r16/7871a8ce-166a-4b02-9268-5ced8412__ZeJsPyy",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:32.193853+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r01",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2053421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r01/9f265505-9475-435e-9abf-e46835a7__wjGLiLK",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:15.665966+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:22:52.493459+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r02",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2053521000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r02/9f265505-9475-435e-9abf-e46835a7__DLVn86H",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:08:49.416766+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r03",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2053621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r03/9f265505-9475-435e-9abf-e46835a7__PW8Zn25",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:08:23.549938+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r04",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2053721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r04/9f265505-9475-435e-9abf-e46835a7__SufGe23",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:09:57.508895+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r05",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2053821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r05/9f265505-9475-435e-9abf-e46835a7__gN4yuUN",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:21:44.468283+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r06",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2053921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r06/9f265505-9475-435e-9abf-e46835a7__zpmuuCG",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:31.767879+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r07",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2054021000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r07/9f265505-9475-435e-9abf-e46835a7__Pze7ZjQ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:13.266589+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r08",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2054121000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r08/9f265505-9475-435e-9abf-e46835a7__K63fZKK",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:01.656925+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r09",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2054221000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r09/9f265505-9475-435e-9abf-e46835a7__zA8fQGu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:29:54.740644+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AuthenticationUnavailable",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:31:46.034595+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:33:10.927624+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T13:34:01.258289+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 4,
+          "at": "2026-12-10T13:55:39.401580+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 5,
+          "at": "2026-12-10T14:26:47.453522+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r10",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2054321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r10/9f265505-9475-435e-9abf-e46835a7__sr6NerS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T15:17:55.240503+00:00",
+          "endpoint": "http://172.16.90.167:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r11",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2054421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r11/9f265505-9475-435e-9abf-e46835a7__pvdyFsV",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:53:33.331947+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r12",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2054521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r12/9f265505-9475-435e-9abf-e46835a7__Qz87Waj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:50.737711+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:34:23.728568+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:02:55.039125+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r13",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2054621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r13/9f265505-9475-435e-9abf-e46835a7__xELY8d9",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:57:34.236164+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r14",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2054721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r14/9f265505-9475-435e-9abf-e46835a7__u6WWUYE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:02:07.011731+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r15",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2054821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r15/9f265505-9475-435e-9abf-e46835a7__yAAUwfA",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:38:44.568171+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:48:30.809485+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:50:25.537813+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T14:03:13.874431+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 4,
+          "at": "2026-12-10T14:34:10.974232+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "9f265505-9475--r16",
+      "task": "9f265505-9475-435e-9abf-e46835a7",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2054921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/9f265505-9475--r16/9f265505-9475-435e-9abf-e46835a7__JpRHKef",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:12:40.290927+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r01",
+      "task": "acl-permissions-inheritance",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2055021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r01/acl-permissions-inheritance__aDcL8Pb",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T15:55:28.126610+00:00",
+          "endpoint": "http://172.16.92.76:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r02",
+      "task": "acl-permissions-inheritance",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2055121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r02/acl-permissions-inheritance__gDjqG6U",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:14.303383+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:53:03.351992+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r03",
+      "task": "acl-permissions-inheritance",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2055221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r03/acl-permissions-inheritance__GoMVKVB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:44:45.202662+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r04",
+      "task": "acl-permissions-inheritance",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2055321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r04/acl-permissions-inheritance__Vm3WXXD",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:49:03.430595+00:00",
+          "endpoint": "http://172.16.90.167:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r05",
+      "task": "acl-permissions-inheritance",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2055421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r05/acl-permissions-inheritance__t9j8oVs",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:49:04.052878+00:00",
+          "endpoint": "http://172.16.90.167:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r06",
+      "task": "acl-permissions-inheritance",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2055521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r06/acl-permissions-inheritance__UKt9X3h",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:01:43.883196+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r07",
+      "task": "acl-permissions-inheritance",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2055621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r07/acl-permissions-inheritance__ucWUyWm",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:05:38.597417+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r08",
+      "task": "acl-permissions-inheritance",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2055721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r08/acl-permissions-inheritance__XxjMrv5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:09:30.328036+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r09",
+      "task": "acl-permissions-inheritance",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2055821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r09/acl-permissions-inheritance__S3Tj3GK",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:11:41.378403+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r10",
+      "task": "acl-permissions-inheritance",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2055921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r10/acl-permissions-inheritance__rKzxAqL",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:16:30.985327+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r11",
+      "task": "acl-permissions-inheritance",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2056021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r11/acl-permissions-inheritance__wYaiFeS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:25:56.680574+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r12",
+      "task": "acl-permissions-inheritance",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2056121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r12/acl-permissions-inheritance__eiL7YjL",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:26:32.582568+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r13",
+      "task": "acl-permissions-inheritance",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2056221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r13/acl-permissions-inheritance__ft5nmoS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:57.736934+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r14",
+      "task": "acl-permissions-inheritance",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2056321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r14/acl-permissions-inheritance__TznFYQP",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:49:01.473735+00:00",
+          "endpoint": "http://172.16.90.167:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r15",
+      "task": "acl-permissions-inheritance",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2056421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r15/acl-permissions-inheritance__Gkpmm6w",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:45.628640+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:45:09.662424+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "acl-permissio--r16",
+      "task": "acl-permissions-inheritance",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2056521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/acl-permissio--r16/acl-permissions-inheritance__UZEjGfY",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:45:29.840127+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r01",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2056621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r01/af2eb409-fff6-479d-81d6-c29bf13e__7d8Vrpv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:38:41.860701+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r02",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2056721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r02/af2eb409-fff6-479d-81d6-c29bf13e__j8jRkv3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:03:37.450728+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r03",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2056821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r03/af2eb409-fff6-479d-81d6-c29bf13e__XepBHe4",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:13.254219+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:21:20.494118+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r04",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2056921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r04/af2eb409-fff6-479d-81d6-c29bf13e__CwFcdw4",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:39:05.556836+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r05",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2057021000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r05/af2eb409-fff6-479d-81d6-c29bf13e__zKJSK8J",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:21:28.900265+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r06",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2057121000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r06/af2eb409-fff6-479d-81d6-c29bf13e__z7daui8",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:52.787424+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r07",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2057221000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r07/af2eb409-fff6-479d-81d6-c29bf13e__ThRvPWP",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:33:17.952807+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r08",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2057321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r08/af2eb409-fff6-479d-81d6-c29bf13e__ML7Frki",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:25.048341+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r09",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2057421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r09/af2eb409-fff6-479d-81d6-c29bf13e__JUFJti6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:40:26.998314+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r10",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2057521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r10/af2eb409-fff6-479d-81d6-c29bf13e__qFNuSGt",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:34:50.253652+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r11",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2057621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r11/af2eb409-fff6-479d-81d6-c29bf13e__pJhzYHi",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:27:52.614058+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r12",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2057721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r12/af2eb409-fff6-479d-81d6-c29bf13e__9v2KCaZ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:02.501619+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r13",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2057821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r13/af2eb409-fff6-479d-81d6-c29bf13e__g7itb6t",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:34:32.159003+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:38:24.422096+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r14",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2057921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r14/af2eb409-fff6-479d-81d6-c29bf13e__AqZwTKs",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:43:53.700062+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:47:06.773660+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r15",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2058021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r15/af2eb409-fff6-479d-81d6-c29bf13e__veRLF4F",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:43:14.207252+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:48:00.869176+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:17:22.780799+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "af2eb409-fff6--r16",
+      "task": "af2eb409-fff6-479d-81d6-c29bf13e",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2058121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/af2eb409-fff6--r16/af2eb409-fff6-479d-81d6-c29bf13e__YMwtCgq",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:45:16.578214+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r01",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2058221000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r01/c3e50747-1d94-4050-ae66-a35c7ecf__H7af3Rp",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:14.891251+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:22:58.433297+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r02",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2058321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r02/c3e50747-1d94-4050-ae66-a35c7ecf__7A6RhrB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:57:46.389682+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r03",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2058421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r03/c3e50747-1d94-4050-ae66-a35c7ecf__ZNq3E8f",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:08:11.076823+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r04",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2058521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r04/c3e50747-1d94-4050-ae66-a35c7ecf__CvwS2Zi",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:48:09.799464+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:21:22.506335+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r05",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2058621000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r05/c3e50747-1d94-4050-ae66-a35c7ecf__YixpXvr",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:21:46.332458+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r06",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2058721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r06/c3e50747-1d94-4050-ae66-a35c7ecf__FmhhGde",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:02:03.986588+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:24:44.655297+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r07",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2058821000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r07/c3e50747-1d94-4050-ae66-a35c7ecf__339yYKp",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:32:56.456769+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r08",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2058921000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r08/c3e50747-1d94-4050-ae66-a35c7ecf__RSwVV5Z",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:37:08.450987+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r09",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2059021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r09/c3e50747-1d94-4050-ae66-a35c7ecf__95zvmWR",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:43.058068+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r10",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2059121000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r10/c3e50747-1d94-4050-ae66-a35c7ecf__D5QXLSM",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:35:38.458462+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AuthenticationUnavailable",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:37:04.123579+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:38:35.707762+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T13:48:19.330659+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 4,
+          "at": "2026-12-10T14:19:35.579559+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r11",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2059221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r11/c3e50747-1d94-4050-ae66-a35c7ecf__yUSBHiE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:46.331023+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:50:27.983805+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T14:01:21.707445+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T14:31:14.054336+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AuthenticationUnavailable",
+          "reward": null
+        },
+        {
+          "attempt": 4,
+          "at": "2026-12-10T14:41:47.395983+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r12",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2059321000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r12/c3e50747-1d94-4050-ae66-a35c7ecf__kNvhM3g",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:26:04.054479+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:57:19.590383+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r13",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2059421000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r13/c3e50747-1d94-4050-ae66-a35c7ecf__7xTfP29",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:59:16.005704+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r14",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2059521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r14/c3e50747-1d94-4050-ae66-a35c7ecf__3ZW5rMu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:50:10.262563+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:03:59.469181+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r15",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2059621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r15/c3e50747-1d94-4050-ae66-a35c7ecf__Js6nk67",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:07:23.240060+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "c3e50747-1d94--r16",
+      "task": "c3e50747-1d94-4050-ae66-a35c7ecf",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2059721000,
+      "harbor_exit": 0,
+      "exception": "AgentTimeoutError",
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/c3e50747-1d94--r16/c3e50747-1d94-4050-ae66-a35c7ecf__8mHEavj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:13:53.871409+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AgentTimeoutError",
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r01",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2059821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r01/cf794b03-f8b8-4469-b70f-86f77ab4__Xej7LDz",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:12.286400+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:55:03.671436+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r02",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2059921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r02/cf794b03-f8b8-4469-b70f-86f77ab4__JESVKn4",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:51:38.183591+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r03",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2060021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r03/cf794b03-f8b8-4469-b70f-86f77ab4__xMtuCuj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:39:34.094488+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r04",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2060121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r04/cf794b03-f8b8-4469-b70f-86f77ab4__o2dVxo4",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:48:57.799470+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:56:34.670430+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r05",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2060221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r05/cf794b03-f8b8-4469-b70f-86f77ab4__mW5zUpV",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:59:19.984568+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r06",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2060321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r06/cf794b03-f8b8-4469-b70f-86f77ab4__Agso84C",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:07:29.294649+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r07",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2060421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r07/cf794b03-f8b8-4469-b70f-86f77ab4__toS4qqi",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:05:25.232649+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r08",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2060521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r08/cf794b03-f8b8-4469-b70f-86f77ab4__uShEW4i",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:14:27.069983+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:21:56.117443+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r09",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2060621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r09/cf794b03-f8b8-4469-b70f-86f77ab4__PXn5Tt9",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:21:14.913476+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r10",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2060721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r10/cf794b03-f8b8-4469-b70f-86f77ab4__uqFS2P7",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:24:16.195117+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r11",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2060821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r11/cf794b03-f8b8-4469-b70f-86f77ab4__wXE6x7E",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:40:02.587618+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r12",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2060921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r12/cf794b03-f8b8-4469-b70f-86f77ab4__WGk6qK3",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:34:39.347058+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:36:41.246100+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:43:28.026188+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 3,
+          "at": "2026-12-10T13:45:21.076874+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r13",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2061021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r13/cf794b03-f8b8-4469-b70f-86f77ab4__tS5axKu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:42:04.719388+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r14",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2061121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r14/cf794b03-f8b8-4469-b70f-86f77ab4__h9L5cHU",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:58:02.414215+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T14:00:15.050906+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r15",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2061221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r15/cf794b03-f8b8-4469-b70f-86f77ab4__yYbizTs",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:12.368855+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:41:58.495166+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AuthenticationUnavailable",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:50:13.299299+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "cf794b03-f8b8--r16",
+      "task": "cf794b03-f8b8-4469-b70f-86f77ab4",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2061321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/cf794b03-f8b8--r16/cf794b03-f8b8-4469-b70f-86f77ab4__orcCMS6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:45:20.939282+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r01",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2061421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r01/f4c905fc-4ad8-4509-a669-90eb8299__Dsw9X42",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:12.012097+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:53:07.401539+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r02",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2061521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r02/f4c905fc-4ad8-4509-a669-90eb8299__VvQZtUZ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:42:53.555957+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r03",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2061621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r03/f4c905fc-4ad8-4509-a669-90eb8299__UpQKUDq",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:13.685649+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:00:31.510236+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r04",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2061721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r04/f4c905fc-4ad8-4509-a669-90eb8299__fK7K8HD",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:49:21.885979+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:01:06.439624+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r05",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2061821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r05/f4c905fc-4ad8-4509-a669-90eb8299__Y4AWjqE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:01:46.392714+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r06",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2061921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r06/f4c905fc-4ad8-4509-a669-90eb8299__Nj6MGkk",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:11:19.852811+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r07",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2062021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r07/f4c905fc-4ad8-4509-a669-90eb8299__fuV4GB7",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:20:00.955149+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r08",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2062121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r08/f4c905fc-4ad8-4509-a669-90eb8299__GBkpkV5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:21:46.561634+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r09",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2062221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r09/f4c905fc-4ad8-4509-a669-90eb8299__cHbtznU",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:21:50.526790+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r10",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2062321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r10/f4c905fc-4ad8-4509-a669-90eb8299__82jAbcJ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:29:43.683019+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r11",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2062421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r11/f4c905fc-4ad8-4509-a669-90eb8299__kGErX4R",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:26:35.069569+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r12",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2062521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r12/f4c905fc-4ad8-4509-a669-90eb8299__FThohaM",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:28:23.206962+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r13",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2062621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r13/f4c905fc-4ad8-4509-a669-90eb8299__vpCaXrq",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:31:29.163239+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:33:19.559454+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:45:28.476409+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r14",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2062721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r14/f4c905fc-4ad8-4509-a669-90eb8299__LwjrUfq",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:38:44.249397+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r15",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2062821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r15/f4c905fc-4ad8-4509-a669-90eb8299__kvHArbV",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:39:20.292101+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:43:11.813591+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f4c905fc-4ad8--r16",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2062921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/f4c905fc-4ad8--r16/f4c905fc-4ad8-4509-a669-90eb8299__VwxnJBF",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:48:26.729740+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r01",
+      "task": "sparql-professors-universities",
+      "repeat": 1,
+      "split": "heldout",
+      "seed": 2063021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r01/sparql-professors-universities__GxsAKNz",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:15.600396+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:57:37.964662+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r02",
+      "task": "sparql-professors-universities",
+      "repeat": 2,
+      "split": "heldout",
+      "seed": 2063121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r02/sparql-professors-universities__Yw9UgN5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:44:52.645099+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r03",
+      "task": "sparql-professors-universities",
+      "repeat": 3,
+      "split": "heldout",
+      "seed": 2063221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r03/sparql-professors-universities__HozrhPu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:47:14.056230+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T12:54:21.248335+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r04",
+      "task": "sparql-professors-universities",
+      "repeat": 4,
+      "split": "heldout",
+      "seed": 2063321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r04/sparql-professors-universities__NAWoJG2",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T12:49:38.512211+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "EnvironmentStartTimeoutError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:01:26.715396+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r05",
+      "task": "sparql-professors-universities",
+      "repeat": 5,
+      "split": "heldout",
+      "seed": 2063421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r05/sparql-professors-universities__hQGxoHh",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:01:45.645949+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r06",
+      "task": "sparql-professors-universities",
+      "repeat": 6,
+      "split": "heldout",
+      "seed": 2063521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r06/sparql-professors-universities__fSTRsog",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T14:48:41.523111+00:00",
+          "endpoint": "http://172.16.90.167:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r07",
+      "task": "sparql-professors-universities",
+      "repeat": 7,
+      "split": "heldout",
+      "seed": 2063621000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r07/sparql-professors-universities__AKXtBXy",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:05:02.899169+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r08",
+      "task": "sparql-professors-universities",
+      "repeat": 8,
+      "split": "heldout",
+      "seed": 2063721000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r08/sparql-professors-universities__yQDEWC5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:13:18.019800+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r09",
+      "task": "sparql-professors-universities",
+      "repeat": 9,
+      "split": "heldout",
+      "seed": 2063821000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r09/sparql-professors-universities__iKVx3eo",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:14:12.990306+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r10",
+      "task": "sparql-professors-universities",
+      "repeat": 10,
+      "split": "heldout",
+      "seed": 2063921000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r10/sparql-professors-universities__yqkUs29",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:26:15.936846+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r11",
+      "task": "sparql-professors-universities",
+      "repeat": 11,
+      "split": "heldout",
+      "seed": 2064021000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r11/sparql-professors-universities__ksqK9qa",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:30:15.469533+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r12",
+      "task": "sparql-professors-universities",
+      "repeat": 12,
+      "split": "heldout",
+      "seed": 2064121000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r12/sparql-professors-universities__opCfDhP",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:31:31.950072+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r13",
+      "task": "sparql-professors-universities",
+      "repeat": 13,
+      "split": "heldout",
+      "seed": 2064221000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r13/sparql-professors-universities__Wqmedyj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:33:26.307196+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:35:20.500272+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "DownloadVerifierDirError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:37:57.997780+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r14",
+      "task": "sparql-professors-universities",
+      "repeat": 14,
+      "split": "heldout",
+      "seed": 2064321000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r14/sparql-professors-universities__RExAyDQ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:36:36.687096+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "AddTestsDirError",
+          "reward": null
+        },
+        {
+          "attempt": 1,
+          "at": "2026-12-10T13:42:14.567082+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": "RuntimeError",
+          "reward": null
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-10T13:45:37.795862+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r15",
+      "task": "sparql-professors-universities",
+      "repeat": 15,
+      "split": "heldout",
+      "seed": 2064421000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r15/sparql-professors-universities__uDKPLNa",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:42:04.266294+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "sparql-profes--r16",
+      "task": "sparql-professors-universities",
+      "repeat": 16,
+      "split": "heldout",
+      "seed": 2064521000,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-scratch-eval-a-ep1/jobs/sparql-profes--r16/sparql-professors-universities__3gXqEBB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-10T13:47:29.651955+00:00",
+          "endpoint": "http://172.16.90.217:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    }
+  ],
+  "score_policy": "missing verifier reward counted as 0 in mean; raw null kept"
+}

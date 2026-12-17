@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "pilot",
+  "title": "LoRIF Audit · H200 投影、分解正确性与速度预检",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T01:36:18.100938+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "dataset_revision": "261a70c35c0b16327c01a745ab65cc5651fb00d9",
+    "lorif_revision": "07685f970d49728840b5f1cda628321aa8278dfe"
+  },
+  "sources": {
+    "status": "runs/pilot/state.json",
+    "progress": "runs/pilot/progress.json",
+    "results": "runs/pilot/result.json"
+  },
+  "artifacts": [
+    {
+      "path": "configs/index.json",
+      "label": "索引配置"
+    },
+    {
+      "path": "PLAN.md",
+      "label": "实验计划"
+    },
+    {
+      "label": "完成后的阶段记录",
+      "path": "runs/pilot/result.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-audit-pilot-1202a"
+  }
+}

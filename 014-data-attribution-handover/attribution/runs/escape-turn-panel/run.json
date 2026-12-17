@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "escape-turn-panel",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T13:22:41.157829+00:00",
+  "title": "LoRIF · 非法 JSON 转义 · turn 级检索：176 个含非法转义的 turn 对全库 2,000 个随机 turn（稠密 / rank 4 / rank 16，B300）",
+  "tags": [
+    "invalid-escape",
+    "attribution",
+    "turn-level",
+    "storage-rank",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-escturn-w0-1207",
+    "namespace": "runai-cvlab-shuli",
+    "others": [
+      "lorif-c-escturn-w1-1207"
+    ]
+  },
+  "parameters": {
+    "question": "does the invalid-escape query rank invalid-escape turns high among all training turns (not only against valid-backslash turns), and would a rank-4 turn index keep it?",
+    "panel": "all 176 kept turns with >= 1 invalid escape + 2,000 turns uniform over the 191,443 kept supervised turns, seed 0, frozen before any score (runs/escape-turn-panel/panel.json)",
+    "unit": "whole kept target of the turn, token-mean NLL, context = row rendering up to the end of the turn (32K-index rendering)",
+    "representations": "dense projected gradient; collector.factors(r) reconstruction for r = 4, 16",
+    "criterion_prespecified": "dense, primary contrast json/site/unit: AUROC(pos vs random) >= 0.80 and direction-free placebo <= 0.60 and recall at the random 99th percentile >= 0.10; valid only if dense pos-turn scores reproduce the span run (Spearman >= 0.98). Baselines (backslash count, turn tokens, turn NLL) reported; the backslash count trivially separates pos from random turns and is not a gate here",
+    "scripts": "scripts/escape_turn_panel.py (panel + B300 workers), scripts/escape_turn_panel_analysis.py (written before scores)",
+    "panel_sha256": "01726de7bc987d7731d83104a79049abe14d2b011a03dc702a4fa2e23573a492"
+  },
+  "sources": {
+    "status": "runs/escape-turn-panel/state.json",
+    "progress": "runs/escape-turn-panel/progress-w0.json",
+    "results": "runs/escape-turn-panel/analysis.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结面板",
+      "path": "runs/escape-turn-panel/panel.json"
+    },
+    {
+      "label": "分析结果",
+      "path": "runs/escape-turn-panel/analysis.json"
+    },
+    {
+      "label": "逐 turn 对比值",
+      "path": "runs/escape-turn-panel/values.npz"
+    },
+    {
+      "label": "分析脚本",
+      "path": "scripts/escape_turn_panel_analysis.py"
+    },
+    {
+      "label": "B300 脚本",
+      "path": "scripts/escape_turn_panel.py"
+    },
+    {
+      "label": "日志",
+      "path": "runs/escape-turn-panel/attempts/w0-lorif-c-escturn-w0-1207-0-0-20261207T132249Z.log"
+    },
+    {
+      "label": "日志",
+      "path": "runs/escape-turn-panel/attempts/w1-lorif-c-escturn-w1-1207-0-0-20261207T132250Z.log"
+    }
+  ],
+  "finished_at": "2026-12-07T14:09:50.561840+00:00",
+  "metrics": {
+    "units_scored": 2176,
+    "units_missing": 0,
+    "pos_turns": 176,
+    "random_turns": 1998,
+    "random_turns_with_backslash": 343,
+    "criterion_passed_dense": 0,
+    "auroc_vs_random_dense": 0.7310606060606061,
+    "auroc_vs_random_rank16": 0.720430657930658,
+    "auroc_vs_random_rank4": 0.695473882973883,
+    "auroc_vs_backslash_turns_dense": 0.7340809700503578,
+    "placebo_direction_free_dense": 0.5339259714259714,
+    "recall_at_random_p99_dense": 0.4318181818181818,
+    "recall_at_random_p99_rank4": 0.3693181818181818,
+    "enrichment_top1_dense": 43.181818181818144,
+    "population_precision_top1_dense": 0.03821649645240283,
+    "population_base_rate": 0.0009193336920127663,
+    "baseline_backslash_count_vs_random": 0.9449833356083356,
+    "baseline_backslash_count_vs_backslash_turns": 0.6795239199575934,
+    "baseline_turn_tokens_vs_random": 0.7788896851396852,
+    "baseline_turn_tokens_vs_backslash_turns": 0.6164275775245163,
+    "reproduction_spearman_vs_span_run": 0.999984591679507,
+    "energy_rank4": 0.8277798146743347,
+    "energy_rank16": 0.9513099689457017
+  },
+  "verdict": "criterion not met: dense AUROC vs random turns 0.731 (< 0.80); placebo clean (0.534); 43% of invalid-escape turns score above the random 99th percentile (43x enrichment, implied population precision 3.8% vs base rate 0.09%); rank 4 0.695, rank 16 0.720. Turn-length baseline 0.779 vs random. Exploratory: detected turns are shorter (median 379 vs 750 tokens), with more invalid and fewer valid escapes -> density drives detection within turns too"
+}

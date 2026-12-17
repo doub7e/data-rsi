@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "elementary_queries": 20,
+    "query_scopes": 2,
+    "aggregate_directions": 10,
+    "curvature_turns": 19968,
+    "layers": 252
+  },
+  "score_file": "scores.npz"
+}

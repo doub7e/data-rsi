@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-verification-attribution",
+  "title": "LoRIF Audit · H200 可证伪验收与代理检查",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:16:25.857199+00:00",
+  "parameters": {
+    "config": "configs/behavior-scale-verification.json",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "profile": "turn-h200",
+    "curvature_turns": 19968
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-semantic-verif-h200-1203",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-verification-attribution/state.json",
+    "progress": "runs/behavior-scale-verification-attribution/progress.json",
+    "results": "runs/behavior-scale-verification-attribution/result.json",
+    "training_data": "runs/behavior-scale-verification-attribution/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "冻结配对、局部目标和来源",
+      "path": "runs/behavior-scale-verification-attribution/query-plan.json"
+    },
+    {
+      "label": "独立验证和反事实",
+      "path": "runs/behavior-scale-verification/audit.json"
+    },
+    {
+      "label": "语义归因复核",
+      "path": "runs/behavior-scale-verification-attribution/REPORT.md"
+    },
+    {
+      "label": "逐项行为与具体测试命令",
+      "path": "runs/behavior-scale-verification-attribution/semantic-heads.json"
+    },
+    {
+      "label": "测试方式排名计数",
+      "path": "runs/behavior-scale-verification-attribution/semantic-contrast-counts.json"
+    },
+    {
+      "label": "跨题抽样稳定性",
+      "path": "runs/behavior-scale-verification-attribution/stability.json"
+    }
+  ]
+}

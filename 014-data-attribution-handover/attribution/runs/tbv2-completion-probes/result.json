@@ -1,0 +1,504 @@
+{
+  "metrics": {
+    "contexts": 3,
+    "sampled": 48,
+    "declares_complete": 36,
+    "continues": 1,
+    "invalid_or_truncated": 11,
+    "exact_prompt_tokens_verified": 0
+  },
+  "records": [
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 1,
+      "prompt_token_ids_match": null,
+      "seed": 18581001,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s01.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 2,
+      "prompt_token_ids_match": null,
+      "seed": 18581002,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s02.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 3,
+      "prompt_token_ids_match": null,
+      "seed": 18581003,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s03.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 4,
+      "prompt_token_ids_match": null,
+      "seed": 18581004,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s04.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 5,
+      "prompt_token_ids_match": null,
+      "seed": 18581005,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s05.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 6,
+      "prompt_token_ids_match": null,
+      "seed": 18581006,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s06.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 7,
+      "prompt_token_ids_match": null,
+      "seed": 18581007,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s07.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 8,
+      "prompt_token_ids_match": null,
+      "seed": 18581008,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s08.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 9,
+      "prompt_token_ids_match": null,
+      "seed": 18581009,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s09.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 10,
+      "prompt_token_ids_match": null,
+      "seed": 18581010,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s10.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 11,
+      "prompt_token_ids_match": null,
+      "seed": 18581011,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s11.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 12,
+      "prompt_token_ids_match": null,
+      "seed": 18581012,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s12.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 13,
+      "prompt_token_ids_match": null,
+      "seed": 18581013,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s13.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 14,
+      "prompt_token_ids_match": null,
+      "seed": 18581014,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s14.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 15,
+      "prompt_token_ids_match": null,
+      "seed": 18581015,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s15.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "repeat": 16,
+      "prompt_token_ids_match": null,
+      "seed": 18581016,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s02/s16.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 1,
+      "prompt_token_ids_match": null,
+      "seed": 18581101,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s01.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 2,
+      "prompt_token_ids_match": null,
+      "seed": 18581102,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s02.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 3,
+      "prompt_token_ids_match": null,
+      "seed": 18581103,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s03.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 4,
+      "prompt_token_ids_match": null,
+      "seed": 18581104,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s04.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 5,
+      "prompt_token_ids_match": null,
+      "seed": 18581105,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s05.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 6,
+      "prompt_token_ids_match": null,
+      "seed": 18581106,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s06.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 7,
+      "prompt_token_ids_match": null,
+      "seed": 18581107,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s07.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 8,
+      "prompt_token_ids_match": null,
+      "seed": 18581108,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s08.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 9,
+      "prompt_token_ids_match": null,
+      "seed": 18581109,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s09.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 10,
+      "prompt_token_ids_match": null,
+      "seed": 18581110,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s10.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 11,
+      "prompt_token_ids_match": null,
+      "seed": 18581111,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s11.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 12,
+      "prompt_token_ids_match": null,
+      "seed": 18581112,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s12.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 13,
+      "prompt_token_ids_match": null,
+      "seed": 18581113,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s13.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 14,
+      "prompt_token_ids_match": null,
+      "seed": 18581114,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s14.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 15,
+      "prompt_token_ids_match": null,
+      "seed": 18581115,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s15.json"
+    },
+    {
+      "context_id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "repeat": 16,
+      "prompt_token_ids_match": null,
+      "seed": 18581116,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/iris-dataset-classification--s03/s16.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 1,
+      "prompt_token_ids_match": null,
+      "seed": 18581201,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s01.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 2,
+      "prompt_token_ids_match": null,
+      "seed": 18581202,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s02.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 3,
+      "prompt_token_ids_match": null,
+      "seed": 18581203,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s03.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 4,
+      "prompt_token_ids_match": null,
+      "seed": 18581204,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s04.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 5,
+      "prompt_token_ids_match": null,
+      "seed": 18581205,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s05.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 6,
+      "prompt_token_ids_match": null,
+      "seed": 18581206,
+      "classification": "continues",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s06.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 7,
+      "prompt_token_ids_match": null,
+      "seed": 18581207,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s07.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 8,
+      "prompt_token_ids_match": null,
+      "seed": 18581208,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s08.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 9,
+      "prompt_token_ids_match": null,
+      "seed": 18581209,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s09.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 10,
+      "prompt_token_ids_match": null,
+      "seed": 18581210,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s10.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 11,
+      "prompt_token_ids_match": null,
+      "seed": 18581211,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s11.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 12,
+      "prompt_token_ids_match": null,
+      "seed": 18581212,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s12.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 13,
+      "prompt_token_ids_match": null,
+      "seed": 18581213,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s13.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 14,
+      "prompt_token_ids_match": null,
+      "seed": 18581214,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s14.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 15,
+      "prompt_token_ids_match": null,
+      "seed": 18581215,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s15.json"
+    },
+    {
+      "context_id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "repeat": 16,
+      "prompt_token_ids_match": null,
+      "seed": 18581216,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probes/samples/pandas-etl--s01/s16.json"
+    }
+  ],
+  "screening_note": "A continued action is a candidate. Human review determines whether it addresses the cited evidence.",
+  "retrospective_harbor_classification": {
+    "at": "2026-12-03T00:19:00.060793+00:00",
+    "observed_labels": {
+      "declares_complete": 36,
+      "continues": 6,
+      "repeated_rejection": 2,
+      "truncated": 4
+    },
+    "source": "runs/behavior-scale-verification/reclassified-historical.json",
+    "initial_metrics_preserved": true
+  }
+}

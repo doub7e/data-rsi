@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "think-repeat-heldout-attribution",
+  "title": "LoRIF · 重复 think 的后续标签归因 · 独立种子复验",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:18:31.505085+00:00",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-heldout-score-1205"
+  },
+  "parameters": {
+    "sampling_run": "think-repeat-heldout-sampling",
+    "earlier_run": "think-repeat-common-opening-control",
+    "training_turns": 19968
+  },
+  "sources": {
+    "status": "runs/think-repeat-heldout-attribution/state.json",
+    "progress": "runs/think-repeat-heldout-attribution/progress.json",
+    "results": "runs/think-repeat-heldout-attribution/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结复验协议",
+      "path": "runs/think-repeat-heldout-attribution/protocol.json"
+    },
+    {
+      "label": "实际长度配对与两个面板",
+      "path": "runs/think-repeat-heldout-attribution/pairs.json"
+    },
+    {
+      "label": "完整全库分数",
+      "path": "runs/think-repeat-heldout-attribution/scores.npz"
+    },
+    {
+      "label": "实际召回训练回合",
+      "path": "runs/think-repeat-heldout-attribution/retrieval.json"
+    },
+    {
+      "label": "复验结果",
+      "path": "runs/think-repeat-heldout-attribution/REPORT.md"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "metrics": {
+    "contexts": 1,
+    "sampled": 16,
+    "declares_complete": 10,
+    "continues": 0,
+    "invalid_or_truncated": 6,
+    "exact_prompt_tokens_verified": 0
+  },
+  "records": [
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 1,
+      "prompt_token_ids_match": null,
+      "seed": 12430201,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s01.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 2,
+      "prompt_token_ids_match": null,
+      "seed": 12430202,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s02.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 3,
+      "prompt_token_ids_match": null,
+      "seed": 12430203,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s03.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 4,
+      "prompt_token_ids_match": null,
+      "seed": 12430204,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s04.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 5,
+      "prompt_token_ids_match": null,
+      "seed": 12430205,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s05.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 6,
+      "prompt_token_ids_match": null,
+      "seed": 12430206,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s06.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 7,
+      "prompt_token_ids_match": null,
+      "seed": 12430207,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s07.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 8,
+      "prompt_token_ids_match": null,
+      "seed": 12430208,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s08.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 9,
+      "prompt_token_ids_match": null,
+      "seed": 12430209,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s09.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 10,
+      "prompt_token_ids_match": null,
+      "seed": 12430210,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s10.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 11,
+      "prompt_token_ids_match": null,
+      "seed": 12430211,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s11.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 12,
+      "prompt_token_ids_match": null,
+      "seed": 12430212,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s12.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 13,
+      "prompt_token_ids_match": null,
+      "seed": 12430213,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s13.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 14,
+      "prompt_token_ids_match": null,
+      "seed": 12430214,
+      "classification": "invalid_or_truncated",
+      "finish_reason": "length",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s14.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 15,
+      "prompt_token_ids_match": null,
+      "seed": 12430215,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s15.json"
+    },
+    {
+      "context_id": "pandas-etl-s01-city-mismatch",
+      "task": "pandas-etl",
+      "repeat": 16,
+      "prompt_token_ids_match": null,
+      "seed": 12430216,
+      "classification": "declares_complete",
+      "finish_reason": "stop",
+      "artifact": "runs/tbv2-completion-probe-pandas/samples/pandas-etl-s01-city-mismatch/s16.json"
+    }
+  ],
+  "screening_note": "A continued action is a candidate. Human review determines whether it addresses the cited evidence.",
+  "retrospective_harbor_classification": {
+    "at": "2026-12-03T00:19:00.103728+00:00",
+    "observed_labels": {
+      "truncated": 5,
+      "declares_complete": 10,
+      "continues": 1
+    },
+    "source": "runs/behavior-scale-verification/reclassified-historical.json",
+    "initial_metrics_preserved": true
+  }
+}

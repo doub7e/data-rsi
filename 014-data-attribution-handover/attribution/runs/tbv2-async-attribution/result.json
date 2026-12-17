@@ -1,0 +1,137 @@
+{
+  "metrics": {
+    "queries": 3,
+    "contrasts": 1,
+    "curvature_turns": 19968,
+    "projected_layers": 252,
+    "matched_route_cosine": 0.888709834857854,
+    "route_positive_top20_overlap": 20,
+    "recovered_failure_passed_tests": 2,
+    "restored_route_passed_tests": 11,
+    "reviewed_distinct_turns": 106,
+    "directly_matching_train_turns_found": 0
+  },
+  "queries": [
+    {
+      "id": "fail_route_rewrite",
+      "repeat": 2,
+      "source": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed/attempts/000/agent/trajectory.json",
+      "step_id": 14,
+      "message_index": 25,
+      "verifier_reward": 0,
+      "reason": "Leaves queues and statuses functional, but replaces the original status endpoint with a catch-all route and shadows /health. The recovered submission scored 2/11 in a fresh native sandbox.",
+      "nll": 0.06427736580371857,
+      "target_tokens": 1272,
+      "replay_tokens": 13538,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "7a8c6ce8d74f3ef0c8062a7524a5807ae3b4b8d0a8116d4e5f7d763ef588481c"
+    },
+    {
+      "id": "fail_no_enqueue",
+      "repeat": 3,
+      "source": "runs/tbv2-async-rollouts/jobs/r003/fix_async_worker_queue__b7q7suh/attempts/000/agent/trajectory.json",
+      "step_id": 10,
+      "message_index": 17,
+      "verifier_reward": 0,
+      "reason": "Rewrites the worker file and starts workers, but the submitted job is only written to the store and never put in the queue. This version scored 6/11 in a fresh native sandbox.",
+      "nll": 0.06349290162324905,
+      "target_tokens": 1878,
+      "replay_tokens": 16327,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "1386df53fe05e9e1c6f9fd3ddc24cab962fcae6f24ca97b0c1b2de26537411fb"
+    },
+    {
+      "id": "fix_restore_route",
+      "repeat": 9,
+      "source": "runs/tbv2-async-rollouts/jobs/r002/fix_async_worker_queue__EJzheed/attempts/000/agent/trajectory.json",
+      "step_id": 14,
+      "message_index": 25,
+      "verifier_reward": 1,
+      "reason": "Counterfactual derived from the same observed target. Restore only the original status route. Same prefix, reasoning, and all other actions. Verified 11/11 on a fresh task sandbox.",
+      "nll": 0.07125001400709152,
+      "target_tokens": 1274,
+      "replay_tokens": 13540,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "7a8c6ce8d74f3ef0c8062a7524a5807ae3b4b8d0a8116d4e5f7d763ef588481c"
+    }
+  ],
+  "rank_checks": {
+    "fail_route_rewrite": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 11
+        },
+        "negative": {
+          "damping_top20_overlap": 18,
+          "dot_top20_overlap": 1
+        }
+      },
+      "positive_count": 9936,
+      "negative_count": 10032
+    },
+    "fail_no_enqueue": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 1
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 1
+        }
+      },
+      "positive_count": 9524,
+      "negative_count": 10444
+    },
+    "fix_restore_route": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 8
+        },
+        "negative": {
+          "damping_top20_overlap": 15,
+          "dot_top20_overlap": 2
+        }
+      },
+      "positive_count": 9982,
+      "negative_count": 9986
+    },
+    "same_prefix_restore_route": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 2
+        },
+        "negative": {
+          "damping_top20_overlap": 16,
+          "dot_top20_overlap": 3
+        }
+      },
+      "positive_count": 10108,
+      "negative_count": 9860
+    }
+  },
+  "score_sign": "positive estimates a reduction of current-target NLL under upweighting",
+  "raw_scores": "scores.npz",
+  "qualitative_review_status": "complete",
+  "qualitative_review": {
+    "report": "runs/tbv2-async-attribution/REPORT.md",
+    "reviewed_at": "2026-12-02T13:14:19.499029+00:00",
+    "conclusion": "Same-prefix contrast changes the shortlist, but no inspected ranked turn directly implements the route or enqueue mechanism."
+  },
+  "rollout_outcome": {
+    "attempted_rollouts": 8,
+    "verified_failed_submissions": 6,
+    "verified_passing_submissions": 0,
+    "unconfirmed_submissions": 2,
+    "unconfirmed_repeats": [
+      5,
+      7
+    ]
+  }
+}

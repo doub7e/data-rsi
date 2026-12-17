@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "id": "sgd-adam-step",
+  "title": "LoRIF · 思考失控循环 · 一步 SGD vs 一步 Adam（同一批梯度）：9 组 × 精确/bf16 权重，H4 关闭风险读数（B300）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-08T00:01:38.625537+00:00",
+  "tags": [
+    "runaway-think",
+    "one-step",
+    "optimizer",
+    "sgd-vs-adam",
+    "hazard",
+    "b300",
+    "diagnostic"
+  ],
+  "sources": {
+    "status": "runs/sgd-adam-step/state.json",
+    "results": "runs/sgd-adam-step/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "V2 诊断（DeepSpeed 管线、核数值、LF 栈 bf16 RoPE 复现）",
+      "path": "runs/sgd-adam-step/v2-diag"
+    },
+    {
+      "label": "分析结果文本",
+      "path": "runs/sgd-adam-step/result.txt"
+    },
+    {
+      "label": "分析结果（有效性、eta*、P1 对比 bootstrap、P2 排序、P3/P4、剂量曲线）",
+      "path": "runs/sgd-adam-step/result.json"
+    },
+    {
+      "label": "每组测量（梯度检查、Adam 复现、各更新的 H4/M/一阶预测）",
+      "path": "runs/sgd-adam-step/arms"
+    },
+    {
+      "label": "每个 job 的 base 读数与缓存检查、grad H4",
+      "path": "runs/sgd-adam-step/jobs"
+    },
+    {
+      "label": "冒烟测试（4 行、2 上下文）",
+      "path": "runs/sgd-adam-step/smoke"
+    },
+    {
+      "label": "运行日志",
+      "path": "runs/sgd-adam-step/attempts"
+    }
+  ],
+  "parameters": {
+    "why": "One-step AdamW arms show a large reasoning-length effect (random 29% vs long matched controls ~80% held-out loop) that the old qnorm LoRIF ranking mispredicts (random / ctrl_band2 predicted above the long controls). Training-side aggregation was ruled out. Hypothesis: optimizer nonlinearity - the first AdamW step is ~ -lr sign(g) - rather than the data's linear gradient direction. Found while designing: the saved bf16 one-step checkpoints keep the +-2e-5 step only on weights with |w| < 0.008 (~25% of matrix weights changed; no RMSNorm weight changed), so the deployed Adam update is a masked sign update.",
+    "method": "scripts/sgd_adam_step.py measure: per arm, the batch gradient g (global token-mean CE of the arm's 128 rows; same token ids, spans and 32K LLaMA-Factory truncation as training, bf16 forward/backward, fp32 accumulation over rows). All main cells come from the same g: A_round = bf16(theta + A) - theta (reproduced deployed Adam step), A_exact = A = -lr g/(|g|+eps) - lr wd theta, S_round(eta) = bf16(theta - eta g) - theta, S_exact(eta) = -eta g; A_LF = the saved LLaMA-Factory checkpoint (separate cell: differs from A_round only through the gradient's numerics). Exact weights: Linear = bf16(fp32(x W^T) + fp32(x D^T)), RMSNorm = bf16((w+D) * xhat_bf16) - the deployed arithmetic of W + D with one output rounding; embedding update applied as bf16(W + D). Readouts on the 504 base held-out samples (prompt KV cached): H4, M (mean |delta log p| of the sampled tokens vs base), lin = <grad H4(theta), applied update>.",
+    "arms": {
+      "random": "loop-onestep",
+      "ctrl_a": "loop-onestep",
+      "top": "loop-onestep",
+      "bottom": "loop-onestep",
+      "band2": "loop-onestep2",
+      "ctrl_band2": "loop-onestep2",
+      "hz_top": "loop-hzstep",
+      "hz_ctrl": "loop-hzstep",
+      "hz_bot": "loop-hzstep"
+    },
+    "adam": {
+      "lr": 2e-05,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.04,
+      "no_decay": "names containing 'norm'",
+      "clip": "1.0 (inactive: ||g|| ~0.15)"
+    },
+    "sgd_eta_grid": [
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "model": "OpenThinkerAgent-8B-ColdStartSFTForRL @ 5f497cf74a99f67265ef41a4a91698b3e505c660 (bf16)",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9 (B300, profile trajectory-b300)",
+    "validity_checks_prespecified": {
+      "V1": "per arm: token-mean loss within 1% and ||g|| within 3% of the values logged by the arm's LLaMA-Factory step",
+      "V2": "Adam reproduction: >= 95% of the weights changed by either bf16(theta + A) or the saved checkpoint are bit-identical between the two, and >= 99% of the saved checkpoint's changed weights move in direction -sign(g)",
+      "V3": "cached-prefix scorer: base H4 within 0.05 of runs/loop-hazard models/base.npz recomputed on the same windows, per-sample mean |diff| < 0.05",
+      "V4": "exact path reproduces the weights path: |H4(chk_A_round_via_exact) - H4(A_round)| <= 0.02 + 0.02 |dH4(A_round)|",
+      "V5": "first-order check: (H4(+0.1 D) - H4(-0.1 D)) / 0.2 vs lin(D) for D = A and D = -1 g, |fd - lin| <= 0.2 |lin| + 0.02"
+    },
+    "eta_star_rule_prespecified": "function-change matching, blind to arm contrasts and loop rates, separately for round and exact cells: eta*_round = grid value minimising |log median_arms M(S_round(eta)) - log median_arms M(A_round)|; eta*_exact likewise with exact cells. Grid end -> extend by factors of 2 (missing variants only) before interpreting. Norm- and training-loss-matched eta reported for reference only. Phase 2 uses eta*_round.",
+    "analysis_prespecified": {
+      "P1_length_contrast": "C = H4(random) - H4(ctrl_a) and H4(ctrl_band2) - H4(ctrl_a) per context; paired 21-context bootstrap (10,000 draws, seed 0) of C_A - C_S (exact cells primary, round cells secondary) and C_exact - C_round within each optimizer; plus each C with its CI",
+      "P2_ranking": "Spearman over the 9 arms of -dH4 with the LoRIF arm predictions P_hazard and P_old (runs/loop-hzstep-eval local_test), per update family",
+      "P3_linearity": "Pearson / Spearman of lin vs dH4 over arms per family; and <g, grad H4> (the unpreconditioned full-gradient hazard influence of the arm) vs P_hazard",
+      "P4_rounding": "Spearman(dH4 exact, dH4 round) within each optimizer",
+      "interpretation": "Only if V1-V5 pass and eta* not at a grid end. optimizer-driven: CI of C_A_exact - C_S_exact excludes 0 with C_A_exact > C_S_exact, and the CI of C_S_exact lies inside +-0.25 |C_A_exact| (effect absent under SGD) or C_S_exact < 0. data-driven: CI of C_S_exact excludes 0 on the same side as C_A_exact and C_A_exact - C_S_exact CI includes 0. partial: otherwise with C_S_exact CI excluding 0 on the side of C_A_exact. rounding-driven: CI of C_exact - C_round excludes 0 for Adam."
+    },
+    "phase2": "loop rate of S_round(eta*) for the 9 arms (same 21+12 contexts, sampling, vLLM image, B300 as runs/loop-hzstep-eval), registered as runs/sgd-adam-step-eval after eta* is fixed; checkpoints built in the pod (scripts/sgd_adam_step.py build) on pod-local disk because /scratch has ~190 GB free",
+    "disk": "phase 1 writes no checkpoints",
+    "amendment_1": {
+      "at": "2026-12-08T00:15:07.183140+00:00",
+      "before_any_main_data": true,
+      "source": "Codex review ~/.cache/codex-collab/runs/20261208-010220-review-sgdadam-2066529/reply.md, verified by Claude",
+      "changes": [
+        "exact-weight path: v1 added x D^T to the already-rounded bf16 Linear output, which drops every contribution below half an ulp; now fp32(x W^T) + fp32(x D^T) rounded once (same for RMSNorm)",
+        "A_round is the reproduced rounding of A from our own g (so the 2x2 shares one gradient); the LLaMA-Factory checkpoint is the separate cell A_LF",
+        "V2 now on the union of weights changed by either the reproduction or the saved checkpoint",
+        "V4 replaced: chk_A_round_via_exact must reproduce A_round (|dH4 difference| <= 0.02 + 0.02 |dH4|); new V5: central differences of H4 at +-1/10 step along A and S(eta=4) agree with lin within 20% (|fd - lin| <= 0.2 |lin| + 0.02)",
+        "eta* fixed separately for round and exact cells (each by M matching); per-arm M_S/M_A reported; secondary per-arm matched-M comparison by interpolating dH4_S over log M_S to the arm's own M_A",
+        "primary contrast test replaced: C = H4(random) - H4(ctrl_a) per context; paired 21-context bootstrap of C_A - C_S (exact cells primary, round secondary) and of C_exact - C_round within each optimizer; 'SGD contrast absent' only if the 95% CI of C_S lies inside +-0.25 |C_A|",
+        "interpretation withheld unless V1-V5 pass and eta* is not at a grid end; the claim is about these fixed data groups (random vs ctrl_a also differ in composition, e.g. TypeError rows 13 vs 52), not reasoning length per se; H4 -> loop-rate under SGD is settled only by phase 2"
+      ]
+    },
+    "arms_note": "claims concern these fixed data groups; random vs ctrl_a differ in composition besides reasoning length (runs/loop-onestep/data-summary.json)",
+    "amendment_2": {
+      "at": "2026-12-08T00:30:10.695989+00:00",
+      "before_any_main_data": true,
+      "reason": "smoke3 (4-row gradient, 2 contexts): per unit norm the SGD step changes the function ~10-25x more than the Adam step (S_exact eta=1, norm 0.89: M 0.55; A_exact norm 1.62: M 0.055), and the SGD response is strongly curved already at 0.1 x (-4g). With the 128-row ||g|| ~0.157 the M-matched eta is therefore expected below 0.5 (the old grid end); the norm-matched reference (~6-10) stays covered.",
+      "changes": [
+        "eta grid [0.5..32] -> [0.0625, 0.125, 0.25, 0.5, 1, 2, 4, 8, 16]",
+        "V5 SGD direction -4g -> -1g (smaller step, tests the gradient machinery rather than curvature)"
+      ],
+      "smoke3_outputs": "runs/sgd-adam-step/smoke"
+    },
+    "amendment_3": {
+      "at": "2026-12-08T01:03:10.100840+00:00",
+      "before_any_main_data": true,
+      "finding": "first main attempt (index rendering) failed V1/V2: random ||g|| 0.542 vs 0.157 logged, loss 0.2773 vs 0.2658, sign agreement with the saved checkpoint 62.7%. The LoRIF index rendering omits the 4 supervised '<think>\\n\\n</think>\\n\\n' tokens LLaMA-Factory (and upstream) put before every assistant turn; in the index rendering the token after each turn's '<think>' has mean loss 2.40 (median 0.50; ' Let' 6.88) vs 0.43 for other tokens (60 hz rows, runs/hazard-tokens), a coherent format-mismatch gradient.",
+      "change": "row_loader now builds the LLaMA-Factory sequences (lf_truncation_plan.simulate, verified 0/69 mismatches vs the real processor); target tokens +0.7-1.1%",
+      "old_outputs": "runs/sgd-adam-step/attempt-index-rendering, code runs/sgd-adam-step/attempts/sgd_adam_step.v2-index-rendering.py"
+    },
+    "amendment_4": {
+      "at": "2026-12-08T04:35:56.993163+00:00",
+      "before_any_main_data": false,
+      "written_after": "all V1/V2 values and the H4/M readouts of 6 arms (plus VAR lines of the other 3 from pod logs) had been seen",
+      "finding": "Root cause of the V1/V2 failures: the LLaMA-Factory one-step runs trained with the rotary inv_freq in bf16. DeepSpeed 0.17.6 (engine._configure_distributed_model -> self.module.bfloat16() under bf16) casts buffers as well as parameters, so Qwen3RotaryEmbedding.inv_freq (and original_inv_freq) become bf16 (max abs error 1.15e-3) and cos/sin are computed from the rounded frequencies. Our measure (and HF/vLLM inference) uses fp32 inv_freq.",
+      "evidence": {
+        "ctrl_a, LF stack (Liger + FA2 + LF gradient checkpointing, 1 GPU), fp32 inv_freq": "loss 0.40708, ||g|| 0.1368, equal on union of changed weights vs saved checkpoint 72.1%, sign agreement 84.2% (same as our measure: 71.9% / 82.6%)",
+        "ctrl_a, same stack, bf16 inv_freq": "loss 0.40664 (LF log 0.4066), ||g|| 0.16409 (LF log 0.16412), equal on union 98.1%, sign agreement on weights changed in both 99.94%",
+        "LF seed replicate (top vs top_s2)": "98.0% equal on union (runs/sgd-adam-step/v2-diag/top.json pairs.saved|saved_twin), i.e. bf16-RoPE reproduction reaches LF-to-LF level",
+        "gradient cosine fp32-RoPE vs bf16-RoPE (ctrl_a, LF stack)": 0.66,
+        "excluded": "rendering (0 mismatches vs LF tokens), DeepSpeed bf16 reduce/accumulation (~1%), LF collator padding / varlen FA2 path (72.1% unchanged)",
+        "outputs": "runs/sgd-adam-step/v2-diag/lfstack/{ctrl_a,top}-lf_ropebf16.{json,npy}",
+        "top, same stack, bf16 inv_freq": "loss 0.40484 (LF log 0.4048), ||g|| 0.16555 (LF log 0.16557), equal on union 98.1%, sign agreement 99.94%; gradient cosine vs fp32-RoPE 0.875 (every 97th weight)"
+      },
+      "consequence": "V1 (loss within 1%: passes on all arms at 0.11-0.19%; ||g|| within 3%: fails on ctrl_a 18%, hz_top 7%) and V2 (73% vs >= 95%) fail as pre-registered, because the reference forward pass differs from the training forward pass in RoPE precision, not because of a bug in the gradient or Adam reproduction. A_round is therefore \"the Adam step LF would have taken with fp32 frequencies\"; A_LF is the actual one. Their H4 effects agree on every arm (e.g. dH4 top -3.74 vs -3.83, hz_top -7.62 vs -7.82, random +0.15 vs +0.17), so the SGD-vs-Adam comparison (S and A_round/A_exact from one fp32-RoPE gradient) is interpreted, with this deviation from the pre-registered gate stated. The fp32-RoPE gradient is the inference-time model's gradient.",
+      "not_done": "an SGD cell from the bf16-RoPE gradient; not needed for the A-vs-S question given A_LF ~= A_round in dH4",
+      "follow_up": "runs/rope-precision: does bf16 inv_freq (training-time) vs fp32 (inference-time) change the released model's loop hazard?"
+    },
+    "result_summary": "Pre-registered gate: V1 (||g|| on ctrl_a 18%, ctrl_band2 9%, hz_top 7%) and V2 (73% vs >= 95%) fail on the root cause of amendment_4 (LF trained with bf16 RoPE frequencies); V3-V5 pass; eta* inside the grid (round 0.5, exact 1). Interpretation label withheld by the frozen rule; label_if_eligible = partial. Primary contrast C = H4(random) - H4(ctrl_a) (21 held-out contexts, paired bootstrap): Adam exact 6.32 [5.57, 6.99], SGD exact (eta* 1) 2.62 [2.29, 2.93], difference 3.70 [3.21, 4.14]; rounded cells A 1.87 vs S 0.83; actual LF checkpoint 1.77. SGD keeps the length contrast (CI far from 0) at about 40% of Adam's at matched function change (per-arm matched M: 0.63 vs 1.87 rounded, 2.74 vs 6.32 exact); same picture for ctrl_band2 - ctrl_a (S 31% of A). The hazard-selected contrast hz_top - hz_ctrl is fully present under SGD (A - S exact 0.10 [-0.49, 0.71]). Ranking: -dH4 of the SGD step orders the 9 arms like the Adam loop rates (Spearman 0.967, same as the Adam steps) and P_hazard (0.983). <g, grad H4> (the SGD first-order effect) vs P_hazard Spearman 0.983. bf16 rounding masks ~79% of the Adam update and shrinks its effects ~3.4x but keeps the ranking (P4). Conclusion: the length effect is in the data's gradient direction (present under SGD), and Adam's sign normalisation amplifies the long-vs-random part of it ~2.4x more than the hazard-selected part. Loop-rate test: runs/sgd-adam-step-eval."
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-sgdadam-smoke-1208",
+      "stage": "smoke",
+      "status": "failed",
+      "node_pool": "b300",
+      "note": "code-path test: 4 rows of random, 2 contexts, eta 1",
+      "updated_at": "2026-12-08T00:07:15.575397+00:00",
+      "reason": "NameError: sdpa_kernel not imported (grad_h4); cache check before it passed: 48 samples, H4 -0.3610 vs -0.3606 ref, mean |diff| 0.025",
+      "outputs": "runs/sgd-adam-step/smoke-attempt1"
+    },
+    {
+      "job": "lorif-c-sgdadam-smoke2-1208",
+      "stage": "smoke",
+      "status": "cancelled",
+      "node_pool": "b300",
+      "note": "smoke retry after import fix",
+      "updated_at": "2026-12-08T00:14:42.294363+00:00",
+      "reason": "superseded: Codex review found the exact-weight hooks drop sub-half-ulp contributions (bf16 output rounded before adding x D^T); code rewritten. This run verified: gradient-path H4 -0.360627 = loop-hazard reference; cached path -0.36102; grad H4 69 s / 48 samples; 4-row gradient 16 s",
+      "outputs": "runs/sgd-adam-step/smoke-attempt2",
+      "code": "runs/sgd-adam-step/attempts/sgd_adam_step.v1-smoke.py"
+    },
+    {
+      "job": "lorif-c-sgdadam-smoke3-1208",
+      "stage": "smoke",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "note": "all code paths ran; V4-type check diff 0.010 H4; A fd slope -0.696 vs lin -0.672; SGD much sharper per unit norm (see amendment_2)",
+      "updated_at": "2026-12-08T00:30:10.776290+00:00",
+      "outputs": "runs/sgd-adam-step/smoke"
+    },
+    {
+      "job": "lorif-c-sgdadam-w0-1208",
+      "stage": "measure",
+      "status": "cancelled",
+      "node_pool": "b300",
+      "arms": "random,ctrl_a,ctrl_band2",
+      "updated_at": "2026-12-08T01:01:33.783111+00:00",
+      "reason": "V1/V2 failed on the first arm: gradient from the LoRIF index rendering (no supervised '<think>\\n\\n</think>\\n\\n' prefix per assistant turn) differs from the LLaMA-Factory step (random: ||g|| 0.542 vs 0.157 logged; sign agreement with the saved checkpoint 62.7%). Turn-start token after '<think>' has mean loss 2.40 (typical 0.43) in the index rendering: coherent format-mismatch gradient. Fix: use LLaMA-Factory's own tokenization."
+    },
+    {
+      "job": "lorif-c-sgdadam-w1-1208",
+      "stage": "measure",
+      "status": "cancelled",
+      "node_pool": "b300",
+      "arms": "top,bottom,band2",
+      "updated_at": "2026-12-08T01:01:34.179991+00:00",
+      "reason": "V1/V2 failed on the first arm: gradient from the LoRIF index rendering (no supervised '<think>\\n\\n</think>\\n\\n' prefix per assistant turn) differs from the LLaMA-Factory step (random: ||g|| 0.542 vs 0.157 logged; sign agreement with the saved checkpoint 62.7%). Turn-start token after '<think>' has mean loss 2.40 (typical 0.43) in the index rendering: coherent format-mismatch gradient. Fix: use LLaMA-Factory's own tokenization."
+    },
+    {
+      "job": "lorif-c-sgdadam-w2-1208",
+      "stage": "measure",
+      "status": "cancelled",
+      "node_pool": "b300",
+      "arms": "hz_top,hz_ctrl,hz_bot",
+      "updated_at": "2026-12-08T01:01:34.389746+00:00",
+      "reason": "V1/V2 failed on the first arm: gradient from the LoRIF index rendering (no supervised '<think>\\n\\n</think>\\n\\n' prefix per assistant turn) differs from the LLaMA-Factory step (random: ||g|| 0.542 vs 0.157 logged; sign agreement with the saved checkpoint 62.7%). Turn-start token after '<think>' has mean loss 2.40 (typical 0.43) in the index rendering: coherent format-mismatch gradient. Fix: use LLaMA-Factory's own tokenization."
+    },
+    {
+      "job": "lorif-c-sgdadam-w0-r2-1208",
+      "stage": "measure",
+      "status": "failed",
+      "node_pool": "b300",
+      "arms": "random,ctrl_a,ctrl_band2",
+      "rendering": "llamafactory",
+      "updated_at": "2026-12-08T04:09:01.514940+00:00",
+      "reason": "first two arms written; third arm (ctrl_band2) fully computed but its result write failed: OSError ENOSPC (lab scratch at 0 bytes free). Variant summaries survive in attempts/podlogs-enospc/lorif-c-sgdadam-w0-r2-1208-0-0.final.log; arm rerun in a new job."
+    },
+    {
+      "job": "lorif-c-sgdadam-w1-r2-1208",
+      "stage": "measure",
+      "status": "failed",
+      "node_pool": "b300",
+      "arms": "top,bottom,band2",
+      "rendering": "llamafactory",
+      "updated_at": "2026-12-08T04:09:01.544865+00:00",
+      "reason": "first two arms written; third arm (band2) fully computed but its result write failed: OSError ENOSPC (lab scratch at 0 bytes free). Variant summaries survive in attempts/podlogs-enospc/lorif-c-sgdadam-w1-r2-1208-0-0.final.log; arm rerun in a new job."
+    },
+    {
+      "job": "lorif-c-sgdadam-w2-r2-1208",
+      "stage": "measure",
+      "status": "failed",
+      "node_pool": "b300",
+      "arms": "hz_top,hz_ctrl,hz_bot",
+      "rendering": "llamafactory",
+      "updated_at": "2026-12-08T04:09:01.576109+00:00",
+      "reason": "first two arms written; third arm (hz_bot) fully computed but its result write failed: OSError ENOSPC (lab scratch at 0 bytes free). Variant summaries survive in attempts/podlogs-enospc/lorif-c-sgdadam-w2-r2-1208-0-0.final.log; arm rerun in a new job."
+    },
+    {
+      "job": "lorif-c-sgdadam-lfrender-1208",
+      "stage": "lf-render-check",
+      "status": "succeeded",
+      "note": "CPU: LLaMA-Factory qwen3_nothink tokenization of all 9 arms vs simulated sequences; saves exact ids/labels (V1 hz_top grad norm 6.9% below the logged value)",
+      "updated_at": "2026-12-08T01:42:34.226780+00:00",
+      "result": "0 token mismatches on all 9 arms (1152 rows); first pod preempted after 6 arms, rerun complete",
+      "output": "runs/sgd-adam-step/lf-render-check.json"
+    },
+    {
+      "job": "lorif-c-sgdadam-lforder-1208",
+      "kind": "v2-diagnostic-cpu",
+      "status": "succeeded",
+      "purpose": "V2 diagnosis: LF per-rank sample order (seed 42/43) via real accelerate prepare_data_loader; print DeepSpeed 0.17.6 / transformers / LF source for grad accumulation dtype, reduction and loss scaling",
+      "script": "scripts/lf_order_check.py",
+      "output": "runs/sgd-adam-step/v2-diag/lf-order.json",
+      "updated_at": "2026-12-08T01:45:29.224635+00:00",
+      "result": "DeepSpeed 0.17.6: grad_accum_dtype=None -> bf16 (model dtype), communication_data_type -> bf16; stage3 accumulates micro-step grad partitions with grad_buffer.add_ in a bf16 flat buffer. HF 4.57.6 global-token loss (x num_processes). accelerate 1.10.1 seedable sampler: per-rank orders saved.",
+      "log": "runs/sgd-adam-step/attempts/lf-order-lorif-c-sgdadam-lforder-1208-0-0-20261208T014241Z.log"
+    },
+    {
+      "job": "lorif-c-sgdadam-v2diag-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "arms": [
+        "top",
+        "random",
+        "hz_top"
+      ],
+      "purpose": "V2 diagnosis: simulate the DeepSpeed bf16 reduce + bf16 64-step accumulation from per-row bf16 gradients (every 97th weight), with the runs own sample order and random orders; compare with the saved checkpoints and with top vs top_s2 (seed replicate)",
+      "script": "scripts/sgd_adam_v2_diag.py",
+      "output": "runs/sgd-adam-step/v2-diag/<arm>.json",
+      "updated_at": "2026-12-08T02:23:28.087165+00:00",
+      "result": "Hypothesis rejected: simulated DeepSpeed bf16 reduce+accumulate (own and random orders) changes the reproduced step on ~1% of changed weights (99.0% equal vs fp32 sum) and leaves saved-vs-reproduction at 73.8/73.2/73.4% (top/random/hz_top); ||ds||/||g32|| within 0.2% (does not explain hz_top LF grad_norm +7.4%). LF reproduces itself: top vs top_s2 (seed 43) 98.0% equal on union of changed weights, sign agreement 99.9% (all weights). Saved-vs-reproduction sign mismatch falls with rho: 42%, 20%, 14%, 9-10%, 4-5%, ~1% (rho bins 0-.25-.5-1-2-4-inf).",
+      "outputs": [
+        "runs/sgd-adam-step/v2-diag/top.json",
+        "runs/sgd-adam-step/v2-diag/random.json",
+        "runs/sgd-adam-step/v2-diag/hz_top.json"
+      ]
+    },
+    {
+      "job": "lorif-c-sgdadam-v2num-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "arms": [
+        "top"
+      ],
+      "purpose": "V2 diagnosis 2 (after the DeepSpeed bf16 pipeline was ruled out: it moves the step by ~1% and LF reproduces itself across seeds at 98%): batch gradient of top under flash / flash repeat / no reduced-precision GEMM reduction / efficient / cudnn attention / fp32; pairwise agreement of the predicted Adam step with each other and the saved checkpoints, by cancellation, magnitude, module, layer",
+      "script": "scripts/sgd_adam_v2_numerics.py",
+      "output": "runs/sgd-adam-step/v2-diag/numerics-top.json",
+      "updated_at": "2026-12-08T04:37:48.733544+00:00",
+      "pod_log": "runs/sgd-adam-step/attempts/lorif-c-sgdadam-v2num-1208-0-0.final.log",
+      "result": "top, every 97th weight, Adam step reproduced from each gradient vs saved checkpoint (equal on union of changed weights): flash 73.8%, cudnn 73.8%, efficient 71.2%, fp32 reference (fp32 weights/attention, fp32 RoPE) 74.2%; saved vs its seed replicate 98.0%. Kernel/precision choice does not close the gap: all fp32-RoPE forwards miss it equally (root cause bf16 RoPE, amendment_4). Kernels among themselves: flash vs flash repeat 98.4% (run-to-run), flash vs fp32 77.5% (grad cos 0.885), flash vs efficient 74.0% (cos 0.67, ||g|| +40%), so the bf16 attention backward at ~32K tokens is itself fragile. Saved-vs-fp32 sign mismatch by layer: L0-8 40%, L9-17 16%, L18-26 4%, L27-35 3%."
+    },
+    {
+      "job": "lorif-c-sgdadam-lfstack-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "failed",
+      "node_pool": "h200",
+      "arms": [
+        "ctrl_a",
+        "top"
+      ],
+      "variants": [
+        "lf",
+        "hf_sdpa"
+      ],
+      "purpose": "V1/V2 diagnosis 3: batch gradient on LLaMA-Factory own model stack (fa2 + Liger incl. fused linear CE, LF gradient checkpointing, bf16 weights) without DeepSpeed, vs the sgd_adam_step arithmetic (sdpa flash, chunked CE) on the same image/GPU (SFT image, H200 as the one-step runs); norms by module/row, predicted Adam step vs saved checkpoint",
+      "script": "scripts/lf_stack_grad.py",
+      "output": "runs/sgd-adam-step/v2-diag/lfstack/<arm>-<variant>.json",
+      "updated_at": "2026-12-08T03:13:55.394162+00:00",
+      "result": "variant lf done for ctrl_a and top: LF own stack (fa2+Liger, bf16, no DeepSpeed, 1 GPU) gives ||g|| 0.1368 (ctrl_a; mine 0.1338, LF log 0.1641) and 0.1703 (top; mine 0.1686, LF log 0.1656); predicted Adam step vs saved 72.1% / 74.2% equal on union of changed (mine 71.9% / 73.8%). Variant hf_sdpa then failed: RuntimeError No available kernel (SDPA flash, torch 2.8 H200); not needed.",
+      "outputs": [
+        "runs/sgd-adam-step/v2-diag/lfstack/ctrl_a-lf.json",
+        "runs/sgd-adam-step/v2-diag/lfstack/top-lf.json"
+      ]
+    },
+    {
+      "job": "lorif-c-sgdadam-lfcoll-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "cancelled",
+      "node_pool": "h200",
+      "arms": [
+        "ctrl_a",
+        "top",
+        "random"
+      ],
+      "variants": [
+        "lf_collate"
+      ],
+      "purpose": "V1/V2 diagnosis 4: same LF stack, rows passed through the LF training collator (pad_to_multiple_of 8 + attention mask -> padded FA2 path), testing whether this reproduces the saved step (top vs top_s2 level, 98%) and the logged grad_norm (ctrl_a 0.164)",
+      "script": "scripts/lf_stack_grad.py",
+      "output": "runs/sgd-adam-step/v2-diag/lfstack/<arm>-lf_collate.json",
+      "updated_at": "2026-12-08T03:19:15.000897+00:00",
+      "reason": "used pad_to_multiple_of 8; the runs used 32 (lorif-c-sgdadam-lfpad-1208). Cancelled during the first arm, no outputs; log in attempts/superseded/"
+    },
+    {
+      "job": "lorif-c-sgdadam-lfpad-1208",
+      "kind": "v2-diagnostic-cpu",
+      "status": "succeeded",
+      "purpose": "print how LF run_sft sets pad_to_multiple_of (optimal_padding) for the collator variant of the V2 diagnosis",
+      "script": "scripts/lf_padding_source.py",
+      "updated_at": "2026-12-08T03:19:14.970356+00:00",
+      "result": "LF run_sft pads with get_optimal_pad_multiple: auto -> max(8, attention heads) = 32; the one-step runs logged \"Auto-detected optimal pad_to_multiple_of: 32\"",
+      "log": "runs/sgd-adam-step/attempts/lf-padding-lorif-c-sgdadam-lfpad-1208-0-0-20261208T031827Z.log"
+    },
+    {
+      "job": "lorif-c-sgdadam-lfcoll2-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "failed",
+      "node_pool": "h200",
+      "arms": [
+        "ctrl_a",
+        "top",
+        "random"
+      ],
+      "variants": [
+        "lf_collate"
+      ],
+      "purpose": "V1/V2 diagnosis 4 (pad 32 as the runs): LF stack, rows through the LF training collator -> padded FA2 path; does it reproduce the saved step (98% level) and the logged grad_norm (ctrl_a 0.164)?",
+      "script": "scripts/lf_stack_grad.py",
+      "output": "runs/sgd-adam-step/v2-diag/lfstack/<arm>-lf_collate.json",
+      "updated_at": "2026-12-08T04:09:01.605474+00:00",
+      "result": "ctrl_a lf_collate written: padded FA2 path gives the same gradient as unpadded (sign agreement 99.7%, ||g|| 0.1367 vs 0.1368) and the same 72.1% match with the saved step -> padding ruled out. top: ENOSPC on the result write (npy written, json lost); random not run.",
+      "outputs": [
+        "runs/sgd-adam-step/v2-diag/lfstack/ctrl_a-lf_collate.json"
+      ]
+    },
+    {
+      "job": "lorif-c-sgdadam-lfrope-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "failed",
+      "node_pool": "h200",
+      "arms": [
+        "ctrl_a",
+        "top"
+      ],
+      "variants": [
+        "lf_ropebf16"
+      ],
+      "purpose": "V1/V2 diagnosis 5: padding ruled out (lf_collate = lf); LF logs a 0.12% lower loss on all 9 arms, so the real runs forward differs. Test: LF stack with RoPE inv_freq cast to bf16 (as DeepSpeed bf16 module.bfloat16() would), and print the DeepSpeed source",
+      "script": "scripts/lf_stack_grad_rope.py",
+      "output": "runs/sgd-adam-step/v2-diag/lfstack/<arm>-lf_ropebf16.json",
+      "updated_at": "2026-12-08T04:09:01.633577+00:00",
+      "reason": "ctrl_a lf_ropebf16 gradient computed, then ENOSPC writing the .npy (lab scratch full); nothing saved. Printed DeepSpeed 0.17.6 _configure_distributed_model: bf16 -> self.module.bfloat16() (casts buffers incl. rotary inv_freq). Rerun as lorif-c-sgdadam-lfrope2-1208."
+    },
+    {
+      "job": "lorif-c-sgdadam-ctrlband2-r3-1208",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "arms": [
+        "ctrl_band2"
+      ],
+      "reason": "rerun of the arm whose result write failed with ENOSPC",
+      "updated_at": "2026-12-08T05:26:03.081473+00:00",
+      "pod_log": "runs/sgd-adam-step/attempts/lorif-c-sgdadam-ctrlband2-r3-1208-0-0.final.log",
+      "note": "rerun after ENOSPC"
+    },
+    {
+      "job": "lorif-c-sgdadam-band2-r3-1208",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "arms": [
+        "band2"
+      ],
+      "reason": "rerun of the arm whose result write failed with ENOSPC",
+      "updated_at": "2026-12-08T05:26:03.048496+00:00",
+      "pod_log": "runs/sgd-adam-step/attempts/lorif-c-sgdadam-band2-r3-1208-0-0.final.log",
+      "note": "rerun after ENOSPC"
+    },
+    {
+      "job": "lorif-c-sgdadam-hzbot-r3-1208",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "arms": [
+        "hz_bot"
+      ],
+      "reason": "rerun of the arm whose result write failed with ENOSPC",
+      "updated_at": "2026-12-08T05:22:43.278912+00:00",
+      "output": "runs/sgd-adam-step/arms/hz_bot.json",
+      "pod_log": "runs/sgd-adam-step/attempts/lorif-c-sgdadam-hzbot-r3-1208-0-0.final.log",
+      "note": "rerun after ENOSPC; dH4(A_LF) 1.929 (lost attempt's log: 1.92)"
+    },
+    {
+      "job": "lorif-c-sgdadam-lfrope2-1208",
+      "kind": "v2-diagnostic-gpu",
+      "status": "succeeded",
+      "node_pool": "h200",
+      "arms": [
+        "ctrl_a",
+        "top"
+      ],
+      "variants": [
+        "lf_ropebf16"
+      ],
+      "purpose": "rerun of lorif-c-sgdadam-lfrope-1208 (ENOSPC): LF stack with RoPE inv_freq in bf16, as the DeepSpeed bf16 engine leaves it",
+      "script": "scripts/lf_stack_grad_rope.py",
+      "output": "runs/sgd-adam-step/v2-diag/lfstack/<arm>-lf_ropebf16.json",
+      "updated_at": "2026-12-08T04:46:29.272894+00:00",
+      "pod_log": "runs/sgd-adam-step/attempts/lorif-c-sgdadam-lfrope2-1208-0-0.final.log",
+      "result": "LF stack with bf16 inv_freq reproduces the saved one-step checkpoints: ctrl_a loss 0.40664 (LF 0.4066), ||g|| 0.16409 (LF 0.16412), equal on union of changed weights 98.1%, sign agreement 99.94%; top loss 0.40484 (LF 0.4048), ||g|| 0.16555 (LF 0.16557), 98.1%, 99.94%. LF seed replicate top vs top_s2: 98.0%."
+    }
+  ],
+  "metrics": {
+    "arms": 9,
+    "eta_star_round": 0.5,
+    "eta_star_exact": 1,
+    "C_random_ctrl_a_A_exact": 6.316,
+    "C_random_ctrl_a_S_exact": 2.621,
+    "C_random_ctrl_a_A_minus_S_exact": 3.695,
+    "C_random_ctrl_a_A_round": 1.868,
+    "C_random_ctrl_a_S_round": 0.826,
+    "C_random_ctrl_a_A_LF": 1.771,
+    "C_hz_top_hz_ctrl_A_minus_S_exact": 0.1,
+    "spearman_neg_dH4_S_round_vs_adam_loop": 0.967,
+    "spearman_neg_dH4_A_LF_vs_adam_loop": 0.967,
+    "validity_all_ok": false,
+    "V1_fail_arms": 3,
+    "V2_fail_arms": 9,
+    "V3_V5_pass": true
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-sgdadam-band2-r3-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "finished_at": "2026-12-08T05:26:27.703464+00:00"
+}

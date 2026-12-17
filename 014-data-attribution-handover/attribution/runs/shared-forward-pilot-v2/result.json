@@ -1,0 +1,594 @@
+{
+  "metrics": {
+    "trajectory_groups": 6,
+    "turns_compared": 24,
+    "shared2_oom_groups": 3,
+    "shared2_median_matched_speedup": 1.3490556882659166,
+    "shared2_min_projected_cosine": 0.9998970869909599,
+    "shared2_max_projected_relative_l2": 0.014713580381480238,
+    "shared4_oom_groups": 3,
+    "shared4_median_matched_speedup": 1.2550946134293601,
+    "shared4_min_projected_cosine": 0.9999002948218141,
+    "shared4_max_projected_relative_l2": 0.015007126370777885,
+    "separate_no_checkpoint_oom_groups": 0,
+    "separate_no_checkpoint_median_matched_speedup": 1.2339495534710847,
+    "separate_no_checkpoint_min_projected_cosine": 0.999906484843272,
+    "separate_no_checkpoint_max_projected_relative_l2": 0.013983749794000525
+  },
+  "cases": [
+    {
+      "band": [
+        1024,
+        4096
+      ],
+      "row": 7508,
+      "ends": [
+        1221,
+        2200,
+        3658,
+        3984
+      ],
+      "target_tokens": [
+        288,
+        156,
+        291,
+        142
+      ],
+      "baseline": {
+        "seconds": 2.269459307193756,
+        "peak_allocated_mib": 19266.283203125,
+        "peak_reserved_mib": 20516.0
+      },
+      "separate_no_checkpoint": {
+        "seconds": 1.927531692199409,
+        "peak_allocated_mib": 43748.82568359375,
+        "peak_reserved_mib": 57464.0,
+        "speedup": 1.1773914360931679,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.00954378113894556,
+            "cosine": 0.9999544572475363
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.013390172429991182,
+            "cosine": 0.9999169150700636
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01223345927684973,
+            "cosine": 0.9999264486146678
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01144614769042741,
+            "cosine": 0.9999347875824595
+          }
+        ]
+      },
+      "shared2": {
+        "seconds": 1.7634782018139958,
+        "peak_allocated_mib": 43931.8896484375,
+        "peak_reserved_mib": 50314.0,
+        "speedup": 1.2869222340595334,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.009931851403612704,
+            "cosine": 0.9999506895449531
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011966773111146977,
+            "cosine": 0.9999295956389626
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011540690750116666,
+            "cosine": 0.999933971953679
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012541578747821072,
+            "cosine": 0.9999217021558672
+          }
+        ],
+        "speedup_vs_no_checkpoint": 1.0930283630479016,
+        "parity_vs_no_checkpoint": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.00977801582817263,
+            "cosine": 0.9999522099413036
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01455517011785263,
+            "cosine": 0.9999068160712808
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012043508357509822,
+            "cosine": 0.9999276634959067
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01119593374116327,
+            "cosine": 0.9999373303743528
+          }
+        ]
+      },
+      "shared4": {
+        "seconds": 1.8081977907568216,
+        "peak_allocated_mib": 44076.1484375,
+        "peak_reserved_mib": 44488.0,
+        "speedup": 1.2550946134293601,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010387425792619556,
+            "cosine": 0.999946073490626
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012808347101898914,
+            "cosine": 0.9999199907366234
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.015007126370777885,
+            "cosine": 0.9999047260066309
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012193779911931407,
+            "cosine": 0.9999264129570586
+          }
+        ],
+        "speedup_vs_no_checkpoint": 1.0659960442671708,
+        "parity_vs_no_checkpoint": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.009958642655890956,
+            "cosine": 0.9999504410898427
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01322457210241305,
+            "cosine": 0.9999137047239786
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.014132688246290845,
+            "cosine": 0.999909061078304
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010835940154596171,
+            "cosine": 0.9999414205953674
+          }
+        ]
+      }
+    },
+    {
+      "band": [
+        4096,
+        8192
+      ],
+      "row": 1750,
+      "ends": [
+        1205,
+        2541,
+        5963,
+        6465
+      ],
+      "target_tokens": [
+        249,
+        238,
+        267,
+        226
+      ],
+      "baseline": {
+        "seconds": 3.098244900815189,
+        "peak_allocated_mib": 20630.44482421875,
+        "peak_reserved_mib": 22654.0
+      },
+      "separate_no_checkpoint": {
+        "seconds": 2.510835951194167,
+        "peak_allocated_mib": 60309.52294921875,
+        "peak_reserved_mib": 82002.0,
+        "speedup": 1.2339495534710847,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010028007140376816,
+            "cosine": 0.9999498376385387
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.013983749794000525,
+            "cosine": 0.999906484843272
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01125399650764067,
+            "cosine": 0.9999378112157901
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011818425259749521,
+            "cosine": 0.9999302286900579
+          }
+        ]
+      },
+      "shared2": {
+        "seconds": 2.296602673828602,
+        "peak_allocated_mib": 60571.99658203125,
+        "peak_reserved_mib": 64734.0,
+        "speedup": 1.3490556882659166,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010241394201756519,
+            "cosine": 0.9999475588301183
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.014713580381480238,
+            "cosine": 0.9998970869909599
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01263599099656569,
+            "cosine": 0.9999203067150826
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012534501476065222,
+            "cosine": 0.9999214604330627
+          }
+        ],
+        "speedup_vs_no_checkpoint": 1.0932826909098834,
+        "parity_vs_no_checkpoint": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010038984309122149,
+            "cosine": 0.9999497120042371
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01228623237886451,
+            "cosine": 0.9999246065318323
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011889587067887428,
+            "cosine": 0.9999313006789665
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011470992422684111,
+            "cosine": 0.9999342122449696
+          }
+        ]
+      },
+      "shared4": {
+        "seconds": 2.667315193451941,
+        "peak_allocated_mib": 60822.01025390625,
+        "peak_reserved_mib": 61912.0,
+        "speedup": 1.1615593494241505,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.0098956623251674,
+            "cosine": 0.9999511023512374
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.014346955314881183,
+            "cosine": 0.9999002948218141
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.0105069762649968,
+            "cosine": 0.9999448841504953
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012437591275385199,
+            "cosine": 0.9999226504786123
+          }
+        ],
+        "speedup_vs_no_checkpoint": 0.9413345514463687,
+        "parity_vs_no_checkpoint": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.009931184336703952,
+            "cosine": 0.9999507002329994
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011791863598634218,
+            "cosine": 0.9999305242778016
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011068684982752616,
+            "cosine": 0.9999392711495113
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010963533282684162,
+            "cosine": 0.9999399416711557
+          }
+        ]
+      }
+    },
+    {
+      "band": [
+        8192,
+        16384
+      ],
+      "row": 2848,
+      "ends": [
+        10292,
+        12641,
+        13699,
+        14242
+      ],
+      "target_tokens": [
+        170,
+        1485,
+        162,
+        190
+      ],
+      "baseline": {
+        "seconds": 9.538583748973906,
+        "peak_allocated_mib": 24908.1953125,
+        "peak_reserved_mib": 29346.0
+      },
+      "separate_no_checkpoint": {
+        "seconds": 7.511934872716665,
+        "peak_allocated_mib": 112228.22021484375,
+        "peak_reserved_mib": 141624.0,
+        "speedup": 1.2697905280859165,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01144719030249264,
+            "cosine": 0.9999345015435492
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.0115643438660688,
+            "cosine": 0.9999334029393097
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010469714208685773,
+            "cosine": 0.9999454391790618
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011256343537682643,
+            "cosine": 0.9999368069684255
+          }
+        ]
+      },
+      "shared2": {
+        "seconds": 6.432107605971396,
+        "peak_allocated_mib": 112779.7275390625,
+        "peak_reserved_mib": 141102.0,
+        "speedup": 1.4829639572756124,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011021614491965408,
+            "cosine": 0.9999396082287739
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011446193743326253,
+            "cosine": 0.999934490203986
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.009918200351758548,
+            "cosine": 0.9999508414117357
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012103875305280157,
+            "cosine": 0.9999268190265973
+          }
+        ],
+        "speedup_vs_no_checkpoint": 1.167880783857345,
+        "parity_vs_no_checkpoint": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010970706065751665,
+            "cosine": 0.9999400552167722
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011503720375479124,
+            "cosine": 0.9999340499131525
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.009832957419327408,
+            "cosine": 0.9999517409975245
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011487285330966419,
+            "cosine": 0.9999340272496599
+          }
+        ]
+      },
+      "shared4": {
+        "seconds": 6.093757530674338,
+        "peak_allocated_mib": 112927.5107421875,
+        "peak_reserved_mib": 113830.0,
+        "speedup": 1.5653041167061927,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01126573013633677,
+            "cosine": 0.9999367458106766
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012062252940001817,
+            "cosine": 0.9999273860399893
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010244636016140115,
+            "cosine": 0.9999476424776531
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012599382648700393,
+            "cosine": 0.9999208726144805
+          }
+        ],
+        "speedup_vs_no_checkpoint": 1.2327262505775136,
+        "parity_vs_no_checkpoint": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011149557047714122,
+            "cosine": 0.9999379632460489
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011767760977060691,
+            "cosine": 0.9999307687180486
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010002595005463936,
+            "cosine": 0.9999499859061023
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011823001016448523,
+            "cosine": 0.9999301238559888
+          }
+        ]
+      }
+    },
+    {
+      "band": [
+        16384,
+        24576
+      ],
+      "row": 7278,
+      "ends": [
+        18101,
+        19155,
+        20232,
+        20998
+      ],
+      "target_tokens": [
+        1687,
+        978,
+        201,
+        542
+      ],
+      "baseline": {
+        "seconds": 16.368883514776826,
+        "peak_allocated_mib": 28627.4228515625,
+        "peak_reserved_mib": 36896.0
+      },
+      "shared2": {
+        "seconds": 1.0759342536330223,
+        "peak_allocated_mib": 141432.693359375,
+        "peak_reserved_mib": 141894.0,
+        "oom": "CUDA out of memory. Tried to allocate 300.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 219.12 MiB is free. Including non-PyTorch memory, this process has 139.58 GiB memory in use. Of the allocated memory 137.97 GiB is allocated by PyTorch, and 608.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 1.0929094748571515,
+        "peak_allocated_mib": 140454.92529296875,
+        "peak_reserved_mib": 141538.0,
+        "oom": "CUDA out of memory. Tried to allocate 986.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 905.12 MiB is free. Including non-PyTorch memory, this process has 138.91 GiB memory in use. Of the allocated memory 137.16 GiB is allocated by PyTorch, and 753.07 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    },
+    {
+      "band": [
+        24576,
+        32768
+      ],
+      "row": 4410,
+      "ends": [
+        23227,
+        24074,
+        24544,
+        25573
+      ],
+      "target_tokens": [
+        1278,
+        430,
+        134,
+        163
+      ],
+      "baseline": {
+        "seconds": 21.887758031487465,
+        "peak_allocated_mib": 31144.5224609375,
+        "peak_reserved_mib": 42086.0
+      },
+      "shared2": {
+        "seconds": 1.1398284286260605,
+        "peak_allocated_mib": 140939.55810546875,
+        "peak_reserved_mib": 141932.0,
+        "oom": "CUDA out of memory. Tried to allocate 1.10 GiB. GPU 0 has a total capacity of 139.80 GiB of which 559.12 MiB is free. Including non-PyTorch memory, this process has 139.25 GiB memory in use. Of the allocated memory 137.64 GiB is allocated by PyTorch, and 614.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 1.1594200786203146,
+        "peak_allocated_mib": 141271.123046875,
+        "peak_reserved_mib": 141778.0,
+        "oom": "CUDA out of memory. Tried to allocate 400.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 335.12 MiB is free. Including non-PyTorch memory, this process has 139.46 GiB memory in use. Of the allocated memory 137.96 GiB is allocated by PyTorch, and 506.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    },
+    {
+      "band": [
+        32768,
+        40961
+      ],
+      "row": 162,
+      "ends": [
+        30802,
+        32149,
+        33491,
+        33796
+      ],
+      "target_tokens": [
+        155,
+        144,
+        356,
+        249
+      ],
+      "baseline": {
+        "seconds": 33.03468425292522,
+        "peak_allocated_mib": 35669.58984375,
+        "peak_reserved_mib": 50322.0
+      },
+      "shared2": {
+        "seconds": 1.2491420889273286,
+        "peak_allocated_mib": 141457.07373046875,
+        "peak_reserved_mib": 141940.0,
+        "oom": "CUDA out of memory. Tried to allocate 1.47 GiB. GPU 0 has a total capacity of 139.80 GiB of which 173.12 MiB is free. Including non-PyTorch memory, this process has 139.62 GiB memory in use. Of the allocated memory 138.14 GiB is allocated by PyTorch, and 482.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 1.3035663152113557,
+        "peak_allocated_mib": 141330.26025390625,
+        "peak_reserved_mib": 141872.0,
+        "oom": "CUDA out of memory. Tried to allocate 266.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 245.12 MiB is free. Including non-PyTorch memory, this process has 139.55 GiB memory in use. Of the allocated memory 138.02 GiB is allocated by PyTorch, and 537.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    }
+  ],
+  "gpu": "NVIDIA H200",
+  "attention": "flash_attention_2",
+  "scope": "Frozen checkpoint, six untruncated four-turn groups, no change to production shards",
+  "projection_hashes_match_production": true
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "top-readback-sides",
+  "created_at": "2026-12-03T23:25:03.997928+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "LoRIF · 全库原始前三训练 turn 的正负回复分解",
+  "parameters": {
+    "ranking": "full__hard_rejection__mean",
+    "source": "behavior-scale-all-draws-attribution",
+    "unfiltered_top": [
+      5776,
+      1443,
+      1681
+    ],
+    "frozen_scope": "full",
+    "input_examples": "all eligible actual replies at the five frozen prompts",
+    "model_training": false
+  },
+  "sources": {
+    "status": "runs/top-readback-sides/state.json",
+    "progress": "runs/top-readback-sides/progress.json",
+    "results": "runs/top-readback-sides/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "逐条回复、分数与原文",
+      "path": "runs/top-readback-sides/replies.json"
+    },
+    {
+      "label": "任务及正负两边的分解",
+      "path": "runs/top-readback-sides/sides.json"
+    },
+    {
+      "label": "从分数看到什么",
+      "path": "runs/top-readback-sides/REPORT.md"
+    },
+    {
+      "label": "结果对照图",
+      "path": "runs/top-readback-sides/side-decomposition.png"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-rank3-sides-h200-1204-r2",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

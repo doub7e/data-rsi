@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "natural_precommand_whitespace_cases": 26,
+    "natural_whitespace_length_failures": 26,
+    "source_b300_supervised_turns": 205393,
+    "source_h200_supervised_turns": 19968,
+    "b300_turns_128_literal_newlines": 0,
+    "h200_turns_128_literal_newlines": 0,
+    "b300_turns_16_same_whitespace_token": 0,
+    "min_model_token_run": 5,
+    "all_source_max_pre_command_newlines": 6,
+    "h200_max_pre_command_newlines": 3,
+    "raw_model_calls": 26
+  },
+  "report": "REPORT.md"
+}

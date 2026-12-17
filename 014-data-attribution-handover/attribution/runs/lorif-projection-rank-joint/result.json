@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "curvature_rows": 32,
+    "ranked_source_rows": 48,
+    "previously_unseen_distinct_sources": 80,
+    "original_modules": 21,
+    "queries": 3,
+    "seeds": 2,
+    "ridge_both_seeds_passing_configs": 7,
+    "dot_both_seeds_passing_configs": 0,
+    "current_1x_rank4_ridge_both_seeds_pass": 0,
+    "8x_rank4_ridge_both_seeds_pass": 1
+  },
+  "report": "REPORT.md",
+  "all_query_results": "comparison.json"
+}

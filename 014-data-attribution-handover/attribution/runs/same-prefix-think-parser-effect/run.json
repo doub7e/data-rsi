@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-think-parser-effect",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T17:38:52.400641+00:00",
+  "title": "LoRIF · 重复思考标签对 Harbor 解析的单处改动验证",
+  "tags": [
+    "same-prefix",
+    "reasoning-tags",
+    "parser"
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-parser-effect-1205-r2"
+  },
+  "parameters": {
+    "source": "behavior-native-parser-sampling",
+    "count": 336,
+    "action_execution": false
+  },
+  "sources": {
+    "status": "runs/same-prefix-think-parser-effect/state.json",
+    "progress": "runs/same-prefix-think-parser-effect/progress.json",
+    "results": "runs/same-prefix-think-parser-effect/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原始生成来源及固定改动",
+      "path": "runs/same-prefix-think-parser-effect/frozen-source.json"
+    },
+    {
+      "label": "逐条原版与对照判定",
+      "path": "runs/same-prefix-think-parser-effect/effects.json"
+    },
+    {
+      "label": "因果范围和解析结果",
+      "path": "runs/same-prefix-think-parser-effect/REPORT.md"
+    }
+  ]
+}

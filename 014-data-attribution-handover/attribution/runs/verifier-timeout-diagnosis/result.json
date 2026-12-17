@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-10T07:45:56.675176+00:00",
+  "metrics": {
+    "vt_trials": 36,
+    "affected_tasks": 5,
+    "median_verifier_s_affected": 50,
+    "median_verifier_s_unaffected": 8,
+    "clean_final_state_checked": 2
+  },
+  "counts_by_task": {
+    "analyze-access-logs": [
+      13,
+      104
+    ],
+    "log-summary": [
+      10,
+      102
+    ],
+    "acl-permissions-inheritance": [
+      5,
+      50
+    ],
+    "sparql-professors-universities": [
+      4,
+      21
+    ],
+    "gomoku-planner": [
+      2,
+      4
+    ],
+    "d8d92009": [
+      1,
+      97
+    ],
+    "amuse-install": [
+      1,
+      96
+    ]
+  },
+  "verifier_duration_s": {
+    "analyze-access-logs": {
+      "n": 71,
+      "median": 54,
+      "p90": 146,
+      "ge600": 4
+    },
+    "log-summary": {
+      "n": 71,
+      "median": 51,
+      "p90": 175,
+      "ge600": 4
+    },
+    "acl-permissions-inheritance": {
+      "n": 24,
+      "median": 42,
+      "ge600": 3
+    },
+    "sparql-professors-universities": {
+      "n": 21,
+      "median": 41,
+      "ge600": 4
+    },
+    "jsonl-aggregator": {
+      "n": 71,
+      "median": 8,
+      "max": 335
+    },
+    "pandas-etl": {
+      "n": 70,
+      "median": 7,
+      "max": 183
+    },
+    "amuse-install": {
+      "n": 70,
+      "median": 13,
+      "max": 214
+    }
+  },
+  "agent_apt_effect": "4 个受影响任务的 97 次 verifier 中，agent 自己跑过 apt 的 5 次 verifier 中位 8 s、无超时；其余 92 次中位 46 s、14 次超时",
+  "by_arm_scratch_eval": {
+    "base": [
+      4,
+      27
+    ],
+    "a": [
+      6,
+      31
+    ],
+    "b": [
+      1,
+      23
+    ]
+  },
+  "conclusion": "verifier 超时是 tests/test.sh 现场联网安装（apt-get update/install curl、curl 下载 uv、uv pip install pytest）在部分时刻卡满 900 s 所致：受影响任务的 verifier 时长本就长尾（中位 40–55 s，约 25% 超过 100 s），不需要联网安装或镜像已装好依赖的任务中位 7–13 s；两条超时轨迹的最终终端状态干净（任务已完成、shell 空闲），没有遗留进程。与模型组别无明显关系。唯一的行为依赖：agent 若自己先跑过 apt-get update，verifier 会更快（5 例）。",
+  "recommendation": "把 VerifierTimeoutError 视为基础设施失败：同 seed 重跑直到得到判定，不按“重复 null 计 0”处理（与 EnvironmentStartTimeoutError 相同）。"
+}

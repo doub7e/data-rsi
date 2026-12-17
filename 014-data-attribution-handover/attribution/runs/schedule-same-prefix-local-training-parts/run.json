@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "schedule-same-prefix-local-training-parts",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:21:32.449760+00:00",
+  "title": "LoRIF · 日期结束表达式归因的全库原始前三分解",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-schedule-train-parts-1205"
+  },
+  "sources": {
+    "status": "runs/schedule-same-prefix-local-training-parts/state.json",
+    "progress": "runs/schedule-same-prefix-local-training-parts/progress.json",
+    "results": "runs/schedule-same-prefix-local-training-parts/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原始排名及对照标记",
+      "path": "runs/schedule-same-prefix-local-training-parts/design.json"
+    },
+    {
+      "label": "训练各部分的真实得分",
+      "path": "runs/schedule-same-prefix-local-training-parts/partition.json"
+    },
+    {
+      "label": "实例解释",
+      "path": "runs/schedule-same-prefix-local-training-parts/REPORT.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "base_correct_states_of_10": 6,
+    "base_switches_correctly_of_5": 1,
+    "base_mean_task_contrast_log_odds": 7.587500053060844,
+    "base_greedy_valid_of_20": 20,
+    "base_greedy_correct_of_20": 15,
+    "base_ab_probability_mass_median": 0.9999999984833199,
+    "sft_correct_states_of_10": 6,
+    "sft_switches_correctly_of_5": 1,
+    "sft_mean_task_contrast_log_odds": 0.6187499701976776,
+    "sft_greedy_valid_of_20": 0,
+    "sft_greedy_correct_of_20": 0,
+    "sft_ab_probability_mass_median": 0.04045099758341239,
+    "tasks": 5,
+    "verified_observed_states": 10,
+    "sft_stronger_task_contrast": 1,
+    "diagnostic_prompt_variants_per_model": 40,
+    "neutral_variants_per_model": 20
+  },
+  "paired_outcomes": "paired-results.json",
+  "readable_evidence": "REPORT.md"
+}

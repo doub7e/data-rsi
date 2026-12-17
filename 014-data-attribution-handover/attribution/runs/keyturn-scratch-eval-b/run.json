@@ -1,0 +1,241 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-scratch-eval-b",
+ "kind": "evaluation",
+ "created_at": "2026-12-10T04:55:33.190584+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 关键 turn GRPO 从头评测 · B 组（direct 打分奖励 GRPO） · TB-dev 训练任务 15 + 留出任务 9 · 各 16 次 · Terminus-2 chatml",
+ "tags": [
+  "keyturn",
+  "grpo",
+  "from-scratch",
+  "evaluation",
+  "b"
+ ],
+ "sources": {
+  "status": "runs/keyturn-scratch-eval-b/state.json",
+  "progress": "runs/keyturn-scratch-eval-b/progress.json",
+  "results": "runs/keyturn-scratch-eval-b/result.json",
+  "evaluation_plan": "runs/keyturn-scratch-eval-b/evaluation-plan.json",
+  "trajectories": "runs/keyturn-scratch-eval-b/jobs"
+ },
+ "parameters": {
+  "parent_analysis": "keyturn-scratch-eval",
+  "model": "runs/keyturn-grpo-b/out/merged",
+  "training_run": "keyturn-grpo-b",
+  "tasks": {
+   "train": [
+    "1a87dfeb-8ebb-4124-b8ee-b76020ca",
+    "1d7ab372-5c14-492c-85da-e2a7e7e3",
+    "43210b08-43ab-4949-a091-a8e1dd83",
+    "7b5c7cbb-5182-4d11-9979-2dfa017e",
+    "949155ae-3b77-483c-96c2-7f0f423c",
+    "amuse-install",
+    "analyze-access-logs",
+    "broken-python",
+    "d0dda5fa-b4e8-4a32-8304-68f5d993",
+    "d8d92009-1ee1-40b2-8c4f-e7b63e31",
+    "jsonl-aggregator",
+    "log-summary",
+    "pandas-etl",
+    "pandas-sql-query",
+    "recover-accuracy-log"
+   ],
+   "heldout": [
+    "63a70070-8102-4261-bfdf-16d15314",
+    "7871a8ce-166a-4b02-9268-5ced8412",
+    "9f265505-9475-435e-9abf-e46835a7",
+    "acl-permissions-inheritance",
+    "af2eb409-fff6-479d-81d6-c29bf13e",
+    "c3e50747-1d94-4050-ae66-a35c7ecf",
+    "cf794b03-f8b8-4469-b70f-86f77ab4",
+    "f4c905fc-4ad8-4509-a669-90eb8299",
+    "sparql-professors-universities"
+   ]
+  },
+  "repeats": 16,
+  "seed_base": 2026121000,
+  "concurrency": 32,
+  "protocol": "每组模型各起一个 vLLM serve（chatml 模板，B300），用 ProbeTerminus2 从第 0 次调用开始完整解题，原 verifier 判定；采样、上下文、agent 超时 1800 s、verifier 超时与 runs/eval-coldstart-chatml 相同（configs/audit-eval.json），仅并发改为 32。任务：训练任务 15 个（A/B 训练所用关键 turn context 的来源任务）+ 留出任务 9 个（TB-dev 中在 eval-coldstart-chatml 70×4 里 0<通过数<4、且不在训练集的全部任务）。每个任务 16 次；trial (task, r) 在三组中用同一 seed，三组只差模型。通过 = reward == 1.0。",
+  "null_reward_rule": "预先登记（2026-12-10，提交前）：基础设施失败（audit_eval.INFRA、沙箱被抢占、EnvironmentStartTimeoutError）在同一 pass 内同 seed 重跑（keyturn_bon_worker.infra_failure，最多 6 次）。pass 结束后仍为 reward=null 的 trial 归档到 recovery/ 并以同一 seed 再跑一次（fill 1）；若仍以同类错误得到 null，主分析计 0（失败），并报告不做该裁定（排除）的敏感性分析 result-noadj.json。三组规则相同。EnvironmentStartTimeoutError 不是结局，一律重跑。",
+  "code": "scripts/scratch_eval.py, scripts/run_scratch_eval.sh, scripts/scratch_eval_controller.sh, scripts/audit_eval.py",
+  "jobs": {
+   "worker": "lorif-c-se-b-run-1210",
+   "serve": "lorif-c-se-b-serve-1210",
+   "fill_worker": "lorif-c-se-b-fill-1210",
+   "fill_serve": "lorif-c-se-b-serve2-1210",
+   "namespace": "runai-cvlab-shuli"
+  },
+  "protocol_amendments": [
+   "修订（2026-12-10 约 06:00 UTC，任何重跑之前决定，与结局无关）：cvlab_scratch 卷（131T，全组共享）约 05:41 UTC 起 100% 写满，三个 worker 写结果时 ENOSPC 退出。最后一次记录时间 ≥ 05:40:00 UTC 的 trial 一律归档到 recovery/ 并以同一 seed 重跑（这一时间窗内的日志与结果可能不完整），不论其 reward；更早的 trial 保留。重跑用新的 worker/serve 名（run2/serve3）。",
+   "修订（2026-12-10 11:35 UTC，用户批准；依据 runs/verifier-timeout-diagnosis：超时来自 tests/test.sh 现场联网安装卡住，与结局无关）：verifier 阶段的基础设施失败（VerifierTimeoutError；DownloadVerifierDirError 同属 verifier 产物下载失败，一并适用）不再按“重复 null 计 0”，而是以同一 seed 整条重跑（agent + verifier）直到得到判定，最多再跑 5 轮（scripts/scratch_eval_refill.py / scratch_eval_refill.sh，job 名 lorif-c-se-<arm>-rf<k>-1210 / rfs<k>）。其他类型的 null 仍按原规则。四组同一规则。修订前的三组结果保留在 runs/keyturn-scratch-eval/result-3arm.json 与 result-noadj-3arm.json。"
+  ]
+ },
+ "summary": "完成（pass 1 + fill 1 + 修订后的 verifier 基础设施失败重跑 1 个）：384/384 个 trial 全部有判定，无 null。任务等权通过率：训练任务 0.579（139/240），留出任务 0.292（42/144）。早先按原规则计 0 的裁定已作废（adjudications-superseded.json）。对比见 runs/keyturn-scratch-eval。",
+ "attempts": [
+  {
+   "job": "lorif-c-se-b-run-1210",
+   "submitted_at": "2026-12-10T04:56:30.210643+00:00",
+   "stage": "rollouts b（24 tasks × 16，并发 32）",
+   "status": "failed",
+   "finished_at": "2026-12-10T07:04:51.561136+00:00",
+   "note": "约 05:50 UTC worker 退出（ENOSPC）；控制器删除 serve 并退出（日志未能写入）；job 已删除"
+  },
+  {
+   "job": "lorif-c-se-b-serve-1210",
+   "submitted_at": "2026-12-10T04:59:31.877141+00:00",
+   "stage": "vLLM serve b（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b/out/merged）",
+   "status": "deleted",
+   "finished_at": "2026-12-10T07:04:51.561136+00:00",
+   "note": "控制器在 worker 失败后删除（ENOSPC 事故）"
+  },
+  {
+   "job": "ota-native-*（data-rsi-native=lorif-scratch-b）",
+   "status": "deleted",
+   "finished_at": "2026-12-10T05:53:00+00:00",
+   "note": "三个 worker 退出后遗留的沙箱 job，共 98 个（三组合计）已删除"
+  },
+  {
+   "job": "lorif-c-se-b-run2-1210",
+   "submitted_at": "2026-12-10T07:04:52.666232+00:00",
+   "stage": "rollouts b（24 tasks × 16，并发 32）",
+   "status": "deleted",
+   "finished_at": "2026-12-10T07:05:58.769445+00:00",
+   "note": "07:04:52 UTC 控制器 v2 写日志时遇到瞬时 ENOSPC，把成功的提交当成失败并退出；worker 尚未启动即删除，改用控制器 v3 以 run3/serve4 重新提交"
+  },
+  {
+   "job": "lorif-c-se-b-run3-1210",
+   "submitted_at": "2026-12-10T07:06:09.152964+00:00",
+   "stage": "rollouts b（24 tasks × 16，并发 32）",
+   "status": "succeeded",
+   "finished_at": "2026-12-10T10:29:52.628267+00:00",
+   "note": "done: {'trials_done': 384, 'trials_planned': 384, 'mean_reward_missing_as_zero': 0.4653, 'full_pass': 173, 'missing_reward': 11}; job deleted"
+  },
+  {
+   "job": "lorif-c-se-b-serve4-1210",
+   "submitted_at": "2026-12-10T07:06:39.794611+00:00",
+   "stage": "vLLM serve b（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b/out/merged）",
+   "status": "succeeded",
+   "finished_at": "2026-12-10T10:29:55.004717+00:00",
+   "note": "serve deleted after rollouts b（24 tasks × 16，并发 32）"
+  },
+  {
+   "job": "lorif-c-se-b-fill-1210",
+   "submitted_at": "2026-12-10T10:30:14.629400+00:00",
+   "stage": "fill 1：null 同 seed 重跑（归档于 runs/keyturn-scratch-eval-b/recovery/）",
+   "status": "succeeded",
+   "finished_at": "2026-12-10T11:02:17.109642+00:00",
+   "note": "done: {'trials_done': 384, 'trials_planned': 384, 'mean_reward_missing_as_zero': 0.4861, 'full_pass': 181, 'missing_reward': 1}; job deleted"
+  },
+  {
+   "job": "lorif-c-se-b-serve2-1210",
+   "submitted_at": "2026-12-10T10:31:47.052729+00:00",
+   "stage": "vLLM serve b（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b/out/merged）",
+   "status": "succeeded",
+   "finished_at": "2026-12-10T11:02:23.116049+00:00",
+   "note": "serve deleted after fill 1：null 同 seed 重跑（归档于 runs/keyturn-scratch-eval-b/recovery/）"
+  },
+  {
+   "job": "lorif-c-se-b-rf2-1210",
+   "submitted_at": "2026-12-10T11:37:01.774535+00:00",
+   "stage": "refill 2：verifier 基础设施失败同 seed 重跑（修订 2026-12-10，归档于 runs/keyturn-scratch-eval-b/recovery/）",
+   "status": "succeeded",
+   "finished_at": "2026-12-10T12:18:01.325279+00:00",
+   "note": "done: {'trials_done': 384, 'trials_planned': 384, 'mean_reward_missing_as_zero': 0.4861, 'full_pass': 181, 'missing_reward': 0}; job deleted"
+  },
+  {
+   "job": "lorif-c-se-b-rfs2-1210",
+   "submitted_at": "2026-12-10T11:40:35.502801+00:00",
+   "stage": "vLLM serve b（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b/out/merged）",
+   "status": "succeeded",
+   "finished_at": "2026-12-10T12:18:07.683246+00:00",
+   "note": "serve deleted after refill 2：verifier 基础设施失败同 seed 重跑（修订 2026-12-10，归档于 runs/keyturn-scratch-eval-b/recovery/）"
+  }
+ ],
+ "artifacts": [
+  {
+   "label": "冻结计划",
+   "path": "runs/keyturn-scratch-eval-b/plan.json"
+  },
+  {
+   "label": "补跑归档",
+   "path": "runs/keyturn-scratch-eval-b/recovery"
+  },
+  {
+   "label": "控制器日志",
+   "path": "runs/keyturn-scratch-eval-b/controller.log"
+  },
+  {
+   "label": "null 裁定（已被修订取代）",
+   "path": "runs/keyturn-scratch-eval-b/adjudications-superseded.json"
+  },
+  {
+   "label": "fill 前结果",
+   "path": "runs/keyturn-scratch-eval-b/result-before-fill1.json"
+  }
+ ],
+ "started_at": "2026-12-10T05:02:28.244105+00:00",
+ "incidents": [
+  {
+   "at": "2026-12-10T05:41:00+00:00",
+   "what": "cvlab_scratch 100% 满（ENOSPC）",
+   "detail": "约 05:50 UTC worker 退出（ENOSPC）；控制器删除 serve 并退出（日志未能写入）",
+   "archived_window_trials": [
+    [
+     "7871a8ce-166a--r03",
+     0.0,
+     null
+    ],
+    [
+     "7b5c7cbb-5182--r02",
+     1.0,
+     null
+    ],
+    [
+     "9f265505-9475--r01",
+     null,
+     "OSError"
+    ],
+    [
+     "acl-permissio--r03",
+     1.0,
+     null
+    ],
+    [
+     "analyze-acces--r01",
+     null,
+     "VerifierTimeoutError"
+    ],
+    [
+     "analyze-acces--r03",
+     null,
+     "OSError"
+    ],
+    [
+     "broken-python--r01",
+     1.0,
+     null
+    ],
+    [
+     "pandas-etl--r02",
+     0.0,
+     null
+    ],
+    [
+     "pandas-etl--r03",
+     1.0,
+     null
+    ]
+   ],
+   "worker_log_copy": "runs/keyturn-scratch-eval-b/attempts/worker-pod-log-run-1210.log"
+  }
+ ],
+ "metrics": {
+  "train_mean_rate": 0.5792,
+  "heldout_mean_rate": 0.2917,
+  "all_mean_rate": 0.4714,
+  "trials": 384,
+  "null_after_fill1": 0
+ },
+ "finished_at": "2026-12-10T12:24:09.607450+00:00"
+}

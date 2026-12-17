@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-all-draws-retrieval",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:55:59.056947+00:00",
+  "title": "LoRIF · 全分支差分的检索复核",
+  "parameters": {
+    "input": "same 336 natural samples",
+    "weights": "balanced per class, context, task",
+    "no_new_sampling": true
+  },
+  "sources": {
+    "status": "runs/behavior-scale-all-draws-retrieval/state.json",
+    "progress": "runs/behavior-scale-all-draws-retrieval/progress.json",
+    "results": "runs/behavior-scale-all-draws-retrieval/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "检索验证",
+      "path": "runs/behavior-scale-all-draws-retrieval/rank-review.csv"
+    },
+    {
+      "label": "扩大差分的样本、排名与稳定性",
+      "path": "runs/behavior-scale-all-draws-attribution/REPORT.md"
+    }
+  ]
+}

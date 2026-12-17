@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-scratch-eval",
+  "kind": "analysis",
+  "created_at": "2026-12-10T04:55:33.190584+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn GRPO 从头评测汇总：基座 vs A vs B vs traj vs B-center（+ A/B/B-center 第 1 个 epoch）· TB-dev 训练任务 15 + 留出任务 9 · 各 16 次",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "from-scratch",
+    "analysis"
+  ],
+  "sources": {
+    "status": "runs/keyturn-scratch-eval/state.json",
+    "results": "runs/keyturn-scratch-eval/result-all.json"
+  },
+  "parameters": {
+    "question": "A/B 只在失败关键 turn 的前缀上评测过；从第 0 步开始完整解题时，它们是否比基座更好（训练任务与留出任务）？这也是后续普通 GRPO 对照（第 2 步）的基线。",
+    "protocol": "每组模型各起一个 vLLM serve（chatml 模板，B300），用 ProbeTerminus2 从第 0 次调用开始完整解题，原 verifier 判定；采样、上下文、agent 超时 1800 s、verifier 超时与 runs/eval-coldstart-chatml 相同（configs/audit-eval.json），仅并发改为 32。任务：训练任务 15 个（A/B 训练所用关键 turn context 的来源任务）+ 留出任务 9 个（TB-dev 中在 eval-coldstart-chatml 70×4 里 0<通过数<4、且不在训练集的全部任务）。每个任务 16 次；trial (task, r) 在三组中用同一 seed，三组只差模型。通过 = reward == 1.0。",
+    "null_reward_rule": "预先登记（2026-12-10，提交前）：基础设施失败（audit_eval.INFRA、沙箱被抢占、EnvironmentStartTimeoutError）在同一 pass 内同 seed 重跑（keyturn_bon_worker.infra_failure，最多 6 次）。pass 结束后仍为 reward=null 的 trial 归档到 recovery/ 并以同一 seed 再跑一次（fill 1）；若仍以同类错误得到 null，主分析计 0（失败），并报告不做该裁定（排除）的敏感性分析 result-noadj.json。三组规则相同。EnvironmentStartTimeoutError 不是结局，一律重跑。",
+    "primary_analysis": "主分析：按任务计算通过率，任务等权平均；A−base、B−base、B−A 的差值在训练任务（15）与留出任务（9）上分别报告，95% CI 用任务层 bootstrap（4000 次，seed 20261210）。说明：任务按 4 次基线中有成有败选出，base 的 16 次新结果是对照，不用 4 次基线做对照（避免回归均值）。",
+    "linked_runs": [
+      "keyturn-scratch-eval-base",
+      "keyturn-scratch-eval-a",
+      "keyturn-scratch-eval-b",
+      "keyturn-grpo-a",
+      "keyturn-grpo-b",
+      "keyturn-grpo-eval",
+      "eval-coldstart-chatml",
+      "keyturn-scratch-eval-traj",
+      "keyturn-trajgrpo",
+      "keyturn-scratch-eval-a-ep1",
+      "keyturn-scratch-eval-b-ep1",
+      "verifier-timeout-diagnosis",
+      "keyturn-grpo-b-center",
+      "keyturn-scratch-eval-bc",
+      "keyturn-scratch-eval-bc-ep1",
+      "keyturn-d0-prompt-iter"
+    ],
+    "baseline_70x4_passes": {
+      "1a87dfeb-8ebb-4124-b8ee-b76020ca": [
+        1,
+        4
+      ],
+      "1d7ab372-5c14-492c-85da-e2a7e7e3": [
+        3,
+        4
+      ],
+      "43210b08-43ab-4949-a091-a8e1dd83": [
+        2,
+        4
+      ],
+      "7b5c7cbb-5182-4d11-9979-2dfa017e": [
+        1,
+        4
+      ],
+      "949155ae-3b77-483c-96c2-7f0f423c": [
+        1,
+        4
+      ],
+      "amuse-install": [
+        3,
+        4
+      ],
+      "analyze-access-logs": [
+        1,
+        4
+      ],
+      "broken-python": [
+        3,
+        4
+      ],
+      "d0dda5fa-b4e8-4a32-8304-68f5d993": [
+        2,
+        4
+      ],
+      "d8d92009-1ee1-40b2-8c4f-e7b63e31": [
+        3,
+        4
+      ],
+      "jsonl-aggregator": [
+        3,
+        4
+      ],
+      "log-summary": [
+        2,
+        4
+      ],
+      "pandas-etl": [
+        2,
+        4
+      ],
+      "pandas-sql-query": [
+        2,
+        4
+      ],
+      "recover-accuracy-log": [
+        3,
+        4
+      ],
+      "63a70070-8102-4261-bfdf-16d15314": [
+        2,
+        4
+      ],
+      "7871a8ce-166a-4b02-9268-5ced8412": [
+        1,
+        4
+      ],
+      "9f265505-9475-435e-9abf-e46835a7": [
+        1,
+        4
+      ],
+      "acl-permissions-inheritance": [
+        1,
+        4
+      ],
+      "af2eb409-fff6-479d-81d6-c29bf13e": [
+        1,
+        4
+      ],
+      "c3e50747-1d94-4050-ae66-a35c7ecf": [
+        1,
+        4
+      ],
+      "cf794b03-f8b8-4469-b70f-86f77ab4": [
+        1,
+        4
+      ],
+      "f4c905fc-4ad8-4509-a669-90eb8299": [
+        1,
+        4
+      ],
+      "sparql-professors-universities": [
+        3,
+        4
+      ]
+    },
+    "estimate": "每组 384 次，三组并行；预计 7–9 h（不含排队）。时间约 88% 在 agent rollout，约 20% 的 trial 跑满 30 分钟超时、占约 56% 的时间（依据 eval-coldstart-chatml 这 24 个任务的 96 次）",
+    "protocol_amendments": [
+      "修订（2026-12-10 约 06:00 UTC，任何重跑之前决定，与结局无关）：cvlab_scratch 卷（131T，全组共享）约 05:41 UTC 起 100% 写满，三个 worker 写结果时 ENOSPC 退出。最后一次记录时间 ≥ 05:40:00 UTC 的 trial 一律归档到 recovery/ 并以同一 seed 重跑（这一时间窗内的日志与结果可能不完整），不论其 reward；更早的 trial 保留。重跑用新的 worker/serve 名（run2/serve3）。",
+      "修订（2026-12-10 11:35 UTC，用户批准；依据 runs/verifier-timeout-diagnosis：超时来自 tests/test.sh 现场联网安装卡住，与结局无关）：verifier 阶段的基础设施失败（VerifierTimeoutError；DownloadVerifierDirError 同属 verifier 产物下载失败，一并适用）不再按“重复 null 计 0”，而是以同一 seed 整条重跑（agent + verifier）直到得到判定，最多再跑 5 轮（scripts/scratch_eval_refill.py / scratch_eval_refill.sh，job 名 lorif-c-se-<arm>-rf<k>-1210 / rfs<k>）。其他类型的 null 仍按原规则。四组同一规则。修订前的三组结果保留在 runs/keyturn-scratch-eval/result-3arm.json 与 result-noadj-3arm.json。"
+    ]
+  },
+  "summary": "全部 8 组完成（各组 trial 与冻结计划逐项一致、全部有判定）。训练任务（15）：base 0.525，A 0.592，B 0.579，traj 0.588，B-center 0.567，相对基座 +0.04~+0.07，CI 均跨 0。留出任务（9）：base 0.382，A 0.264（−0.118 [−0.215, −0.021]），B 0.292（−0.090），traj 0.299（−0.083），B-center 0.306（−0.076）；第 1 个 epoch：A 0.326，B 0.299，B-center 0.340。7 个训练后模型在留出任务上全部低于基座。A − traj ≈ 0（关键 turn 不优于普通 GRPO）。A 最终 − ep1 = −0.063 [−0.125, −0.007]（后续 epoch 额外损害）；A 与 B 在 ep1 的差 +0.028 [−0.035, 0.083] 不显著。B-center − B：留出 +0.014（ep1 +0.042），不显著——归一化使训练稳定但评测无可检出差别。总体：瓶颈不在奖励细节，推测在训练任务覆盖太窄（15 个）。报告：runs/keyturn-scratch-eval/report.md。",
+  "artifacts": [
+    {
+      "label": "分析脚本",
+      "path": "scripts/scratch_eval.py"
+    },
+    {
+      "label": "三组结果（主分析）",
+      "path": "runs/keyturn-scratch-eval/result-3arm.json"
+    },
+    {
+      "label": "三组结果（排除 null）",
+      "path": "runs/keyturn-scratch-eval/result-noadj-3arm.json"
+    },
+    {
+      "label": "三组结果（修订后，最终）",
+      "path": "runs/keyturn-scratch-eval/result-3arm-amended.json"
+    },
+    {
+      "label": "实验报告（中文）",
+      "path": "runs/keyturn-scratch-eval/report.md"
+    },
+    {
+      "label": "全部组统计（含完整性核对）",
+      "path": "runs/keyturn-scratch-eval/result-all.json"
+    }
+  ],
+  "started_at": "2026-12-10T05:02:28.244105+00:00",
+  "metrics": {
+    "train_base": 0.525,
+    "train_a": 0.5917,
+    "train_b": 0.5792,
+    "train_traj": 0.5875,
+    "train_bc": 0.5667,
+    "train_a-base": 0.0667,
+    "train_b-base": 0.0542,
+    "train_traj-base": 0.0625,
+    "train_a-traj": 0.0042,
+    "train_b-traj": -0.0083,
+    "train_b-a": -0.0125,
+    "train_bc-b": -0.0125,
+    "train_bc-base": 0.0417,
+    "heldout_base": 0.3819,
+    "heldout_a": 0.2639,
+    "heldout_b": 0.2917,
+    "heldout_traj": 0.2986,
+    "heldout_a-ep1": 0.3264,
+    "heldout_b-ep1": 0.2986,
+    "heldout_bc": 0.3056,
+    "heldout_bc-ep1": 0.3403,
+    "heldout_a-base": -0.1181,
+    "heldout_b-base": -0.0903,
+    "heldout_traj-base": -0.0833,
+    "heldout_a-traj": -0.0347,
+    "heldout_b-traj": -0.0069,
+    "heldout_b-a": 0.0278,
+    "heldout_a-ep1-base": -0.0556,
+    "heldout_b-ep1-base": -0.0833,
+    "heldout_a-a-ep1": -0.0625,
+    "heldout_b-b-ep1": -0.0069,
+    "heldout_bc-b": 0.0139,
+    "heldout_bc-base": -0.0764,
+    "heldout_bc-ep1-b-ep1": 0.0417,
+    "heldout_bc-ep1-base": -0.0417,
+    "heldout_bc-bc-ep1": -0.0347
+  },
+  "findings": [
+    {
+      "at": "2026-12-10T11:14:29.074914+00:00",
+      "what": "关键 turn GRPO 在留出任务上从头解题变差",
+      "detail": "留出任务 acl-permissions-inheritance 13→7（A）/8（B），sparql-professors-universities 14→11/8，af2eb409 7→3/5；训练任务 d8d92009 3→13/14、949155ae 6→11/11 提升。训练任务上的提升与留出任务上的下降在全部 24 个任务上抵消。"
+    },
+    {
+      "at": "2026-12-10T18:36:23.333297+00:00",
+      "what": "更正解读",
+      "detail": "早先（b-ep1 中期结果）写“B 的问题在奖励本身”，依据是 B ep1 的 CI 不含 0 而 A 的含 0；但 A 与 B 在 ep1 的差 +0.028 [−0.035, 0.083] 不显著，B-center 也没有改善评测，因此改为：下降从第 1 个 epoch 就开始，后续 epoch 对 A 有额外损害。"
+    }
+  ],
+  "finished_at": "2026-12-10T18:36:23.333274+00:00"
+}

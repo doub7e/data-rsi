@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-07T19:16:40.388720+00:00",
+  "metrics": {
+    "rho_c_close_per_dot": 0.028,
+    "rho_c_dot_per_tok": 0.038,
+    "rho_c_close_per_tok_topdecile": 0.129,
+    "closes_right_after_dot_share": 0.961,
+    "auroc_top_vs_bottom_close_per_dot": 0.572
+  }
+}

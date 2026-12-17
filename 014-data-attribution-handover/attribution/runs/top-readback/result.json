@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "training_turns_ranked": 19968,
+    "raw_top_analyzed": 3,
+    "failure_responses": 26,
+    "recovery_responses": 45,
+    "max_original_score_error": 5.9074339864295666e-08
+  },
+  "report": "REPORT.md",
+  "scope": "Original unfiltered signed top three; exact-curvature rerank separately documented."
+}

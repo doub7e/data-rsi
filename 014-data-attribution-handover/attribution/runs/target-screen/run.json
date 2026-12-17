@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "target-screen",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T12:58:41.002857+00:00",
+  "title": "LoRIF · 第二轮目标行为筛选：TB-dev 评测中哪些行为承担性能损失（token 上限、重复动作、卡住命令、题内成败差异）",
+  "tags": [
+    "target-selection",
+    "diagnostic",
+    "eval"
+  ],
+  "parameters": {
+    "data": "runs/eval-coldstart-{chatml,qwen3parser}: 70 tasks x 4 repeats per harness, final attempt per trial",
+    "question": "after the invalid-escape line: which remaining eval behaviors carry the performance loss and are not yet studied?",
+    "script": "scripts/target_screen.py (local, reads existing eval files only)"
+  },
+  "sources": {
+    "status": "runs/target-screen/state.json",
+    "results": "runs/target-screen/summary.json"
+  },
+  "artifacts": [
+    {
+      "label": "筛选结果",
+      "path": "runs/target-screen/summary.json"
+    },
+    {
+      "label": "脚本",
+      "path": "scripts/target_screen.py"
+    }
+  ],
+  "finished_at": "2026-12-07T12:59:15.696400+00:00",
+  "metrics": {
+    "chatml_failed_trials": 206,
+    "chatml_failed_with_cap_hit": 124,
+    "qwen3parser_failed_trials": 243,
+    "qwen3parser_failed_with_cap_hit": 219,
+    "chatml_solved_with_cap_hit": 6,
+    "chatml_solved_trials": 46,
+    "chatml_repeat_trials_solved": 4,
+    "chatml_repeat_trials_fail": 31,
+    "chatml_repeat_trials_timeout": 55,
+    "within_task_pairs": 25,
+    "heredoc_write_tasks_solved_higher": 16,
+    "heredoc_write_tasks_failed_higher": 4,
+    "max_stall_pattern_trials": 6
+  },
+  "verdict": "token-cap runaway generation is present in 124/206 failed chatml and 219/243 failed qwen3parser trials (6/46 and 6/26 solved); saved replies have short reasoning (median ~250 chars), so long reasoning appears only in capped generations (loop line). Other candidates are rare (stalling commands <= 6 trials per pattern), weakly linked within task, or already studied (parse-error repeats .548 row level; repeated exceptions .51; Python heredoc .603). Repeated identical actions track failure in chatml (5/49 solved vs 37/103 failed vs 71/124 timeout trials) but the repeated-exception line showed this family dilutes at row level."
+}

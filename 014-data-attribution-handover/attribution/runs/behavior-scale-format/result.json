@@ -1,0 +1,135 @@
+{
+  "metrics": {
+    "rollouts": 48,
+    "tasks": 12,
+    "exposed_trials": 22,
+    "exposed_tasks": 12,
+    "opportunities": 58,
+    "repeated_rejection": 6,
+    "truncated": 8,
+    "recovered": 44,
+    "oracle_agreements": 58,
+    "strict_json_only": 12,
+    "recovered_with_warning": 32,
+    "trials_with_repeated_rejection": 4,
+    "tasks_with_repeated_rejection": 3,
+    "observed_unique_contexts": 58,
+    "already_mixed_identical_contexts": 0,
+    "selected_replay_contexts": 21,
+    "prior_replay_matched_prefixes": 1,
+    "prior_replay_matched_responses": 16
+  },
+  "by_task": {
+    "bash-log-processor-fix": {
+      "trials": 4,
+      "exposed_trials": 1,
+      "opportunities": 4,
+      "strict_json_only": 0,
+      "recovered": 0,
+      "repeated_rejection": 3,
+      "truncated": 1
+    },
+    "broken-python": {
+      "trials": 4,
+      "exposed_trials": 3,
+      "opportunities": 19,
+      "strict_json_only": 5,
+      "recovered": 14,
+      "repeated_rejection": 2,
+      "truncated": 3
+    },
+    "csv-json-jsonl-merger": {
+      "trials": 4,
+      "exposed_trials": 2,
+      "opportunities": 3,
+      "strict_json_only": 1,
+      "recovered": 3,
+      "repeated_rejection": 0,
+      "truncated": 0
+    },
+    "fix_async_worker_queue": {
+      "trials": 4,
+      "exposed_trials": 4,
+      "opportunities": 11,
+      "strict_json_only": 2,
+      "recovered": 8,
+      "repeated_rejection": 0,
+      "truncated": 3
+    },
+    "grid-pathfinding": {
+      "trials": 4,
+      "exposed_trials": 2,
+      "opportunities": 2,
+      "strict_json_only": 1,
+      "recovered": 2,
+      "repeated_rejection": 0,
+      "truncated": 0
+    },
+    "iris-dataset-classification": {
+      "trials": 4,
+      "exposed_trials": 2,
+      "opportunities": 4,
+      "strict_json_only": 1,
+      "recovered": 4,
+      "repeated_rejection": 0,
+      "truncated": 0
+    },
+    "jq-data-processing": {
+      "trials": 4,
+      "exposed_trials": 1,
+      "opportunities": 4,
+      "strict_json_only": 1,
+      "recovered": 4,
+      "repeated_rejection": 0,
+      "truncated": 0
+    },
+    "jsonl-aggregator": {
+      "trials": 4,
+      "exposed_trials": 1,
+      "opportunities": 1,
+      "strict_json_only": 0,
+      "recovered": 1,
+      "repeated_rejection": 0,
+      "truncated": 0
+    },
+    "log-summary": {
+      "trials": 4,
+      "exposed_trials": 1,
+      "opportunities": 1,
+      "strict_json_only": 0,
+      "recovered": 1,
+      "repeated_rejection": 0,
+      "truncated": 0
+    },
+    "monorepo-changelog-cli": {
+      "trials": 4,
+      "exposed_trials": 1,
+      "opportunities": 1,
+      "strict_json_only": 0,
+      "recovered": 0,
+      "repeated_rejection": 0,
+      "truncated": 1
+    },
+    "pandas-etl": {
+      "trials": 4,
+      "exposed_trials": 1,
+      "opportunities": 3,
+      "strict_json_only": 1,
+      "recovered": 2,
+      "repeated_rejection": 1,
+      "truncated": 0
+    },
+    "schedule-vacation": {
+      "trials": 4,
+      "exposed_trials": 3,
+      "opportunities": 5,
+      "strict_json_only": 0,
+      "recovered": 5,
+      "repeated_rejection": 0,
+      "truncated": 0
+    }
+  },
+  "parser_revision": "2b53c2beea0e06d0a864b9cf81cfc4fbd576f7e4",
+  "oracle_sha256": "b20ad9b8931d4f92c31aa588126a342d9cc6a59396f3ef21243bd077895d9022",
+  "source": "runs/tbv2-completion-rollouts/result.json"
+}

@@ -1,0 +1,33 @@
+{
+  "metrics": {
+    "published_training_turns": 205393,
+    "h200_turns": 19968,
+    "native_samples": 336,
+    "training_second_open_before_first_close": 0,
+    "h200_second_open_before_first_close": 0,
+    "native_second_open_before_first_close": 173,
+    "training_empty_then_second_open": 0,
+    "h200_empty_then_second_open": 0,
+    "native_empty_then_second_open": 110,
+    "training_empty_without_second_open": 0,
+    "h200_empty_without_second_open": 0,
+    "native_empty_without_second_open": 0,
+    "training_unclosed_at_end": 0,
+    "h200_unclosed_at_end": 0,
+    "native_unclosed_at_end": 179,
+    "training_never_closes": 0,
+    "h200_never_closes": 0,
+    "native_never_closes": 3,
+    "training_first_json_like_before_close": 20,
+    "h200_first_json_like_before_close": 4,
+    "native_first_json_like_before_close": 1,
+    "training_no_think_tags": 491,
+    "h200_no_think_tags": 29,
+    "native_no_think_tags": 0
+  },
+  "census": "counts.json",
+  "source_examples": "training-examples.json",
+  "benchmarks": "benchmark-native.json",
+  "report": "REPORT.md",
+  "report_sha256": "3ad383d319b8cf5e3345ea9efb3be6535d8e16bf42d7f4070f03ddda5b018f8d"
+}

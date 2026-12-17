@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LoRIF 召回审阅</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7f7;--card:#fff;--ink:#10212a;--muted:#52646c;--edge:#dce5e5;--blue:#16465a;--green:#126448;--green-soft:#e5f3ed;--red:#8a3729;--red-soft:#f7ece7;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--body:"Geist","Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6}
+a{color:var(--blue);text-underline-offset:.22em}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.055em;line-height:1.1}
+h2{font-size:1.55rem;letter-spacing:-.025em}
+h3{line-height:1.35;font-size:1.06rem}
+h4{font-size:.92rem}
+code{font: .82em var(--mono);overflow-wrap:anywhere}
+kbd,button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #13787d;outline-offset:3px}
+header.site{background:#102b36;color:#f2f9f9}
+.hero{max-width:1250px;margin:auto;padding:2.7rem 2rem 2.5rem}
+.hero p{margin:.7rem 0 1.3rem;color:#d3e4e9;max-width:48rem}
+.hero nav{display:flex;gap:1rem;flex-wrap:wrap}
+.hero nav a{color:#eff9fa;font-weight:650}
+main{max-width:1250px;margin:auto;padding:1.6rem 2rem 4rem}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1.1rem;border:1px solid var(--edge);border-radius:.8rem;overflow:hidden;background:var(--card)}
+.overview>div{padding:.8rem 1.18rem;border-inline-end:1px solid var(--edge)}
+.overview>div:last-child{border-inline-end:0}
+.overview dt{font-size:.79rem;color:var(--muted)}
+.overview dd{margin:0;font:1.43rem var(--mono);font-weight:650}
+.caption{font-size:.91rem;color:var(--muted);margin-bottom:.42rem}
+.layout{display:grid;grid-template-columns:1fr 16rem;gap:1.5rem;align-items:start}
+.layout>div{min-width:0}
+.section-title{margin:2.2rem 0 .68rem}
+.section-title h2{margin-bottom:.3rem}
+.sidebar{position:sticky;top:1rem;padding:.8rem 0 1rem;border-inline-start:1px solid var(--edge);padding-inline-start:1rem}
+.sidebar a{display:block;text-decoration:none;padding:.32rem 0;overflow-wrap:anywhere}
+.sidebar a:hover{text-decoration:underline}
+.sidebar span{color:var(--muted);font: .82em var(--mono);margin-left:.25rem;white-space:nowrap}
+.sidebar h3{margin:1rem 0 .38rem;font-size:.89rem}
+.sidebar h3:first-child{margin-top:0}
+.controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:1rem 0 .7rem}
+.controls button{border:1px solid var(--edge);background:white;padding:.38rem .73rem;border-radius:.4rem;color:var(--blue);font-weight:620;font-size:.86rem}
+.controls button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.controls label{display:flex;align-items:center;gap:.38rem;font-size:.84rem;color:var(--muted)}
+.controls input{border:1px solid var(--edge);border-radius:.4rem;padding:.38rem .52rem;min-width:8rem;width:15rem;background:white;color:var(--ink)}
+.controls select{font:inherit;border:1px solid var(--edge);border-radius:.4rem;padding:.35rem;background:white;color:var(--ink)}
+.quiet{color:var(--muted);font-size:.83rem}
+.empty{padding:1rem;margin:.5rem 0;border:1px dashed var(--edge);border-radius:.5rem;color:var(--muted)}
+.card{background:white;border:1px solid var(--edge);border-radius:.72rem;overflow:hidden;margin:.75rem 0;scroll-margin-block:1rem}
+.card:target,.reply:target{border-color:#4c898c;outline:2px solid #79a7a9;outline-offset:-1px}
+.card>header{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem}
+.card>header>div{min-width:0;overflow-wrap:anywhere}
+.rank{font:.95rem var(--mono);font-weight:700;min-width:2.8rem;color:var(--blue)}
+.permalink{margin-left:auto;font:1rem var(--mono);text-decoration:none}
+.ranks-note{padding:0 1rem .6rem;color:var(--muted);font-size:.79rem}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--edge);border-block:1px solid var(--edge)}
+.score-grid>div{background:#f8faf9;padding:.38rem .65rem .48rem;font: .9rem var(--mono);font-weight:630}
+.score-grid>div>span:first-child{display:block;font: .8rem var(--body);color:var(--muted);margin-bottom:.14rem}
+.score-grid>div.total{background:#eaf2f4;color:var(--blue)}
+.sample-body,.reply-body{padding:.7rem 1rem .96rem}
+details{margin:.44rem 0}
+summary{cursor:pointer;font-size:.9rem;font-weight:620;color:var(--blue);overflow-wrap:anywhere}
+summary:hover{text-decoration:underline;text-underline-offset:.2em}
+details details{margin-left:.7rem}
+pre code{font:inherit}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:26rem;background:#f4f7f7;border:1px solid var(--edge);border-radius:.4rem;padding:.7rem;margin:.42rem 0 .66rem;font:.83rem/1.62 var(--mono);color:#142831}
+.origin{color:var(--muted);margin-top:.38rem}
+.digest{display:block}
+.table-shell{overflow:auto;margin:.6rem 0 .9rem}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:.36rem .5rem;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:650}
+td{font-size:.82rem}
+.context{padding:0 .9rem .6rem}
+.context>header{padding:.8rem .1rem .55rem;justify-content:space-between}
+.context-metrics{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.label{display:inline-block;padding:.08rem .43rem;border-radius:.38rem;background:#eaf0f2;color:#284c5b;font:.78rem var(--body);font-weight:620}
+.label.failure{background:var(--red-soft);color:var(--red)}
+.label.recovery{background:var(--green-soft);color:var(--green)}
+.record-group{margin:.65rem 0;padding:.55rem .7rem;border:1px solid var(--edge);border-radius:.45rem}
+.reply{border:1px solid var(--edge);border-radius:.45rem;margin:.46rem 0}
+.reply>summary{padding:.43rem .52rem}
+.reply>summary>code,.reply>summary>.quiet{margin-left:.32rem}
+[hidden]{display:none!important}
+@media(max-width:910px){.layout{display:block}.sidebar{display:none}}
+@media(max-width:530px){.hero{padding:1.7rem 1rem}.overview{grid-template-columns:1fr 1fr}.overview>div{border:1px solid var(--edge);padding:.62rem .7rem}.overview dd{font-size:1.15rem}main{padding:1rem 1rem 2rem}.card>header{gap:.45rem}.score-grid>div{font-size:.76rem}.controls input{width:11rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site">
+<div class="hero">
+<h1>LoRIF 召回审阅</h1>
+<p>$title</p>
+<nav aria-label="页面区段"><a href="#query">Query 构造</a><a href="#rankings">原始榜单</a><a href="#benchmark">Benchmark 轨迹</a></nav>
+</div>
+</header>
+<main>
+<dl class="overview">
+<div><dt>全库训练 turn</dt><dd>$corpus</dd></div>
+<div><dt>同前缀再次被拒</dt><dd>$failure_count</dd></div>
+<div><dt>同前缀恢复</dt><dd>$recovery_count</dd></div>
+<div><dt>用于配对的前缀</dt><dd>$context_count</dd></div>
+</dl>
+<p class="caption">$conditioning</p>
+<p class="caption">$chronology</p>
+
+<section id="query" class="card context" aria-labelledby="query-heading">
+<header><div><h2 id="query-heading">Query 构造</h2>
+<p class="caption">上一轮已被拒绝时，下一条回复再次被拒还是恢复</p></div></header>
+<ol>
+<li>每个前缀固定真实历史，再采样当前一条助手回复。用原版 Harbor 重放可见回复，标签来自解析器。警告后接受也计为恢复。</li>
+<li>每条回复用服务器保存的原始 prompt ID 作条件，只对当前回复的原始生成 token 计算平均预测损失并求梯度。历史不参与损失。</li>
+<li>每个前缀先算“再次被拒的平均梯度减恢复的平均梯度”。同一题的前缀等权平均，再把各题等权平均。</li>
+</ol>
+<p class="caption">下表权重带符号。点击任一前缀可展开完整 API 请求，再点击单条回复查看原始生成文本、token ID 和 Harbor 判定。</p>
+$query_groups
+</section>
+<div class="layout">
+<div>
+<section id="rankings" aria-labelledby="rank-heading">
+<div class="section-title"><h2 id="rank-heading">训练样本</h2>
+<p class="caption">两种曲率分别沿原始全库分数取前 $top_k。页面保存两列榜首的并集，共 $sample_count 条训练 turn。排名分数等于再次被拒侧减恢复侧。分数高低可与相邻工具反馈直接对照。</p></div>
+<details><summary>并排查看两种曲率的实际原始名次</summary>$rank_table</details>
+<div class="controls" id="rank-controls" hidden>
+<button type="button" data-mode="exact" aria-pressed="true">精确曲率</button>
+<button type="button" data-mode="rank128" aria-pressed="false">Rank 128</button>
+<label>搜索训练样本 <input type="search" id="candidate-search" placeholder="Turn、任务或原文"></label>
+</div>
+<p id="visible-candidates" class="quiet" aria-live="polite"></p>
+<div id="candidate-list" data-top-k="$top_k">$candidate_cards</div>
+<p id="no-candidates" class="empty" hidden>当前榜单没有符合搜索条件的样本。</p>
+</section>
+<section id="benchmark" aria-labelledby="benchmark-heading">
+<div class="section-title"><h2 id="benchmark-heading">Benchmark 轨迹</h2>
+<p class="caption">每组共享同一历史。原 rollout 的实跑反馈与重采样回复的 Harbor 离线判定分别展示。打开回复查看实际生成文本、拆分后的 API 字段和生成 ID。</p></div>
+<div class="controls" id="reply-controls" hidden><label>显示 <select id="reply-filter"><option value="">全部回复</option><option>再次被拒</option><option>恢复</option></select></label></div>
+$benchmarks
+</section>
+</div>
+<nav class="sidebar" aria-label="跳转">
+<h3>训练样本</h3><a href="#rankings">回到榜单与搜索</a>
+<h3>Benchmark 前缀</h3>
+$context_links
+</nav>
+</div>
+</main>
+<script>
+(() => {
+  const container = document.getElementById('candidate-list');
+  const controls = document.getElementById('rank-controls');
+  const search = document.getElementById('candidate-search');
+  const head = Number(container.dataset.topK);
+  const cards = Array.from(container.querySelectorAll('[data-candidate]'));
+  const buttons = Array.from(controls.querySelectorAll('[data-mode]'));
+  const visibleCount = document.getElementById('visible-candidates');
+  const empty = document.getElementById('no-candidates');
+  let mode = 'exact';
+  function update() {
+    const needle = search.value.trim().toLowerCase();
+    let visible = 0;
+    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    const rank = card => Number(card.dataset[mode]) || Infinity;
+    cards.sort((a, b) => rank(a) - rank(b));
+    for (const card of cards) {
+      const position = rank(card);
+      card.hidden = position > head || (needle && !card.textContent.toLowerCase().includes(needle));
+      card.querySelector('[data-rank-label]').textContent = Number.isFinite(position) ? '#' + position : '—';
+      for (const item of card.querySelectorAll('[data-score-mode]')) item.hidden = item.dataset.scoreMode !== mode;
+      if (!card.hidden) visible += 1;
+      container.appendChild(card);
+    }
+    empty.hidden = visible > 0;
+    visibleCount.textContent = '显示 ' + visible + ' / ' + head + ' 条';
+  }
+  for (const button of buttons) button.addEventListener('click', () => { mode = button.dataset.mode; update(); });
+  search.addEventListener('input', update);
+  controls.hidden = false;
+  update();
+  const replyFilter = document.getElementById('reply-filter');
+  const filterControls = document.getElementById('reply-controls');
+  const replies = [...document.querySelectorAll('[data-benchmark-reply]')];
+  function filterReplies() {
+    for (const reply of replies) reply.hidden = Boolean(replyFilter.value && reply.querySelector('.label').textContent !== replyFilter.value);
+  }
+  filterControls.hidden = false;
+  replyFilter.addEventListener('change', filterReplies);
+  function reveal() {
+    const key = location.hash.slice(1);
+    const target = document.getElementById(key);
+    if (!target) return;
+    if (target.matches('[data-candidate]') && target.hidden) {
+      search.value = '';
+      if (Number(target.dataset[mode]) > head || !target.dataset[mode]) mode = mode === 'exact' ? 'rank128' : 'exact';
+      update();
+    }
+    if (target.matches('[data-benchmark-reply]')) {
+      if (target.hidden) { replyFilter.value = ''; filterReplies(); }
+      target.open = true;
+    }
+    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange', reveal);
+  if (location.hash) reveal();
+})();
+</script>
+</body></html>
+

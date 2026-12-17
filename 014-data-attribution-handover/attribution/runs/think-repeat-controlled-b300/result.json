@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "full_trajectories": 9437,
+    "native_replies": 158,
+    "controlled_directions": 7,
+    "h200_source_row_overlap_top12": 0
+  },
+  "report": "REPORT.md"
+}

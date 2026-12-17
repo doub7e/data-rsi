@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "training_turns": 3,
+    "variants": 8,
+    "target_partitions": 5,
+    "largest_additivity_residual": 0.04802634773750958,
+    "largest_endpoint_replay_error": 0.03027850853341807
+  },
+  "score_artifact": "scores.json",
+  "report": "REPORT.md"
+}

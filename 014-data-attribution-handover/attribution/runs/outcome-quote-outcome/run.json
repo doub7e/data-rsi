@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "outcome-quote-outcome",
+  "title": "LoRIF · 模型日志脚本的限定符对原题得分的影响",
+  "kind": "analysis",
+  "created_at": "2026-12-03T14:17:20.260843+00:00",
+  "status": "planned",
+  "parameters": {
+    "frozen_protocol": "Four fixed natural quoted writes in bash-log-processor-fix. In an isolated CPU container restore clean original task files prior to each arm. Remove only two matching delimiter quotes, generate script, run once with bash, compare original grader score, per-file exact output, script hash and preservation of literal variables. Count score==1 as exact success; report partial grade."
+  },
+  "sources": {
+    "status": "runs/outcome-quote-outcome/state.json",
+    "progress": "runs/outcome-quote-outcome/progress.json",
+    "results": "runs/outcome-quote-outcome/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "报告和分母",
+      "path": "runs/outcome-quote-outcome/REPORT.md"
+    },
+    {
+      "label": "model-writes.json",
+      "path": "runs/outcome-quote-outcome/model-writes.json"
+    },
+    {
+      "label": "paired-sandbox-results.json",
+      "path": "runs/outcome-quote-outcome/paired-sandbox-results.json"
+    }
+  ]
+}

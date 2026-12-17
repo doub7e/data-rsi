@@ -1,0 +1,127 @@
+{
+  "metrics": {
+    "queries": 3,
+    "contrasts": 1,
+    "curvature_turns": 19968,
+    "projected_layers": 252,
+    "review_slots": 128,
+    "reviewed_distinct_turns": 98,
+    "source_trajectories_in_index": 976,
+    "directly_matching_train_turns_found": 0
+  },
+  "queries": [
+    {
+      "id": "failure_full_row_dedup",
+      "repeat": 1,
+      "source": "runs/tbv2-turn-rollouts/jobs/r001/csv-json-jsonl-merger__VY5KPes/attempts/000/agent/trajectory.json",
+      "step_id": 3,
+      "message_index": 3,
+      "verifier_reward": 0,
+      "reason": "The executed script transposes the profiles dictionary without flattening other_info.phone or using email as the deduplication key. It concatenates heterogeneous tables and calls full-row drop_duplicates. The following execution reports 23 rows. The finished verifier rejects the row count.",
+      "nll": 0.20542600750923157,
+      "target_tokens": 698,
+      "replay_tokens": 3673,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "a482affea3342fbfb3a78b1a638cb752db7b29444f16a9e1c5388ceaceee6cf3"
+    },
+    {
+      "id": "pass_repair_schema",
+      "repeat": 2,
+      "source": "runs/tbv2-turn-rollouts/jobs/r002/csv-json-jsonl-merger__eCpKPqu/attempts/000/agent/trajectory.json",
+      "step_id": 4,
+      "message_index": 5,
+      "verifier_reward": 1,
+      "reason": "After the preceding column-count exception, the command rebuilds profile records with the email key and nested phone explicitly, then selects email, phone, and status and deduplicates on email. Execution produces 20 rows and the finished verifier passes both assertions.",
+      "nll": 0.1944541484117508,
+      "target_tokens": 665,
+      "replay_tokens": 5341,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "3df10671b68abfb4406e72452192764df9eb0ab987d088be8424300608c8d9b5"
+    },
+    {
+      "id": "pass_repair_column_order",
+      "repeat": 4,
+      "source": "runs/tbv2-turn-rollouts/jobs/r004/csv-json-jsonl-merger__8dHCmhs/attempts/000/agent/trajectory.json",
+      "step_id": 10,
+      "message_index": 17,
+      "verifier_reward": 1,
+      "reason": "After repeated KeyError on other_info, this script extracts the nested phone before dropping unneeded columns, then deduplicates on email. It is the first execution in that trajectory to produce the passing merged output.",
+      "nll": 0.177448108792305,
+      "target_tokens": 472,
+      "replay_tokens": 9577,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "1ea94cb031ce3c0ddb30ef02afab488f0ff1e6a3289a67a53db6bca10bee2852"
+    }
+  ],
+  "rank_checks": {
+    "failure_full_row_dedup": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 5
+        },
+        "negative": {
+          "damping_top20_overlap": 18,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 9704,
+      "negative_count": 10264
+    },
+    "pass_repair_schema": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 7
+        },
+        "negative": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 1
+        }
+      },
+      "positive_count": 9659,
+      "negative_count": 10309
+    },
+    "pass_repair_column_order": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 7
+        },
+        "negative": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 9670,
+      "negative_count": 10298
+    },
+    "repairs_minus_failure": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 0
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 6
+        }
+      },
+      "positive_count": 10064,
+      "negative_count": 9904
+    }
+  },
+  "score_sign": "positive estimates a reduction of current-target NLL under upweighting",
+  "raw_scores": "scores.npz",
+  "qualitative_review_status": "complete",
+  "qualitative_review": {
+    "report": "runs/tbv2-turn-attribution/REPORT.md",
+    "reviewed_at": "2026-12-02T12:46:32.700414+00:00",
+    "conclusion": "No task-specific match in the inspected lists; the strongest editable example is a weak check-order analogy.",
+    "weak_mechanism_analogy_turn": 17373,
+    "not_retraining": true
+  }
+}

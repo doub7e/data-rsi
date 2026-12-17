@@ -1,0 +1,12 @@
+{
+  "profile_id": "trajectory-b300",
+  "storage_rank": 4,
+  "workers": 2,
+  "base_index_config_sha256": "547d8c634ea9ddb79b1bb3cc1d5a01372dcb8f110e22f73b7c32afbdffc0f78e",
+  "base_manifest_sha256": "bad43a5a2f793c1f00b3ed879f5a871336d9b61059fb595fd917985b7298eff1",
+  "truncation_plan_sha256": "fe9c465cc9e60c65a139782be054a8d500d46694143f047962a520f5dd84690b",
+  "cutoff_len": 32768,
+  "rule": "mlfoundations/llama-factory@d20b866 SupervisedDatasetProcessor, template qwen3 (+4 empty-think tokens per target when deciding the cut), mask_history false; kept tokens in the index (qwen3_nothink) rendering",
+  "worker_source_sha256": "1321db895d3c325cb29ee337f23ba9d9d157c1a8580aa0a2aeb93d50f4898cde",
+  "normalization": "one mean over all kept assistant target tokens of the trajectory"
+}

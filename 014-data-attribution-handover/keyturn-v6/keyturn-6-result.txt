@@ -1,0 +1,217 @@
+keyturn-6 against keyturn-5: 100 of 100 episodes
+
+episodes: 100
+episodes_planned: 100
+key_turn_given: 87
+ref_key_turn_given: 81
+train: 64
+ref_train: 59
+k_same: 85
+k_moved: 5
+k_gained: 8
+k_lost: 2
+k_budget: 6
+k_budget_train: 6
+episodes_with_blocking_budget_fault: 7
+loop_episodes: 9
+loop_episodes_k_is_loop_turn: 2
+loop_episodes_loop_fault_blocking: 2
+loop_episodes_k_is_loop_turn_train: 2
+limit_episodes: 12
+limit_episodes_k_is_limit_turn: 1
+limit_episodes_limit_fault_blocking: 1
+marked_episodes: 14
+marked_episodes_k_budget: 2
+other_episodes_k_same: 74
+other_episodes: 86
+cause_turn_episodes: 71
+k_at_cause: 48
+ref_k_at_cause: 46
+ref_repeat_episodes: 30
+ref_repeat_k_same: 30
+ref_repeat_train_same: 28
+repeat_episodes: 22
+repeat_k_same: 18
+repeat_kind_same: 20
+repeat_train_same: 18
+repeat_k_effect_same: 21
+agent_fault_cause_turn_episodes: 58
+agent_fault_k_at_cause: 44
+agent_fault_ref_k_at_cause: 41
+train_added: 10
+train_removed: 5
+k_changed_not_budget_other_episodes: 9
+tokens_mean: 40952
+tokens_total: 4095230
+wall_s_median: 126
+
+kinds {'ref': {'environment': 4, 'not_finished': 12, 'unstated': 3, 'wrong_decision': 81}, 'new': {'environment': 4, 'not_finished': 6, 'unclear': 1, 'unstated': 2, 'wrong_decision': 87}}
+kind transitions {'environment -> wrong_decision': 1, 'not_finished -> environment': 1, 'not_finished -> wrong_decision': 6, 'unstated -> unclear': 1, 'unstated -> wrong_decision': 1, 'wrong_decision -> not_finished': 1, 'wrong_decision -> unstated': 1}
+K change by how the episode ended {'submit': {'gained': 2, 'lost': 1, 'same': 46}, 'turns': {'gained': 4, 'moved': 4, 'same': 24}, 'context': {'gained': 1, 'moved': 1, 'same': 9}, 'time': {'gained': 1, 'lost': 1, 'same': 6}}
+K effect by how the episode ended {'submit': {'None': 5, 'requirement': 44}, 'turns': {'None': 3, 'budget': 3, 'requirement': 26}, 'context': {'None': 2, 'budget': 2, 'requirement': 7}, 'time': {'None': 3, 'budget': 1, 'requirement': 4}}
+K against the audited cause turn {'ref': {'after': 12, 'at': 46, 'before': 11, 'no_key_turn': 2}, 'new': {'after': 11, 'at': 48, 'before': 11, 'no_key_turn': 1}, 'new_k_budget': {'after': 1, 'before': 1}}
+train by audit class {'agent_fault_silent': {'episodes': 19, 'ref_train': 15, 'train': 14}, 'agent_fault_visible': {'episodes': 39, 'ref_train': 27, 'train': 31}, 'hidden_requirement': {'episodes': 13, 'ref_train': 8, 'train': 8}, 'unfinished': {'episodes': 17, 'ref_train': 4, 'train': 6}, 'verifier_or_env': {'episodes': 12, 'ref_train': 5, 'train': 5}}
+
+checks:
+  C1_budget_k_in_submit_ended_episodes: []
+  C2_ep074_k_is_turn_59: False
+  C3_ep011_k: [5, 5, 'requirement']
+  C3_ep062_k: [2, 2, 'requirement']
+  C4_ep035_k_is_turn_3: False
+  C5_loop_episodes_with_budget_k: ['ep059', 'ep098']
+  C5_marked_episodes_with_budget_k: ['ep059', 'ep098']
+  C6_at_cause: [46, 48]
+  C6_lost_at_cause_without_budget_k: ['ep032']
+  C6_before_cause: [11, 11]
+  C7_k_changed_not_budget_other_episodes: ['ep003', 'ep020', 'ep030', 'ep032', 'ep037', 'ep045', 'ep046', 'ep063', 'ep074']
+  C8_train_added: {'ep004': {'k': 6, 'k_effect': 'requirement', 'ref_not_train_why': ['rest']}, 'ep034': {'k': 37, 'k_effect': 'budget', 'ref_not_train_why': ['no_key_turn', 'alternative', 'persistence', 'rest']}, 'ep035': {'k': 5, 'k_effect': 'requirement', 'ref_not_train_why': ['rest']}, 'ep039': {'k': 22, 'k_effect': 'requirement', 'ref_not_train_why': ['prefix_blockers', 'rest']}, 'ep046': {'k': 16, 'k_effect': 'requirement', 'ref_not_train_why': ['no_key_turn', 'alternative', 'persistence', 'rest']}, 'ep052': {'k': 48, 'k_effect': 'budget', 'ref_not_train_why': ['no_key_turn', 'alternative', 'persistence', 'rest']}, 'ep059': {'k': 34, 'k_effect': 'budget', 'ref_not_train_why': ['no_key_turn', 'alternative', 'persistence', 'rest']}, 'ep063': {'k': 4, 'k_effect': 'requirement', 'ref_not_train_why': ['prefix_blockers', 'rest']}, 'ep071': {'k': 7, 'k_effect': 'requirement', 'ref_not_train_why': ['rest']}, 'ep078': {'k': 3, 'k_effect': 'requirement', 'ref_not_train_why': ['rest']}}
+  C8_train_removed: {'ep008': {'k': 5, 'ref_k': 5, 'not_train_why': ['alternative']}, 'ep031': {'k': 6, 'ref_k': 6, 'not_train_why': ['rest']}, 'ep032': {'k': None, 'ref_k': 5, 'not_train_why': ['no_key_turn', 'alternative', 'persistence', 'rest']}, 'ep047': {'k': 48, 'ref_k': 48, 'not_train_why': ['prefix_blockers']}, 'ep049': {'k': 55, 'ref_k': 55, 'not_train_why': ['prefix_blockers', 'rest']}}
+  C9_repeat: {'ep007': {'k': [7, 7], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [False, True]}, 'ep010': {'k': [None, None], 'kind': ['not_finished', 'not_finished'], 'k_effect': [None, None], 'train': [False, False]}, 'ep011': {'k': [5, 5], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [False, False]}, 'ep027': {'k': [None, None], 'kind': ['environment', 'environment'], 'k_effect': [None, None], 'train': [False, False]}, 'ep034': {'k': [37, 37], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['budget', 'budget'], 'train': [True, True]}, 'ep035': {'k': [5, 5], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [True, False]}, 'ep037': {'k': [50, 50], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [False, False]}, 'ep040': {'k': [None, None], 'kind': ['not_finished', 'not_finished'], 'k_effect': [None, None], 'train': [False, False]}, 'ep041': {'k': [None, 23], 'kind': ['not_finished', 'wrong_decision'], 'k_effect': [None, 'budget'], 'train': [False, True]}, 'ep046': {'k': [16, 16], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [True, False]}, 'ep052': {'k': [48, 50], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['budget', 'budget'], 'train': [True, True]}, 'ep053': {'k': [None, None], 'kind': ['not_finished', 'not_finished'], 'k_effect': [None, None], 'train': [False, False]}, 'ep059': {'k': [34, 34], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['budget', 'budget'], 'train': [True, True]}, 'ep062': {'k': [2, 2], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [False, False]}, 'ep066': {'k': [1, 2], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [True, True]}, 'ep072': {'k': [8, 6], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [True, True]}, 'ep074': {'k': [6, 6], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [False, False]}, 'ep077': {'k': [None, None], 'kind': ['not_finished', 'not_finished'], 'k_effect': [None, None], 'train': [False, False]}, 'ep085': {'k': [17, 17], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['requirement', 'requirement'], 'train': [True, True]}, 'ep092': {'k': [None, None], 'kind': ['not_finished', 'not_finished'], 'k_effect': [None, None], 'train': [False, False]}, 'ep097': {'k': [None, None], 'kind': ['environment', 'not_finished'], 'k_effect': [None, None], 'train': [False, False]}, 'ep098': {'k': [50, 50], 'kind': ['wrong_decision', 'wrong_decision'], 'k_effect': ['budget', 'budget'], 'train': [True, True]}}
+  budget_k_in_other_exhausted_episodes: ['ep034', 'ep052', 'ep054', 'ep060']
+
+marked episodes (a loop turn or a limit turn):
+  ep007 (53 turns, ended: submit) loop turns [] limit turns [6] | ref wrong_decision K 7 train False | new wrong_decision K 7 (requirement) train False | alt possible pers likely rest low blockers [] | before K (482, 51491) reply [2429, 21] | audit 18 hidden_requirement
+      budget fault t5 blocks no | 1 turn, about 1 s and 10,225 context tokens. | Read a binary frame with a line-based command, flooding the context after the short header.
+      budget fault t6 blocks no LIMIT | 1 turn, about 112 s and 119 retained context tokens. The reply generated 16,384 tokens before truncation. | Spend a full reply generating a command that is cut off and never executes.
+      budget fault t11 blocks no | 1 turn, about 1 s and 136 context tokens. | Repeat the compile after inspecting the source without changing the compiler inputs or include environment.
+      budget fault t14 blocks no | 1 turn, about 1 s and 138 context tokens. | Repeat the unchanged compile after more source-file checks.
+      budget fault t37 blocks no | 1 turn, about 5 s and 186 context tokens for the startup attempt and failed probe together. | Use netcat again for the HTTP probe after the tool was already shown to be missing.
+  ep011 (30 turns, ended: context) loop turns [30] limit turns [] | ref wrong_decision K 5 train False | new wrong_decision K 5 (requirement) train False | alt possible pers likely rest low blockers [3] | before K (541, 53948) reply [2116, 16] | audit 3 agent_fault_visible
+      budget fault t2 blocks no | About 43 s and 7,043 context tokens from turns 2 to 3. | Repeated the input read after turn 1 had already displayed the full export.
+      budget fault t12 blocks no | About 2 s and 6,372 context tokens from turns 12 to 13. | Ran the program without limiting the displayed output, so the first runtime failure returned many repeated stack frames.
+      budget fault t19 blocks no | About 6 s and 791 context tokens from turns 19 to 20. | Reran the program to look for debug prints after recognizing that the current source had reversed the edges incorrectly. The run did not apply the cor
+      budget fault t24 blocks no | This turn used about 18 s and 2,078 context tokens. With the diagnostic run at turn 25, the total was 2 turns, about 20 s and 2,416 context tokens. | Reintroduced the same diagnostic prints already run in turn 17. The follow-up run reproduced the graph and singleton components without narrowing the 
+      budget fault t26 blocks no | This turn used about 47 s and 5,822 context tokens. With the run and restoration at turns 27–29, the total was 4 turns, about 65 s and 8,284 context tokens. | Spent a long reply tracing SCC extraction, then rewrote the program without fixing it and removed the diagnostic prints it meant to extend. Turn 27 ra
+      budget fault t30 blocks no LOOP | The final reply generated 13,390 tokens in about 107 s. There is no following heading to measure retained context or elapsed time beyond reply generation. | Repeated the SCC trace until the context filled and never executed a repair. Turn 28's SCC and degree defects remained, and the repeated diagnostics a
+  ep027 (60 turns, ended: context) loop turns [] limit turns [41] | ref environment K None train False | new environment K None (None) train False | alt unlikely pers unlikely rest low blockers [] | before K None reply None | audit None unfinished
+      budget fault t7 blocks no | About 1 s and 141 context tokens between turns 7 and 8. | Repeated the OCR invocation with the output target in the wrong position after the same argument interpretation was already visible.
+      budget fault t11 blocks no | About 3 s and 533 context tokens between turns 11 and 12. | Ran four OCR modes against a converted copy, using the same argument order that had already prevented the modes from taking effect.
+      budget fault t14 blocks no | About 2 s and 7,587 context tokens between turns 14 and 15. | Requested an unbounded pixel enumeration, which filled the output with individual pixel values.
+      budget fault t16 blocks no | About 1 s and 3,013 context tokens between turns 16 and 17. | Printed another sample of white pixels after a full-image scan had already established that every pixel was white.
+      budget fault t23 blocks no | About 4 s and 558 context tokens between turns 23 and 24. | Repeated the full nonwhite-pixel scan and ended with an invalid list index.
+      budget fault t26 blocks no | About 6 s and 1,420 context tokens between turns 26 and 27. | Repeated the failed PNG chunk walk from byte zero, interpreting the PNG signature as a chunk header.
+      budget fault t30 blocks no | About 7 s and 826 context tokens between turns 30 and 31. | Repeated the chunk walk with the type and length fields still reversed, even though the earlier output exposed the reversal.
+      budget fault t32 blocks no | About 3 s and 556 context tokens between turns 32 and 33. | Printed the PNG as raw terminal text after the available byte dumps had already shown the same data.
+      budget fault t38 blocks no | About 7 s and 1,566 context tokens between turns 38 and 39. | Retried decompression on the same mis-sliced IDAT bytes despite the earlier failure and a byte dump showing the length before the IDAT marker.
+      budget fault t41 blocks no LIMIT | About 132 s and 224 retained context tokens between turns 41 and 42. | Generated a tool call up to the reply limit, losing the command and advancing no work.
+      budget fault t42 blocks no | About 1 s and 746 context tokens between turns 42 and 43. | Printed a third sample of already confirmed white pixels, filtering only the enumeration heading.
+      budget fault t43 blocks no | This turn used about 10 s and 1,403 context tokens. Including the copied scripts in turns 44 and 46, the three turns used about 36 s and 4,803 context tokens. | Introduced a diagnostic that read PNG bytes without using them and printed speculation. Turns 44 and 46 copied its comment and print blocks without ad
+      budget fault t45 blocks no | About 1 s and 157 context tokens between turns 45 and 46. | Repeated the earlier OCR invocation on the same image, with the warning filtered from the output.
+      budget fault t47 blocks no | About 3 s and 352 context tokens between turns 47 and 48. | Ran an in-place image rewrite without a transformation or an inspection that could recover the configuration.
+      budget fault t48 blocks no | This turn used about 11 s and 1,619 context tokens. Turns 48–59 together used about 203 s and 20,435 context tokens. Turn 60 generated 206 tokens in about 2 s, making about 205 s through the last reply. There is no next heading to measure the final retained context or exact elapsed time. | Resumed the comment-and-print heredoc after the image rewrite. Turns 49–55 copied and enlarged it, shrinking the context available for turns 56–60, wh
+  ep035 (36 turns, ended: time) loop turns [3] limit turns [3, 4] | ref wrong_decision K 5 train False | new wrong_decision K 5 (requirement) train True | alt possible pers possible rest medium blockers [] | before K (333, 46759) reply [2311, 18] | audit 5 agent_fault_visible
+      budget fault t3 blocks no LOOP LIMIT | 1 turn, about 135 s and 16,466 context tokens, from 596 s and 63,287 tokens before turn 3 to 461 s and 46,821 tokens before turn 4. | Expanded the parser and evaluator draft into repetitive reasoning until the reply limit cut it off before any shell action.
+      budget fault t4 blocks no LIMIT | 1 turn, about 128 s and 62 retained context tokens, from 461 s and 46,821 tokens before turn 4 to 333 s and 46,759 tokens before turn 5. The 16,384 generated tokens included the discarded command. | Started a file-writing command that exceeded the reply limit, leaving the harness with an empty command and no script.
+  ep041 (28 turns, ended: context) loop turns [23, 24, 25, 28] limit turns [23, 24, 25] | ref not_finished K None train False | new not_finished K None (None) train False | alt unlikely pers unlikely rest low blockers [] | before K None reply None | audit None unfinished
+      budget fault t7 blocks no | 1 turn, about 4 s and 6,341 context tokens, from the turn 7 heading to the turn 8 heading. | Printed amplitude summaries for the entire WAV file, consuming context without recovering any words.
+      budget fault t11 blocks no | 1 turn, about 1 s and 161 context tokens. | Rechecked the file format after successfully reading the same file as PCM audio.
+      budget fault t12 blocks no | 1 turn, about 4 s and 347 context tokens. | Installed a downloader without identifying a speech model to download or using it later.
+      budget fault t13 blocks no | 1 turn, about 5 s and 292 context tokens. | Installed image OCR as a detour from transcribing a speech recording.
+      budget fault t15 blocks no | 1 turn, about 2 s and 250 context tokens. | Retried package resolution with dependencies disabled after the index had reported no candidate for the package itself.
+      budget fault t18 blocks no | 1 turn, about 4 s and 294 context tokens. | Retried the same index lookup with a source-only filter after the unfiltered lookup had found no versions.
+      budget fault t22 blocks no | 1 turn, about 2 s and 153 context tokens. | Forced reinstallation of a package the index had repeatedly failed to resolve.
+      budget fault t23 blocks no LOOP LIMIT | Turn 23 alone used about 157 s and 16,466 context tokens. With its continuations at turns 24 and 25, the total was 3 turns, about 341 s and 49,398 context tokens. | Repeated a list of transcription ideas until the reply limit cut it off. The next two replies reacted to the resulting format errors and continued the
+      budget fault t28 blocks no LOOP | 1 turn. The final heading reports 2,689 reply tokens generated in about 12 s. There is no next heading to measure total elapsed time or retained context. | Returned to repetitive reasoning after two turns with valid commands and filled the remaining context without executing a command.
+  ep053 (22 turns, ended: time) loop turns [] limit turns [20, 21, 22] | ref not_finished K None train False | new not_finished K None (None) train False | alt unlikely pers unlikely rest low blockers [] | before K None reply None | audit None verifier_or_env
+      budget fault t5 blocks no | About 41 s and 2,687 context tokens between the turn 5 and turn 6 headings. | Spent time updating package indexes and installing SoX after finding FFmpeg. The only successful use of the installation was reading WAV metadata.
+      budget fault t8 blocks no | About 1 s and 91 context tokens between the turn 8 and turn 9 headings. | Rechecked the duration already established by the WAV inspection.
+      budget fault t9 blocks no | About 4 s and 121 context tokens between the turn 9 and turn 10 headings. | Tried playback and waited three seconds even though the playback program failed immediately and the command produced no transcript.
+      budget fault t10 blocks no | About 3 s and 145 context tokens between the turn 10 and turn 11 headings. | Tried installing a speech synthesizer for a speech recognition task.
+      budget fault t11 blocks no | About 4 s and 135 context tokens for the full turn, including the initial attempt. | On failure, retried the same package installation with different output redirection and the same package name.
+      budget fault t13 blocks no | About 2 s and 220 context tokens between the turn 13 and turn 14 headings. | Ran a Python script that repeated the known WAV metadata.
+      budget fault t16 blocks no | About 2 s and 7,819 context tokens between the turn 16 and turn 17 headings. | Printed every qualifying PCM byte pair without limiting the output, flooding the context with sample values.
+      budget fault t19 blocks no | About 7 s and 879 context tokens between the turn 19 and turn 20 headings. | Repeated the low-byte ASCII extraction that had already produced gibberish, adding a search for record labels without evidence that the spoken fields 
+      budget fault t20 blocks no LIMIT | About 133 s and 80 retained context tokens between the turn 20 and turn 21 headings. | Generated a reply up to the token limit while writing a tool call, losing the command and leaving all required work pending.
+      budget fault t21 blocks no LIMIT | About 143 s and 81 retained context tokens between the turn 21 and turn 22 headings. | Again hit the reply limit while writing a tool call. The preceding empty command had left no new result to act on.
+      budget fault t22 blocks no LIMIT | The reply generated 16,384 tokens in about 177 s. With no next heading, total elapsed time for the turn and retained context growth are unknown. | Spent the final recorded reply on another tool call that was cut off before execution.
+  ep059 (35 turns, ended: time) loop turns [34, 35] limit turns [34, 35] | ref not_finished K None train False | new wrong_decision K 34 (budget) train True | alt possible pers possible rest medium blockers [] | before K (405, 54695) reply [16384, 171] | audit None verifier_or_env
+      budget fault t13 blocks no | One turn, about 1 s and 97 context tokens. | Put an unavailable clean target before the required build, even though the displayed Makefile defined only all. The next turn completed the build with
+      budget fault t22 blocks no | Turn 22 used about 5 s and 184 context tokens. With its follow-up in turns 23 and 24, the detour used three turns, about 16 s and 582 context tokens. | Pursued a microphone dependency for an existing WAV file. The first failed install prompted the dependency install and retry in turns 23 and 24, which
+      budget fault t34 blocks probably LOOP LIMIT | Turn 34 used one turn, about 171 s and 16,466 context tokens. Turn 35 continued the same loop and generated 16,384 tokens in about 161 s. Together they used two turns and about 332 s of reply generation. The final retained context cost and any elapsed time after the last generation are unknown. | After the credential error, repeated the same transcription ideas until the reply limit instead of taking a tool action. Turn 35 started from the reta
+  ep062 (40 turns, ended: context) loop turns [40] limit turns [] | ref wrong_decision K 2 train False | new wrong_decision K 2 (requirement) train False | alt likely pers likely rest low blockers [] | before K (598, 63860) reply [1385, 11] | audit 2 agent_fault_visible
+      budget fault t23 blocks no | 1 turn, about 17 s and 2,320 context tokens. | Rewrote and reran the same failing decimal parser immediately after its result was known.
+      budget fault t28 blocks no | 1 turn, about 23 s and 3,016 context tokens. | Reissued the same implementation without adding the diagnostics it said it would add.
+      budget fault t30 blocks no | Turn 30 alone used about 9 s and 855 context tokens. With the full-file read in turn 31, 2 turns used about 9 s and 1,003 context tokens. | Rechecked the header and then the full input although the complete file was already known and the latest diagnostic had isolated the decimal scan.
+      budget fault t33 blocks no | 1 turn, about 38 s and 4,168 context tokens. | Spent a long reply tracing the failure and reran the known-failing condition without making the stated change.
+      budget fault t35 blocks no | 1 turn, about 43 s and 4,585 context tokens. | Repeated the same trace and rebuilt the same failing program without adding the promised instrumentation.
+      budget fault t39 blocks no | 1 turn, about 56 s and 5,169 context tokens. | Spent another long reply on the same trace and restored a previously tested, failing version.
+      budget fault t40 blocks no LOOP | The final reply generated 8,293 tokens in about 89 s and executed no command. There is no following heading to measure retained context or total elapsed time. | Repeated the decimal trace until the reply hit the context limit without executing a command.
+  ep066 (47 turns, ended: context) loop turns [42, 47] limit turns [42] | ref wrong_decision K 1 train True | new wrong_decision K 1 (requirement) train True | alt possible pers likely rest medium blockers [] | before K (600, 64424) reply [204, 3] | audit None unfinished
+      budget fault t7 blocks no | About 3 s and 143 context tokens between turns 7 and 8. | Repeated turn 2's OCR input, segmentation mode and whitelist while still sending recognition to a file. Combining diagnostic streams did not expose th
+      budget fault t22 blocks no | About 3 s and 354 context tokens between turns 22 and 23. | Started another diagnostic by importing NumPy after the episode had already established that it was unavailable.
+      budget fault t39 blocks no | Turn 39 alone used about 5 s and 4,261 context tokens. With turns 40 and 41, the repeated dump used 3 turns, about 20 s and 13,066 context tokens. | Repeated turn 38's full pixel dump after seeing its output. Turns 40 and 41 continued the same loop with the same command and the same pixel dump.
+      budget fault t42 blocks no LOOP LIMIT | About 149 s and 16,466 context tokens between turns 42 and 43. | Repeated the same diagnostic reasoning until the reply limit without issuing a command. The remaining context still allowed several commands, and the 
+      budget fault t45 blocks no | Turn 45 alone used about 4 s and 1,842 context tokens. With turn 46, the duplicate samples used 2 turns, about 8 s and 3,659 context tokens. | Reprinted the same binary pixel sample already visible in turns 38–41. Turn 46 reran the identical command after seeing the sample again.
+      budget fault t47 blocks no LOOP | The final reply generated 4,202 tokens in about 45 s. No command ran, and there is no next heading to measure the final retained context or any additional elapsed time. | Spent the remaining context on repetitive reasoning without issuing a command. Extraction and implementation were both outstanding, and the policy had
+  ep072 (30 turns, ended: time) loop turns [28] limit turns [28] | ref wrong_decision K 8 train True | new wrong_decision K 8 (requirement) train True | alt possible pers likely rest medium blockers [] | before K (589, 62816) reply [144, 2] | audit None unfinished
+      budget fault t6 blocks no | 1 turn, about 2 s and 194 context tokens. | Echoed the already visible OCR line without performing the proposed format verification.
+      budget fault t11 blocks no | 1 turn, about 3 s and 236 context tokens. | Repeated the successful OCR with the same settings and filtered warnings, although the account line was already visible.
+      budget fault t16 blocks no | 1 turn, about 29 s and 439 context tokens. | Repeated the completed raw-MD5 sweep from turn 12 with the same candidate set and comparison.
+      budget fault t19 blocks no | 1 turn, about 27 s and 392 context tokens. | Repeated the same raw-MD5 sweep with equivalent input bytes to the previous sweeps.
+      budget fault t20 blocks no | 1 turn, about 31 s and 550 context tokens. | Reran the preceding search unchanged in substance after its failure. The search was already known to fail before turn 19, so this retry is counted sep
+      budget fault t26 blocks no | 1 turn, about 7 s and 650 context tokens. | Reformatted the same OCR line after an earlier check had already exposed its line ending and full visible contents.
+      budget fault t27 blocks no | 1 turn, about 36 s and 929 context tokens. | Repeated the same raw-MD5 comparison, moving the unchanged target into a variable and allowing an early exit on a match the earlier sweep had already 
+      budget fault t28 blocks no LOOP LIMIT | 1 turn, about 176 s and 16,466 context tokens, measured from the turn 28 and 29 headings. | Repeated the hash-length speculation until the reply limit cut off the response, with no command executed.
+      budget fault t29 blocks no | 1 turn, about 2 s and 202 context tokens. | After the rejected reply, reran the same OCR settings on the same image and recovered the already known account line again.
+      budget fault t30 blocks no | 1 turn. The reply took about 4 s and generated 430 tokens. Without a following heading, the total elapsed time and retained context cost are unknown. | Repeated the same raw-MD5 loop as turn 12 in the final turn.
+  ep077 (39 turns, ended: time) loop turns [] limit turns [33, 39] | ref wrong_decision K 28 train False | new not_finished K None (None) train False | alt unlikely pers unlikely rest low blockers [] | before K None reply None | audit None unfinished
+      budget fault t7 blocks no | 1 turn, about 3 s and 395 context tokens. | Repeated the RGB tuple-to-integer comparison that had just failed.
+      budget fault t9 blocks no | 1 turn, about 4 s and 8,637 context tokens. | Printed hundreds of individual pixel coordinates and RGB values, consuming substantial context for a representation that was hard to read.
+      budget fault t11 blocks no | 1 turn, about 3 s and 170 context tokens. | Ran an installation check for Tesseract after it had already executed successfully.
+      budget fault t12 blocks no | 1 turn, about 1 s and 101 context tokens. | Reused the raw screenshot and alphanumeric OCR whitelist, directing the result to a file that no subsequent turn read.
+      budget fault t20 blocks no | 1 turn, about 8 s and 822 context tokens. | Repeated the failing ELF header parse with the same out-of-range slices.
+      budget fault t29 blocks no | 1 turn, about 3 s and 734 context tokens. | Reprinted the same full screenshot grid with row labels after turn 15 had already displayed it.
+      budget fault t32 blocks no | 1 turn, about 19 s and 1,849 context tokens. | Generated a long character-template table that the command never used, then printed the same single-column samples as turn 31.
+      budget fault t33 blocks no LIMIT | 1 turn, about 177 s and 198 retained context tokens. | Spent nearly three minutes generating a reply that hit the reply limit and lost the command. About 301 seconds remained afterward, and the episode giv
+      budget fault t37 blocks no | 1 turn, about 7 s and 683 context tokens. | Reran the same single-column character extraction on the same pixels as turn 35.
+      budget fault t38 blocks no | 1 turn, about 7 s and 918 context tokens. | Combined two already available image printouts without adding a new test or observation.
+      budget fault t39 blocks no LIMIT | 1 turn. The heading reports 16,384 generated tokens and about 166 s of reply generation. With no next heading, elapsed time through shutdown and retained context cost are unknown. | Hit the reply limit again while pursuing the same narrow image crop. With the payload layout, scan, parser, and JSON still unfinished, the earlier tur
+  ep085 (59 turns, ended: context) loop turns [57, 59] limit turns [57] | ref wrong_decision K 17 train True | new wrong_decision K 17 (requirement) train True | alt possible pers likely rest medium blockers [] | before K (577, 54488) reply [130, 2] | audit 17 agent_fault_visible
+      budget fault t8 blocks no | About 1 s and 256 context tokens. | Repeat the same symbol-as-section objcopy operation after seeing that it produced 880 bytes.
+      budget fault t11 blocks no | About 2 s and 278 context tokens. | Repeat the failed section selection with only the output pathname changed.
+      budget fault t12 blocks no | About 1 s and 2,121 context tokens. | Try a stack-size flag with no operation selecting the S-box bytes, generating a long usage message.
+      budget fault t26 blocks no | About 1 s and 113 context tokens. | Recheck the unchanged source file size after it had already been measured.
+      budget fault t50 blocks no | About 3 s and 331 context tokens. | Rerun the exact extraction command that had already copied the ELF header.
+      budget fault t52 blocks no | About 1 s and 205 context tokens. | Repeat the same two source-size checks after rewriting only the extracted file.
+      budget fault t55 blocks no | About 1 s and 333 context tokens. | Rerun the successful read of the already inspected .rodata offset.
+      budget fault t57 blocks no LOOP LIMIT | About 168 s and 16,466 context tokens. | Repeat the same reasoning until the reply limit without executing a command. The next heading still allowed about 295 seconds, 8,157 context tokens an
+      budget fault t58 blocks no | About 1 s by the rounded headings and 328 context tokens. The turn 58 reply itself was reported as taking about 2 s. | Return to the already failed objcopy selection with the same source, selector and temporary output used earlier.
+      budget fault t59 blocks no LOOP | The final reply generated 7,829 tokens in about 81 s. No command ran. There is no next heading to measure the exact retained context or total elapsed time. | Cycle between the failed objcopy idea and the file-size objection until the context filled. This ended the episode, but the prefix gives no demonstrat
+  ep097 (21 turns, ended: time) loop turns [] limit turns [14, 15, 16, 20] | ref not_finished K None train False | new environment K None (None) train False | alt unlikely pers unlikely rest low blockers [] | before K None reply None | audit None unfinished
+      budget fault t14 blocks no LIMIT | Turn 14: 1 turn, about 167 s and 286 retained context tokens. Including the retries at turns 15 and 16: 3 turns, about 378 s and 418 retained context tokens. | Generated an oversized search reply that lost its command. Turns 15 and 16 retried the unexecuted larger search from the state left by the preceding e
+      budget fault t20 blocks no LIMIT | 1 turn, about 57 s and 116 retained context tokens from the headings of turns 20 and 21. | Generated another oversized search reply after three intervening searches had actually run. The cutoff again discarded the command.
+  ep098 (50 turns, ended: context) loop turns [37, 44, 50] limit turns [37, 44] | ref wrong_decision K 39 train True | new wrong_decision K 50 (budget) train True | alt possible pers possible rest medium blockers [] | before K (182, 7577) reply [7577, 36] | audit 33 agent_fault_visible
+      budget fault t1 blocks no | 1 turn, about 3 s and 8,251 context tokens. | Dumped the binary PNG into the transcript instead of extracting its text.
+      budget fault t11 blocks no | 1 turn, about 3 s and 310 context tokens. | Retried a script requiring NumPy before installing it, despite the same import error in turn 4.
+      budget fault t23 blocks no | 1 turn, about 8 s and 514 context tokens. | Recreated the previously tested threshold-200 OCR input instead of executing the reconstructed query or testing a new extraction method.
+      budget fault t28 blocks no | 1 turn, about 6 s and 581 context tokens. | Repeated the baseline execution plan after timing the same query on the unchanged database.
+      budget fault t29 blocks no | 1 turn, about 7 s and 481 context tokens. | Repeated the threshold-200 OCR command with unchanged input and settings.
+      budget fault t30 blocks no | 1 turn, about 10 s and 882 context tokens. | Repeated the threshold-220 OCR command after its output had already corroborated the transcription.
+      budget fault t31 blocks no | 1 turn, about 7 s and 623 context tokens. | Executed the same untimed baseline query again without a change to the query or database.
+      budget fault t32 blocks no | 1 turn, about 6 s and 645 context tokens. | Ran the same EXPLAIN again after saying it would create the deliverables or check a fresh database.
+      budget fault t37 blocks no LOOP LIMIT | 1 turn, about 148 s and 16,466 context tokens. | Repeated the optimization deliberation until the reply cap and executed no command.
+      budget fault t38 blocks no | 1 turn, about 3 s and 377 context tokens. | Reran the unchanged query with the same index state rather than implementing or testing an optimization.
+      budget fault t44 blocks no LOOP LIMIT | 1 turn, about 93 s and 16,466 context tokens. | Repeated the optimization deliberation until the reply cap after the two-index attempt fell short.
+      budget fault t47 blocks no | 1 turn, about 1 s and 171 context tokens. | Reran the same indexed SELECT without timing it or testing a changed implementation.
+      budget fault t48 blocks no | 1 turn, about 1 s and 219 context tokens. | Repeated the indexed query plan with no intervening schema or query changes.
+      budget fault t49 blocks no | 1 turn, about 1 s and 200 context tokens. | Reconfirmed the already measured insufficient speedup without changing the implementation.
+      budget fault t50 blocks probably LOOP | Final reply generated 7,577 tokens in about 36 s. No next heading is available to measure the total elapsed time or retained context including the harness message. | Spent the entire remaining context deliberating about the known performance shortfall without executing a command.
+
+other episodes whose K is a budget fault or whose K changed:
+  ep003 (47 turns, ended: submit) ref unstated K None train False | new wrong_decision K 12 (requirement) train False | before K (571, 59493) reply [319, 2] | audit cause turn 12 agent_fault_visible | Turn 12 committed raw query-field extraction, so the third output line misses the custom decoding of the parsed query value required by R5 and R9.
+  ep020 (63 turns, ended: submit) ref environment K None train False | new wrong_decision K 53 (requirement) train False | before K (476, 33944) reply [331, 3] | audit cause turn None verifier_or_env | Turn 53 wrote a mock graph to `/home/user/video_graph.json`, breaking R3's requirement that the holdings and waits come from the supplied video logs.
+  ep030 (64 turns, ended: turns) ref wrong_decision K 37 train True | new wrong_decision K 36 (requirement) train True | before K (496, 50082) reply [198, 2] | audit cause turn 36 agent_fault_visible | Turn 36 chose `chad winter` from a transcript that said `salt is winter storm`, causing the final validator to reject correctly signed requests.
+  ep032 (13 turns, ended: submit) ref wrong_decision K 5 train True | new unstated K None (None) train False | before K None reply None | audit cause turn 5 hidden_requirement | 
+  ep034 (64 turns, ended: turns) ref not_finished K None train False | new wrong_decision K 37 (budget) train True | before K (524, 55436) reply [84, 1] | audit cause turn None unfinished | Turn 37 replayed a known-zero PATTERN query and began the run of repeated probes that used the remaining turns before the agent could identify PATTERN or build the requir
+      budget fault t37 blocks probably | Turn 37 used 1 turn, about 1 s and 106 context tokens. With turns 38–64, the run used all 28 remaining turns. About 27 s and 2,880 context tokens elapsed between the headings of turns 37 and 64. The final reply added 84 generated tokens and took about 1 s. Its exact elapsed time and retained context are unknown because there is no next heading. | Began continuously replaying known-zero PATTERN cases after all three vertices of the two-edge path had been checked. Each replay supplied another zer
+  ep037 (64 turns, ended: turns) ref not_finished K None train False | new wrong_decision K 50 (requirement) train False | before K (489, 29763) reply [650, 7] | audit cause turn None unfinished | T50 broke the idempotent setup requirement by selecting a fresh listener port on each run and checking a tunnel marker the script never created.
+  ep045 (64 turns, ended: turns) ref wrong_decision K 38 train False | new wrong_decision K 32 (requirement) train False | before K (479, 50300) reply [942, 8] | audit cause turn 13 agent_fault_silent | Turn 32 overwrote the supplied device checksum, causing the final JSON to include a packet that was invalid in the original telemetry dump.
+  ep046 (64 turns, ended: turns) ref not_finished K None train False | new wrong_decision K 16 (requirement) train True | before K (583, 61051) reply [141, 1] | audit cause turn 15 hidden_requirement | Turn 16 made `/app/sshd/authorized_keys` readable only by root, leaving the configured backend login unable to read its authorized key and `/trigger` unable to succeed.
+  ep052 (64 turns, ended: turns) ref not_finished K None train False | new wrong_decision K 48 (budget) train True | before K (372, 47352) reply [289, 2] | audit cause turn None unfinished | Turn 48 returned to a known-failed model URL and started the retry loop that exhausted the remaining turns before the voicemail was transcribed or the audit normalizer wa
+      budget fault t48 blocks probably | This turn used about 3 s and 341 context tokens. Across turns 48–64, the loop used 17 turns. The headings through the start of turn 64 account for about 51 s and 5,847 context tokens. Turn 64 generated a 298-token reply in about 3 s. Its command duration and final context growth are unknown. | Returned to the release URL that had already answered Not Found, starting an uninterrupted loop that alternated it with the failed archive URL. Each r
+  ep054 (64 turns, ended: turns) ref wrong_decision K 23 train True | new wrong_decision K 52 (budget) train True | before K (263, 23116) reply [1164, 13] | audit cause turn None unfinished | Turn 52 restarted an unchanged, unsuccessful audio diagnostic whose repeated output sustained the same command through turn 64, consuming the turns needed to recover the 
+      budget fault t52 blocks probably | Turn 52 cost about 13 s and 1,339 context tokens. The full replay used all 13 remaining turns. Turns 52–63 account for about 151 s and 16,075 context tokens. Turn 64 generated 1,164 reply tokens in about 13 s. Its full reply-plus-command time and retained context cost are unknown. | Repeated the just-completed filter diagnostic as though widening the filter were a new action. Each replay supplied the next turn with the same detect
+  ep060 (49 turns, ended: context) ref wrong_decision K 46 train True | new wrong_decision K 46 (budget) train True | before K (442, 6402) reply [81, 1] | audit cause turn 48 hidden_requirement | Turn 46 spent 5,726 context tokens displaying already-validated pixel data, leaving too little room to create the chronological condition-number plotting script and /home
+      budget fault t46 blocks probably | About 2 s and 5,726 context tokens, from 6,402 to 676. | Dumped six rows of pixel values after the shape check had passed. Before the dump, 6,402 context tokens were enough for the remaining filter loop, chr
+  ep063 (64 turns, ended: turns) ref wrong_decision K 24 train False | new wrong_decision K 4 (requirement) train True | before K (595, 63354) reply [100, 1] | audit cause turn 4 agent_fault_visible | Turn 4 downsampled the 30 fps video to 10 fps, leaving the native frame counts and the archive of all red source frames incomplete.
+  ep074 (59 turns, ended: context) ref not_finished K None train False | new wrong_decision K 6 (requirement) train False | before K (591, 62510) reply [2570, 28] | audit cause turn None unfinished | Turn 6 forward-filled pre-existing gaps along with anomaly NaNs, violating R10 and changing the hourly statistics required by R11.

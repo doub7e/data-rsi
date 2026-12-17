@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-offline-fix",
+ "kind": "analysis",
+ "created_at": "2026-12-11T02:26:53.042575+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 离线 GRPO 修正检验 · traj 设置：修正目标函数 1 epoch / RFT 基线 / 原目标函数第 1 个 epoch / 基座 · 从头评测 24 任务 × 16",
+ "tags": [
+  "keyturn",
+  "grpo",
+  "offline-fix",
+  "rft",
+  "analysis"
+ ],
+ "sources": {
+  "status": "runs/keyturn-offline-fix/state.json",
+  "results": "runs/keyturn-offline-fix/result.json"
+ },
+ "parameters": {
+  "question": "之前三种离线 GRPO（关键 turn A/B、轨迹级 traj）都在留出任务上低于基座，且训练中有大量单 token 尖峰。按文献修正离线 GRPO（dual-clip、负样本序列屏蔽、无偏 KL、只训 1 个 epoch）后，尖峰是否消失、留出任务是否不再下降？只用通过轨迹的 RFT 基线表现如何？",
+  "approved": "用户（2026-12-11）：“好的。做 1 和 2。如果有预期效果，就再做我们之前的实验。”",
+  "arms": {
+   "tfix": "keyturn-trajgrpo-fix → keyturn-scratch-eval-tfix（修正目标函数，1 epoch）",
+   "rft": "keyturn-trajrft → keyturn-scratch-eval-rft（只用通过轨迹 SFT，1 epoch）",
+   "traj-ep1": "keyturn-trajgrpo 的 epoch-1 adapter → keyturn-scratch-eval-traj-ep1（原目标函数，同数据、同 seed、同 11 步顺序；对照 epoch 数）",
+   "reused": "base、traj（3 epoch）及 A/B 各组复用 keyturn-scratch-eval 的已完成评测，不重跑"
+  },
+  "metric": "通过率（reward == 1.0），任务等权；配对任务 bootstrap 4000 次，95% CI；训练任务 15 个与留出任务 9 个分开报告。主要比较在留出任务上。",
+  "rule": "预先登记（2026-12-11，提交任何 job 之前）。E1 训练稳定：tfix 全部 11 步裁剪前梯度范数 ≤ 10（traj 第 1 个 epoch 为 17 与 1.6e7）。E2 留出任务：tfix − base 点估计 ≥ 0，且 tfix − traj-ep1 点估计 > 0。“有预期效果” = E1 且 E2：按用户指示重做之前的关键 turn 实验，即 A、B 各用原数据与原优势，只换成修正目标函数并训 1 个 epoch，再做同样的 384-trial 从头评测（对照 a-ep1、b-ep1 与 base）。只满足 E1：报告“稳定但无增益”，不自动重做，交用户决定。RFT 单独报告；若 rft 在留出任务上 ≥ base 且 > tfix，作为“负样本在伤害泛化”的证据报告，但不单独触发重做。留出任务只有 9 个，CI 约 ±0.08，点估计规则只是继续与否的门槛，不等于显著。",
+  "design_notes": "traj-ep1 与 tfix 的唯一差别是目标函数（数据、seed、步数与顺序相同）；rft 与 tfix 的差别是去掉负样本并改用 SFT 损失。训练任务上的比较对 traj 系列偏有利（训练轨迹即同 seed 的基座评测轨迹）。",
+  "literature": "见 keyturn-trajgrpo-fix 的 parameters.literature",
+  "linked_runs": [
+   "keyturn-trajgrpo-fix",
+   "keyturn-trajrft",
+   "keyturn-scratch-eval-tfix",
+   "keyturn-scratch-eval-rft",
+   "keyturn-scratch-eval-traj-ep1",
+   "keyturn-scratch-eval"
+  ]
+ },
+ "attempts": [],
+ "artifacts": [
+  {
+   "label": "报告",
+   "path": "runs/keyturn-offline-fix/report.md"
+  },
+  {
+   "label": "结果",
+   "path": "runs/keyturn-offline-fix/result.json"
+  }
+ ],
+ "summary": "修正目标函数（dual-clip + 截断重要性权重 KL，1 epoch）消除了训练尖峰（E1 满足），但留出任务 −0.111 [−0.181, −0.042]（E2 不满足），不自动重做 A/B。RFT 留出任务同样 −0.104。10 个训练模型都低于同一次基座评测；建议重跑基座确认。报告 runs/keyturn-offline-fix/report.md。",
+ "metrics": {
+  "train_base": 0.525,
+  "heldout_base": 0.3819,
+  "train_traj-ep1": 0.575,
+  "heldout_traj-ep1": 0.3056,
+  "train_tfix": 0.6125,
+  "heldout_tfix": 0.2708,
+  "train_rft": 0.5708,
+  "heldout_rft": 0.2778,
+  "heldout_tfix-base": -0.1111,
+  "heldout_tfix-traj-ep1": -0.0347,
+  "heldout_rft-base": -0.1042,
+  "heldout_rft-tfix": 0.0069,
+  "heldout_traj-ep1-base": -0.0764,
+  "train_tfix-base": 0.0875,
+  "train_rft-base": 0.0458,
+  "tfix_max_grad_norm_preclip": 0.1008,
+  "traj_ep1_max_grad_norm_preclip": 15900000.0,
+  "E1_met": 1,
+  "E2_met": 0
+ },
+ "findings": [
+  {
+   "at": "2026-12-11T14:42:25.370235+00:00",
+   "what": "预先登记规则：E1 满足、E2 不满足 → 不自动重做关键 turn A/B",
+   "detail": "E1：tfix 11 步裁剪前梯度范数最大 0.10（traj 第 1 个 epoch 17.1 与 1.6e7）。E2：留出任务 tfix − base −0.111 [−0.181, −0.042]（要求 ≥ 0），tfix − traj-ep1 −0.035 [−0.076, +0.007]（要求 > 0）。",
+   "decision": "报告“稳定但无增益”，交用户决定是否继续。"
+  },
+  {
+   "at": "2026-12-11T14:42:25.370235+00:00",
+   "what": "RFT（只用通过轨迹）在留出任务上同样下降",
+   "detail": "rft − base 留出 −0.104 [−0.201, −0.007]，rft − tfix +0.007 [−0.090, +0.104]：留出任务下降不是负样本造成的。"
+  },
+  {
+   "at": "2026-12-11T14:42:25.370235+00:00",
+   "what": "10 个训练模型的留出任务通过率都低于基座，但都与同一次基座评测比较",
+   "detail": "留出任务：训练模型 0.26–0.34，基座 0.382；更早的独立基座样本（eval-coldstart-chatml，每任务 4 次，按 0<通过<4 选出）为 0.333。合并模型的 config/generation_config/tokenizer_config 与基座逐字节相同。建议重跑一次基座以确认下降幅度（未执行，待用户决定）。"
+  },
+  {
+   "at": "2026-12-11T14:42:25.370235+00:00",
+   "what": "训练任务上 tfix 最高但不显著",
+   "detail": "tfix 0.613 vs base 0.525：+0.088 [−0.025, +0.217]；训练任务比较对 traj 系列偏有利（同 seed）。"
+  }
+ ],
+ "updated_at": "2026-12-11T14:42:25.370235+00:00",
+ "finished_at": "2026-12-11T14:42:25.370235+00:00",
+ "started_at": "2026-12-11T02:26:53.042575+00:00"
+}

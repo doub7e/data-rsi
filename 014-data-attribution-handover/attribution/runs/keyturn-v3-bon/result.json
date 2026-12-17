@@ -1,0 +1,618 @@
+{
+  "metrics": {
+    "trials_done": 24,
+    "trials_planned": 24,
+    "full_pass": 9,
+    "missing_reward": 0,
+    "by_context": {
+      "pandas-etl": {
+        "done": 24,
+        "pass": 9,
+        "missing": 0
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "pandas-etl--s000",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 0,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1600000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s000.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s000/pandas-etl__kZuRKbh",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:03.817895+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s001",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 1,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1601000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s001.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s001/pandas-etl__F6EzFpW",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:05.337852+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s002",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 2,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1602000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s002.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s002/pandas-etl__5CQ2cD6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:45:15.385229+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s003",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 3,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1603000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s003.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s003/pandas-etl__QFZwwt5",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:45:53.927866+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s004",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 4,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1604000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s004.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s004/pandas-etl__PNk4mz2",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:45:49.270522+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s005",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 5,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1605000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s005.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s005/pandas-etl__N3yA52F",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:49:50.566580+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s006",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 6,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1606000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s006.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s006/pandas-etl__JSmsQpv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:46:33.170312+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s007",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 7,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1607000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s007.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s007/pandas-etl__rmMT3dE",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:49:00.895808+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s008",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 8,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1608000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s008.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s008/pandas-etl__n8xDfyv",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:06.237662+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s009",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 9,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1609000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s009.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s009/pandas-etl__d9b6GTc",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:45:59.372861+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s010",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 10,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1610000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s010.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s010/pandas-etl__Q2NqZip",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:46:35.779455+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s011",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 11,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1611000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s011.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s011/pandas-etl__4C4Dii2",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:46:24.891541+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s012",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 12,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1612000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s012.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s012/pandas-etl__JWDrVAs",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:44:30.653048+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s013",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 13,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1613000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s013.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s013/pandas-etl__BugwyeQ",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:46:29.596348+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s014",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 14,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1614000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s014.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s014/pandas-etl__THtVmtB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:04.943794+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s015",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 15,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1615000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s015.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s015/pandas-etl__hEvqJzB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:06.378297+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s016",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 16,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1616000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s016.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s016/pandas-etl__7SWfJrP",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:44:19.673649+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s017",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 17,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1617000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s017.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s017/pandas-etl__XGrHekp",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:50:28.485376+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s018",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 18,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1618000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s018.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s018/pandas-etl__q4uhFJj",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:06.126581+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s019",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 19,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1619000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s019.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s019/pandas-etl__afdn6iK",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:03.885046+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s020",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 20,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1620000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s020.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s020/pandas-etl__jGZLT2P",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:46:23.846544+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s021",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 21,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1621000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s021.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s021/pandas-etl__wajWa7j",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:48:04.471034+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s022",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 22,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1622000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s022.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s022/pandas-etl__nrGP5rS",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:46:30.288044+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pandas-etl--s023",
+      "context": "pandas-etl",
+      "task": "pandas-etl",
+      "candidate": 23,
+      "kind": "cand",
+      "key_call": 8,
+      "n_canned": 9,
+      "seed": 1623000000,
+      "spec": "runs/keyturn-v3-bon/specs/pandas-etl--s023.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-v3-bon/jobs/pandas-etl--s023/pandas-etl__kzRNMdx",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-09T13:45:34.076214+00:00",
+          "endpoint": "http://172.16.90.128:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    }
+  ],
+  "score_policy": "raw verifier reward; missing stays null"
+}

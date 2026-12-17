@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-exception-retrieval",
+  "title": "LoRIF · 工具异常后修正与复发的训练样本复查",
+  "created_at": "2026-12-03T00:06:29.765537+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "source_run": "behavior-scale-exception-attribution",
+    "unit": "retained H200 assistant turn conditioned on the prior accepted terminal observation"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-exception-retrieval/state.json",
+    "progress": "runs/behavior-scale-exception-retrieval/progress.json",
+    "results": "runs/behavior-scale-exception-retrieval/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "各 turn 的可追溯工具证据",
+      "path": "runs/behavior-scale-exception-retrieval/corpus-labels.jsonl"
+    },
+    {
+      "label": "排序富集与分母",
+      "path": "runs/behavior-scale-exception-retrieval/rank-review.json"
+    },
+    {
+      "label": "各 query 汇总",
+      "path": "runs/behavior-scale-exception-retrieval/rank-review.csv"
+    },
+    {
+      "label": "各 query 的最高真实复发位置",
+      "path": "runs/behavior-scale-exception-retrieval/best-observed-recurrences.json"
+    }
+  ]
+}

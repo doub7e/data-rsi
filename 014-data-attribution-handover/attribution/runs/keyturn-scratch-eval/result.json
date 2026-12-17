@@ -1,0 +1,694 @@
+{
+  "at": "2026-12-10T12:23:54.968910+00:00",
+  "adjudicated": true,
+  "metrics": {
+    "train_base": 0.525,
+    "train_a": 0.5917,
+    "train_b": 0.5792,
+    "train_a-base": 0.0667,
+    "train_b-base": 0.0542,
+    "train_b-a": -0.0125,
+    "heldout_base": 0.3819,
+    "heldout_a": 0.2639,
+    "heldout_b": 0.2917,
+    "heldout_a-base": -0.1181,
+    "heldout_b-base": -0.0903,
+    "heldout_b-a": 0.0278,
+    "all_base": 0.4714,
+    "all_a": 0.4688,
+    "all_b": 0.4714,
+    "all_a-base": -0.0026,
+    "all_b-base": 0.0,
+    "all_b-a": 0.0026
+  },
+  "summary": {
+    "train|base": {
+      "tasks": 15,
+      "mean_rate": 0.525,
+      "pooled": [
+        126,
+        240
+      ]
+    },
+    "train|a": {
+      "tasks": 15,
+      "mean_rate": 0.5917,
+      "pooled": [
+        142,
+        240
+      ]
+    },
+    "train|b": {
+      "tasks": 15,
+      "mean_rate": 0.5792,
+      "pooled": [
+        139,
+        240
+      ]
+    },
+    "train|a-base": {
+      "tasks": 15,
+      "mean_diff": 0.0667,
+      "ci95_task_bootstrap": [
+        -0.0417,
+        0.1833
+      ],
+      "wins": 6,
+      "losses": 5
+    },
+    "train|b-base": {
+      "tasks": 15,
+      "mean_diff": 0.0542,
+      "ci95_task_bootstrap": [
+        -0.0583,
+        0.1875
+      ],
+      "wins": 7,
+      "losses": 7
+    },
+    "train|b-a": {
+      "tasks": 15,
+      "mean_diff": -0.0125,
+      "ci95_task_bootstrap": [
+        -0.1,
+        0.0667
+      ],
+      "wins": 7,
+      "losses": 6
+    },
+    "heldout|base": {
+      "tasks": 9,
+      "mean_rate": 0.3819,
+      "pooled": [
+        55,
+        144
+      ]
+    },
+    "heldout|a": {
+      "tasks": 9,
+      "mean_rate": 0.2639,
+      "pooled": [
+        38,
+        144
+      ]
+    },
+    "heldout|b": {
+      "tasks": 9,
+      "mean_rate": 0.2917,
+      "pooled": [
+        42,
+        144
+      ]
+    },
+    "heldout|a-base": {
+      "tasks": 9,
+      "mean_diff": -0.1181,
+      "ci95_task_bootstrap": [
+        -0.2153,
+        -0.0208
+      ],
+      "wins": 3,
+      "losses": 6
+    },
+    "heldout|b-base": {
+      "tasks": 9,
+      "mean_diff": -0.0903,
+      "ci95_task_bootstrap": [
+        -0.1944,
+        0.0
+      ],
+      "wins": 1,
+      "losses": 5
+    },
+    "heldout|b-a": {
+      "tasks": 9,
+      "mean_diff": 0.0278,
+      "ci95_task_bootstrap": [
+        -0.0556,
+        0.1111
+      ],
+      "wins": 6,
+      "losses": 3
+    },
+    "all|base": {
+      "tasks": 24,
+      "mean_rate": 0.4714,
+      "pooled": [
+        181,
+        384
+      ]
+    },
+    "all|a": {
+      "tasks": 24,
+      "mean_rate": 0.4688,
+      "pooled": [
+        180,
+        384
+      ]
+    },
+    "all|b": {
+      "tasks": 24,
+      "mean_rate": 0.4714,
+      "pooled": [
+        181,
+        384
+      ]
+    },
+    "all|a-base": {
+      "tasks": 24,
+      "mean_diff": -0.0026,
+      "ci95_task_bootstrap": [
+        -0.0885,
+        0.0885
+      ],
+      "wins": 9,
+      "losses": 11
+    },
+    "all|b-base": {
+      "tasks": 24,
+      "mean_diff": 0.0,
+      "ci95_task_bootstrap": [
+        -0.0833,
+        0.0938
+      ],
+      "wins": 8,
+      "losses": 12
+    },
+    "all|b-a": {
+      "tasks": 24,
+      "mean_diff": 0.0026,
+      "ci95_task_bootstrap": [
+        -0.0599,
+        0.0625
+      ],
+      "wins": 13,
+      "losses": 9
+    }
+  },
+  "tasks": {
+    "1a87dfeb-8ebb-4124-b8ee-b76020ca": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.0625
+      },
+      "a": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.0625
+      },
+      "b": {
+        "n": 16,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.125
+      }
+    },
+    "1d7ab372-5c14-492c-85da-e2a7e7e3": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.625
+      },
+      "a": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      },
+      "b": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      }
+    },
+    "43210b08-43ab-4949-a091-a8e1dd83": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 9,
+        "null": 0,
+        "rate": 0.5625
+      },
+      "a": {
+        "n": 16,
+        "pass": 6,
+        "null": 0,
+        "rate": 0.375
+      },
+      "b": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      }
+    },
+    "7b5c7cbb-5182-4d11-9979-2dfa017e": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.125
+      },
+      "a": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.0625
+      },
+      "b": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0
+      }
+    },
+    "949155ae-3b77-483c-96c2-7f0f423c": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 6,
+        "null": 0,
+        "rate": 0.375
+      },
+      "a": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      },
+      "b": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      }
+    },
+    "amuse-install": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875
+      },
+      "a": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875
+      },
+      "b": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.8125
+      }
+    },
+    "analyze-access-logs": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 6,
+        "null": 0,
+        "rate": 0.375
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      },
+      "b": {
+        "n": 16,
+        "pass": 9,
+        "null": 0,
+        "rate": 0.5625
+      }
+    },
+    "broken-python": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 16,
+        "null": 0,
+        "rate": 1.0
+      },
+      "a": {
+        "n": 16,
+        "pass": 16,
+        "null": 0,
+        "rate": 1.0
+      },
+      "b": {
+        "n": 16,
+        "pass": 12,
+        "null": 0,
+        "rate": 0.75
+      }
+    },
+    "d0dda5fa-b4e8-4a32-8304-68f5d993": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 6,
+        "null": 0,
+        "rate": 0.375
+      },
+      "a": {
+        "n": 16,
+        "pass": 9,
+        "null": 0,
+        "rate": 0.5625
+      },
+      "b": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      }
+    },
+    "d8d92009-1ee1-40b2-8c4f-e7b63e31": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.1875
+      },
+      "a": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.8125
+      },
+      "b": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875
+      }
+    },
+    "jsonl-aggregator": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.9375
+      },
+      "a": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.9375
+      },
+      "b": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875
+      }
+    },
+    "log-summary": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.9375
+      },
+      "a": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      },
+      "b": {
+        "n": 16,
+        "pass": 15,
+        "null": 0,
+        "rate": 0.9375
+      }
+    },
+    "pandas-etl": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 9,
+        "null": 0,
+        "rate": 0.5625
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      },
+      "b": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      }
+    },
+    "pandas-sql-query": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      },
+      "a": {
+        "n": 16,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.625
+      },
+      "b": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.8125
+      }
+    },
+    "recover-accuracy-log": {
+      "split": "train",
+      "base": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.1875
+      },
+      "a": {
+        "n": 16,
+        "pass": 10,
+        "null": 0,
+        "rate": 0.625
+      },
+      "b": {
+        "n": 16,
+        "pass": 4,
+        "null": 0,
+        "rate": 0.25
+      }
+    },
+    "63a70070-8102-4261-bfdf-16d15314": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 6,
+        "null": 0,
+        "rate": 0.375
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      },
+      "b": {
+        "n": 16,
+        "pass": 5,
+        "null": 0,
+        "rate": 0.3125
+      }
+    },
+    "7871a8ce-166a-4b02-9268-5ced8412": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 2,
+        "null": 0,
+        "rate": 0.125
+      },
+      "a": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.1875
+      },
+      "b": {
+        "n": 16,
+        "pass": 4,
+        "null": 0,
+        "rate": 0.25
+      }
+    },
+    "9f265505-9475-435e-9abf-e46835a7": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.0625
+      },
+      "a": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0
+      },
+      "b": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.0625
+      }
+    },
+    "acl-permissions-inheritance": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 13,
+        "null": 0,
+        "rate": 0.8125
+      },
+      "a": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      },
+      "b": {
+        "n": 16,
+        "pass": 8,
+        "null": 0,
+        "rate": 0.5
+      }
+    },
+    "af2eb409-fff6-479d-81d6-c29bf13e": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      },
+      "a": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.1875
+      },
+      "b": {
+        "n": 16,
+        "pass": 5,
+        "null": 0,
+        "rate": 0.3125
+      }
+    },
+    "c3e50747-1d94-4050-ae66-a35c7ecf": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      },
+      "a": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.1875
+      },
+      "b": {
+        "n": 16,
+        "pass": 7,
+        "null": 0,
+        "rate": 0.4375
+      }
+    },
+    "cf794b03-f8b8-4469-b70f-86f77ab4": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 5,
+        "null": 0,
+        "rate": 0.3125
+      },
+      "a": {
+        "n": 16,
+        "pass": 3,
+        "null": 0,
+        "rate": 0.1875
+      },
+      "b": {
+        "n": 16,
+        "pass": 4,
+        "null": 0,
+        "rate": 0.25
+      }
+    },
+    "f4c905fc-4ad8-4509-a669-90eb8299": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0
+      },
+      "a": {
+        "n": 16,
+        "pass": 1,
+        "null": 0,
+        "rate": 0.0625
+      },
+      "b": {
+        "n": 16,
+        "pass": 0,
+        "null": 0,
+        "rate": 0.0
+      }
+    },
+    "sparql-professors-universities": {
+      "split": "heldout",
+      "base": {
+        "n": 16,
+        "pass": 14,
+        "null": 0,
+        "rate": 0.875
+      },
+      "a": {
+        "n": 16,
+        "pass": 11,
+        "null": 0,
+        "rate": 0.6875
+      },
+      "b": {
+        "n": 16,
+        "pass": 8,
+        "null": 0,
+        "rate": 0.5
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-semantic-b300",
+  "kind": "analysis",
+  "title": "LoRIF · B300 两组语义与未转义花括号串行复验",
+  "status": "planned",
+  "created_at": "2026-12-03T00:37:20.203487+00:00",
+  "parameters": {
+    "prerequisite": "behavior-scale-b300",
+    "methods": [
+      "behavior-scale-exception-b300",
+      "behavior-scale-verification-b300",
+      "behavior-scale-brace-b300"
+    ],
+    "gpu": "1 B300",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "brace_fallback": "Run after verification in same allocation if its H200 plan has landed, otherwise release and schedule a new B300 later."
+  },
+  "job": {
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-semantic-b300-1203",
+    "provider": "runai"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-semantic-b300/state.json",
+    "progress": "runs/behavior-scale-semantic-b300/progress.json",
+    "results": "runs/behavior-scale-semantic-b300/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "behavior-scale-exception-b300",
+      "path": "runs/behavior-scale-exception-b300/selection.json"
+    },
+    {
+      "label": "behavior-scale-verification-b300",
+      "path": "runs/behavior-scale-verification-b300/selection.json"
+    }
+  ]
+}

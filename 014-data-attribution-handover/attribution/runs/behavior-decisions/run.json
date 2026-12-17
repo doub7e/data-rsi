@@ -1,0 +1,71 @@
+{
+ "schema_version": 1,
+ "id": "behavior-decisions",
+ "title": "LoRIF · 新目标行为筛选：同类观察后的两种下一步（缺模块是否安装、完成确认、解析错误是否重犯）· 评测与训练决策点",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-07T04:24:55.479448+00:00",
+ "tags": [
+  "target-selection",
+  "diagnostic",
+  "tb-dev",
+  "decision-point"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-bdec-1207",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "why": "command-signature mining (runs/behavior-mine) gave only small, confounded associations; a target needs a recurring observation after which the model takes one of two actions, both in eval and in the SFT targets",
+  "eval_source": "runs/eval-coldstart-chatml and runs/eval-coldstart-qwen3parser, episode prompt.txt -> response.txt -> next prompt.txt (final attempt per trial)",
+  "training_source": "9,437 published SFT trajectories: user message -> supervised assistant message -> next user message",
+  "triggers": "missing_module, command_missing, confirm_complete, parse_error (definitions in scripts/behavior_decisions.py docstring)",
+  "script": "scripts/behavior_decisions.py",
+  "finding": "Invalid JSON escapes: after the harness reports one, the model repeats it in 76% of cases (70/92, 19 trials), vs 9% for the SFT teacher; 155 supervised targets in 120 rows themselves drew an Invalid \\escape error (narrow, machine-labelled support) -> chosen for follow-up (runs/escape-mine). Missing module: the model installs in 40% of eval cases but the teacher in 2% (14/715); no reward difference by branch. Completion confirmation: no reward difference. Commands written as strings: 122/124 repeated, but zero training targets of that type. Many SFT targets themselves drew parse errors (missing fields 2,731 turns / 990 rows; property name 2,507 / 1,210), mostly the brace mechanism studied earlier."
+ },
+ "sources": {
+  "status": "runs/behavior-decisions/state.json",
+  "results": "runs/behavior-decisions/summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "汇总：各触发条件的评测/训练分支与结局",
+   "path": "runs/behavior-decisions/summary.json"
+  },
+  {
+   "label": "评测决策点",
+   "path": "runs/behavior-decisions/eval-points.jsonl"
+  },
+  {
+   "label": "训练决策点",
+   "path": "runs/behavior-decisions/train-points.jsonl"
+  },
+  {
+   "label": "脚本",
+   "path": "scripts/behavior_decisions.py"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/behavior-decisions/attempts/lorif-c-bdec-1207-0-0-20261207T042508Z.log"
+  }
+ ],
+ "metrics": {
+  "eval_decision_points": 1519,
+  "train_decision_points": 16487,
+  "missing_module_eval_points": 124,
+  "missing_module_train_points": 715,
+  "command_missing_eval_points": 154,
+  "command_missing_train_points": 557,
+  "confirm_complete_eval_points": 202,
+  "confirm_complete_train_points": 9299,
+  "parse_error_eval_points": 1039,
+  "parse_error_train_points": 5916,
+  "missing_module_eval_install_percent": 39.516129032258064,
+  "missing_module_train_install_percent": 1.9580419580419581,
+  "invalid_escape_eval_repeat_percent": 76.08695652173913,
+  "invalid_escape_train_repeat_percent": 9.271523178807946,
+  "invalid_escape_train_target_turns": 155,
+  "invalid_escape_train_target_rows": 120
+ }
+}

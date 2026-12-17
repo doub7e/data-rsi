@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-grpo-a",
+  "created_at": "2026-12-09T13:15:22.870481+00:00",
+  "kind": "training",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn 单步 GRPO 可行性 A 组：奖励=真实续跑结局 · LoRA r64 · 离线（keyturn-val 432 个候选）· H200×1",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "rl",
+    "lora",
+    "feasibility",
+    "training"
+  ],
+  "sources": {
+    "status": "runs/keyturn-grpo-a/out/state.json",
+    "metrics": "runs/keyturn-grpo-a/out/metrics.jsonl",
+    "training_data": "runs/keyturn-grpo-a/data/train.view.jsonl"
+  },
+  "parameters": {
+    "why": "用户（2026-12-09）：GRPO 暂时只做小范围可行性测试。A 组用真实结局作奖励，是奖励质量的上限，不依赖判分",
+    "data": "keyturn-val 的 18 个 context，每个 24 个候选（关键 turn 回复）与 keyturn-val-bon 结局；丢弃被截断的候选、结局为 null 的候选、组内结局全相同的 context；优势 = (r − 组均值)/(组标准差 + 1e-4)",
+    "model": "OpenThinkerAgent-8B-ColdStartSFTForRL @5f497cf；LoRA r=64 alpha=128（q,k,v,o,gate,up,down）",
+    "objective": "离线 GRPO：token 级 ratio 对初始 policy（=参考模型），clip ε=0.2，k3 KL β=0.01，序列内 token 平均；logprob 用温度 0.6",
+    "code": "Astra 编写（session 01a25aed-5677-7973-b742-3a2ac2e0f3d8），Claude 审查后冻结在 runs/keyturn-grpo-a/code（SHA256SUMS），副本在 scripts/keyturn_grpo.py；2026-12-09 14:3x UTC 起用 v2（加入每 2 步原子 checkpoint 与断点续训：LoRA 权重+AdamW 状态+步数，数据顺序按 seed 重放；单测验证续训与不中断训练参数一致）；v1 存于 code/v1-no-resume/；14:5x UTC 起用 v3：训练循环抽成 run_steps；metrics 末尾半行容错；elapsed 跨 attempt 累计；每步记录 ratio_min、最大 k3 token（行 id、位置、token id）与 group_sha1；单测以真实循环注入中断后续训，校验数据顺序、步数、token 数、权重与 AdamW 状态与不中断一致。v2 存于 code/v2-superseded/",
+    "status_of_result": "exploratory, in-sample",
+    "train_config": "runs/keyturn-grpo-a/train-config.json",
+    "hyperparameters": "epochs 3, accum 32（每 epoch 11 步，共 33 步），AdamW lr 5e-5 betas (0.9,0.99) 无 weight decay，grad clip 1.0，seed 20261209",
+    "lr_choice": "LoRA 在 RL 中的常用 lr 约为全参的 10 倍；33 步内 2e-5 可能几乎不动，影响可检测性，选 5e-5；clip ε=0.2 限制偏离",
+    "logprob_note": "logprob 用 temperature 0.6 缩放，未建模 top_p 0.95/top_k 20 截断；old 与 ref 均为 base，以同一方式计算，ratio 一致",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "kl_spikes_seen": "从头训练的被抢占 attempt 中出现 k3 KL 尖峰：A attempt0 第 13 步 KL 4.8（grad norm 14.3）；A attempt1 第 4 步 KL 557（grad norm 26696，被裁到 1），第 6 步 13.6。同 seed 两次从头跑在第 2 步后即出现 GPU 非确定性导致的分叉。保持 lr 5e-5 与 β=0.01 不变，只加诊断，报告尖峰",
+    "code_review": "Astra 复查 v3（session 01a25b39-042a-7a23-aa16-b2ab1034af1d）：续训正确，单测能发现跳步错误。遗留两处只影响记录：(1) 写 metrics 时被杀留下的半行会原样进入 metrics-recomputed-after-resume.jsonl（该归档文件最后一行可能无法解析）；(2) metrics 中 elapsed_s 与 train-summary 的 train_loop_elapsed_s 只累计已提交 checkpoint 前的训练循环时间，不含被丢弃的重算与重新加载时间。均不影响权重，未为此重启。",
+    "per_epoch": {
+      "1": {
+        "kl_median": 0.0068,
+        "kl_max": 0.04,
+        "clip_frac_mean": 0.0239,
+        "spikes": 0,
+        "grad_gt1": 0
+      },
+      "2": {
+        "kl_median": 0.1493,
+        "kl_max": 20.53,
+        "clip_frac_mean": 0.0402,
+        "spikes": 4,
+        "grad_gt1": 5
+      },
+      "3": {
+        "kl_median": 0.0326,
+        "kl_max": 12.41,
+        "clip_frac_mean": 0.043,
+        "spikes": 1,
+        "grad_gt1": 1
+      }
+    },
+    "merged_note": "out/merged 中 README/run_summary/trainer_state 等文件是从 base snapshot 原样复制的元数据，描述的是 base 的 SFT，不是本次 GRPO",
+    "training_data_note": "实际训练读取 runs/keyturn-grpo-a/data/train.jsonl（token id）；看板显示的 train.view.jsonl 是同一批行、同一顺序，用 base vocab.json 字节级 BPE 解码（scripts/keyturn_grpo_view.py），最后一条 assistant 消息即被打分的候选回复，前缀注明 reward/advantage",
+    "evaluations": [
+      "keyturn-grpo-eval",
+      "keyturn-grpo-eval-a"
+    ]
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-grpo-a-1209",
+      "submitted_at": "2026-12-09T13:20:10.323667+00:00",
+      "node_pool": "h200",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-a/code/run_keyturn_grpo.sh keyturn-grpo-a（先跑 CPU 单测再训练）",
+      "log_dir": "runs/keyturn-grpo-a/attempts/",
+      "status": "cancelled",
+      "finished_at": "2026-12-09T13:29:13.431197+00:00",
+      "note": "H200 9 个节点全部 8/8 占满，Pending 约 15 分钟未调度；未运行，删除"
+    },
+    {
+      "job": "lorif-c-grpo-a-a100-1209",
+      "submitted_at": "2026-12-09T13:29:13.431197+00:00",
+      "node_pool": "default (A100-SXM4-80GB, gpu019)",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-a/code/run_keyturn_grpo.sh keyturn-grpo-a（先跑 CPU 单测再训练）",
+      "log_dir": "runs/keyturn-grpo-a/attempts/",
+      "note": "H200 满载，改用 A100-80GB；GPU 类型不影响目标函数，只影响速度；pod 0-0（gpu019）在第 14/33 步被其他部门的 workload 抢占（over-quota，~14:10 UTC）。前 14 步曲线与 epoch1 adapter 归档到 runs/keyturn-grpo-a/preempted-attempt0/",
+      "status": "preempted"
+    },
+    {
+      "job": "lorif-c-grpo-a-a100-1209 (pod 0-1)",
+      "submitted_at": "2026-12-09T14:10:55.064801+00:00",
+      "node_pool": "default (A100-80GB, gpu022)",
+      "note": "RunAI 自动重启，从头训练（同 seed、同数据；base logprob 缓存沿用，同为 A100 计算）；再次被其他部门抢占（A100 over-quota），部分曲线归档到 runs/keyturn-grpo-a/preempted-attempt1/；job 已删除",
+      "status": "preempted",
+      "finished_at": "2026-12-09T14:32:32.593168+00:00"
+    },
+    {
+      "job": "lorif-c-grpo-a-a100r-1209",
+      "submitted_at": "2026-12-09T14:32:32.593168+00:00",
+      "node_pool": "default (A100-80GB)",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-a/code/run_keyturn_grpo.sh keyturn-grpo-a",
+      "note": "v2 代码只跑完单测即删除：Astra 审查发现 metrics 半行导致重启死循环、跨 pod 计时错误、单测未覆盖真实循环；另发现 KL 尖峰（A 组第二次从头跑第 4 步 KL=557），决定加诊断",
+      "status": "cancelled",
+      "finished_at": "2026-12-09T14:40:10.911669+00:00"
+    },
+    {
+      "job": "lorif-c-grpo-a-v3-1209",
+      "submitted_at": "2026-12-09T14:40:10.911669+00:00",
+      "node_pool": "default or h200",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-a/code/run_keyturn_grpo.sh keyturn-grpo-a",
+      "note": "v3 代码；从头开始（base logprob 缓存沿用）；被抢占后 RunAI 自动重启并从 out/ckpt.pt 续训；实际未被抢占，一次跑完 33 步（train_loop 4405 s，A100-80GB），合并 LoRA 后写出 out/merged",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T16:01:51+00:00"
+    },
+    {
+      "at": "2026-12-09T23:25:44.646886+00:00",
+      "event": "raw training checkpoint out/ckpt.pt (2.0 GB: trainable weights + optimizer state + step, resume only) deleted per AGENTS.md after linked evaluations keyturn-grpo-eval and keyturn-grpo-eval-a were finalized and verified on the board. Kept: adapter-epoch1-3, merged, metrics.jsonl, train-summary.json, base_logprobs."
+    }
+  ],
+  "job": {
+    "name": "lorif-c-grpo-a-v3-1209",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "finished_at": "2026-12-09T16:01:51+00:00",
+  "metrics": {
+    "steps": 33,
+    "n_rows": 331,
+    "total_tokens": 709077,
+    "train_loop_elapsed_s": 4404.7,
+    "final_kl": 0.0295,
+    "final_clip_frac": 0.0477,
+    "epoch1_kl_median": 0.0068,
+    "epoch2_kl_median": 0.1493,
+    "epoch3_kl_median": 0.0326,
+    "kl_spike_steps_gt1": 5,
+    "max_step_kl": 20.53,
+    "n_contexts": 15
+  },
+  "summary": "A 组（奖励=真实续跑结局）训练完成：331 条候选、15 个 context（含 pandas-etl；B 组没有它）、3 epoch 共 33 步。epoch1 KL 中位数 0.0068（无尖峰）；epoch2 中位数 0.1493，4 步 KL>1（最大 20.53，第 19 步 grad norm 66 被裁到 1）；epoch3 中位数 0.0326，1 步 KL>1（第 29 步 12.41）。尖峰来自少数 token 的概率被压到接近 0（ratio_min ~3e-6），集中在 amuse-install、d8d92009 等 context 的固定位置；平均 ratio 始终 ≈1，clip_frac ≈0.04。效果评测见 keyturn-grpo-eval。",
+  "artifacts": [
+    {
+      "label": "训练曲线 metrics.jsonl（v3，33 步）",
+      "path": "runs/keyturn-grpo-a/out/metrics.jsonl"
+    },
+    {
+      "label": "train-summary.json",
+      "path": "runs/keyturn-grpo-a/out/train-summary.json"
+    },
+    {
+      "label": "合并后模型（评测用）",
+      "path": "runs/keyturn-grpo-a/out/merged"
+    },
+    {
+      "label": "LoRA adapter epoch1",
+      "path": "runs/keyturn-grpo-a/out/adapter-epoch1"
+    },
+    {
+      "label": "LoRA adapter epoch2",
+      "path": "runs/keyturn-grpo-a/out/adapter-epoch2"
+    },
+    {
+      "label": "LoRA adapter epoch3",
+      "path": "runs/keyturn-grpo-a/out/adapter-epoch3"
+    },
+    {
+      "label": "实际训练数据（token id，331 行）",
+      "path": "runs/keyturn-grpo-a/data/train.jsonl"
+    },
+    {
+      "label": "被抢占 attempt0（14 步）",
+      "path": "runs/keyturn-grpo-a/preempted-attempt0"
+    },
+    {
+      "label": "被抢占 attempt1（6 步）",
+      "path": "runs/keyturn-grpo-a/preempted-attempt1"
+    },
+    {
+      "label": "各 attempt 日志",
+      "path": "runs/keyturn-grpo-a/attempts"
+    },
+    {
+      "label": "冻结代码与 SHA256SUMS",
+      "path": "runs/keyturn-grpo-a/code"
+    },
+    {
+      "label": "可读视图（解码后）",
+      "path": "runs/keyturn-grpo-a/data/train.view.jsonl"
+    }
+  ],
+  "updated_at": "2026-12-09T23:25:44.646903+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "indexed_turns": 19968,
+    "sampled_query_replies": 217,
+    "fresh_balanced_prefixes": 3,
+    "curvature_layers": 252
+  },
+  "max_sampled_gram_residual": 7.399185904864863e-14,
+  "stability": "stability.json",
+  "report": "REPORT.md"
+}

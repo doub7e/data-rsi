@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "total_full_index_turns": 19968,
+    "exact_solve_layers": 252,
+    "score_blind_calibration_turns": 192,
+    "source_disjoint_panel_turns": 96,
+    "curvature128_queries_passing_all_thresholds": 0,
+    "storage4_queries_passing_in_both_panels": 0
+  },
+  "curve_results": "curvature-metrics.json",
+  "factor_results": "storage-metrics.json"
+}

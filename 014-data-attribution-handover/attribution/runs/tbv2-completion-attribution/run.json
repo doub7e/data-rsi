@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "tbv2-completion-attribution",
+  "title": "LoRIF Audit · H200 同前缀错误与纠正梯度差",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T17:11:25.791634+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+    "profile_id": "turn-h200",
+    "curvature_examples": 19968,
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "strategy": "same observed messages and matched prompt token IDs; natural bad and sampled corrective",
+    "valid_pair_tasks": 1
+  },
+  "sources": {
+    "status": "runs/tbv2-completion-attribution/state.json",
+    "results": "runs/tbv2-completion-attribution/result.json",
+    "progress": "runs/tbv2-completion-attribution/progress.json",
+    "training_data": "runs/tbv2-completion-attribution/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "运行配置",
+      "path": "configs/tbv2-completion-audit.json"
+    },
+    {
+      "label": "冻结 query",
+      "path": "runs/tbv2-completion-attribution/query-plan.json"
+    },
+    {
+      "label": "归因比较及人工复查",
+      "path": "runs/tbv2-completion-attribution/REPORT.md"
+    },
+    {
+      "label": "排名样本",
+      "path": "runs/tbv2-completion-attribution/candidate-manifest.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-tbv2-complete-score",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

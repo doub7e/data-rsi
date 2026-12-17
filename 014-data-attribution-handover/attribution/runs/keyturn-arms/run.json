@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-arms",
+ "kind": "training",
+ "status": "succeeded",
+ "created_at": "2026-12-08T20:15:06.683711+00:00",
+ "title": "LoRIF · 关键 turn 提示查询（mlflow，Query_H）· 一步 AdamW 因果检验：top/bot/随机 128 行（探索性，H200×2）",
+ "tags": [
+  "keyturn",
+  "hint-query",
+  "causal-test",
+  "one-step",
+  "exploratory",
+  "continued-sft",
+  "h200"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-kta-rand-1208",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "sources": {
+  "status": "runs/keyturn-arms/state.json",
+  "training_data": "runs/keyturn-arms/data/top_mlflow/train.jsonl",
+  "metrics": "runs/keyturn-arms/curves/top_mlflow.jsonl"
+ },
+ "artifacts": [
+  {
+   "label": "选行计划（冻结）",
+   "path": "runs/keyturn-arms/plan.json"
+  },
+  {
+   "label": "门槛（修订 4）",
+   "path": "runs/keyturn-hint/amendment-4.json"
+  },
+  {
+   "label": "提示分支分析",
+   "path": "runs/keyturn-hint/result.txt"
+  },
+  {
+   "label": "格式核对",
+   "path": "runs/keyturn-arms/format-check.json"
+  },
+  {
+   "label": "训练记录 top_mlflow",
+   "path": "runs/keyturn-arms/train-top_mlflow.json"
+  },
+  {
+   "label": "训练记录 bot_mlflow",
+   "path": "runs/keyturn-arms/train-bot_mlflow.json"
+  },
+  {
+   "label": "训练记录 rand",
+   "path": "runs/keyturn-arms/train-rand.json"
+  }
+ ],
+ "parameters": {
+  "why": "keyturn-probe decision P3 (no confirmatory arms). Exploratory gate of runs/keyturn-hint/amendment-4.json (frozen before any hint score): only mlflow passes (Query_H pi_turn reliability 0.961 > null max 0.651; HH not computable: 0 hinted failures). css H 0.356 and the HH of css-retry 0.127, flood 0.325, datacenter 0.313 fail the gate.",
+  "query": "runs/keyturn-hint/contrast-mlflow-H-pi_turn.npy = mean grad of 192 hinted rubric-passing mlflow key turns (gradients under the original hint-free prompt) - mean grad of 186 on-policy failing turns; confounds the decision with the hint's effect on style (no hinted failure to separate them)",
+  "arms": "top_mlflow / bot_mlflow = 128 rows with the largest / most negative query value; rand = 128 random rows (rng 7) outside both; no overlap",
+  "recipe": "identical to runs/loop-hzstep: LLaMA-Factory full SFT, qwen3_nothink, cutoff 32768, one fresh AdamW step (lr 2e-5, betas 0.9/0.98, wd 0.04, clip 1.0), per-device batch 1, GA 64 x 2 GPUs = the 128 rows as one global batch, train seed 42, bf16, ZeRO-3",
+  "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+  "resources": "data: CPU job (sft image); training: h200 x 2, 16 CPU, 128G per arm",
+  "scripts": [
+   "scripts/keyturn_arms.py",
+   "scripts/loop_sft.py",
+   "scripts/run_loop_sft_data.sh",
+   "scripts/run_keyturn_arm.sh"
+  ],
+  "status_of_result": "exploratory"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-kta-data-1208",
+   "stage": "SFT data of top_mlflow, bot_mlflow, rand (CPU, sft image; LOOP_SFT_RUN=keyturn-arms scripts/run_loop_sft_data.sh)",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:15Z",
+   "ended_at": "2026-12-08T20:16Z",
+   "note": "128 rows per arm; rows shared with runs/loop-sft top rendered byte-identically (runs/keyturn-arms/format-check.json)"
+  },
+  {
+   "job": "lorif-c-kta-top-1208",
+   "arm": "top_mlflow",
+   "node_pool": "h200",
+   "gpus": 2,
+   "memory": "128G",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:17Z",
+   "note": "arms run one at a time (2 GPUs) to stay modest on quota",
+   "ended_at": "2026-12-08T20:25Z",
+   "global_step": 1,
+   "loss": 0.2147,
+   "grad_norm": 0.1887,
+   "train_runtime_s": 297
+  },
+  {
+   "job": "lorif-c-kta-bot-1208",
+   "arm": "bot_mlflow",
+   "node_pool": "h200",
+   "gpus": 2,
+   "memory": "128G",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:25Z",
+   "ended_at": "2026-12-08T20:33Z",
+   "global_step": 1,
+   "loss": 0.2279,
+   "grad_norm": 0.177,
+   "train_runtime_s": 319
+  },
+  {
+   "job": "lorif-c-kta-rand-1208",
+   "arm": "rand",
+   "node_pool": "h200",
+   "gpus": 2,
+   "memory": "128G",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:33Z",
+   "ended_at": "2026-12-08T20:43Z",
+   "global_step": 1,
+   "loss": 0.2685,
+   "grad_norm": 0.1584,
+   "train_runtime_s": 393
+  }
+ ],
+ "metrics": {
+  "arms_trained": 3,
+  "loss_top_mlflow": 0.2147,
+  "grad_norm_top_mlflow": 0.1887,
+  "loss_bot_mlflow": 0.2279,
+  "grad_norm_bot_mlflow": 0.177,
+  "loss_rand": 0.2685,
+  "grad_norm_rand": 0.1584
+ },
+ "decision": "see runs/keyturn-arms-eval: top - bot on mlflow +2.1 pp [-2.1, 6.25] (not significant); random arm highest"
+}

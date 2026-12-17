@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-trajgrpo-fix",
+ "kind": "training",
+ "created_at": "2026-12-11T02:26:18.475694+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 轨迹级 GRPO · 修正目标函数（dual-clip + 负样本序列屏蔽 + 无偏 KL）· 1 epoch · 基座从头评测轨迹（训练任务 14 × 16）· 4×H200",
+ "tags": [
+  "keyturn",
+  "grpo",
+  "trajectory-grpo",
+  "offline-fix",
+  "training"
+ ],
+ "sources": {
+  "status": "runs/keyturn-trajgrpo-fix/out/state.json",
+  "metrics": "runs/keyturn-trajgrpo-fix/out/metrics.jsonl",
+  "training_data": "runs/keyturn-trajgrpo-fix/data/train.view.jsonl"
+ },
+ "job": {
+  "name": "lorif-c-tf-train-1211",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "question": "在 traj 设置上，按文献修正离线 GRPO 的目标函数并只训 1 个 epoch，能否消除训练尖峰并避免留出任务下降？对照：traj 第 1 个 epoch（原目标函数，同数据、同 seed、同样的 11 步顺序）与基座。",
+  "approved": "用户（2026-12-11）：“做 1 和 2。如果有预期效果，就再做我们之前的实验”（1 = RFT 基线，2 = 修正目标函数 + 1 epoch，均在 traj 设置上）。",
+  "objective": "objective=grpo_fix（π_old=π_ref=基座）：PPO clip 0.2；负优势 dual-clip c=3（r>3 不给梯度）；off-policy sequence masking：负优势 segment 若 mean(log π_base − log π) > 0.05，该 segment 的 PG 项置零；KL = min(r,3)·k3（DeepSeek-V3.2 的重要性加权 k3，权重截断在 3：截断重要性权重的 KL 目标；因 top_p/top_k 未建模与截断，不是严格无偏），β=0.01：每 token 梯度系数 r≤3 时为 r·log r（r→0 时趋于 0，原 k3 为 −1/r），r>3 时为 3(1−1/r)。",
+  "data": "runs/keyturn-trajgrpo-fix/data/train.jsonl：runs/keyturn-trajgrpo/data/train.jsonl 的逐字节副本（sha256 14833a2f…），223 条轨迹、14 个任务，优势 (r−mean)/(pstdev+1e-4) 不变。",
+  "model": "OpenThinkerAgent-8B-ColdStartSFTForRL @5f497cf；LoRA r=64 alpha=128（同 A/B/traj）",
+  "hyperparameters": "1 epoch；lr 5e-5 常数、AdamW betas (0.9,0.99)、grad clip 1.0、seed 20261209、logprob 温度 0.6；accum 见 train_config（每 epoch 11 步，与 traj 的第 1 个 epoch 对齐）",
+  "train_config": {
+   "model_path": "assets/hub/models--open-thoughts--OpenThinkerAgent-8B-ColdStartSFTForRL/snapshots/5f497cf74a99f67265ef41a4a91698b3e505c660",
+   "epochs": 1,
+   "lr": 5e-05,
+   "betas": [
+    0.9,
+    0.99
+   ],
+   "max_grad_norm": 1.0,
+   "lora_r": 64,
+   "lora_alpha": 128,
+   "clip_eps": 0.2,
+   "kl_beta": 0.01,
+   "temperature": 0.6,
+   "seed": 20261209,
+   "chunk": 1024,
+   "data": "runs/keyturn-trajgrpo-fix/data/train.jsonl",
+   "out": "runs/keyturn-trajgrpo-fix/out",
+   "base_cache_dir": "runs/keyturn-trajgrpo-base-cache",
+   "accum": 21,
+   "n_trajectories": 223,
+   "objective": "grpo_fix",
+   "dual_clip_c": 3.0,
+   "kl_is_cap": 3.0,
+   "opsm_delta": 0.05
+  },
+  "train_config_path": "runs/keyturn-trajgrpo-fix/train-config.json",
+  "code": "runs/keyturn-trajgrpo-fix/code（traj_grpo.py v2：objective 参数；objective=grpo 时与原版一致；CPU 单测 15 项通过，日志 runs/keyturn-trajgrpo-fix/attempts/unittest-*.log；SHA256SUMS）",
+  "literature": "DeepSeek-V3.2 (arXiv 2512.02556): k3×重要性比的无偏 KL、off-policy sequence masking；verl 默认 dual-clip c=3；Bridging Offline and Online RL for LLMs (2506.21495)；RAFT (2504.11343)；AsymRE (2506.20520)",
+  "compute": "4×H200（torchrun），先跑 CPU 单测再训练；基座 logprob 复用 runs/keyturn-trajgrpo-base-cache",
+  "evaluation": "keyturn-scratch-eval-tfix",
+  "analysis": "keyturn-offline-fix",
+  "caveat": "训练轨迹就是基座在从头评测中训练任务的 r1–r16，评测同 seed：训练任务上的比较偏向“训练集拟合”；留出任务 9 个是干净比较。",
+  "control": "keyturn-trajgrpo（epoch-1 adapter → keyturn-scratch-eval-traj-ep1）",
+  "data_sha256": "14833a2f491d2c1fb551342478f074b41be423af311b1d1723408773453f3d64",
+  "code_review": "Astra 只读审查（2026-12-11，codex-collab run ~/.cache/codex-collab/runs/20261211-032507-review-offfix-1814413/reply.md）：无阻断问题。采纳：(1) KL 低分支改为 FP64 计算（FP32 在 d≈0 时会算出 −1e-8 量级的负 KL）；(2) 测试补强：被 mask 的负样本段仍保留 KL 梯度、双 rank 对照强制触发 masking 计数；(3) 措辞：kl_is 是“截断重要性权重的 KL 目标”，不是对实际采样策略严格无偏的 KL——采样用 top_p 0.95/top_k 20，缓存的基座 logprob 是 T=0.6 全词表 softmax，且 r>3 的截断本身有偏；(4) 指标 kl_is 按全步 token 平均，与优化器的“轨迹内 token 平均再平均轨迹”加权不同，分析 KL 实际贡献时用 (loss − pg_loss)/β。"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-of-test-1211",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T02:30:42.944083+00:00",
+   "stage": "CPU 单测 v2（15 项通过）；job 已删除",
+   "log": "runs/keyturn-trajgrpo-fix/attempts/unittest-lorif-c-of-test-1211-0-0-022453.log"
+  },
+  {
+   "job": "lorif-c-of-test2-1211",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T02:30:42.944083+00:00",
+   "stage": "Astra 审查后的 CPU 单测（16 项通过）；job 已删除"
+  },
+  {
+   "job": "lorif-c-tf-train-1211",
+   "submitted_at": "2026-12-11T02:30:43.558192+00:00",
+   "stage": "训练（H200×4，code/train.sh：先跑 CPU 单测）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T03:10:58.249670+00:00",
+   "note": "训练完成：{'steps': 11, 'total_tokens': 2478096, 'train_loop_elapsed_s': 1336.8249772639974}；job 已删除"
+  }
+ ],
+ "artifacts": [
+  {
+   "label": "训练配置",
+   "path": "runs/keyturn-trajgrpo-fix/train-config.json"
+  },
+  {
+   "label": "代码",
+   "path": "runs/keyturn-trajgrpo-fix/code"
+  },
+  {
+   "label": "数据摘要",
+   "path": "runs/keyturn-trajgrpo-fix/data/summary.json"
+  }
+ ],
+ "summary": "训练完成（1 epoch）；评测 runs/keyturn-scratch-eval-tfix 已自动启动。",
+ "metrics": {
+  "steps": 11,
+  "loss_tokens": 2478096,
+  "train_minutes": 22.3,
+  "max_grad_norm_preclip": 0.1008,
+  "max_k3_token_diag": 46900000000.0,
+  "min_ratio": 2.13e-11,
+  "max_ratio": 260000000.0,
+  "mean_clip_frac": 0.0119,
+  "opsm_masked_segments_total": 0,
+  "neg_segments_total": 728,
+  "mean_dual_clip_frac": 1.37e-05,
+  "traj_ep1_max_grad_norm_preclip": 15900000.0
+ },
+ "findings": [
+  {
+   "at": "2026-12-11T03:11:19.732369+00:00",
+   "what": "训练稳定：预先登记的 E1 满足",
+   "detail": "11 步裁剪前梯度范数最大 0.1008（同数据、同顺序的 traj 第 1 个 epoch：第 4 步 17.1、第 7 步 1.59e7）。第 1–3 步与 traj 几乎相同（第 1 步完全一致：π=基座时各修正项不起作用）。"
+  },
+  {
+   "at": "2026-12-11T03:11:19.732369+00:00",
+   "what": "两个尖峰分别被 dual-clip 与修正 KL 消除",
+   "detail": "第 4 步：同一个负优势 token 的 r 仍到 2.6e8，dual-clip 截断后 loss −0.12、梯度 0.045（traj：loss 371、梯度 17.1）。第 7 步：仍有 token 的 r 降到 2.1e-11（k3 诊断值 4.7e10），但 KL 改为 min(r,3)·k3 后梯度系数 r·log r → 0，loss −0.17、梯度 0.065（traj：loss 9917、梯度 1.6e7）。token 坍缩本身没有消失，只是不再产生梯度。"
+  },
+  {
+   "at": "2026-12-11T03:11:19.732369+00:00",
+   "what": "负样本序列屏蔽在 1 epoch 内从未触发",
+   "detail": "阈值 δ=0.05 下，728 个负优势 segment 次中 0 次被屏蔽；dual-clip 平均触发比例 1.37e-05（每 token）。所以本组实际起作用的修正是 dual-clip 与截断重要性权重的 KL，以及只训 1 个 epoch。"
+  },
+  {
+   "at": "2026-12-11T14:44:03.456640+00:00",
+   "what": "原始训练 checkpoint 已清理",
+   "detail": "按 AGENTS.md，在关联评测 keyturn-scratch-eval-tfix 完成并通过看板核验后删除 out/ckpt.pt（2095658615 字节，LoRA 权重+AdamW 状态，仅用于断点续训）。保留 out/merged、out/adapter-epoch1、metrics.jsonl、train-summary.json。"
+  }
+ ],
+ "updated_at": "2026-12-11T14:44:03.456640+00:00",
+ "started_at": "2026-12-11T02:30:43.586893+00:00",
+ "finished_at": "2026-12-11T03:10:58.279107+00:00"
+}

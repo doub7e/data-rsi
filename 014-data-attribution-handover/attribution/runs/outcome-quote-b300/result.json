@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "scored_trajectories": 9437,
+    "queries": 20,
+    "directions": 18
+  },
+  "source": "outcome-quote-attribution",
+  "raw_scores": "scores.npz",
+  "query_profile": "trajectory-b300"
+}

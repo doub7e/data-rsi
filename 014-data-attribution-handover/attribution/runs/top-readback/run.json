@@ -1,0 +1,74 @@
+{
+  "id": "top-readback",
+  "schema_version": 1,
+  "title": "全库前三名为何得高分 · 逐回复分解与原文干预",
+  "kind": "analysis",
+  "created_at": "2026-12-03T23:23:49.649756+00:00",
+  "status": "planned",
+  "parameters": {
+    "parent_scores": "behavior-scale-all-draws-attribution",
+    "query": "full__hard_rejection__mean",
+    "freeze": "raw descending rank, original 19,968 training turns, no prefilter",
+    "top": [
+      5776,
+      1443,
+      1681
+    ],
+    "unit": "current assistant turn including history as input"
+  },
+  "sources": {
+    "status": "runs/top-readback/state.json",
+    "progress": "runs/top-readback/progress.json",
+    "results": "runs/top-readback/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "先定下的分析口径",
+      "path": "runs/top-readback/PROTOCOL.md"
+    },
+    {
+      "label": "每条样本的来源及分数解释",
+      "path": "runs/top-readback/REPORT.md"
+    },
+    {
+      "label": "8格首两 token 与余下损失",
+      "path": "runs/top-readback-query-whitespace/REPORT.md"
+    },
+    {
+      "label": "完整 Gram 复核同三条训练样本",
+      "path": "runs/top-readback/QUERY-EDITS-EXACT.md"
+    },
+    {
+      "label": "上下文原文和自然配对",
+      "path": "runs/top-readback/QUERY-TEXT.md"
+    },
+    {
+      "label": "原始全库排名对照",
+      "path": "runs/top-readback/frozen-controls.json"
+    },
+    {
+      "label": "top-readback-edits",
+      "path": "runs/top-readback-edits/REPORT.md"
+    },
+    {
+      "label": "top-readback-sides",
+      "path": "runs/top-readback-sides/REPORT.md"
+    },
+    {
+      "label": "top-readback-query-boundary",
+      "path": "runs/top-readback-query-boundary/REPORT.md"
+    },
+    {
+      "label": "top-readback-query-check",
+      "path": "runs/top-readback-query-check/REPORT.md"
+    },
+    {
+      "label": "完整 query 开头两 token 对全库的影响",
+      "path": "runs/top-readback-all-first2/REPORT.md"
+    },
+    {
+      "label": "精确曲率下的训练改写",
+      "path": "runs/top-readback-edits/EXACT.md"
+    }
+  ]
+}

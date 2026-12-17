@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "scored_directions": 6,
+    "elementary_queries": 8,
+    "full_trajectory_pool": 9437,
+    "heldout_pool": 8461,
+    "heldout_action_repeat_auc": 0.4638954379773201,
+    "heldout_action_repeat_auc_equal_opportunities": 0.44583078698988254,
+    "heldout_repeated_trajectories": 128,
+    "heldout_assessable_trajectories": 4449
+  },
+  "profile": "trajectory-b300",
+  "source": "behavior-scale-exception-attribution",
+  "review": "semantic-rank-review.json",
+  "qualitative_review_status": "complete",
+  "qualitative_review": "runs/behavior-scale-exception-b300/REPORT.md"
+}

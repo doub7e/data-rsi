@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "async-dispatch-attribution",
+  "kind": "analysis",
+  "created_at": "2026-12-03T13:58:18.908975+00:00",
+  "status": "planned",
+  "title": "未等待投递的归因 · H200 单轮训练样本",
+  "parameters": {
+    "frozen_query": "r004 call-00012 writes exact measured submission; missing-await side positive. Other variants are controlled replacements.",
+    "comparison": "held constant prefix, reasoning and all unedited code; unrelated await with same failed enqueue vs functional await; schedule/put_nowait/return to actual awaiting caller",
+    "scopes": "full current target; local store-to-return block; action exact dispatch statement(s)",
+    "hardware": "H200"
+  },
+  "sources": {
+    "status": "runs/async-dispatch-attribution/state.json",
+    "progress": "runs/async-dispatch-attribution/progress.json",
+    "results": "runs/async-dispatch-attribution/result.json",
+    "training_data": "runs/async-dispatch-attribution/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "精确差分与对照",
+      "path": "runs/async-dispatch-attribution/query-plan.json"
+    },
+    {
+      "label": "队列投递的实际副作用",
+      "path": "runs/async-dispatch-attribution/controlled-behavior.json"
+    },
+    {
+      "label": "真实源码标签检索报告",
+      "path": "runs/async-dispatch-attribution/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-dispatch-h200-1203",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

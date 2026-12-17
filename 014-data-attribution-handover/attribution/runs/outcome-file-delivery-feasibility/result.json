@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "source_rows_scanned": 9437,
+    "retained_h200_sources": 976,
+    "swesmith_sources": 9437,
+    "rows_naming_a_data_file": 802,
+    "rows_with_write_verb_candidate": 50,
+    "h200_write_verb_candidates": 7,
+    "verified_matching_training_opportunities": 0,
+    "gpu_jobs": 0,
+    "log-summary_write_reward": 1,
+    "log-summary_stdout_reward": 0,
+    "log-summary_same_bytes": 40,
+    "pandas-etl_write_reward": 1,
+    "pandas-etl_stdout_reward": 0,
+    "pandas-etl_same_bytes": 1244
+  },
+  "report": "REPORT.md",
+  "criterion": "No verified training-side opportunities in manually screened candidates; stop before ranking."
+}

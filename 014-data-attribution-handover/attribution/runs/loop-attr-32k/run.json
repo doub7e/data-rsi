@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "loop-attr-32k",
+  "title": "LoRIF · 思考失控循环 · 同前缀对比归因 · 32K 截断修补索引（9,437 条轨迹，按原训练实际覆盖的 token）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T14:18:23.850457+00:00",
+  "tags": [
+    "attribution",
+    "same-prefix-contrast",
+    "runaway-think",
+    "b300",
+    "cutoff-32768"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-idx32k-rescore-1206",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "depends_on": "runs/trajectory-index-32k (both patch partitions)",
+    "query": "unchanged: runs/loop-attr query pack and B300 query gradients",
+    "index": "runs/trajectory-index-32k/factors: 1,879 rows recomputed on the tokens upstream training kept (LLaMA-Factory cutoff_len 32768), 7,558 rows unchanged",
+    "solve": "per layer (G^T G + damping)^{-1}, damping 0.5 x trace / dim recomputed on the patched index",
+    "evaluation": "scripts/loop_analysis.py; scripts/loop_rank_compare.py against runs/loop-attr (Spearman, top-k overlap, where the old top-20 went, share of truncated rows in the top-k, think-length baselines)",
+    "scripts": "scripts/run_trajectory_index_32k.sh rescore -> trajectory_index_32k.py finalize + rescore_index.py --index 32k --rows all",
+    "controller": "scripts/idx32k_controller.sh (host-side, detached, flock): waits for both patch jobs, submits lorif-c-idx32k-rescore-1206 (finalize + rescore_index.py --index 32k --rows all), then loop_analysis.py / loop_rank_compare.py / board records; log runs/trajectory-index-32k/controller.log"
+  },
+  "sources": {
+    "status": "runs/loop-attr-32k/state.json",
+    "progress": "runs/loop-attr-32k/progress.json",
+    "results": "runs/loop-attr-32k/analysis-b300-loop.json"
+  },
+  "artifacts": [
+    {
+      "label": "检索分析（AUROC/precision@k/split-half/null）",
+      "path": "runs/loop-attr-32k/analysis-b300-loop.json"
+    },
+    {
+      "label": "与原排名（runs/loop-attr）的对比",
+      "path": "runs/loop-attr-32k/ranking-comparison.json"
+    },
+    {
+      "label": "打分记录（damping、求解残差、参考复现核对）",
+      "path": "runs/loop-attr-32k/scores-b300.json"
+    },
+    {
+      "label": "对比分数（full scope，与 scores-b300.npz index_ids 对齐）",
+      "path": "runs/loop-attr-32k/contrast-b300-loop-full.npy"
+    },
+    {
+      "label": "逐样本分数",
+      "path": "runs/loop-attr-32k/scores-b300.npz"
+    },
+    {
+      "label": "检索分析（relatif）",
+      "path": "runs/loop-attr-32k/analysis-b300-loop-relatif.json"
+    },
+    {
+      "label": "与原排名的对比（relatif）",
+      "path": "runs/loop-attr-32k/ranking-comparison-relatif.json"
+    },
+    {
+      "label": "检索分析（relatif_theta）",
+      "path": "runs/loop-attr-32k/analysis-b300-loop-relatif_theta.json"
+    },
+    {
+      "label": "与原排名的对比（relatif_theta）",
+      "path": "runs/loop-attr-32k/ranking-comparison-relatif_theta.json"
+    }
+  ],
+  "metrics": {
+    "index_rows": 9437,
+    "query_score_rows": 762,
+    "loop_positive_rows": 70,
+    "loop_auroc": 0.5501319220973325,
+    "loop_auroc_length_stratified": 0.47641125675285767,
+    "loop_auroc_within_think10k": 0.4377992768494088,
+    "loop_p_at_20": 0.05,
+    "loop_p_at_100": 0.01,
+    "think_max_baseline_loop_auroc": 0.8815248059296313,
+    "typeerror_auroc": 0.5868937760868445,
+    "split_half_spearman": 0.7529842718076453,
+    "split_half_top20_overlap": 4.25,
+    "shuffle_null_loop_auroc_p": 0.09950248756218906,
+    "spearman_vs_loop_attr_common_rows": 0.9162024035439975,
+    "top20_overlap_vs_loop_attr": 2,
+    "top100_overlap_vs_loop_attr": 34,
+    "truncated_rows_share_top20": 0.35,
+    "damping_ratio_median": 1.0094259564441073,
+    "relatif_loop_auroc": 0.5561698363555949,
+    "relatif_loop_auroc_length_stratified": 0.48433767388349847,
+    "relatif_loop_p_at_20": 0.0,
+    "relatif_loop_p_at_100": 0.02,
+    "relatif_typeerror_auroc": 0.5930730302822103,
+    "relatif_split_half_spearman": 0.752976177574114,
+    "relatif_shuffle_null_loop_auroc_p": 0.09950248756218906,
+    "relatif_spearman_with_exact": 0.9940092706120304,
+    "relatif_top20_overlap_vs_loop_attr": 1,
+    "relatif_truncated_rows_share_top20": 0.6,
+    "relatif_theta_loop_auroc": 0.5524500907441017,
+    "relatif_theta_loop_auroc_length_stratified": 0.4813035084934043,
+    "relatif_theta_loop_p_at_20": 0.05,
+    "relatif_theta_loop_p_at_100": 0.02,
+    "relatif_theta_typeerror_auroc": 0.5898257012315568,
+    "relatif_theta_split_half_spearman": 0.7536555574253873,
+    "relatif_theta_shuffle_null_loop_auroc_p": 0.09950248756218906,
+    "relatif_theta_spearman_with_exact": 0.99794171246316,
+    "relatif_theta_top20_overlap_vs_loop_attr": 2,
+    "relatif_theta_truncated_rows_share_top20": 0.65
+  },
+  "finished_at": "2026-12-06T15:51:52.959949+00:00"
+}

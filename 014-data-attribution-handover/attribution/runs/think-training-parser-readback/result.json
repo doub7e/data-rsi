@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "unique_training_turns": 30,
+    "unfiltered_ranking_panel_count": 4,
+    "single_block_turns": 30
+  },
+  "report": "REPORT.md"
+}

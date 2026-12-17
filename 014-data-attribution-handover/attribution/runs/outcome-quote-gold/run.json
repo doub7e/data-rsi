@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "outcome-quote-gold",
+  "title": "LoRIF · 不看分数标注训练中真实 heredoc 写文件机会",
+  "kind": "analysis",
+  "created_at": "2026-12-03T14:17:20.272979+00:00",
+  "status": "planned",
+  "parameters": {
+    "frozen_protocol": "Before reading influence scores, label all 205393 training turns (9437 source trajectories) plus retained H200 subset. Detect closed standalone cat or tee here-doc writing to named file in accepted action commands. Class delimiter as bare vs quoted/literal. Distinguish shell-expandable dollar or backtick in body vs neutral body. Exclude ambiguous multiple heredocs per header, embedded code and here-strings. Include other feedback only as sensitivity and report counts explicitly."
+  },
+  "sources": {
+    "status": "runs/outcome-quote-gold/state.json",
+    "progress": "runs/outcome-quote-gold/progress.json",
+    "results": "runs/outcome-quote-gold/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "报告和分母",
+      "path": "runs/outcome-quote-gold/REPORT.md"
+    },
+    {
+      "label": "label-summary.json",
+      "path": "runs/outcome-quote-gold/label-summary.json"
+    },
+    {
+      "label": "opportunities.jsonl",
+      "path": "runs/outcome-quote-gold/opportunities.jsonl"
+    },
+    {
+      "label": "trajectories.jsonl",
+      "path": "runs/outcome-quote-gold/trajectories.jsonl"
+    }
+  ]
+}

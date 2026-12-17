@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-grpo-eval-base-heldout",
+  "kind": "evaluation",
+  "created_at": "2026-12-09T23:18:27.337632+00:00",
+  "status": "succeeded",
+  "finished_at": "2026-12-09T14:49:44.757029+00:00",
+  "title": "LoRIF · 关键 turn GRPO 评测分组 · 基座 · 留出前缀 4×24 · 重采 + 环境续跑",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "continuation",
+    "evaluation",
+    "base-heldout"
+  ],
+  "sources": {
+    "status": "runs/keyturn-grpo-eval/base-heldout-bon/state.json",
+    "progress": "runs/keyturn-grpo-eval/base-heldout-bon/progress.json",
+    "results": "runs/keyturn-grpo-eval/base-heldout-bon/result.json",
+    "evaluation_plan": "runs/keyturn-grpo-eval/base-heldout-bon/evaluation-plan.json",
+    "trajectories": "runs/keyturn-grpo-eval/base-heldout-bon/jobs"
+  },
+  "parameters": {
+    "parent_evaluation": "keyturn-grpo-eval",
+    "model": "base ColdStart-8B（released）",
+    "training_run": null,
+    "prefixes": "留出前缀 mlflow/flood/datacenter/css-retry × 24",
+    "resample": "runs/keyturn-grpo-eval/base-heldout-samples/resample-plan.json",
+    "continuation_plan": "runs/keyturn-grpo-eval/base-heldout-bon/plan.json",
+    "protocol": "见 keyturn-grpo-eval parameters.protocol 与 null_reward_rule"
+  },
+  "metrics": {
+    "trials": 96,
+    "full_pass": 1,
+    "reward_null_raw": 4,
+    "adjudicated_zero": 4
+  },
+  "summary": "96/96 续跑，1 次通过；4 个重复 null 按预先登记规则计 0。汇总与对比见 keyturn-grpo-eval。",
+  "artifacts": [
+    {
+      "label": "补跑归档",
+      "path": "runs/keyturn-grpo-eval/base-heldout-bon/recovery"
+    },
+    {
+      "label": "判定（null 计 0 的依据）",
+      "path": "runs/keyturn-grpo-eval/base-heldout-bon/adjudications.json"
+    }
+  ]
+}

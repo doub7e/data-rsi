@@ -1,0 +1,7 @@
+{
+  "metrics": {
+    "paired_examples": 3,
+    "native_outputs": 6,
+    "byte_decode_agreement": 6
+  }
+}

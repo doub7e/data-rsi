@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "samples": 128,
+    "supported_actions": 12,
+    "correct": 5,
+    "incorrect_measured_file": 5,
+    "isolated_quote_fixes": 3,
+    "tasks_with_quote_fixes": 3
+  },
+  "report": "REPORT.md"
+}

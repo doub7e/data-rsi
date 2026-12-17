@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "top-readback-query-boundary",
+  "kind": "analysis",
+  "created_at": "2026-12-04T00:31:44.268423+00:00",
+  "status": "planned",
+  "title": "LoRIF · 原始前三 · 推理文字与闭合标签分开改写",
+  "parameters": {
+    "source": "s06/s08 have byte-identical actions; s09 is sole actual queue rejection",
+    "selection": "unfiltered original top three",
+    "fixed_ids": [
+      5776,
+      1443,
+      1681
+    ],
+    "adapted_after_observing_natural_per_reply_scores": true
+  },
+  "sources": {
+    "status": "runs/top-readback-query-boundary/state.json",
+    "progress": "runs/top-readback-query-boundary/progress.json",
+    "results": "runs/top-readback-query-boundary/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结文本和两因素设计",
+      "path": "runs/top-readback-query-boundary/variants.json"
+    },
+    {
+      "label": "逐条与四题分数",
+      "path": "runs/top-readback-query-boundary/score-changes.json"
+    },
+    {
+      "label": "解释与可能限制",
+      "path": "runs/top-readback-query-boundary/REPORT.md"
+    },
+    {
+      "label": "8格首两 token 与余下损失",
+      "path": "runs/top-readback-query-whitespace/REPORT.md"
+    },
+    {
+      "label": "完整 Gram 复核同三条训练样本",
+      "path": "runs/top-readback/QUERY-EDITS-EXACT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-rank3-boundary-h200-1204",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

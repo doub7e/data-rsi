@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "escape-span-attr",
+  "title": "LoRIF · 非法 JSON 转义 · span 级稀释检验：同一查询对训练 turn 内反斜杠位置的梯度打分（B300，2 worker）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T11:44:40.940288+00:00",
+  "tags": [
+    "invalid-escape",
+    "attribution",
+    "span-level",
+    "dilution",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-escspan2-w0-1207",
+    "namespace": "runai-cvlab-shuli",
+    "others": [
+      "lorif-c-escspan2-w1-1207"
+    ]
+  },
+  "parameters": {
+    "question": "row-level gate failed (pool AUROC 0.572) while gold rows with denser invalid escapes ranked higher; is the query signal present at span level and diluted by the ~11k-token row mean?",
+    "units": "all kept turns with >= 1 invalid escape (pos); <= 250 valid-only turns of gold rows (neg_gold); one valid-only turn from each of 750 non-gold pool rows (neg_pool); seed 0",
+    "scopes": "sites_all (windows around every backslash site, label-blind), sites_invalid, sites_valid, turn (whole kept target)",
+    "scores": "W g per scope, W = 32K-index preconditioned query rows of runs/escape-attr (checked to reproduce runs/escape-attr-32k exact scores); contrasts formed with the same per-pair index-level norms as the row-level analysis",
+    "criterion_prespecified": "primary contrast (json mask, site scope, unit): span-level AUROC of sites_invalid (pos) vs sites_all (neg) >= 0.80 with direction-free placebo <= 0.60 -> signal present at span level, the row-level failure is dilution; label-blind sites_all and turn-scope AUROC (pos vs neg) reported as the retrieval-relevant numbers; baselines: number of sites, valid sites, turn tokens",
+    "scripts": "scripts/escape_span_pack.py (CPU), scripts/escape_span_worker.py (B300 x2; v2 of escape_span_attr.py with a noise-aware first-unit check), scripts/escape_span_analysis.py (CPU, written before scores were read)",
+    "span_pack": {
+      "units": 1176,
+      "pos": 176,
+      "neg_gold": 250,
+      "neg_pool": 750,
+      "dropped": 0,
+      "sha256": "ca4c0345693288bbc3e1040435348b2fda6b7af7fe348336d98a79d939993b0f"
+    },
+    "review": "Codex review 2026-12-07 (~/.cache/codex-collab/runs/20261207-124743-escape-span-review-3012097/reply.md): coordinates, label shift, query order and contrast weights verified. Adopted before any span score was read: (1) window shape alone separates pos/neg (share of windows wider than 3 tokens, AUROC 0.842) -> width-matched single-window AUROC added, local signal counts as present only if it is also >= 0.80; (2) span gradients are dense while index rows are rank-4 -> companion run escape-row-dense"
+  },
+  "sources": {
+    "status": "runs/escape-span-attr/state.json",
+    "progress": "runs/escape-span-attr/progress-w0.json",
+    "results": "runs/escape-span-attr/span-analysis.json"
+  },
+  "artifacts": [
+    {
+      "label": "span 单元（窗口、scope、计数）",
+      "path": "runs/escape-span-attr/span-pack.json"
+    },
+    {
+      "label": "pack 汇总",
+      "path": "runs/escape-span-attr/pack-summary.json"
+    },
+    {
+      "label": "span 级分析（全部变体、宽度匹配、基线、判定）",
+      "path": "runs/escape-span-attr/span-analysis.json"
+    },
+    {
+      "label": "逐单元对比值（主对比与 placebo）",
+      "path": "runs/escape-span-attr/span-values.json"
+    },
+    {
+      "label": "首单元梯度路径检查（含重放噪声）",
+      "path": "runs/escape-span-attr/shared-check-w0.json"
+    },
+    {
+      "label": "分析脚本",
+      "path": "scripts/escape_span_analysis.py"
+    },
+    {
+      "label": "B300 worker v2",
+      "path": "scripts/escape_span_worker.py"
+    },
+    {
+      "label": "pack 脚本",
+      "path": "scripts/escape_span_pack.py"
+    },
+    {
+      "label": "日志",
+      "path": "runs/escape-span-attr/attempts/w0-lorif-c-escspan2-w0-1207-0-0-20261207T120224Z.log"
+    },
+    {
+      "label": "日志",
+      "path": "runs/escape-span-attr/attempts/w1-lorif-c-escspan2-w1-1207-0-0-20261207T120224Z.log"
+    }
+  ],
+  "attempts": [
+    {
+      "job": "lorif-c-escspan-pack-1207",
+      "stage": "span_pack",
+      "result": "failed",
+      "reason": "IndexError in turn_spans: for 23 cut rows the boundary turn keeps 0 target tokens and the truncation plan lists no span for it; fixed (turn not kept), no labelled turn affected",
+      "log": "runs/escape-span-attr/attempts/pack-lorif-c-escspan-pack-1207-0-0-20261207T114444Z.log",
+      "recorded_at": "2026-12-07T11:47:23.701395+00:00"
+    },
+    {
+      "job": "lorif-c-escspan-pack2-1207",
+      "stage": "span_pack",
+      "result": "succeeded",
+      "summary": "runs/escape-span-attr/pack-summary.json",
+      "recorded_at": "2026-12-07T11:48:43.362806+00:00"
+    },
+    {
+      "jobs": [
+        "lorif-c-escspan-w0-1207",
+        "lorif-c-escspan-w1-1207"
+      ],
+      "stage": "span_gradients",
+      "result": "failed (stopped by own check, no unit scored)",
+      "reason": "solve check passed (rel 2.8e-8); first-unit check shared_scopes vs one project() on the turn scope: relative L2 0.0129 / 0.0130 (threshold 1e-3), loss identical. On 64 tokens the same comparison is exactly 0; long-context bf16 backward on B300 is not bitwise deterministic. v2 worker (scripts/escape_span_worker.py) measures the replay noise floor (project twice) and requires shared <= 2 x floor + 1e-4.",
+      "logs": [
+        "runs/escape-span-attr/attempts/w0-lorif-c-escspan-w0-1207-0-0-20261207T114847Z.log",
+        "runs/escape-span-attr/attempts/w1-lorif-c-escspan-w1-1207-0-0-20261207T114848Z.log"
+      ],
+      "checks": "runs/escape-span-attr/superseded-v1/shared-check-w*.json",
+      "recorded_at": "2026-12-07T12:02:16.024932+00:00"
+    },
+    {
+      "jobs": [
+        "lorif-c-escspan2-w0-1207",
+        "lorif-c-escspan2-w1-1207"
+      ],
+      "stage": "span_gradients",
+      "result": "succeeded",
+      "recorded_at": "2026-12-07T12:45:13.708169+00:00"
+    }
+  ],
+  "finished_at": "2026-12-07T12:45:13.707161+00:00",
+  "metrics": {
+    "units_scored": 1176,
+    "units_missing": 0,
+    "pos_turns": 176,
+    "neg_gold_turns": 250,
+    "neg_pool_turns": 750,
+    "criterion_passed": 0,
+    "criterion_passed_width_matched": 0,
+    "primary_auroc_invalid_sites_vs_neg_sites": 0.8227670454545455,
+    "placebo_primary_auroc": 0.3205454545454545,
+    "placebo_direction_free": 0.6794545454545455,
+    "width_matched_auroc": 0.7956085242670609,
+    "width_matched_pos": 99,
+    "width3_auroc_19pos_328neg": 0.9086970474967908,
+    "window_shape_baseline_auroc": 0.8422329545454545,
+    "label_blind_sites_all_auroc": 0.7622045454545454,
+    "label_blind_turn_auroc": 0.7288465909090909,
+    "placebo_label_blind_turn_auroc": 0.45813068181818184,
+    "best_label_blind_baseline_auroc": 0.6589801136363637,
+    "within_turn_invalid_gt_valid_share": 0.8347826086956521,
+    "within_turn_pairs": 115,
+    "pos_valid_sites_vs_neg_sites_auroc": 0.48229565217391307,
+    "row_level_reference_auroc": 0.5724849127926255,
+    "shared_check_rel_l2_vs_replay_noise_w0": 0.014274532906711102,
+    "replay_noise_rel_l2_w0": 0.012655805796384811
+  },
+  "verdict": "criterion not met: primary AUROC 0.823 (>= 0.80) but direction-free placebo 0.679 (> 0.60) and width-matched AUROC 0.796 (< 0.80). Label-blind turn scope 0.729 (placebo 0.458; best baseline 0.659); exploratory: escape and placebo span values nearly uncorrelated (Spearman 0.07, sites_all)"
+}

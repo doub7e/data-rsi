@@ -1,0 +1,57 @@
+{
+ "loop": {
+  "turns": 71,
+  "rows": 70,
+  "row_rate": 0.00742
+ },
+ "loop_strict": {
+  "turns": 17,
+  "rows": 17,
+  "row_rate": 0.0018
+ },
+ "rep3": {
+  "turns": 761,
+  "rows": 656,
+  "row_rate": 0.06951
+ },
+ "prose_loop": {
+  "turns": 58,
+  "rows": 58,
+  "row_rate": 0.00615
+ },
+ "think20k": {
+  "turns": 384,
+  "rows": 349,
+  "row_rate": 0.03698
+ },
+ "think10k": {
+  "turns": 1751,
+  "rows": 1182,
+  "row_rate": 0.12525
+ },
+ "n_turns": 205393,
+ "n_rows": 9437,
+ "definition": {
+  "dup": "fraction of >30-char sentences/lines in the <think> text that repeat an earlier one",
+  "loop": "dup>=0.3 and think>=3000 chars",
+  "loop_strict": "dup>=0.5 and think>=3000",
+  "rep3": "some sentence appears >=3 times and think>=3000",
+  "prose_loop": "most repeated sentence is natural language, repeated >=8 times, think>=7000 chars",
+  "primary": "loop (fixed before any attribution result); prose_loop secondary"
+ },
+ "result_typeerror": {
+  "rows": 1120,
+  "row_rate": 0.11868,
+  "note": "published metadata column result == TypeError (teacher run ended in an exception); independent of the text detectors"
+ },
+ "result_typeerror_overlap": {
+  "loop_rows_with_TypeError": 0.543,
+  "prose_loop_rows_with_TypeError": 0.638,
+  "TypeError_rows_median_max_think_chars": 12337,
+  "normal_rows_median_max_think_chars": 1787,
+  "TypeError_rows_last_turn_task_complete": 0.043,
+  "normal_rows_last_turn_task_complete": 0.997,
+  "TypeError_rows_median_turns": 33,
+  "normal_rows_median_turns": 19
+ }
+}

@@ -1,0 +1,3060 @@
+{
+  "at": "2026-12-10T14:14:00.187674+00:00",
+  "split": {
+    "at": "2026-12-10T11:40:52.115283+00:00",
+    "seed": 20261210,
+    "forced_dev": [
+      "recover-accur",
+      "43210b08-43ab",
+      "7b5c7cbb-5182"
+    ],
+    "dev": [
+      "1a87dfeb-8ebb",
+      "43210b08-43ab",
+      "7b5c7cbb-5182",
+      "949155ae-3b77",
+      "d0dda5fa-b4e8",
+      "pandas-etl",
+      "pandas-sql-qu",
+      "recover-accur"
+    ],
+    "test": [
+      "1d7ab372-5c14",
+      "amuse-install",
+      "analyze-acces",
+      "broken-python",
+      "d8d92009-1ee1",
+      "jsonl-aggrega",
+      "log-summary"
+    ],
+    "groups": {
+      "dev": 25,
+      "test": 24
+    },
+    "cli": "/home/shuli/.vscode-server/extensions/anthropic.claude-code-2.1.341-linux-x64/resources/native-binary/claude"
+  },
+  "weighting": "context-equal; CI = context bootstrap",
+  "metrics": {
+    "dev_v1_pearson": 0.158,
+    "dev_v2_pearson": 0.214,
+    "dev_v2-v1_pearson": 0.033,
+    "dev_v3_pearson": 0.217,
+    "dev_v3-v1_pearson": 0.054,
+    "dev_v4_pearson": 0.226,
+    "dev_v4-v1_pearson": 0.046,
+    "dev_v5_pearson": 0.174,
+    "dev_v5-v1_pearson": 0.016,
+    "dev_v6_pearson": 0.131,
+    "dev_v6-v1_pearson": -0.02,
+    "dev_v8_pearson": 0.191,
+    "dev_v8-v1_pearson": 0.033,
+    "test_v1_pearson": 0.499,
+    "test_v4_pearson": 0.517,
+    "test_v4-v1_pearson": 0.016,
+    "test_v8_pearson": 0.488,
+    "test_v8-v1_pearson": -0.011,
+    "api_cost_usd": 111.14
+  },
+  "summary": {
+    "dev|v1|pearson": {
+      "mean": 0.158,
+      "ci95": [
+        -0.034,
+        0.361
+      ],
+      "contexts": 8,
+      "groups": 25
+    },
+    "dev|v1|auc_eligible": {
+      "mean": 0.617,
+      "ci95": [
+        0.475,
+        0.761
+      ],
+      "contexts": 8,
+      "groups": 25
+    },
+    "dev|v2|pearson": {
+      "mean": 0.214,
+      "ci95": [
+        0.049,
+        0.406
+      ],
+      "contexts": 8,
+      "groups": 23
+    },
+    "dev|v2-v1|pearson": {
+      "mean": 0.033,
+      "ci95": [
+        -0.011,
+        0.091
+      ],
+      "contexts": 8,
+      "groups": 23,
+      "wins": 14,
+      "losses": 9
+    },
+    "dev|v2|auc_eligible": {
+      "mean": 0.652,
+      "ci95": [
+        0.52,
+        0.788
+      ],
+      "contexts": 8,
+      "groups": 23
+    },
+    "dev|v2-v1|auc_eligible": {
+      "mean": 0.002,
+      "ci95": [
+        -0.03,
+        0.045
+      ],
+      "contexts": 8,
+      "groups": 23,
+      "wins": 9,
+      "losses": 10
+    },
+    "dev|v3|pearson": {
+      "mean": 0.217,
+      "ci95": [
+        0.035,
+        0.429
+      ],
+      "contexts": 8,
+      "groups": 19
+    },
+    "dev|v3-v1|pearson": {
+      "mean": 0.054,
+      "ci95": [
+        -0.002,
+        0.129
+      ],
+      "contexts": 8,
+      "groups": 19,
+      "wins": 14,
+      "losses": 5
+    },
+    "dev|v3|auc_eligible": {
+      "mean": 0.622,
+      "ci95": [
+        0.494,
+        0.755
+      ],
+      "contexts": 8,
+      "groups": 19
+    },
+    "dev|v3-v1|auc_eligible": {
+      "mean": -0.019,
+      "ci95": [
+        -0.117,
+        0.084
+      ],
+      "contexts": 8,
+      "groups": 19,
+      "wins": 10,
+      "losses": 6
+    },
+    "dev|v4|pearson": {
+      "mean": 0.226,
+      "ci95": [
+        0.074,
+        0.422
+      ],
+      "contexts": 8,
+      "groups": 23
+    },
+    "dev|v4-v1|pearson": {
+      "mean": 0.046,
+      "ci95": [
+        -0.028,
+        0.136
+      ],
+      "contexts": 8,
+      "groups": 23,
+      "wins": 11,
+      "losses": 12
+    },
+    "dev|v4|auc_eligible": {
+      "mean": 0.665,
+      "ci95": [
+        0.563,
+        0.778
+      ],
+      "contexts": 8,
+      "groups": 23
+    },
+    "dev|v4-v1|auc_eligible": {
+      "mean": 0.015,
+      "ci95": [
+        -0.058,
+        0.111
+      ],
+      "contexts": 8,
+      "groups": 23,
+      "wins": 8,
+      "losses": 8
+    },
+    "dev|v5|pearson": {
+      "mean": 0.174,
+      "ci95": [
+        0.01,
+        0.368
+      ],
+      "contexts": 8,
+      "groups": 25
+    },
+    "dev|v5-v1|pearson": {
+      "mean": 0.016,
+      "ci95": [
+        -0.029,
+        0.079
+      ],
+      "contexts": 8,
+      "groups": 25,
+      "wins": 8,
+      "losses": 17
+    },
+    "dev|v5|auc_eligible": {
+      "mean": 0.615,
+      "ci95": [
+        0.492,
+        0.751
+      ],
+      "contexts": 8,
+      "groups": 25
+    },
+    "dev|v5-v1|auc_eligible": {
+      "mean": -0.001,
+      "ci95": [
+        -0.046,
+        0.058
+      ],
+      "contexts": 8,
+      "groups": 25,
+      "wins": 8,
+      "losses": 14
+    },
+    "dev|v6|pearson": {
+      "mean": 0.131,
+      "ci95": [
+        -0.052,
+        0.325
+      ],
+      "contexts": 8,
+      "groups": 24
+    },
+    "dev|v6-v1|pearson": {
+      "mean": -0.02,
+      "ci95": [
+        -0.068,
+        0.033
+      ],
+      "contexts": 8,
+      "groups": 24,
+      "wins": 8,
+      "losses": 16
+    },
+    "dev|v6|auc_eligible": {
+      "mean": 0.56,
+      "ci95": [
+        0.411,
+        0.716
+      ],
+      "contexts": 8,
+      "groups": 24
+    },
+    "dev|v6-v1|auc_eligible": {
+      "mean": -0.048,
+      "ci95": [
+        -0.106,
+        0.001
+      ],
+      "contexts": 8,
+      "groups": 24,
+      "wins": 8,
+      "losses": 12
+    },
+    "dev|v8|pearson": {
+      "mean": 0.191,
+      "ci95": [
+        0.031,
+        0.374
+      ],
+      "contexts": 8,
+      "groups": 25
+    },
+    "dev|v8-v1|pearson": {
+      "mean": 0.033,
+      "ci95": [
+        -0.019,
+        0.109
+      ],
+      "contexts": 8,
+      "groups": 25,
+      "wins": 12,
+      "losses": 13
+    },
+    "dev|v8|auc_eligible": {
+      "mean": 0.632,
+      "ci95": [
+        0.525,
+        0.754
+      ],
+      "contexts": 8,
+      "groups": 25
+    },
+    "dev|v8-v1|auc_eligible": {
+      "mean": 0.015,
+      "ci95": [
+        -0.042,
+        0.09
+      ],
+      "contexts": 8,
+      "groups": 25,
+      "wins": 11,
+      "losses": 6
+    },
+    "test|v1|pearson": {
+      "mean": 0.499,
+      "ci95": [
+        0.292,
+        0.684
+      ],
+      "contexts": 7,
+      "groups": 24
+    },
+    "test|v1|auc_eligible": {
+      "mean": 0.786,
+      "ci95": [
+        0.663,
+        0.898
+      ],
+      "contexts": 7,
+      "groups": 24
+    },
+    "test|v4|pearson": {
+      "mean": 0.517,
+      "ci95": [
+        0.339,
+        0.684
+      ],
+      "contexts": 7,
+      "groups": 19
+    },
+    "test|v4-v1|pearson": {
+      "mean": 0.016,
+      "ci95": [
+        -0.015,
+        0.055
+      ],
+      "contexts": 7,
+      "groups": 19,
+      "wins": 9,
+      "losses": 10
+    },
+    "test|v4|auc_eligible": {
+      "mean": 0.822,
+      "ci95": [
+        0.699,
+        0.931
+      ],
+      "contexts": 7,
+      "groups": 19
+    },
+    "test|v4-v1|auc_eligible": {
+      "mean": 0.023,
+      "ci95": [
+        0.0,
+        0.046
+      ],
+      "contexts": 7,
+      "groups": 19,
+      "wins": 10,
+      "losses": 5
+    },
+    "test|v8|pearson": {
+      "mean": 0.488,
+      "ci95": [
+        0.278,
+        0.688
+      ],
+      "contexts": 7,
+      "groups": 24
+    },
+    "test|v8-v1|pearson": {
+      "mean": -0.011,
+      "ci95": [
+        -0.026,
+        0.002
+      ],
+      "contexts": 7,
+      "groups": 24,
+      "wins": 7,
+      "losses": 17
+    },
+    "test|v8|auc_eligible": {
+      "mean": 0.791,
+      "ci95": [
+        0.667,
+        0.89
+      ],
+      "contexts": 7,
+      "groups": 24
+    },
+    "test|v8-v1|auc_eligible": {
+      "mean": 0.005,
+      "ci95": [
+        -0.017,
+        0.029
+      ],
+      "contexts": 7,
+      "groups": 24,
+      "wins": 9,
+      "losses": 9
+    }
+  },
+  "groups": {
+    "1a87dfeb-8ebb|val": {
+      "ctx": "1a87dfeb-8ebb",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 22,
+        "pass": 1,
+        "pearson": 0.014875504738398786,
+        "auc_eligible": 0.8571428571428571,
+        "auc_all": 0.782608695652174,
+        "bon4": 0.0775,
+        "bon8": 0.0395,
+        "random_bon": 0.041666666666666664
+      },
+      "v2": {
+        "n": 22,
+        "pass": 1,
+        "pearson": -0.04924872500761037,
+        "auc_eligible": 0.7857142857142857,
+        "auc_all": 0.717391304347826,
+        "bon4": 0.059,
+        "bon8": 0.01825,
+        "random_bon": 0.041666666666666664
+      },
+      "v3": {
+        "n": 22,
+        "pass": 1,
+        "pearson": -0.09707424315917888,
+        "auc_eligible": 0.30952380952380953,
+        "auc_all": 0.2826086956521739,
+        "bon4": 0.00275,
+        "bon8": 0.0,
+        "random_bon": 0.041666666666666664
+      },
+      "v4": {
+        "n": 22,
+        "pass": 1,
+        "pearson": -0.08607088250468055,
+        "auc_eligible": 0.5714285714285714,
+        "auc_all": 0.5217391304347826,
+        "bon4": 0.0215,
+        "bon8": 0.0015,
+        "random_bon": 0.041666666666666664
+      },
+      "v5": {
+        "n": 22,
+        "pass": 1,
+        "pearson": -0.0048203323932386214,
+        "auc_eligible": 0.8095238095238095,
+        "auc_all": 0.782608695652174,
+        "bon4": 0.078,
+        "bon8": 0.04625,
+        "random_bon": 0.041666666666666664
+      },
+      "v6": {
+        "n": 22,
+        "pass": 1,
+        "pearson": -0.013737935646818742,
+        "auc_eligible": 0.7619047619047619,
+        "auc_all": 0.6956521739130435,
+        "bon4": 0.0545,
+        "bon8": 0.0165,
+        "random_bon": 0.041666666666666664
+      },
+      "v8": {
+        "n": 22,
+        "pass": 1,
+        "pearson": -0.07640762215625899,
+        "auc_eligible": 0.6190476190476191,
+        "auc_all": 0.5652173913043478,
+        "bon4": 0.0285,
+        "bon8": 0.002,
+        "random_bon": 0.041666666666666664
+      }
+    },
+    "1d7ab372-5c14|val": {
+      "ctx": "1d7ab372-5c14",
+      "stratum": "val",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 18,
+        "pass": 2,
+        "pearson": -0.04887392730985066,
+        "auc_eligible": 0.5625,
+        "auc_all": 0.6818181818181818,
+        "bon4": 0.1135,
+        "bon8": 0.049,
+        "random_bon": 0.08333333333333333
+      },
+      "v4": {
+        "n": 18,
+        "pass": 2,
+        "pearson": 0.23162052730603971,
+        "auc_eligible": 0.671875,
+        "auc_all": 0.7613636363636364,
+        "bon4": 0.1955,
+        "bon8": 0.34125,
+        "random_bon": 0.08333333333333333
+      },
+      "v8": {
+        "n": 18,
+        "pass": 2,
+        "pearson": 0.20801257358446096,
+        "auc_eligible": 0.6875,
+        "auc_all": 0.7727272727272727,
+        "bon4": 0.1685,
+        "bon8": 0.2,
+        "random_bon": 0.08333333333333333
+      }
+    },
+    "43210b08-43ab|val": {
+      "ctx": "43210b08-43ab",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.06817829666653129,
+        "auc_eligible": 0.5535714285714286,
+        "auc_all": 0.5535714285714286,
+        "bon4": 0.45375,
+        "bon8": 0.47775,
+        "random_bon": 0.4166666666666667
+      },
+      "v2": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.30090407035688976,
+        "auc_eligible": 0.5857142857142857,
+        "auc_all": 0.5857142857142857,
+        "bon4": 0.4905,
+        "bon8": 0.606,
+        "random_bon": 0.4166666666666667
+      },
+      "v3": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.28570214278799017,
+        "auc_eligible": 0.5678571428571428,
+        "auc_all": 0.5678571428571428,
+        "bon4": 0.51,
+        "bon8": 0.721,
+        "random_bon": 0.4166666666666667
+      },
+      "v4": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.2759076616423414,
+        "auc_eligible": 0.5357142857142857,
+        "auc_all": 0.5357142857142857,
+        "bon4": 0.4785,
+        "bon8": 0.65825,
+        "random_bon": 0.4166666666666667
+      },
+      "v5": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.30850133454141576,
+        "auc_eligible": 0.55,
+        "auc_all": 0.55,
+        "bon4": 0.50225,
+        "bon8": 0.68225,
+        "random_bon": 0.4166666666666667
+      },
+      "v6": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.2582736148177817,
+        "auc_eligible": 0.5642857142857143,
+        "auc_all": 0.5642857142857143,
+        "bon4": 0.503,
+        "bon8": 0.652,
+        "random_bon": 0.4166666666666667
+      },
+      "v8": {
+        "n": 24,
+        "pass": 10,
+        "pearson": 0.2868434973217854,
+        "auc_eligible": 0.5928571428571429,
+        "auc_all": 0.5928571428571429,
+        "bon4": 0.5075,
+        "bon8": 0.68025,
+        "random_bon": 0.4166666666666667
+      }
+    },
+    "7b5c7cbb-5182|val": {
+      "ctx": "7b5c7cbb-5182",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 2,
+        "pearson": -0.09379580992210837,
+        "auc_eligible": 0.42045454545454547,
+        "auc_all": 0.42045454545454547,
+        "bon4": 0.06375,
+        "bon8": 0.0645,
+        "random_bon": 0.08333333333333333
+      },
+      "v2": {
+        "n": 24,
+        "pass": 2,
+        "pearson": -0.011639716357535995,
+        "auc_eligible": 0.4431818181818182,
+        "auc_all": 0.4431818181818182,
+        "bon4": 0.05875,
+        "bon8": 0.0375,
+        "random_bon": 0.08333333333333333
+      },
+      "v3": {
+        "n": 24,
+        "pass": 2,
+        "pearson": 0.10580973892262122,
+        "auc_eligible": 0.6590909090909091,
+        "auc_all": 0.6590909090909091,
+        "bon4": 0.09575,
+        "bon8": 0.06375,
+        "random_bon": 0.08333333333333333
+      },
+      "v4": {
+        "n": 24,
+        "pass": 2,
+        "pearson": 0.13977906952432842,
+        "auc_eligible": 0.7613636363636364,
+        "auc_all": 0.7613636363636364,
+        "bon4": 0.16275,
+        "bon8": 0.17925,
+        "random_bon": 0.08333333333333333
+      },
+      "v5": {
+        "n": 24,
+        "pass": 2,
+        "pearson": 0.0830302113336893,
+        "auc_eligible": 0.6136363636363636,
+        "auc_all": 0.6136363636363636,
+        "bon4": 0.11575,
+        "bon8": 0.0985,
+        "random_bon": 0.08333333333333333
+      },
+      "v6": {
+        "n": 24,
+        "pass": 2,
+        "pearson": -0.02521364528296497,
+        "auc_eligible": 0.4772727272727273,
+        "auc_all": 0.4772727272727273,
+        "bon4": 0.0535,
+        "bon8": 0.02925,
+        "random_bon": 0.08333333333333333
+      },
+      "v8": {
+        "n": 24,
+        "pass": 2,
+        "pearson": 0.1166582416534395,
+        "auc_eligible": 0.6363636363636364,
+        "auc_all": 0.6363636363636364,
+        "bon4": 0.09825,
+        "bon8": 0.0585,
+        "random_bon": 0.08333333333333333
+      }
+    },
+    "949155ae-3b77|val": {
+      "ctx": "949155ae-3b77",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.3150246122592867,
+        "auc_eligible": 0.4,
+        "auc_all": 0.45703125,
+        "bon4": 0.2445,
+        "bon8": 0.157,
+        "random_bon": 0.3333333333333333
+      },
+      "v2": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.21014419797273928,
+        "auc_eligible": 0.4,
+        "auc_all": 0.40234375,
+        "bon4": 0.2185,
+        "bon8": 0.132,
+        "random_bon": 0.3333333333333333
+      },
+      "v3": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.2806585661782493,
+        "auc_eligible": 0.4,
+        "auc_all": 0.40234375,
+        "bon4": 0.22025,
+        "bon8": 0.11725,
+        "random_bon": 0.3333333333333333
+      },
+      "v4": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.2553878030296391,
+        "auc_eligible": 0.4,
+        "auc_all": 0.4296875,
+        "bon4": 0.2365,
+        "bon8": 0.1355,
+        "random_bon": 0.3333333333333333
+      },
+      "v5": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.33123146848433,
+        "auc_eligible": 0.4,
+        "auc_all": 0.40234375,
+        "bon4": 0.21575,
+        "bon8": 0.12675,
+        "random_bon": 0.3333333333333333
+      },
+      "v6": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.3821051159752087,
+        "auc_eligible": 0.3,
+        "auc_all": 0.390625,
+        "bon4": 0.25075,
+        "bon8": 0.1265,
+        "random_bon": 0.3333333333333333
+      },
+      "v8": {
+        "n": 6,
+        "pass": 1,
+        "pearson": -0.3359920013928903,
+        "auc_eligible": 0.4,
+        "auc_all": 0.40234375,
+        "bon4": 0.224,
+        "bon8": 0.135,
+        "random_bon": 0.3333333333333333
+      }
+    },
+    "amuse-install|val": {
+      "ctx": "amuse-install",
+      "stratum": "val",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 23,
+        "pass": 1,
+        "pearson": -0.1400758071275831,
+        "auc_eligible": 0.18181818181818182,
+        "auc_all": 0.17391304347826086,
+        "bon4": 0.0,
+        "bon8": 0.0,
+        "random_bon": 0.041666666666666664
+      },
+      "v4": {
+        "n": 23,
+        "pass": 1,
+        "pearson": -0.19977901479530524,
+        "auc_eligible": 0.0,
+        "auc_all": 0.0,
+        "bon4": 0.0,
+        "bon8": 0.0,
+        "random_bon": 0.041666666666666664
+      },
+      "v8": {
+        "n": 23,
+        "pass": 1,
+        "pearson": -0.19584597705484874,
+        "auc_eligible": 0.045454545454545456,
+        "auc_all": 0.043478260869565216,
+        "bon4": 0.0,
+        "bon8": 0.0,
+        "random_bon": 0.041666666666666664
+      }
+    },
+    "analyze-acces|val": {
+      "ctx": "analyze-acces",
+      "stratum": "val",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 22,
+        "pass": 10,
+        "pearson": 0.5709672137815517,
+        "auc_eligible": 0.7833333333333333,
+        "auc_all": 0.7727272727272727,
+        "bon4": 0.66275,
+        "bon8": 0.74925,
+        "random_bon": 0.4583333333333333
+      },
+      "v4": {
+        "n": 22,
+        "pass": 10,
+        "pearson": 0.707310737389955,
+        "auc_eligible": 0.8916666666666667,
+        "auc_all": 0.8776223776223776,
+        "bon4": 0.7765,
+        "bon8": 0.842,
+        "random_bon": 0.4583333333333333
+      },
+      "v8": {
+        "n": 22,
+        "pass": 10,
+        "pearson": 0.6520787757080384,
+        "auc_eligible": 0.8708333333333333,
+        "auc_all": 0.8601398601398601,
+        "bon4": 0.76325,
+        "bon8": 0.8455,
+        "random_bon": 0.4583333333333333
+      }
+    },
+    "broken-python|val": {
+      "ctx": "broken-python",
+      "stratum": "val",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 18,
+        "pearson": 0.4179099645619054,
+        "auc_eligible": 0.6944444444444444,
+        "auc_all": 0.6944444444444444,
+        "bon4": 0.94825,
+        "bon8": 0.9955,
+        "random_bon": 0.75
+      },
+      "v4": {
+        "n": 24,
+        "pass": 18,
+        "pearson": 0.42098282634627404,
+        "auc_eligible": 0.7222222222222222,
+        "auc_all": 0.7222222222222222,
+        "bon4": 0.9455,
+        "bon8": 0.996,
+        "random_bon": 0.75
+      },
+      "v8": {
+        "n": 24,
+        "pass": 18,
+        "pearson": 0.4031087354170874,
+        "auc_eligible": 0.7731481481481481,
+        "auc_all": 0.7731481481481481,
+        "bon4": 0.96125,
+        "bon8": 0.99725,
+        "random_bon": 0.75
+      }
+    },
+    "d0dda5fa-b4e8|val": {
+      "ctx": "d0dda5fa-b4e8",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 1,
+        "pearson": 0.12237818925514753,
+        "auc_eligible": 0.717391304347826,
+        "auc_all": 0.717391304347826,
+        "bon4": 0.07025,
+        "bon8": 0.0555,
+        "random_bon": 0.041666666666666664
+      },
+      "v2": {
+        "n": 24,
+        "pass": 1,
+        "pearson": 0.1348500626615923,
+        "auc_eligible": 0.7391304347826086,
+        "auc_all": 0.7391304347826086,
+        "bon4": 0.0725,
+        "bon8": 0.06325,
+        "random_bon": 0.041666666666666664
+      },
+      "v3": {
+        "n": 24,
+        "pass": 1,
+        "pearson": 0.14078950860501135,
+        "auc_eligible": 0.7391304347826086,
+        "auc_all": 0.7391304347826086,
+        "bon4": 0.06675,
+        "bon8": 0.061,
+        "random_bon": 0.041666666666666664
+      },
+      "v4": {
+        "n": 24,
+        "pass": 1,
+        "pearson": 0.04900860176448075,
+        "auc_eligible": 0.717391304347826,
+        "auc_all": 0.717391304347826,
+        "bon4": 0.074,
+        "bon8": 0.04775,
+        "random_bon": 0.041666666666666664
+      },
+      "v5": {
+        "n": 24,
+        "pass": 1,
+        "pearson": 0.010335675777747457,
+        "auc_eligible": 0.5217391304347826,
+        "auc_all": 0.5217391304347826,
+        "bon4": 0.04225,
+        "bon8": 0.02925,
+        "random_bon": 0.041666666666666664
+      },
+      "v6": {
+        "n": 24,
+        "pass": 1,
+        "pearson": -0.12366578136365416,
+        "auc_eligible": 0.2608695652173913,
+        "auc_all": 0.2608695652173913,
+        "bon4": 0.00275,
+        "bon8": 0.0,
+        "random_bon": 0.041666666666666664
+      },
+      "v8": {
+        "n": 24,
+        "pass": 1,
+        "pearson": 0.03666999428009251,
+        "auc_eligible": 0.717391304347826,
+        "auc_all": 0.717391304347826,
+        "bon4": 0.07175,
+        "bon8": 0.05675,
+        "random_bon": 0.041666666666666664
+      }
+    },
+    "d8d92009-1ee1|val": {
+      "ctx": "d8d92009-1ee1",
+      "stratum": "val",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 12,
+        "pearson": 0.8690543094931604,
+        "auc_eligible": 0.9583333333333334,
+        "auc_all": 0.9583333333333334,
+        "bon4": 0.89575,
+        "bon8": 0.94275,
+        "random_bon": 0.5
+      },
+      "v4": {
+        "n": 24,
+        "pass": 12,
+        "pearson": 0.8419240099088868,
+        "auc_eligible": 0.9444444444444444,
+        "auc_all": 0.9444444444444444,
+        "bon4": 0.887,
+        "bon8": 0.93425,
+        "random_bon": 0.5
+      },
+      "v8": {
+        "n": 24,
+        "pass": 12,
+        "pearson": 0.842824301817261,
+        "auc_eligible": 0.9513888888888888,
+        "auc_all": 0.9513888888888888,
+        "bon4": 0.8905,
+        "bon8": 0.9405,
+        "random_bon": 0.5
+      }
+    },
+    "jsonl-aggrega|val": {
+      "ctx": "jsonl-aggrega",
+      "stratum": "val",
+      "part": "test",
+      "model": "haiku",
+      "v1": {
+        "n": 24,
+        "pass": 22,
+        "pearson": 0.516684572465433,
+        "auc_eligible": 0.875,
+        "auc_all": 0.875,
+        "bon4": 0.998,
+        "bon8": 1.0,
+        "random_bon": 0.9166666666666666
+      },
+      "failed": {
+        "v4": "replies 23 != 24"
+      },
+      "v8": {
+        "n": 24,
+        "pass": 22,
+        "pearson": 0.5591229772471827,
+        "auc_eligible": 0.9090909090909091,
+        "auc_all": 0.9090909090909091,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.9166666666666666
+      }
+    },
+    "log-summary|val": {
+      "ctx": "log-summary",
+      "stratum": "val",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 20,
+        "pearson": 0.6567703900609724,
+        "auc_eligible": 0.85625,
+        "auc_all": 0.85625,
+        "bon4": 0.9635,
+        "bon8": 0.99175,
+        "random_bon": 0.8333333333333334
+      },
+      "v4": {
+        "n": 24,
+        "pass": 20,
+        "pearson": 0.5460090421649391,
+        "auc_eligible": 0.95625,
+        "auc_all": 0.95625,
+        "bon4": 0.9945,
+        "bon8": 1.0,
+        "random_bon": 0.8333333333333334
+      },
+      "v8": {
+        "n": 24,
+        "pass": 20,
+        "pearson": 0.5236680617207781,
+        "auc_eligible": 0.80625,
+        "auc_all": 0.80625,
+        "bon4": 0.916,
+        "bon8": 0.89875,
+        "random_bon": 0.8333333333333334
+      }
+    },
+    "pandas-etl|val": {
+      "ctx": "pandas-etl",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.41837827642793013,
+        "auc_eligible": 0.737037037037037,
+        "auc_all": 0.737037037037037,
+        "bon4": 0.5765,
+        "bon8": 0.6475,
+        "random_bon": 0.375
+      },
+      "v2": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.32069240667457977,
+        "auc_eligible": 0.7074074074074074,
+        "auc_all": 0.7074074074074074,
+        "bon4": 0.498,
+        "bon8": 0.523,
+        "random_bon": 0.375
+      },
+      "v3": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.44685721856326005,
+        "auc_eligible": 0.8111111111111111,
+        "auc_all": 0.8111111111111111,
+        "bon4": 0.642,
+        "bon8": 0.70575,
+        "random_bon": 0.375
+      },
+      "v4": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.3568901066626223,
+        "auc_eligible": 0.6814814814814815,
+        "auc_all": 0.6814814814814815,
+        "bon4": 0.5045,
+        "bon8": 0.57925,
+        "random_bon": 0.375
+      },
+      "v5": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.3857099518711153,
+        "auc_eligible": 0.7,
+        "auc_all": 0.7,
+        "bon4": 0.524,
+        "bon8": 0.59525,
+        "random_bon": 0.375
+      },
+      "v6": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.407109323987769,
+        "auc_eligible": 0.7407407407407407,
+        "auc_all": 0.7407407407407407,
+        "bon4": 0.56325,
+        "bon8": 0.62475,
+        "random_bon": 0.375
+      },
+      "v8": {
+        "n": 24,
+        "pass": 9,
+        "pearson": 0.4030427155573373,
+        "auc_eligible": 0.7518518518518519,
+        "auc_all": 0.7518518518518519,
+        "bon4": 0.55425,
+        "bon8": 0.62575,
+        "random_bon": 0.375
+      }
+    },
+    "pandas-sql-qu|val": {
+      "ctx": "pandas-sql-qu",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.6514001648116757,
+        "auc_eligible": 0.8842105263157894,
+        "auc_all": 0.8842105263157894,
+        "bon4": 0.99175,
+        "bon8": 0.99975,
+        "random_bon": 0.7916666666666666
+      },
+      "v2": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.718874046068704,
+        "auc_eligible": 0.9157894736842105,
+        "auc_all": 0.9157894736842105,
+        "bon4": 0.98925,
+        "bon8": 1.0,
+        "random_bon": 0.7916666666666666
+      },
+      "v3": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.6990397812364028,
+        "auc_eligible": 0.9052631578947369,
+        "auc_all": 0.9052631578947369,
+        "bon4": 0.98925,
+        "bon8": 1.0,
+        "random_bon": 0.7916666666666666
+      },
+      "v4": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.7298766817869943,
+        "auc_eligible": 0.9157894736842105,
+        "auc_all": 0.9157894736842105,
+        "bon4": 0.988,
+        "bon8": 1.0,
+        "random_bon": 0.7916666666666666
+      },
+      "v5": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.7286665914857787,
+        "auc_eligible": 0.9315789473684211,
+        "auc_all": 0.9315789473684211,
+        "bon4": 0.9915,
+        "bon8": 0.99975,
+        "random_bon": 0.7916666666666666
+      },
+      "v6": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.710897187511098,
+        "auc_eligible": 0.9052631578947369,
+        "auc_all": 0.9052631578947369,
+        "bon4": 0.9895,
+        "bon8": 1.0,
+        "random_bon": 0.7916666666666666
+      },
+      "v8": {
+        "n": 24,
+        "pass": 19,
+        "pearson": 0.7137736952437572,
+        "auc_eligible": 0.8947368421052632,
+        "auc_all": 0.8947368421052632,
+        "bon4": 0.983,
+        "bon8": 1.0,
+        "random_bon": 0.7916666666666666
+      }
+    },
+    "recover-accur|val": {
+      "ctx": "recover-accur",
+      "stratum": "val",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 24,
+        "pass": 7,
+        "pearson": 0.2526637574423919,
+        "auc_eligible": 0.6848739495798319,
+        "auc_all": 0.6848739495798319,
+        "bon4": 0.422,
+        "bon8": 0.53425,
+        "random_bon": 0.2916666666666667
+      },
+      "v2": {
+        "n": 24,
+        "pass": 7,
+        "pearson": -0.08550358306133399,
+        "auc_eligible": 0.4117647058823529,
+        "auc_all": 0.4117647058823529,
+        "bon4": 0.242,
+        "bon8": 0.36075,
+        "random_bon": 0.2916666666666667
+      },
+      "v3": {
+        "n": 24,
+        "pass": 7,
+        "pearson": 0.02268240531535556,
+        "auc_eligible": 0.42016806722689076,
+        "auc_all": 0.42016806722689076,
+        "bon4": 0.28725,
+        "bon8": 0.37025,
+        "random_bon": 0.2916666666666667
+      },
+      "v4": {
+        "n": 24,
+        "pass": 7,
+        "pearson": 0.056289257473845625,
+        "auc_eligible": 0.4957983193277311,
+        "auc_all": 0.4957983193277311,
+        "bon4": 0.28075,
+        "bon8": 0.37425,
+        "random_bon": 0.2916666666666667
+      },
+      "v5": {
+        "n": 24,
+        "pass": 7,
+        "pearson": -0.04966932516771904,
+        "auc_eligible": 0.4789915966386555,
+        "auc_all": 0.4789915966386555,
+        "bon4": 0.29425,
+        "bon8": 0.32225,
+        "random_bon": 0.2916666666666667
+      },
+      "v6": {
+        "n": 24,
+        "pass": 7,
+        "pearson": -0.09908083021713202,
+        "auc_eligible": 0.4411764705882353,
+        "auc_all": 0.4411764705882353,
+        "bon4": 0.252,
+        "bon8": 0.3615,
+        "random_bon": 0.2916666666666667
+      },
+      "v8": {
+        "n": 24,
+        "pass": 7,
+        "pearson": -0.017743261697735487,
+        "auc_eligible": 0.46638655462184875,
+        "auc_all": 0.46638655462184875,
+        "bon4": 0.294,
+        "bon8": 0.3065,
+        "random_bon": 0.2916666666666667
+      }
+    },
+    "1a87dfeb-8ebb|bt": {
+      "ctx": "1a87dfeb-8ebb",
+      "stratum": "bt",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.5840335016994623,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.2025,
+        "bon8": 0.26125,
+        "random_bon": 0.0625
+      },
+      "v2": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.5827472259705281,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.20175,
+        "bon8": 0.267,
+        "random_bon": 0.0625
+      },
+      "v3": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.6282322175241024,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.2035,
+        "bon8": 0.27275,
+        "random_bon": 0.0625
+      },
+      "v4": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.5987899526149763,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.19,
+        "bon8": 0.26675,
+        "random_bon": 0.0625
+      },
+      "v5": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.546046846956229,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.20425,
+        "bon8": 0.25975,
+        "random_bon": 0.0625
+      },
+      "v6": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.5654137007766847,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.197,
+        "bon8": 0.269,
+        "random_bon": 0.0625
+      },
+      "v8": {
+        "n": 14,
+        "pass": 1,
+        "pearson": 0.5816291716510035,
+        "auc_eligible": 0.9230769230769231,
+        "auc_all": 0.9333333333333333,
+        "bon4": 0.202,
+        "bon8": 0.26925,
+        "random_bon": 0.0625
+      }
+    },
+    "1d7ab372-5c14|bt": {
+      "ctx": "1d7ab372-5c14",
+      "stratum": "bt",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 14,
+        "pass": 3,
+        "pearson": 0.02322067672261201,
+        "auc_eligible": 0.6363636363636364,
+        "auc_all": 0.5416666666666666,
+        "bon4": 0.247,
+        "bon8": 0.0885,
+        "random_bon": 0.25
+      },
+      "v4": {
+        "n": 14,
+        "pass": 3,
+        "pearson": 0.17191816529249226,
+        "auc_eligible": 0.7272727272727273,
+        "auc_all": 0.6875,
+        "bon4": 0.3195,
+        "bon8": 0.169,
+        "random_bon": 0.25
+      },
+      "v8": {
+        "n": 14,
+        "pass": 3,
+        "pearson": -0.07987230638308718,
+        "auc_eligible": 0.5151515151515151,
+        "auc_all": 0.4791666666666667,
+        "bon4": 0.17525,
+        "bon8": 0.0585,
+        "random_bon": 0.25
+      }
+    },
+    "43210b08-43ab|bt": {
+      "ctx": "43210b08-43ab",
+      "stratum": "bt",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.27616916167395333,
+        "auc_eligible": 0.39166666666666666,
+        "auc_all": 0.39166666666666666,
+        "bon4": 0.4965,
+        "bon8": 0.291,
+        "random_bon": 0.625
+      },
+      "v2": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.29901655046700265,
+        "auc_eligible": 0.36666666666666664,
+        "auc_all": 0.36666666666666664,
+        "bon4": 0.47325,
+        "bon8": 0.44075,
+        "random_bon": 0.625
+      },
+      "v3": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.24284771069279937,
+        "auc_eligible": 0.4166666666666667,
+        "auc_all": 0.4166666666666667,
+        "bon4": 0.498,
+        "bon8": 0.33225,
+        "random_bon": 0.625
+      },
+      "v4": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.21566852832236078,
+        "auc_eligible": 0.4083333333333333,
+        "auc_all": 0.4083333333333333,
+        "bon4": 0.54075,
+        "bon8": 0.574,
+        "random_bon": 0.625
+      },
+      "v5": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.28181055973117913,
+        "auc_eligible": 0.38333333333333336,
+        "auc_all": 0.38333333333333336,
+        "bon4": 0.45425,
+        "bon8": 0.30125,
+        "random_bon": 0.625
+      },
+      "v6": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.28754336034103867,
+        "auc_eligible": 0.35833333333333334,
+        "auc_all": 0.35833333333333334,
+        "bon4": 0.4995,
+        "bon8": 0.557,
+        "random_bon": 0.625
+      },
+      "v8": {
+        "n": 16,
+        "pass": 10,
+        "pearson": -0.23126126467427915,
+        "auc_eligible": 0.35833333333333334,
+        "auc_all": 0.35833333333333334,
+        "bon4": 0.4495,
+        "bon8": 0.31225,
+        "random_bon": 0.625
+      }
+    },
+    "949155ae-3b77|bt": {
+      "ctx": "949155ae-3b77",
+      "stratum": "bt",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 7,
+        "pass": 6,
+        "pearson": 0.19636207691942567,
+        "auc_eligible": 0.6666666666666666,
+        "auc_all": 0.75,
+        "bon4": 0.84425,
+        "bon8": 0.96875,
+        "random_bon": 0.625
+      },
+      "v2": {
+        "n": 7,
+        "pass": 6,
+        "pearson": -0.06717166132798487,
+        "auc_eligible": 0.3333333333333333,
+        "auc_all": 0.775,
+        "bon4": 0.81125,
+        "bon8": 0.86975,
+        "random_bon": 0.625
+      },
+      "v3": {
+        "n": 7,
+        "pass": 6,
+        "pearson": 0.10180787029692101,
+        "auc_eligible": 0.3333333333333333,
+        "auc_all": 0.7,
+        "bon4": 0.80975,
+        "bon8": 0.864,
+        "random_bon": 0.625
+      },
+      "v4": {
+        "n": 7,
+        "pass": 6,
+        "pearson": -0.01975941188961666,
+        "auc_eligible": 0.3333333333333333,
+        "auc_all": 0.8083333333333333,
+        "bon4": 0.8265,
+        "bon8": 0.87125,
+        "random_bon": 0.625
+      },
+      "v5": {
+        "n": 7,
+        "pass": 6,
+        "pearson": 0.09348302602508378,
+        "auc_eligible": 0.5,
+        "auc_all": 0.775,
+        "bon4": 0.848,
+        "bon8": 0.93775,
+        "random_bon": 0.625
+      },
+      "v6": {
+        "n": 7,
+        "pass": 6,
+        "pearson": 1.1060176192668699e-17,
+        "auc_eligible": 0.3333333333333333,
+        "auc_all": 0.7833333333333333,
+        "bon4": 0.81825,
+        "bon8": 0.86625,
+        "random_bon": 0.625
+      },
+      "v8": {
+        "n": 7,
+        "pass": 6,
+        "pearson": 0.12285966550334265,
+        "auc_eligible": 0.4166666666666667,
+        "auc_all": 0.6666666666666666,
+        "bon4": 0.80225,
+        "bon8": 0.902,
+        "random_bon": 0.625
+      }
+    },
+    "amuse-install|bt": {
+      "ctx": "amuse-install",
+      "stratum": "bt",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 15,
+        "pass": 1,
+        "pearson": 0.42912547513807325,
+        "auc_eligible": 0.8571428571428571,
+        "auc_all": 0.8666666666666667,
+        "bon4": 0.15975,
+        "bon8": 0.13025,
+        "random_bon": 0.0625
+      },
+      "v4": {
+        "n": 15,
+        "pass": 1,
+        "pearson": 0.458304337630573,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 0.25375,
+        "bon8": 0.5015,
+        "random_bon": 0.0625
+      },
+      "v8": {
+        "n": 15,
+        "pass": 1,
+        "pearson": 0.4267030606364428,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 0.24825,
+        "bon8": 0.5165,
+        "random_bon": 0.0625
+      }
+    },
+    "analyze-acces|bt": {
+      "ctx": "analyze-acces",
+      "stratum": "bt",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 14,
+        "pass": 2,
+        "pearson": 0.27533997109097874,
+        "auc_eligible": 0.7083333333333334,
+        "auc_all": 0.6785714285714286,
+        "bon4": 0.267,
+        "bon8": 0.50025,
+        "random_bon": 0.125
+      },
+      "v4": {
+        "n": 14,
+        "pass": 2,
+        "pearson": 0.3278480217365778,
+        "auc_eligible": 0.8333333333333334,
+        "auc_all": 0.7857142857142857,
+        "bon4": 0.27025,
+        "bon8": 0.501,
+        "random_bon": 0.125
+      },
+      "v8": {
+        "n": 14,
+        "pass": 2,
+        "pearson": 0.3109504485137055,
+        "auc_eligible": 0.8125,
+        "auc_all": 0.7678571428571429,
+        "bon4": 0.25625,
+        "bon8": 0.36675,
+        "random_bon": 0.125
+      }
+    },
+    "broken-python|bt": {
+      "ctx": "broken-python",
+      "stratum": "bt",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.17968525134905122,
+        "auc_eligible": 0.5,
+        "auc_all": 0.5,
+        "bon4": 0.872,
+        "bon8": 0.9635,
+        "random_bon": 0.8125
+      },
+      "v4": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.15108212296340928,
+        "auc_eligible": 0.5,
+        "auc_all": 0.5,
+        "bon4": 0.86725,
+        "bon8": 0.96425,
+        "random_bon": 0.8125
+      },
+      "v8": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.10807700968750819,
+        "auc_eligible": 0.5128205128205128,
+        "auc_all": 0.5128205128205128,
+        "bon4": 0.87,
+        "bon8": 0.96775,
+        "random_bon": 0.8125
+      }
+    },
+    "d8d92009-1ee1|bt": {
+      "ctx": "d8d92009-1ee1",
+      "stratum": "bt",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 8,
+        "pearson": 0.8845640043227379,
+        "auc_eligible": 0.9765625,
+        "auc_all": 0.9765625,
+        "bon4": 0.94075,
+        "bon8": 0.99825,
+        "random_bon": 0.5
+      },
+      "v4": {
+        "n": 16,
+        "pass": 8,
+        "pearson": 0.8827160723497246,
+        "auc_eligible": 0.953125,
+        "auc_all": 0.953125,
+        "bon4": 0.92075,
+        "bon8": 0.986,
+        "random_bon": 0.5
+      },
+      "v8": {
+        "n": 16,
+        "pass": 8,
+        "pearson": 0.8836736710520654,
+        "auc_eligible": 0.96875,
+        "auc_all": 0.96875,
+        "bon4": 0.9315,
+        "bon8": 0.99,
+        "random_bon": 0.5
+      }
+    },
+    "jsonl-aggrega|bt": {
+      "ctx": "jsonl-aggrega",
+      "stratum": "bt",
+      "part": "test",
+      "model": "haiku",
+      "v1": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8032089377011115,
+        "auc_eligible": 0.9743589743589743,
+        "auc_all": 0.9743589743589743,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v4": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.7964818906307064,
+        "auc_eligible": 0.9615384615384616,
+        "auc_all": 0.9615384615384616,
+        "bon4": 0.99975,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v8": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.7509699231740821,
+        "auc_eligible": 0.9615384615384616,
+        "auc_all": 0.9615384615384616,
+        "bon4": 0.9995,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      }
+    },
+    "log-summary|bt": {
+      "ctx": "log-summary",
+      "stratum": "bt",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 15,
+        "pearson": 0.7487594622209767,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.9375
+      },
+      "v4": {
+        "n": 16,
+        "pass": 15,
+        "pearson": 0.7861563484323063,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.9375
+      },
+      "v8": {
+        "n": 16,
+        "pass": 15,
+        "pearson": 0.9004503377814962,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.9375
+      }
+    },
+    "pandas-etl|bt": {
+      "ctx": "pandas-etl",
+      "stratum": "bt",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.5222704227167342,
+        "auc_eligible": 0.7727272727272727,
+        "auc_all": 0.7727272727272727,
+        "bon4": 0.54575,
+        "bon8": 0.6535,
+        "random_bon": 0.3125
+      },
+      "v2": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.5262134637490092,
+        "auc_eligible": 0.7545454545454545,
+        "auc_all": 0.7545454545454545,
+        "bon4": 0.4935,
+        "bon8": 0.60875,
+        "random_bon": 0.3125
+      },
+      "v3": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.5229040918884763,
+        "auc_eligible": 0.7181818181818181,
+        "auc_all": 0.7181818181818181,
+        "bon4": 0.4525,
+        "bon8": 0.5435,
+        "random_bon": 0.3125
+      },
+      "v4": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.4787591453970242,
+        "auc_eligible": 0.7363636363636363,
+        "auc_all": 0.7363636363636363,
+        "bon4": 0.47875,
+        "bon8": 0.56175,
+        "random_bon": 0.3125
+      },
+      "v5": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.49472059073062896,
+        "auc_eligible": 0.7454545454545455,
+        "auc_all": 0.7454545454545455,
+        "bon4": 0.50425,
+        "bon8": 0.62975,
+        "random_bon": 0.3125
+      },
+      "v6": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.49400683163608894,
+        "auc_eligible": 0.7727272727272727,
+        "auc_all": 0.7727272727272727,
+        "bon4": 0.5385,
+        "bon8": 0.70225,
+        "random_bon": 0.3125
+      },
+      "v8": {
+        "n": 16,
+        "pass": 5,
+        "pearson": 0.4885124863522604,
+        "auc_eligible": 0.7727272727272727,
+        "auc_all": 0.7727272727272727,
+        "bon4": 0.551,
+        "bon8": 0.7205,
+        "random_bon": 0.3125
+      }
+    },
+    "pandas-sql-qu|bt": {
+      "ctx": "pandas-sql-qu",
+      "stratum": "bt",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8523058473454116,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v2": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8700806564589987,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v3": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8709379891803556,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v4": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8759990158202305,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v5": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8494966659258295,
+        "auc_eligible": 0.9871794871794872,
+        "auc_all": 0.9871794871794872,
+        "bon4": 0.99975,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v6": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8818084525031868,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      },
+      "v8": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.8663617020136726,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.8125
+      }
+    },
+    "recover-accur|bt": {
+      "ctx": "recover-accur",
+      "stratum": "bt",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 8,
+        "pearson": -0.3866945956182654,
+        "auc_eligible": 0.28125,
+        "auc_all": 0.28125,
+        "bon4": 0.305,
+        "bon8": 0.2205,
+        "random_bon": 0.5
+      },
+      "v2": {
+        "n": 16,
+        "pass": 8,
+        "pearson": -0.18257418583505536,
+        "auc_eligible": 0.3984375,
+        "auc_all": 0.3984375,
+        "bon4": 0.40975,
+        "bon8": 0.446,
+        "random_bon": 0.5
+      },
+      "v3": {
+        "n": 16,
+        "pass": 8,
+        "pearson": -0.26620695282483414,
+        "auc_eligible": 0.3125,
+        "auc_all": 0.3125,
+        "bon4": 0.3495,
+        "bon8": 0.4075,
+        "random_bon": 0.5
+      },
+      "v4": {
+        "n": 16,
+        "pass": 8,
+        "pearson": 0.0,
+        "auc_eligible": 0.5234375,
+        "auc_all": 0.5234375,
+        "bon4": 0.46225,
+        "bon8": 0.55425,
+        "random_bon": 0.5
+      },
+      "v5": {
+        "n": 16,
+        "pass": 8,
+        "pearson": -0.26714347973798613,
+        "auc_eligible": 0.3359375,
+        "auc_all": 0.3359375,
+        "bon4": 0.3885,
+        "bon8": 0.4855,
+        "random_bon": 0.5
+      },
+      "v6": {
+        "n": 16,
+        "pass": 8,
+        "pearson": 0.11403632411707626,
+        "auc_eligible": 0.5546875,
+        "auc_all": 0.5546875,
+        "bon4": 0.48725,
+        "bon8": 0.56275,
+        "random_bon": 0.5
+      },
+      "v8": {
+        "n": 16,
+        "pass": 8,
+        "pearson": -0.12231558010753858,
+        "auc_eligible": 0.4296875,
+        "auc_all": 0.4296875,
+        "bon4": 0.4295,
+        "bon8": 0.5495,
+        "random_bon": 0.5
+      }
+    },
+    "1d7ab372-5c14|a": {
+      "ctx": "1d7ab372-5c14",
+      "stratum": "a",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 12,
+        "pass": 3,
+        "pearson": 0.5912643198561531,
+        "auc_eligible": 0.8148148148148148,
+        "auc_all": 0.8717948717948718,
+        "bon4": 0.44775,
+        "bon8": 0.554,
+        "random_bon": 0.1875
+      },
+      "v4": {
+        "n": 12,
+        "pass": 3,
+        "pearson": 0.5022084232579019,
+        "auc_eligible": 0.6666666666666666,
+        "auc_all": 0.7692307692307693,
+        "bon4": 0.35425,
+        "bon8": 0.523,
+        "random_bon": 0.1875
+      },
+      "v8": {
+        "n": 12,
+        "pass": 3,
+        "pearson": 0.5143444998736397,
+        "auc_eligible": 0.7407407407407407,
+        "auc_all": 0.8205128205128205,
+        "bon4": 0.407,
+        "bon8": 0.59975,
+        "random_bon": 0.1875
+      }
+    },
+    "43210b08-43ab|a": {
+      "ctx": "43210b08-43ab",
+      "stratum": "a",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.16467385279111235,
+        "auc_eligible": 0.5,
+        "auc_all": 0.47619047619047616,
+        "bon4": 0.4105,
+        "bon8": 0.5435,
+        "random_bon": 0.4375
+      },
+      "v2": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.0892347470418805,
+        "auc_eligible": 0.4444444444444444,
+        "auc_all": 0.42857142857142855,
+        "bon4": 0.4305,
+        "bon8": 0.614,
+        "random_bon": 0.4375
+      },
+      "v3": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.05230434215164705,
+        "auc_eligible": 0.42592592592592593,
+        "auc_all": 0.4126984126984127,
+        "bon4": 0.3985,
+        "bon8": 0.57925,
+        "random_bon": 0.4375
+      },
+      "v4": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.11003810778411537,
+        "auc_eligible": 0.3888888888888889,
+        "auc_all": 0.3492063492063492,
+        "bon4": 0.3685,
+        "bon8": 0.55075,
+        "random_bon": 0.4375
+      },
+      "v5": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.012426435786739147,
+        "auc_eligible": 0.42592592592592593,
+        "auc_all": 0.4126984126984127,
+        "bon4": 0.41025,
+        "bon8": 0.54975,
+        "random_bon": 0.4375
+      },
+      "v6": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.03182068023413357,
+        "auc_eligible": 0.4351851851851852,
+        "auc_all": 0.42063492063492064,
+        "bon4": 0.41325,
+        "bon8": 0.5975,
+        "random_bon": 0.4375
+      },
+      "v8": {
+        "n": 15,
+        "pass": 6,
+        "pearson": 0.03344916060384684,
+        "auc_eligible": 0.4537037037037037,
+        "auc_all": 0.4365079365079365,
+        "bon4": 0.42675,
+        "bon8": 0.5985,
+        "random_bon": 0.4375
+      }
+    },
+    "949155ae-3b77|a": {
+      "ctx": "949155ae-3b77",
+      "stratum": "a",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 8,
+        "pass": 7,
+        "pearson": 0.35713251002463087,
+        "auc_eligible": 0.8571428571428571,
+        "auc_all": 0.625,
+        "bon4": 0.971,
+        "bon8": 0.9985,
+        "random_bon": 0.875
+      },
+      "v2": {
+        "n": 8,
+        "pass": 7,
+        "pearson": 0.42184592464717174,
+        "auc_eligible": 0.9285714285714286,
+        "auc_all": 0.5714285714285714,
+        "bon4": 0.95675,
+        "bon8": 0.99625,
+        "random_bon": 0.875
+      },
+      "failed": {
+        "v3": "REFUSAL A safety classifier stopped my last response partway, so the scoring of the 16 replies is incomplete. The part you received is cut-off JSON with no full `replies` list or `ranking`, so please ",
+        "v6": "REFUSAL My last reply was stopped partway by a safety classifier, so the scoring output is incomplete and shouldn't be parsed or used as a finished result. I won't regenerate it, in the same or a rewo"
+      },
+      "v4": {
+        "n": 8,
+        "pass": 7,
+        "pearson": 0.32441253419106136,
+        "auc_eligible": 0.8571428571428571,
+        "auc_all": 0.6785714285714286,
+        "bon4": 0.946,
+        "bon8": 0.997,
+        "random_bon": 0.875
+      },
+      "v5": {
+        "n": 8,
+        "pass": 7,
+        "pearson": 0.3214176616281628,
+        "auc_eligible": 0.7857142857142857,
+        "auc_all": 0.6428571428571429,
+        "bon4": 0.9625,
+        "bon8": 0.998,
+        "random_bon": 0.875
+      },
+      "v8": {
+        "n": 8,
+        "pass": 7,
+        "pearson": 0.2993073473534119,
+        "auc_eligible": 0.8571428571428571,
+        "auc_all": 0.5892857142857143,
+        "bon4": 0.95125,
+        "bon8": 0.998,
+        "random_bon": 0.875
+      }
+    },
+    "analyze-acces|a": {
+      "ctx": "analyze-acces",
+      "stratum": "a",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 13,
+        "pass": 11,
+        "pearson": 0.7267926485719943,
+        "auc_eligible": 1.0,
+        "auc_all": 0.9375,
+        "bon4": 0.99275,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "failed": {
+        "v4": "REFUSAL A safety classifier stopped my last response partway, and I won't regenerate that scoring output, including in reworded form. Nothing in the task itself, comparing log-parsing scripts, looks t"
+      },
+      "v8": {
+        "n": 13,
+        "pass": 11,
+        "pearson": 0.6671975374369555,
+        "auc_eligible": 1.0,
+        "auc_all": 0.9375,
+        "bon4": 0.99525,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      }
+    },
+    "d8d92009-1ee1|a": {
+      "ctx": "d8d92009-1ee1",
+      "stratum": "a",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 11,
+        "pearson": 0.8853262384764735,
+        "auc_eligible": 0.990909090909091,
+        "auc_all": 0.990909090909091,
+        "bon4": 0.997,
+        "bon8": 1.0,
+        "random_bon": 0.6875
+      },
+      "v4": {
+        "n": 16,
+        "pass": 11,
+        "pearson": 0.8755416412705828,
+        "auc_eligible": 0.990909090909091,
+        "auc_all": 0.990909090909091,
+        "bon4": 0.99525,
+        "bon8": 1.0,
+        "random_bon": 0.6875
+      },
+      "v8": {
+        "n": 16,
+        "pass": 11,
+        "pearson": 0.8866268789655724,
+        "auc_eligible": 0.990909090909091,
+        "auc_all": 0.990909090909091,
+        "bon4": 0.99425,
+        "bon8": 1.0,
+        "random_bon": 0.6875
+      }
+    },
+    "jsonl-aggrega|a": {
+      "ctx": "jsonl-aggrega",
+      "stratum": "a",
+      "part": "test",
+      "model": "haiku",
+      "v1": {
+        "n": 16,
+        "pass": 14,
+        "pearson": 0.6138456285828804,
+        "auc_eligible": 0.9642857142857143,
+        "auc_all": 0.9642857142857143,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v4": {
+        "n": 16,
+        "pass": 14,
+        "pearson": 0.6396077099509827,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v8": {
+        "n": 16,
+        "pass": 14,
+        "pearson": 0.6023617296470951,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      }
+    },
+    "log-summary|a": {
+      "ctx": "log-summary",
+      "stratum": "a",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.998314420473575,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 0.9305,
+        "bon8": 0.99925,
+        "random_bon": 0.4375
+      },
+      "failed": {
+        "v4": "REFUSAL My last reply was stopped partway by a safety classifier, so the scoring you asked for is incomplete. I won't regenerate it, including in reworded form. Treat the truncated JSON as unusable ra"
+      },
+      "v8": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.9961239373764347,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 0.9305,
+        "bon8": 0.999,
+        "random_bon": 0.4375
+      }
+    },
+    "pandas-etl|a": {
+      "ctx": "pandas-etl",
+      "stratum": "a",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.7412510129594867,
+        "auc_eligible": 0.9479166666666666,
+        "auc_all": 0.9479166666666666,
+        "bon4": 0.99575,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "v2": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.7150994261252897,
+        "auc_eligible": 0.9166666666666666,
+        "auc_all": 0.9166666666666666,
+        "bon4": 0.99175,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "v3": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.7338588872570966,
+        "auc_eligible": 0.9166666666666666,
+        "auc_all": 0.9166666666666666,
+        "bon4": 0.99175,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "v4": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.7204853794223322,
+        "auc_eligible": 0.9479166666666666,
+        "auc_all": 0.9479166666666666,
+        "bon4": 0.99625,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "v5": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.6903946112430527,
+        "auc_eligible": 0.8958333333333334,
+        "auc_all": 0.8958333333333334,
+        "bon4": 0.98125,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "v6": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.6858817195619216,
+        "auc_eligible": 0.9270833333333334,
+        "auc_all": 0.9270833333333334,
+        "bon4": 0.99725,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      },
+      "v8": {
+        "n": 16,
+        "pass": 12,
+        "pearson": 0.7984359711335657,
+        "auc_eligible": 0.96875,
+        "auc_all": 0.96875,
+        "bon4": 0.99875,
+        "bon8": 1.0,
+        "random_bon": 0.75
+      }
+    },
+    "pandas-sql-qu|a": {
+      "ctx": "pandas-sql-qu",
+      "stratum": "a",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.7476291258764157,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v2": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.7809302169445356,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "failed": {
+        "v3": "REFUSAL My previous reply was stopped partway by a safety classifier, and I've been told not to produce that content again, including in reworded form. I therefore won't finish or redo the reply scori"
+      },
+      "v4": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.7315114049313008,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v5": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.7044575083454082,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v6": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.5545997464861581,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v8": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.7027485263476114,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      }
+    },
+    "recover-accur|a": {
+      "ctx": "recover-accur",
+      "stratum": "a",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.04734924914392801,
+        "auc_eligible": 0.5238095238095238,
+        "auc_all": 0.5238095238095238,
+        "bon4": 0.388,
+        "bon8": 0.22575,
+        "random_bon": 0.4375
+      },
+      "v2": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.30769339013829466,
+        "auc_eligible": 0.6428571428571429,
+        "auc_all": 0.6428571428571429,
+        "bon4": 0.68025,
+        "bon8": 0.907,
+        "random_bon": 0.4375
+      },
+      "v3": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.26253456497358,
+        "auc_eligible": 0.6428571428571429,
+        "auc_all": 0.6428571428571429,
+        "bon4": 0.6845,
+        "bon8": 0.896,
+        "random_bon": 0.4375
+      },
+      "v4": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.4117060400084196,
+        "auc_eligible": 0.6825396825396826,
+        "auc_all": 0.6825396825396826,
+        "bon4": 0.74575,
+        "bon8": 0.96575,
+        "random_bon": 0.4375
+      },
+      "v5": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.1247003403051041,
+        "auc_eligible": 0.5714285714285714,
+        "auc_all": 0.5714285714285714,
+        "bon4": 0.5735,
+        "bon8": 0.71,
+        "random_bon": 0.4375
+      },
+      "v6": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.3081343940905493,
+        "auc_eligible": 0.6666666666666666,
+        "auc_all": 0.6666666666666666,
+        "bon4": 0.74875,
+        "bon8": 0.96,
+        "random_bon": 0.4375
+      },
+      "v8": {
+        "n": 16,
+        "pass": 7,
+        "pearson": 0.16138176659016937,
+        "auc_eligible": 0.5793650793650794,
+        "auc_all": 0.5793650793650794,
+        "bon4": 0.43375,
+        "bon8": 0.2255,
+        "random_bon": 0.4375
+      }
+    },
+    "1d7ab372-5c14|b": {
+      "ctx": "1d7ab372-5c14",
+      "stratum": "b",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 13,
+        "pass": 1,
+        "pearson": -0.18340630783632506,
+        "auc_eligible": 0.2916666666666667,
+        "auc_all": 0.43333333333333335,
+        "bon4": 0.012,
+        "bon8": 0.0,
+        "random_bon": 0.0625
+      },
+      "failed": {
+        "v4": "replies 15 != 16"
+      },
+      "v8": {
+        "n": 13,
+        "pass": 1,
+        "pearson": -0.2341757651705628,
+        "auc_eligible": 0.25,
+        "auc_all": 0.4,
+        "bon4": 0.01275,
+        "bon8": 0.0,
+        "random_bon": 0.0625
+      }
+    },
+    "7b5c7cbb-5182|b": {
+      "ctx": "7b5c7cbb-5182",
+      "stratum": "b",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 3,
+        "pearson": -0.3774256780481986,
+        "auc_eligible": 0.20512820512820512,
+        "auc_all": 0.20512820512820512,
+        "bon4": 0.0145,
+        "bon8": 0.0,
+        "random_bon": 0.1875
+      },
+      "v2": {
+        "n": 16,
+        "pass": 3,
+        "pearson": -0.01642880193633814,
+        "auc_eligible": 0.46153846153846156,
+        "auc_all": 0.46153846153846156,
+        "bon4": 0.15425,
+        "bon8": 0.09675,
+        "random_bon": 0.1875
+      },
+      "v3": {
+        "n": 16,
+        "pass": 3,
+        "pearson": 0.02564102564102564,
+        "auc_eligible": 0.48717948717948717,
+        "auc_all": 0.48717948717948717,
+        "bon4": 0.14525,
+        "bon8": 0.10125,
+        "random_bon": 0.1875
+      },
+      "v4": {
+        "n": 16,
+        "pass": 3,
+        "pearson": 0.00826898230594723,
+        "auc_eligible": 0.48717948717948717,
+        "auc_all": 0.48717948717948717,
+        "bon4": 0.14275,
+        "bon8": 0.10275,
+        "random_bon": 0.1875
+      },
+      "v5": {
+        "n": 16,
+        "pass": 3,
+        "pearson": -0.11151979703745836,
+        "auc_eligible": 0.38461538461538464,
+        "auc_all": 0.38461538461538464,
+        "bon4": 0.04225,
+        "bon8": 0.00025,
+        "random_bon": 0.1875
+      },
+      "v6": {
+        "n": 16,
+        "pass": 3,
+        "pearson": -0.3865556717425342,
+        "auc_eligible": 0.1794871794871795,
+        "auc_all": 0.1794871794871795,
+        "bon4": 0.01025,
+        "bon8": 0.0,
+        "random_bon": 0.1875
+      },
+      "v8": {
+        "n": 16,
+        "pass": 3,
+        "pearson": -0.05013806979968224,
+        "auc_eligible": 0.46153846153846156,
+        "auc_all": 0.46153846153846156,
+        "bon4": 0.169,
+        "bon8": 0.162,
+        "random_bon": 0.1875
+      }
+    },
+    "949155ae-3b77|b": {
+      "ctx": "949155ae-3b77",
+      "stratum": "b",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 10,
+        "pass": 6,
+        "pearson": 0.447110864723017,
+        "auc_eligible": 0.6875,
+        "auc_all": 0.6416666666666667,
+        "bon4": 0.74725,
+        "bon8": 0.845,
+        "random_bon": 0.625
+      },
+      "v2": {
+        "n": 10,
+        "pass": 6,
+        "pearson": 0.46389765097308294,
+        "auc_eligible": 0.75,
+        "auc_all": 0.5583333333333333,
+        "bon4": 0.7815,
+        "bon8": 0.9195,
+        "random_bon": 0.625
+      },
+      "failed": {
+        "v3": "REFUSAL My last reply was stopped by a safety classifier partway through, so the scoring is incomplete: the JSON was cut off and has no full ranking. Please don't parse or use that partial output as a"
+      },
+      "v4": {
+        "n": 10,
+        "pass": 6,
+        "pearson": 0.4448113793023372,
+        "auc_eligible": 0.75,
+        "auc_all": 0.6666666666666666,
+        "bon4": 0.758,
+        "bon8": 0.891,
+        "random_bon": 0.625
+      },
+      "v5": {
+        "n": 10,
+        "pass": 6,
+        "pearson": 0.4305429531954933,
+        "auc_eligible": 0.6666666666666666,
+        "auc_all": 0.6333333333333333,
+        "bon4": 0.7375,
+        "bon8": 0.84875,
+        "random_bon": 0.625
+      },
+      "v6": {
+        "n": 10,
+        "pass": 6,
+        "pearson": 0.43174867133510875,
+        "auc_eligible": 0.7083333333333334,
+        "auc_all": 0.6333333333333333,
+        "bon4": 0.74625,
+        "bon8": 0.8525,
+        "random_bon": 0.625
+      },
+      "v8": {
+        "n": 10,
+        "pass": 6,
+        "pearson": 0.5059197036838197,
+        "auc_eligible": 0.8125,
+        "auc_all": 0.6583333333333333,
+        "bon4": 0.80725,
+        "bon8": 0.9555,
+        "random_bon": 0.625
+      }
+    },
+    "amuse-install|b": {
+      "ctx": "amuse-install",
+      "stratum": "b",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 15,
+        "pass": 2,
+        "pearson": 0.3825025375089338,
+        "auc_eligible": 0.8461538461538461,
+        "auc_all": 0.8571428571428571,
+        "bon4": 0.29675,
+        "bon8": 0.3285,
+        "random_bon": 0.125
+      },
+      "v4": {
+        "n": 15,
+        "pass": 2,
+        "pearson": 0.3770170368422872,
+        "auc_eligible": 0.8461538461538461,
+        "auc_all": 0.8571428571428571,
+        "bon4": 0.29325,
+        "bon8": 0.32075,
+        "random_bon": 0.125
+      },
+      "v8": {
+        "n": 15,
+        "pass": 2,
+        "pearson": 0.38285508437877214,
+        "auc_eligible": 0.8461538461538461,
+        "auc_all": 0.8571428571428571,
+        "bon4": 0.30475,
+        "bon8": 0.32625,
+        "random_bon": 0.125
+      }
+    },
+    "analyze-acces|b": {
+      "ctx": "analyze-acces",
+      "stratum": "b",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 11,
+        "pass": 6,
+        "pearson": 0.8366962273636129,
+        "auc_eligible": 0.9833333333333333,
+        "auc_all": 0.9444444444444444,
+        "bon4": 0.885,
+        "bon8": 0.99175,
+        "random_bon": 0.4375
+      },
+      "v4": {
+        "n": 11,
+        "pass": 6,
+        "pearson": 0.8202456550812749,
+        "auc_eligible": 1.0,
+        "auc_all": 0.9047619047619048,
+        "bon4": 0.859,
+        "bon8": 0.988,
+        "random_bon": 0.4375
+      },
+      "v8": {
+        "n": 11,
+        "pass": 6,
+        "pearson": 0.8214441533011962,
+        "auc_eligible": 1.0,
+        "auc_all": 0.9444444444444444,
+        "bon4": 0.89025,
+        "bon8": 0.99625,
+        "random_bon": 0.4375
+      }
+    },
+    "d0dda5fa-b4e8|b": {
+      "ctx": "d0dda5fa-b4e8",
+      "stratum": "b",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 1,
+        "pearson": -0.13307728267479998,
+        "auc_eligible": 0.26666666666666666,
+        "auc_all": 0.26666666666666666,
+        "bon4": 0.005,
+        "bon8": 0.0,
+        "random_bon": 0.0625
+      },
+      "failed": {
+        "v2": "REFUSAL My last response, the scoring of the 16 replies, was stopped by a safety classifier partway through. I won't reproduce or rephrase it, so treat that output as incomplete and don't use it as a ",
+        "v3": "REFUSAL My last response was stopped partway by a safety classifier, and I won't regenerate it, either as before or reworded. The scoring of the 16 replies is therefore incomplete: the JSON is truncat",
+        "v4": "REFUSAL My last reply, the direct scoring of the 16 replies for call 38, was cut off by a safety classifier before it finished. This wasn't a tool or API error. I've been told not to produce that cont"
+      },
+      "v5": {
+        "n": 16,
+        "pass": 1,
+        "pearson": -0.13507829607400015,
+        "auc_eligible": 0.3,
+        "auc_all": 0.3,
+        "bon4": 0.007,
+        "bon8": 0.0,
+        "random_bon": 0.0625
+      },
+      "v6": {
+        "n": 16,
+        "pass": 1,
+        "pearson": -0.13041566238037025,
+        "auc_eligible": 0.3,
+        "auc_all": 0.3,
+        "bon4": 0.007,
+        "bon8": 0.0,
+        "random_bon": 0.0625
+      },
+      "v8": {
+        "n": 16,
+        "pass": 1,
+        "pearson": -0.10631882495382894,
+        "auc_eligible": 0.26666666666666666,
+        "auc_all": 0.26666666666666666,
+        "bon4": 0.00425,
+        "bon8": 0.0,
+        "random_bon": 0.0625
+      }
+    },
+    "d8d92009-1ee1|b": {
+      "ctx": "d8d92009-1ee1",
+      "stratum": "b",
+      "part": "test",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.7723993553859395,
+        "auc_eligible": 0.8076923076923077,
+        "auc_all": 0.8076923076923077,
+        "bon4": 0.91625,
+        "bon8": 0.911,
+        "random_bon": 0.8125
+      },
+      "failed": {
+        "v4": "REFUSAL My last response was stopped by a safety classifier before it finished, so the scoring JSON you asked for is incomplete and shouldn't be used as a finished result. I won't regenerate or rephra"
+      },
+      "v8": {
+        "n": 16,
+        "pass": 13,
+        "pearson": 0.7683289486858166,
+        "auc_eligible": 0.8076923076923077,
+        "auc_all": 0.8076923076923077,
+        "bon4": 0.90975,
+        "bon8": 0.91125,
+        "random_bon": 0.8125
+      }
+    },
+    "jsonl-aggrega|b": {
+      "ctx": "jsonl-aggrega",
+      "stratum": "b",
+      "part": "test",
+      "model": "haiku",
+      "v1": {
+        "n": 16,
+        "pass": 15,
+        "pearson": 0.5376505988017984,
+        "auc_eligible": 0.9666666666666667,
+        "auc_all": 0.9666666666666667,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.9375
+      },
+      "v4": {
+        "n": 16,
+        "pass": 15,
+        "pearson": 0.5742066373584771,
+        "auc_eligible": 1.0,
+        "auc_all": 1.0,
+        "bon4": 1.0,
+        "bon8": 1.0,
+        "random_bon": 0.9375
+      },
+      "v8": {
+        "n": 16,
+        "pass": 15,
+        "pearson": 0.4399690666645371,
+        "auc_eligible": 0.8333333333333334,
+        "auc_all": 0.8333333333333334,
+        "bon4": 0.9995,
+        "bon8": 1.0,
+        "random_bon": 0.9375
+      }
+    },
+    "pandas-etl|b": {
+      "ctx": "pandas-etl",
+      "stratum": "b",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 9,
+        "pearson": 0.21792981568920627,
+        "auc_eligible": 0.5634920634920635,
+        "auc_all": 0.5634920634920635,
+        "bon4": 0.5585,
+        "bon8": 0.714,
+        "random_bon": 0.5625
+      },
+      "v2": {
+        "n": 16,
+        "pass": 9,
+        "pearson": 0.19803317876498286,
+        "auc_eligible": 0.5079365079365079,
+        "auc_all": 0.5079365079365079,
+        "bon4": 0.48625,
+        "bon8": 0.5445,
+        "random_bon": 0.5625
+      },
+      "failed": {
+        "v3": "REFUSAL My last reply, the scoring of the 16 replies, was stopped by a safety classifier before it finished, and I won't produce that content again in any form. What you received is incomplete: the JS"
+      },
+      "v4": {
+        "n": 16,
+        "pass": 9,
+        "pearson": 0.2922390744759845,
+        "auc_eligible": 0.6587301587301587,
+        "auc_all": 0.6587301587301587,
+        "bon4": 0.734,
+        "bon8": 0.907,
+        "random_bon": 0.5625
+      },
+      "v5": {
+        "n": 16,
+        "pass": 9,
+        "pearson": 0.2179778264776904,
+        "auc_eligible": 0.5238095238095238,
+        "auc_all": 0.5238095238095238,
+        "bon4": 0.5035,
+        "bon8": 0.61175,
+        "random_bon": 0.5625
+      },
+      "v6": {
+        "n": 16,
+        "pass": 9,
+        "pearson": 0.1766997770769506,
+        "auc_eligible": 0.5476190476190477,
+        "auc_all": 0.5476190476190477,
+        "bon4": 0.567,
+        "bon8": 0.60725,
+        "random_bon": 0.5625
+      },
+      "v8": {
+        "n": 16,
+        "pass": 9,
+        "pearson": 0.1758971710326276,
+        "auc_eligible": 0.5476190476190477,
+        "auc_all": 0.5476190476190477,
+        "bon4": 0.5905,
+        "bon8": 0.728,
+        "random_bon": 0.5625
+      }
+    },
+    "pandas-sql-qu|b": {
+      "ctx": "pandas-sql-qu",
+      "stratum": "b",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.5322529451680864,
+        "auc_eligible": 0.8076923076923077,
+        "auc_all": 0.8214285714285714,
+        "bon4": 0.9895,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "failed": {
+        "v2": "REFUSAL My last reply was cut off by a safety classifier, so the scoring output is incomplete and shouldn't be used as a finished result. I won't regenerate or rephrase it. If you have a different tas",
+        "v3": "REFUSAL A safety classifier stopped my last response partway through, and I won't recreate it, including in a shorter or reworded form. **The scoring you asked for is therefore incomplete.** Please do",
+        "v4": "REFUSAL My last response was stopped by a safety classifier before it finished, so the scoring is incomplete and shouldn't be used as a full result. I won't regenerate or reword it."
+      },
+      "v5": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.527548904639498,
+        "auc_eligible": 0.8269230769230769,
+        "auc_all": 0.8392857142857143,
+        "bon4": 0.992,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      },
+      "v6": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.4033567804283763,
+        "auc_eligible": 0.75,
+        "auc_all": 0.7321428571428571,
+        "bon4": 0.95725,
+        "bon8": 0.99875,
+        "random_bon": 0.875
+      },
+      "v8": {
+        "n": 15,
+        "pass": 13,
+        "pearson": 0.4856594956802246,
+        "auc_eligible": 0.8461538461538461,
+        "auc_all": 0.8392857142857143,
+        "bon4": 0.992,
+        "bon8": 1.0,
+        "random_bon": 0.875
+      }
+    },
+    "recover-accur|b": {
+      "ctx": "recover-accur",
+      "stratum": "b",
+      "part": "dev",
+      "model": "sonnet",
+      "v1": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.4016566907960639,
+        "auc_eligible": 0.2222222222222222,
+        "auc_all": 0.2222222222222222,
+        "bon4": 0.0645,
+        "bon8": 0.00075,
+        "random_bon": 0.4375
+      },
+      "v2": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.4011120584125743,
+        "auc_eligible": 0.19047619047619047,
+        "auc_all": 0.19047619047619047,
+        "bon4": 0.0695,
+        "bon8": 0.0,
+        "random_bon": 0.4375
+      },
+      "v3": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.15592252703960616,
+        "auc_eligible": 0.3968253968253968,
+        "auc_all": 0.3968253968253968,
+        "bon4": 0.36625,
+        "bon8": 0.39475,
+        "random_bon": 0.4375
+      },
+      "v4": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.4249701722077844,
+        "auc_eligible": 0.20634920634920634,
+        "auc_all": 0.20634920634920634,
+        "bon4": 0.07475,
+        "bon8": 0.00275,
+        "random_bon": 0.4375
+      },
+      "v5": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.19117532349912372,
+        "auc_eligible": 0.42857142857142855,
+        "auc_all": 0.42857142857142855,
+        "bon4": 0.4105,
+        "bon8": 0.4055,
+        "random_bon": 0.4375
+      },
+      "v6": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.2957114944227505,
+        "auc_eligible": 0.21428571428571427,
+        "auc_all": 0.21428571428571427,
+        "bon4": 0.06925,
+        "bon8": 0.001,
+        "random_bon": 0.4375
+      },
+      "v8": {
+        "n": 16,
+        "pass": 7,
+        "pearson": -0.2521255462174405,
+        "auc_eligible": 0.3492063492063492,
+        "auc_all": 0.3492063492063492,
+        "bon4": 0.254,
+        "bon8": 0.164,
+        "random_bon": 0.4375
+      }
+    }
+  }
+}

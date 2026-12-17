@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-comparison",
+  "title": "LoRIF Audit · 跨任务行为定位 · 留出和范围复核",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T23:40:33.154992+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "config": "configs/behavior-scale.json"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-comparison/state.json",
+    "progress": "runs/behavior-scale-comparison/progress.json",
+    "results": "runs/behavior-scale-comparison/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "规模与 query 设置",
+      "path": "configs/behavior-scale.json"
+    },
+    {
+      "label": "实验口径",
+      "path": "runs/behavior-scale-comparison/METHOD.md"
+    },
+    {
+      "label": "稳定性和 H200 检索图",
+      "path": "runs/behavior-scale-comparison/stability-and-retrieval.png"
+    },
+    {
+      "label": "主结论与训练样本",
+      "path": "runs/behavior-scale-comparison/REPORT.md"
+    },
+    {
+      "label": "进展与候选证据",
+      "path": "runs/behavior-scale-comparison/STATUS.md"
+    },
+    {
+      "label": "候选样本的位置与有条件排名",
+      "path": "runs/behavior-scale-comparison/concrete-cases.json"
+    },
+    {
+      "label": "从失败动作或工具习惯追到具体训练样本",
+      "path": "runs/behavior-scale-comparison/CASES.md"
+    },
+    {
+      "label": "旧完成差分与工具风格的相关性",
+      "path": "runs/behavior-scale-comparison/previous-completion-vs-tool-style.json"
+    },
+    {
+      "label": "同一训练程序的打分干预与扩展差分曲线",
+      "path": "runs/behavior-scale-comparison/wrapper-and-query-stability.png"
+    },
+    {
+      "label": "较少配对与全部可用响应的对比",
+      "path": "runs/behavior-scale-comparison/paired-vs-expanded.json"
+    },
+    {
+      "label": "七个训练病例及真实工具反馈",
+      "path": "runs/behavior-scale-parser-provenance/POSTHOC.md"
+    },
+    {
+      "label": "未进入 H200 的轨迹中的同机制病例",
+      "path": "runs/behavior-scale-brace-b300/REPORT.md"
+    },
+    {
+      "label": "固定训练程序、只换包装的干预报告",
+      "path": "runs/behavior-wrapper-intervention/REPORT.md"
+    },
+    {
+      "label": "扩大差分的最终报告",
+      "path": "runs/behavior-scale-all-draws-attribution/REPORT.md"
+    },
+    {
+      "label": "第 17 名之前的全部训练 turn",
+      "path": "runs/behavior-scale-rank17-audit/REPORT.md"
+    }
+  ]
+}

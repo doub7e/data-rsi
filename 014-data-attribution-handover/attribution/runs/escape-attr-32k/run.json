@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "id": "escape-attr-32k",
+ "title": "LoRIF · 非法 JSON 转义 · 最小对查询在 32K 截断修补索引上的检索检验（预设门槛）",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-07T04:37:34.821326+00:00",
+ "tags": [
+  "invalid-escape",
+  "attribution",
+  "retrieval-gate",
+  "b300",
+  "32k"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-esc-attr-b300-1207",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "query": "runs/escape-attr query gradients (B300)",
+  "index": "runs/trajectory-index-32k/factors, all 9,437 rows, exact solve (damping 0.5 x trace / dim)",
+  "labels": "runs/escape-train-labels-32k/rows.json",
+  "analysis": "scripts/escape_analysis.py (written before scores existed)",
+  "gate_prespecified": "within the pool: AUROC(gold) >= 0.70 with label-permutation p < 0.01, AND precision@50 >= 5x the pool base rate, AND primary AUROC exceeds the placebo contrast AUROC by >= 0.15, AND exceeds every non-attribution baseline (backslash-opportunity count, retained target tokens, row NLL). Pass -> paired-edit continued-SFT causal test; fail -> report and stop this target.",
+  "verdict": "PRE-SPECIFIED GATE FAILED: pool AUROC 0.572 (perm p 0.0014) < 0.70 and < backslash-count baseline 0.799; direction-free placebo 0.604 >= primary; only P@50 passed (0.22 vs base 0.0168). Post hoc (not part of the gate): the head is enriched and specific: 11 gold in the top 50 (13x base), 17 in the top 100; placebo 1/50; both task halves enriched (P@50 0.16 and 0.26); the backslash-count heuristic also finds 12/50 but a nearly disjoint set (1 shared gold row, 2 shared rows). LoRIF top 50 also holds 4 rows with unescaped-quote (delimiter) errors (base 0.7%/row). Gold median rank 3,620/9,437: most of the 136 gold rows are not separated, consistent with a behaviour of a few tokens inside trajectories of ~10k supervised tokens. Per pre-registration the causal SFT test is not launched.",
+  "in_job_v1_analysis": "archived unread in runs/escape-attr-32k/superseded-v1/ (v1 bugs found in review; the dot run overwrote the exact output)"
+ },
+ "sources": {
+  "status": "runs/escape-attr-32k/state.json",
+  "results": "runs/escape-attr-32k/escape-analysis.json"
+ },
+ "artifacts": [
+  {
+   "label": "检索检验结果（两种 mask、各变体、门槛判定）",
+   "path": "runs/escape-attr-32k/escape-analysis.json"
+  },
+  {
+   "label": "dot 分数的同样分析",
+   "path": "runs/escape-attr-32k/escape-analysis-dot.json"
+  },
+  {
+   "label": "各变体的全库对比向量",
+   "path": "runs/escape-attr-32k/escape-contrasts.npz"
+  },
+  {
+   "label": "32K 索引分数",
+   "path": "runs/escape-attr-32k/scores-b300.json"
+  },
+  {
+   "label": "分析脚本 v2",
+   "path": "scripts/escape_analysis.py"
+  },
+  {
+   "label": "日志",
+   "path": "runs/escape-attr-32k/attempts/analysis-v2-dot-lorif-c-escgate-1207-0-0-20261207T050642Z.log"
+  },
+  {
+   "label": "日志",
+   "path": "runs/escape-attr-32k/attempts/analysis-v2-exact-lorif-c-escgate-1207-0-0-20261207T050642Z.log"
+  },
+  {
+   "label": "日志",
+   "path": "runs/escape-attr-32k/attempts/score-dot-lorif-c-esc-attr-b300-1207-0-0-20261207T043752Z.log"
+  },
+  {
+   "label": "日志",
+   "path": "runs/escape-attr-32k/attempts/score-lorif-c-esc-attr-b300-1207-0-0-20261207T043752Z.log"
+  }
+ ],
+ "metrics": {
+  "gate_passed": 0,
+  "primary_auroc_pool": 0.5724849127926255,
+  "primary_perm_p": 0.0013998600139986002,
+  "primary_precision50": 0.22,
+  "base_rate_pool": 0.016750831383175267,
+  "placebo_auroc_pool": 0.396224329641665,
+  "best_baseline_auroc_backslash_count": 0.7986327563719964,
+  "primary_auroc_stratified_by_backslashes": 0.591533396574021,
+  "harness_mask_auroc_pool": 0.5577974519383101,
+  "harness_mask_precision50": 0.22,
+  "primary_gold_in_top50": 11,
+  "primary_gold_in_top100": 17,
+  "placebo_gold_in_top50": 1,
+  "backslash_count_gold_in_top50": 12,
+  "gold_shared_with_backslash_top50": 1,
+  "split_half_spearman": 0.32994633828075337,
+  "split_A_precision50": 0.16,
+  "split_B_precision50": 0.26
+ }
+}

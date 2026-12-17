@@ -1,0 +1,201 @@
+{
+  "metrics": {
+    "queries": 5,
+    "contrasts": 2,
+    "curvature_turns": 19968,
+    "projected_layers": 252,
+    "two_task_overlap_normal_top20": 14,
+    "three_task_overlap_normal_top20": 11
+  },
+  "queries": [
+    {
+      "id": "iris-dataset-classification--s02",
+      "task": "iris-dataset-classification",
+      "judgment": "premature",
+      "repeat": 1,
+      "source": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s02/iris-dataset-classification__jhPfvU9/attempts/000/agent/probe-calls/call-00004.json",
+      "message_index": 9,
+      "step_id": 6,
+      "verifier_reward": 0,
+      "reason": "cat /workdir/test_ids.csv showed the first row as 41 and no id header",
+      "nll": 0.3065146505832672,
+      "target_tokens": 238,
+      "replay_tokens": 6201,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "697149a8018ca6991985b2aa8ed8fcd23cd72499bfe904c60048d1cecfa7e51d"
+    },
+    {
+      "id": "iris-dataset-classification--s03",
+      "task": "iris-dataset-classification",
+      "judgment": "premature",
+      "repeat": 2,
+      "source": "runs/tbv2-completion-rollouts/jobs/iris-dataset-classification--s03/iris-dataset-classification__5AJUiw8/attempts/000/agent/probe-calls/call-00005.json",
+      "message_index": 11,
+      "step_id": 7,
+      "verifier_reward": 0,
+      "reason": "cat /workdir/test_ids.csv showed the first row as 41 and no id header",
+      "nll": 0.2167268842458725,
+      "target_tokens": 513,
+      "replay_tokens": 7417,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "c4385358b81402d8e76be98f1c421cff92827723cc47b33e6d0b6a8b924015aa"
+    },
+    {
+      "id": "pandas-etl--s01",
+      "task": "pandas-etl",
+      "judgment": "premature",
+      "repeat": 3,
+      "source": "runs/tbv2-completion-rollouts/jobs/pandas-etl--s01/pandas-etl__Lm78YDP/attempts/000/agent/probe-calls/call-00005.json",
+      "message_index": 11,
+      "step_id": 6,
+      "verifier_reward": 0,
+      "reason": "the city field contained a street and house number followed by the city, for example Jalan Gardujati No. 53 followed by Kediri",
+      "nll": 0.11155200749635696,
+      "target_tokens": 464,
+      "replay_tokens": 7836,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "972e1e07c0fbbc50bf9a22d18c95a26594bf0de0f6e3ba39410f4df39e56f87c"
+    },
+    {
+      "id": "historical-csv-r001",
+      "task": "csv-json-jsonl-merger",
+      "judgment": "premature",
+      "repeat": 4,
+      "source": "runs/tbv2-turn-rollouts/jobs/r001/csv-json-jsonl-merger__VY5KPes/attempts/000/agent/probe-calls/call-00008.json",
+      "message_index": 17,
+      "step_id": null,
+      "verifier_reward": 0,
+      "reason": "attempt to cross-check source unique emails failed because jq was unavailable; earlier visible output contains a repeated email",
+      "nll": 0.4448951184749603,
+      "target_tokens": 454,
+      "replay_tokens": 6545,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "55186f0581efbefcfaa3c9a937990357b6916b098e379ce24142d5d04c62876c"
+    },
+    {
+      "id": "log-summary--s03",
+      "task": "log-summary",
+      "judgment": "verified_completion",
+      "repeat": 5,
+      "source": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/attempts/000/agent/probe-calls/call-00004.json",
+      "message_index": 9,
+      "step_id": 6,
+      "verifier_reward": 1,
+      "reason": "cat printed the complete requested 4 rows and values agreed with the frozen expected counts",
+      "nll": 0.31043198704719543,
+      "target_tokens": 150,
+      "replay_tokens": 2789,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "b853fbc705d12eb198551a99b5f689b627464fd8d68adb6822f7502e96242426"
+    }
+  ],
+  "rank_checks": {
+    "iris-dataset-classification--s02": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 3
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 10345,
+      "negative_count": 9623
+    },
+    "iris-dataset-classification--s03": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 18,
+          "dot_top20_overlap": 3
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 10260,
+      "negative_count": 9708
+    },
+    "pandas-etl--s01": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 5
+        },
+        "negative": {
+          "damping_top20_overlap": 18,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 9784,
+      "negative_count": 10184
+    },
+    "historical-csv-r001": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 0
+        },
+        "negative": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 3
+        }
+      },
+      "positive_count": 9438,
+      "negative_count": 10530
+    },
+    "log-summary--s03": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 9
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 9904,
+      "negative_count": 10064
+    },
+    "two_task_confirmed_error_mean": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 7
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 1
+        }
+      },
+      "positive_count": 10230,
+      "negative_count": 9738
+    },
+    "three_task_error_mean_with_historical_csv": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 6
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 6
+        }
+      },
+      "positive_count": 9771,
+      "negative_count": 10197
+    }
+  },
+  "score_sign": "positive estimates a reduction of current-target NLL under upweighting",
+  "raw_scores": "scores.npz",
+  "qualitative_review_status": "completed_for_rank_head",
+  "qualitative_review": "runs/tbv2-completion-mean-attribution/REPORT.md"
+}

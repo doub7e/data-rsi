@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-grpo-b-center",
+  "kind": "training",
+  "created_at": "2026-12-10T14:18:59.550669+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn 单步 GRPO B-center：与 B 完全相同，只把优势改为“减组均值 ÷ 全体合并标准差”（不按组标准差放大）· LoRA r64 · H200×1",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "rl",
+    "lora",
+    "training",
+    "judge-reward",
+    "ablation",
+    "advantage-normalization"
+  ],
+  "sources": {
+    "status": "runs/keyturn-grpo-b-center/out/state.json",
+    "metrics": "runs/keyturn-grpo-b-center/out/metrics.jsonl",
+    "training_data": "runs/keyturn-grpo-b-center/data/train.view.jsonl"
+  },
+  "job": {
+    "name": "lorif-c-bc-train-1210",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "why": "用户（2026-12-10）授权 7 小时内自主推进实验。打分 prompt 迭代的失败分析（runs/keyturn-d0-prompt-iter/failure-analysis.md）发现：打分器在分数挤在一起的组里几乎没有信息，GRPO 按组标准差归一化却把这些组的微小差别放大到满幅。在 B 的实际训练数据上离线检验：优势与真实结局优势 y−ȳ 的余弦，按组标准差 0.342，只减组均值 0.416（+0.074 [0.011, 0.146]）。从头评测的中期结果显示 B 在第 1 个 epoch 就已在留出任务上低于基座（A 的下降主要在后续 epoch），提示 B 的问题在奖励本身。",
+    "change": "advantage = (r − 组均值) / s，s = 全体行的合并组内标准差 = 0.1610（B：(r − 组均值)/(组 pstdev + 1e-4)）。整体优势 RMS 两者都约为 1（B 0.998，B-center 1.000），步长可比；只改变各组的相对权重：分数几乎不分的组（7b5c7cbb、d0dda5fa、1d7ab372、recover-accur，组内标准差约 0.02）优势 RMS 从 1 降到 0.10–0.17，分数拉得开的组（jsonl-aggregator、pandas-sql-query）升到约 1.7–1.8。",
+    "comparison": "与 keyturn-grpo-b 只差 advantage 一列：同样 307 行（同 id、顺序、token、奖励）、同代码（SHA256SUMS 一致）、同超参与种子（train-config.json 仅 data/out 路径不同）。硬件不同：B 的最终 30 步在 A100-80GB 上训练，B-center 在 H200 上；两边各自重算冻结基座的 token logprob（ratio 与 KL 共用）。硬件数值差异的大小没有对照，严格区分归一化与硬件的贡献需要在 H200 上重跑原始 B。",
+    "data": "runs/keyturn-grpo-b-center/data/train.jsonl（scripts/keyturn_grpo_center_data.py 由 runs/keyturn-grpo-b/data/train.jsonl 生成；脚本断言 B 存的 advantage 与组内标准差公式一致；原值保留在 advantage_b 字段）",
+    "model": "OpenThinkerAgent-8B-ColdStartSFTForRL @5f497cf；LoRA r=64 alpha=128（q,k,v,o,gate,up,down）",
+    "objective": "离线 GRPO：token 级 ratio 对初始 policy（=参考模型），clip ε=0.2，k3 KL β=0.01，序列内 token 平均；logprob 用温度 0.6",
+    "hyperparameters": "epochs 3, accum 32（307 行 = 9×32 + 19，每 epoch 10 步，共 30 步；epoch-1 = 第 10 步），AdamW lr 5e-5 betas (0.9,0.99) 无 weight decay，grad clip 1.0，seed 20261209",
+    "train_config": "runs/keyturn-grpo-b-center/train-config.json",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "code": "runs/keyturn-grpo-b-center/code（runs/keyturn-grpo-b/code 的 v3 副本，SHA256SUMS 校验一致）",
+    "evaluations": "keyturn-scratch-eval-bc（最终模型，24 任务 × 16，与 base/A/B/traj 同 seed）与 keyturn-scratch-eval-bc-ep1（epoch 1，留出 9 任务 × 16），由 scripts/bc_pipeline.sh 在训练后自动启动。",
+    "rule": "预先登记（提交前）：主要对比为留出任务上 bc − b 与 bc-ep1 − b-ep1（任务层 bootstrap 95% CI）；次要为训练任务 bc − b 与各自 − base。假设：若 B 在留出任务上的下降来自组标准差归一化放大打分噪声，则 bc − b > 0 且训练任务上的提升不减。只有 9 个留出任务，CI 约 ±0.1，阴性结果不能排除小效应。",
+    "code_review": "Astra（codex 会话 01a26055-37ad-7831-ba34-52fa9b1de940，~/.cache/codex-collab/runs/20261210-152105-review-bcenter-321655/reply.md）只读审查：逐行核对两份训练文件的 id、顺序、token、reward 一致，独立复算 s=0.1609501089；按 seed 重放 30/30 步的行组成与 B 日志一致；评测计划与 B 对照逐项一致。结论：保留训练，无需改设计。采纳：(1) 删去关于硬件差异大小的断言；(2) 最终验收比对 plan 与 marker 的 id 集合；(3) 按 epoch 并列报告两组裁剪前 grad_norm、>1 的步数与 KL 尖峰——同整体 RMS 下每步优势 RMS 仍不同（B 0.757–1.444，B-center 0.701–1.325），组内正数缩放保留 clip 分支，但 32 行累积后的梯度方向、相消和 KL 相对权重都会变，这属于归一化影响优化的途径；(4) 可读视图里每条候选标注行的 advantage 已改为新值（train.jsonl 字节不变）；(5) 步数更正为每 epoch 10 步、共 30 步。",
+    "per_epoch": {
+      "1": {
+        "steps": 10,
+        "kl_median": 0.009,
+        "kl_max": 0.34,
+        "clip_frac_mean": 0.021,
+        "token_kl_spikes_gt_1e4": 0,
+        "grad_gt1": 1,
+        "grad_max_preclip": 1.46
+      },
+      "2": {
+        "steps": 10,
+        "kl_median": 0.1531,
+        "kl_max": 5.77,
+        "clip_frac_mean": 0.0327,
+        "token_kl_spikes_gt_1e4": 4,
+        "grad_gt1": 5,
+        "grad_max_preclip": 17.51
+      },
+      "3": {
+        "steps": 10,
+        "kl_median": 0.0224,
+        "kl_max": 0.41,
+        "clip_frac_mean": 0.0367,
+        "token_kl_spikes_gt_1e4": 0,
+        "grad_gt1": 1,
+        "grad_max_preclip": 1.4
+      }
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-bc-train-1210",
+      "submitted_at": "2026-12-10T14:20:21.372600+00:00",
+      "stage": "训练（H200×1，code/run_keyturn_grpo.sh keyturn-grpo-b-center；先跑 CPU 单测）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T15:01:40.618898+00:00",
+      "note": "训练完成：{'hyperparameters': {'model_path': 'assets/hub/models--open-thoughts--OpenThinkerAgent-8B-ColdStartSFTForRL/snapshots/5f497cf74a99f67265ef41a4a91698b3e505c660', 'data': 'runs/keyturn-grpo-b-center/data/train.jsonl', 'out': 'runs/keyturn-grpo-b-center/out', 'epochs': 3, 'accum': 32, 'lr': 5e-05, 'betas': [0.9, 0.99], 'max_grad_norm': 1.0, 'lora_r': 64, 'lora_alpha': 128, 'clip_eps': 0.2, 'kl_beta': 0.01, 'temperature': 0.6, 'seed': 20261209, 'chunk': 1024}, 'attn_implementation': 'flash_attention_2', 'n_rows': 307, 'steps': 30, 'total_tokens': 643431, 'train_loop_elapsed_s': 2023.2107466943562, 'this_attempt_elapsed_s': 2257.9894070224836, 'resumed_from_step': None}；job 已删除"
+    },
+    {
+      "at": "2026-12-10T18:34:48.335864+00:00",
+      "event": "raw training checkpoint out/ckpt.pt (trainable weights + optimizer state + step, resume only) deleted per AGENTS.md after the linked evaluations keyturn-scratch-eval-bc and keyturn-scratch-eval-bc-ep1 were finalized and verified on the board. Kept: adapter-epoch1-3, merged, merged-epoch1, base_logprobs, metrics.jsonl, train-summary.json, state.json."
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "训练数据（token id，含 advantage 与 advantage_b）",
+      "path": "runs/keyturn-grpo-b-center/data/train.jsonl"
+    },
+    {
+      "label": "可读视图",
+      "path": "runs/keyturn-grpo-b-center/data/train.view.jsonl"
+    },
+    {
+      "label": "数据摘要（各组优势 RMS）",
+      "path": "runs/keyturn-grpo-b-center/data/summary.json"
+    },
+    {
+      "label": "冻结代码与 SHA256SUMS",
+      "path": "runs/keyturn-grpo-b-center/code"
+    },
+    {
+      "label": "各 attempt 日志",
+      "path": "runs/keyturn-grpo-b-center/attempts"
+    },
+    {
+      "label": "训练曲线 metrics.jsonl（30 步）",
+      "path": "runs/keyturn-grpo-b-center/out/metrics.jsonl"
+    },
+    {
+      "label": "train-summary.json",
+      "path": "runs/keyturn-grpo-b-center/out/train-summary.json"
+    },
+    {
+      "label": "合并后模型（评测用）",
+      "path": "runs/keyturn-grpo-b-center/out/merged"
+    },
+    {
+      "label": "LoRA adapter epoch1",
+      "path": "runs/keyturn-grpo-b-center/out/adapter-epoch1"
+    },
+    {
+      "label": "LoRA adapter epoch2",
+      "path": "runs/keyturn-grpo-b-center/out/adapter-epoch2"
+    },
+    {
+      "label": "LoRA adapter epoch3",
+      "path": "runs/keyturn-grpo-b-center/out/adapter-epoch3"
+    },
+    {
+      "label": "流程日志",
+      "path": "runs/keyturn-grpo-b-center/pipeline.log"
+    },
+    {
+      "label": "合并后模型 epoch 1（评测用）",
+      "path": "runs/keyturn-grpo-b-center/out/merged-epoch1"
+    }
+  ],
+  "summary": "训练完成（30 步，38 分钟，H200×1）；与 B 只差优势归一化。训练：KL 尖峰大幅减少（逐 token KL>1e4 的步 8→4，最大 7.8e8→1.1e5；裁剪前 grad_norm 最大 80302→17.5）。评测（预先登记的主要对比，留出 9 任务）：epoch 1 bc-ep1 − b-ep1 = +0.042 [−0.042, 0.132]（3 胜 3 负）；最终 bc − b = +0.014 [−0.090, 0.125]（3 胜 5 负）；训练任务 bc − b = −0.013。结论：归一化改动让训练更稳定，但评测上与 B 无可检出差别；B 在留出任务上的下降不主要来自组标准差放大打分噪声。",
+  "started_at": "2026-12-10T14:23:23.187233+00:00",
+  "finished_at": "2026-12-10T15:01:46.747980+00:00",
+  "metrics": {
+    "steps": 30,
+    "n_rows": 307,
+    "total_tokens": 643431,
+    "train_loop_s": 2023,
+    "final_kl": 0.0151,
+    "token_kl_spike_steps": 4,
+    "max_kl_token": 111463.9375,
+    "max_grad_norm_preclip": 17.505159378051758,
+    "heldout_bc_minus_b": 0.0139,
+    "heldout_bc_ep1_minus_b_ep1": 0.0417,
+    "train_bc_minus_b": -0.0125
+  },
+  "findings": [
+    {
+      "at": "2026-12-10T15:02:25.761929+00:00",
+      "what": "KL 尖峰与梯度爆炸大幅减少（与 B 对比；硬件不同，仅作描述）",
+      "detail": "逐 token k3 KL > 1e4 的步：B 8 步（epoch 2: 5、3: 3，最大 7.8e8），B-center 4 步（全在 epoch 2，最大 1.1e5，epoch 3 无）。step 级 KL 最大值：B epoch 2/3 为 35171 / 1042，B-center 为 5.8 / 0.4。裁剪前 grad_norm 最大：B 80302，B-center 17.5；grad_norm>1 的步：B 0/5/3，B-center 1/5/1。B 最大的几次尖峰来自分数标准差小、优势被组标准差放大的 context（43210b08 sd 0.05，7.8e8；949155ae sd 0.08，1.3e7；1a87dfeb sd 0.11，3.0e7）；B-center 中这些 context 的优势 RMS 降到 0.3–0.7。B 在 A100、B-center 在 H200，尖峰本身对数值很敏感，这里不能单独归因于归一化。"
+    }
+  ],
+  "updated_at": "2026-12-10T18:33:56.956689+00:00"
+}

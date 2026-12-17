@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "thinking-tag-provenance",
+  "title": "LoRIF · 思考标签来自生成还是训练格式",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T10:38:40.601500+00:00",
+  "parameters": {
+    "query": "Native parser replay, unchanged grades",
+    "fixed_training_units": "205393 published assistant replies and the existing 19968-turn H200 index",
+    "labels": "Exact leading tag shapes, supported by native tokenizer IDs and existing SFT target boundaries. Text-only lookup is not an attribution re-ranking."
+  },
+  "sources": {
+    "status": "runs/thinking-tag-provenance/state.json",
+    "progress": "runs/thinking-tag-provenance/progress.json",
+    "results": "runs/thinking-tag-provenance/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "结论和实例",
+      "path": "runs/thinking-tag-provenance/REPORT.md"
+    },
+    {
+      "label": "原始生成标签位置",
+      "path": "runs/thinking-tag-provenance/benchmark-native.json"
+    },
+    {
+      "label": "语料计数和分母",
+      "path": "runs/thinking-tag-provenance/counts.json"
+    },
+    {
+      "label": "匹配训练回合的原始位置",
+      "path": "runs/thinking-tag-provenance/training-matches.json"
+    },
+    {
+      "label": "匹配训练回合的前后原文",
+      "path": "runs/thinking-tag-provenance/training-examples.json"
+    }
+  ],
+  "job": {
+    "name": "lorif-think-tag-census-1204-r2",
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "kind": "analysis",
+  "created_at": "2026-12-08T07:26:11.641330+00:00",
+  "tags": [
+    "runaway-think",
+    "turn-level-probe",
+    "mc-advantage",
+    "policy-gradient",
+    "b300"
+  ],
+  "id": "loop-mcadv",
+  "title": "LoRIF · 思考失控循环 · 通用轮级探针：蒙特卡洛优势加权的分段策略梯度（176 条轨迹 × ≤3 检查点 × 8 次续写）",
+  "status": "succeeded",
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-mcadv-roll-0-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-mcadv/state.json",
+    "results": "runs/loop-mcadv/values.json"
+  },
+  "artifacts": [
+    {
+      "label": "轨迹包（冻结）",
+      "path": "runs/loop-mcadv/query-pack.json"
+    },
+    {
+      "label": "续写计划（冻结）",
+      "path": "runs/loop-mcadv/rollout-plan.json"
+    },
+    {
+      "label": "原始重采样在 E 处的重标注",
+      "path": "runs/loop-mcadv/relabel.json"
+    },
+    {
+      "label": "检查点价值与优势",
+      "path": "runs/loop-mcadv/values.json"
+    },
+    {
+      "label": "Codex 代码审查",
+      "path": "runs/loop-mcadv/codex-code-review.md"
+    },
+    {
+      "label": "续写目录",
+      "path": "runs/loop-mcadv/rollouts"
+    }
+  ],
+  "parameters": {
+    "why": "runs/loop-sf-local (T3): label-only turn-level contrasts (token-mean or score-function sequence sums) fail on the one-step arms (sf_pq_full rho12 0.658, rho7 -0.108; hazard query 0.946/0.901). Their query gradient is dominated by the ~10K repeated tokens of loop samples. Monte-Carlo advantages from on-policy rollouts assign credit to the segment where the loop probability changes, using only the turn label (no chosen token), so the method transfers to other behaviours.",
+    "definition": "scripts/mcadv_probe.py docstring",
+    "scripts": [
+      "scripts/mcadv_probe.py",
+      "scripts/mcadv_rollouts.py",
+      "scripts/run_mcadv_rollouts.sh",
+      "scripts/mcadv_grads.py",
+      "scripts/run_mcadv_grads.sh"
+    ],
+    "reward": "R = 1 iff scripts/loop_sft_eval.py::label == 'loop' at E = 12,288 completion tokens (act and other = 0), the definition of the arm benchmark",
+    "trajectories": "11 prefixes (runs/loop-hazard-attr groups) x 16 of the 48 original resamples (runs/loop-resample), label-blind uniform draw (numpy seed 20261208), truncated at E; 176 trajectories, 1,165,097 completion tokens",
+    "checkpoints": "t in {512, 2048, 4096} with t < trajectory length (344 checkpoints); N = 8 rollouts each (seeds 3,500,000,000 + 1000*ctx + r), T 0.6, top_p 0.95, top_k 20, max_tokens E - t, released checkpoint served by vLLM (chatml harness as runs/loop-resample)",
+    "segments": "[0,512), [512,2048), [2048,4096), [4096,end) (only those below the trajectory length)",
+    "query_gradients": "per segment: grad of -sum log pi (sampling policy: T 0.6, top-20 then nucleus 0.95, support fixed) and of -sum log p (T=1); projection and model as the 32K index (profile trajectory-b300); scored by scripts/rescore_index.py loop-mcadv loop-mcadv-32k --index 32k --rows all",
+    "design_review": "design reviewed by Codex (GPT-6.2-Astra) before launch: budget/reward matched to the benchmark, label-blind trajectory draw with leave-one-out V(0), differentiate the actual decoding policy, midrank Spearman, 7-arm sensitivity, paired context bootstrap",
+    "prespecified": {
+      "at": "before any rollout, gradient or score was computed (pack and plan frozen; synthetic dry run of values/evaluate only)",
+      "primary_probe": "mcadv_pi: c_i = mean_prefix mean_traj sum_k A_k S_(j,pi_seg k),i with A_k = V(t_{k+1}) - V(t_k), V(0) = leave-one-out prefix loop rate at E, V(end) = R",
+      "secondary": [
+        "mcadv_nll (T=1 NLL-sum segment gradients, same A)",
+        "rbase_pi (A_k = R - V(t_k), unbiased but noisier)"
+      ],
+      "reliability_first": "report before reading arm results: row and arm Spearman of the probe from rollouts 0-3 vs 4-7 and from even vs odd drawn trajectories of each prefix",
+      "arm_prediction": "P_arm = 128 * sum_i n_i c_i / sum_i n_i over the arm rows (n_i = trained target tokens), as every earlier local test",
+      "benchmark": "held-out loop rate (21 contexts, 12,288-token cap) of the 12 distinct-row one-step Adam arms (runs/loop-onestep-eval, loop-onestep2-eval, loop-hzstep-eval); a prediction test on a known panel, not a new causal experiment; 5 of the 12 arms (top, bottom, band2, hz_top, hz_bot) were chosen by other probes, so rho over the 7 unselected arms is reported alongside",
+      "statistics": "midrank Spearman; partial Spearman given the arms' mean think length; paired 21-context bootstrap (2,000 draws, seed 0) of rho12 differences vs the hazard query and vs sf_pq_full",
+      "decision": {
+        "M1": "rho12 >= 0.85 AND rho7_unselected >= 0.70 AND P(random) < P(ctrl_a): a label-only turn-level probe recovers the causal ordering; next: inspect its top rows and test a new one-step arm chosen by it vs matched control",
+        "M2": "rho12 >= 0.70 OR rho7_unselected >= 0.70: partial",
+        "M3": "otherwise: MC-advantage weighting does not rescue the label-only turn-level probe at this sample size; report with the reliability numbers"
+      }
+    },
+    "pack_sha256": "6ab67f35d06967038f5fb7aabf9b46151aec6303980d5d34fd805abef0a0738b",
+    "plan_sha256": "ea5f84a1b9c0ebc1d80254f0036aebe1fe6e049bf81e361d088862a08f81ab6d",
+    "code_review": {
+      "at": "2026-12-08T07:36:08.837781+00:00",
+      "by": "Codex (GPT-6.2-Astra), read-only, while the GPU jobs ran; reply: runs/loop-mcadv/codex-code-review.md",
+      "confirmed_correct": "hidden/target alignment, temperature -> top-k -> top-p order, masked logsumexp gradients, shared-graph backwards, label-blind draw, relabel at E, rollout prompts and budgets, leave-one-out V0, telescoping advantages, prefix averaging, P_arm, LoRIF sign (positive advantage-weighted S = loop-promoting)",
+      "fixed_before_any_result": [
+        "evaluate() refuses an incomplete cohort (values.json missing must be empty, all 176 pack ids present)",
+        "bootstrap ranks integer loop totals per draw (float context-rate averaging split exact ties in >= 127/2000 draws)"
+      ],
+      "disclosed_not_fixed": "the pi query is approximate: the support is reconstructed from the HF bf16 forward (torch.topk, no vocab-order tie break), not taken from the serving engine; sampled tokens outside the reconstructed support are left out (83 of 639,375 tokens in the first 89 trajectories; per-trajectory counts in grads-b300/<j>.json miss)"
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-mcadv-roll-0-1208",
+      "node_pool": "b300",
+      "stage": "rollouts shard 0/3",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T07:26:23Z",
+      "updated_at": "2026-12-08T07:54:43.223189+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T07:54:43Z",
+      "log": "runs/loop-mcadv/attempts/rollouts-0of3-lorif-c-mcadv-roll-0-1208-0-0-20261208T072638Z.client.log",
+      "note": "118 contexts, 944 rollouts; relabel.json (self-check 262/262)"
+    },
+    {
+      "job": "lorif-c-mcadv-grad-0-1208",
+      "node_pool": "b300",
+      "stage": "segment gradients shard 0/3 (+ scoring if last)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T07:26:23Z",
+      "updated_at": "2026-12-08T07:36:32.896873+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T07:36:32Z",
+      "log": "runs/loop-mcadv/attempts/grads-0of3-lorif-c-mcadv-grad-0-1208-0-0-20261208T072632Z.log",
+      "note": "59/59 trajectories"
+    },
+    {
+      "job": "lorif-c-mcadv-roll-1-1208",
+      "node_pool": "b300",
+      "stage": "rollouts shard 1/3",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T07:26:23Z",
+      "updated_at": "2026-12-08T07:51:38.984052+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T07:51:38Z",
+      "log": "runs/loop-mcadv/attempts/rollouts-1of3-lorif-c-mcadv-roll-1-1208-0-0-20261208T072645Z.client.log",
+      "note": "113 contexts, 904 rollouts"
+    },
+    {
+      "job": "lorif-c-mcadv-grad-1-1208",
+      "node_pool": "b300",
+      "stage": "segment gradients shard 1/3 (+ scoring if last)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T07:26:23Z",
+      "updated_at": "2026-12-08T07:35:03.201362+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T07:35:03Z",
+      "log": "runs/loop-mcadv/attempts/grads-1of3-lorif-c-mcadv-grad-1-1208-0-0-20261208T072638Z.log",
+      "pod_log": "/home/shuli/.cache/vscode-tmp/claude-223974/s/583245433143/scratchpad/podlogs-20261208/lorif-c-mcadv-grad-1-1208-0-0.final.log",
+      "note": "59/59 trajectories"
+    },
+    {
+      "job": "lorif-c-mcadv-roll-2-1208",
+      "node_pool": "b300",
+      "stage": "rollouts shard 2/3",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T07:26:23Z",
+      "updated_at": "2026-12-08T08:02:13.795362+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T08:02:13Z",
+      "log": "runs/loop-mcadv/attempts/rollouts-2of3-lorif-c-mcadv-roll-2-1208-0-0-20261208T073446Z.client.log",
+      "note": "113 contexts, 904 rollouts"
+    },
+    {
+      "job": "lorif-c-mcadv-grad-2-1208",
+      "node_pool": "b300",
+      "stage": "segment gradients shard 2/3 + 32K index scoring",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T07:26:23Z",
+      "updated_at": "2026-12-08T07:56:19.960244+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T07:56:19Z",
+      "log": "runs/loop-mcadv/attempts/grads-2of3-lorif-c-mcadv-grad-2-1208-0-0-20261208T073558Z.log",
+      "note": "58/58 trajectories + 32K scoring (runs/loop-mcadv-32k/scores-b300.npz)"
+    }
+  ],
+  "metrics": {
+    "trajectories": 176,
+    "prefixes": 11,
+    "checkpoints": 344,
+    "rollouts": 2752,
+    "rollouts_failed": 0,
+    "relabel_self_check_agree": 262,
+    "relabel_self_check_total": 262,
+    "checkpoint_value_split_half_corr": 0.873,
+    "mean_abs_advantage_seg0": 0.212,
+    "mean_abs_advantage_seg1": 0.26,
+    "mean_abs_advantage_seg2": 0.033,
+    "mean_abs_advantage_seg3": 0.036,
+    "pi_tokens_outside_support": 145,
+    "pi_tokens_total": 1165097,
+    "gradient_rows": 1040
+  },
+  "finished_at": "2026-12-08T08:05:27.120019+00:00",
+  "result_summary": "2,752/2,752 次续写与 176/176 条轨迹的分段梯度完成。检查点价值两半续写相关 0.873；循环在前 2,048 token 内基本决定（循环轨迹 V(2048)=0.97），优势集中在段 0/1（mean|A| 0.21/0.26，之后 0.03）。π 梯度在已进入循环的段为 0（采样核只剩一个 token）。打分与判定见 runs/loop-mcadv-32k（M2）。"
+}

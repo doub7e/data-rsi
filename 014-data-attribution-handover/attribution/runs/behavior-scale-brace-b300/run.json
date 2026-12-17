@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-brace-b300",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:52:21.698577+00:00",
+  "title": "LoRIF · B300 前置花括号受控实验及未见轨迹",
+  "parameters": {
+    "profile": "trajectory-b300",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "source_h200": "behavior-scale-brace-attribution",
+    "curvature_units": "9437 complete trajectories",
+    "query_scope": "frozen H200 tokens and per-scope target spans, independently recomputed on B300",
+    "aggregate_ids": [
+      "full__brace_capture__mean",
+      "visible__brace_capture__mean",
+      "local__brace_capture__mean",
+      "action__brace_capture__mean"
+    ],
+    "selection": "all four preregistered scopes selected before results",
+    "parent_gpu_workload": "lorif-semantic-b300-1203"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-brace-b300/state.json",
+    "progress": "runs/behavior-scale-brace-b300/progress.json",
+    "results": "runs/behavior-scale-brace-b300/result.json",
+    "training_data": "runs/behavior-scale-brace-b300/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "预先选择的 query",
+      "path": "runs/behavior-scale-brace-b300/selection.json"
+    },
+    {
+      "label": "数值与掩码核验",
+      "path": "runs/behavior-scale-brace-b300/query-runtime.json"
+    },
+    {
+      "label": "全库及未见轨迹复查",
+      "path": "runs/behavior-scale-brace-b300/trajectory-rank-review.json"
+    },
+    {
+      "label": "逐条命中训练 turn",
+      "path": "runs/behavior-scale-brace-b300/strict-brace-training-turns.jsonl"
+    },
+    {
+      "label": "已知独立诊断 8981",
+      "path": "runs/behavior-scale-brace-b300/diagnostic-turn-8981.json"
+    },
+    {
+      "label": "未见数据和全语料比较报告",
+      "path": "runs/behavior-scale-brace-b300/REPORT.md"
+    },
+    {
+      "label": "排名轨迹中实际触发的具体 turn",
+      "path": "runs/behavior-scale-brace-b300/ranked-brace-examples.json"
+    },
+    {
+      "label": "负尾已核对的自然样本与反例",
+      "path": "runs/behavior-scale-brace-b300/heldout-local-inspection.json"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "loop-sft",
+  "title": "LoRIF · 思考失控循环 · 因果检验：按归因选 128 条轨迹继续 SFT（5 组）",
+  "kind": "training",
+  "status": "succeeded",
+  "created_at": "2026-12-06T08:22:04.758343+00:00",
+  "tags": [
+    "causal-check",
+    "continued-sft",
+    "runaway-think",
+    "coldstart",
+    "h200"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-sft-top-1206",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "init": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf7 (released checkpoint)",
+    "selection": "runs/loop-sft/plan.json from runs/loop-attr/contrast-b300-loop-full.npy (B300 trajectory index, full-reply loop-vs-act contrast)",
+    "conditions": {
+      "top": "top-128 rows",
+      "bottom": "bottom-128",
+      "random": "uniform random 128 (seed 20261206)",
+      "random_len": "random rows matched to top on assistant-text length decile",
+      "top_short": "top-128 rows with every <think> >3000 chars cut at the last sentence break before 3000 and closed"
+    },
+    "recipe": "LLaMA-Factory (mlfoundations fork, data-rsi-sft image) full SFT, qwen3_nothink, assistant content prefixed with the empty think block the checkpoint emits, cutoff 32768, 2 epochs, global batch 16 (2 GPUs x GA 8), lr 2e-5 constant, AdamW b2 0.98 wd 0.04, ZeRO-3, bf16, gradient checkpointing",
+    "jobs": {
+      "top": "lorif-c-sft-top-1206",
+      "bottom": "lorif-c-sft-bottom-1206",
+      "random": "lorif-c-sft-random-1206",
+      "random_len": "lorif-c-sft-randomlen-1206",
+      "top_short": "lorif-c-sft-topshort-1206"
+    },
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "training_data": "runs/loop-sft/data/<condition>/train.jsonl",
+    "checkpoint_cleanup": {
+      "at": "2026-12-08T04:09:01.427792+00:00",
+      "approved_by": "user (2026-12-08, in conversation)",
+      "deleted": [
+        "runs/loop-sft/ckpt/bottom/model-00001-of-00004.safetensors",
+        "runs/loop-sft/ckpt/bottom/model-00002-of-00004.safetensors",
+        "runs/loop-sft/ckpt/bottom/model-00003-of-00004.safetensors",
+        "runs/loop-sft/ckpt/bottom/model-00004-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random/model-00001-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random/model-00002-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random/model-00003-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random/model-00004-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random_len/model-00001-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random_len/model-00002-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random_len/model-00003-of-00004.safetensors",
+        "runs/loop-sft/ckpt/random_len/model-00004-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top/model-00001-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top/model-00002-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top/model-00003-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top/model-00004-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top_short/model-00001-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top_short/model-00002-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top_short/model-00003-of-00004.safetensors",
+        "runs/loop-sft/ckpt/top_short/model-00004-of-00004.safetensors"
+      ],
+      "kept": "configs, tokenizer, trainer_log.jsonl, trainer_state.json, training_args.bin, model.safetensors.index.json; evaluation outputs and curves untouched",
+      "reason": "lab scratch at 0 bytes free, sgd-adam-step jobs failing their result writes; linked evaluations (loop-sft-eval / loop-sft-qnorm-eval) succeeded and board-verified, downstream readouts (loop-logprob, loop-hazard models/*.npz) complete, retain_checkpoint unset",
+      "recreate": "retrain with configs/loop-sft/<cond>.yaml (scripts/run_loop_sft.sh)"
+    }
+  },
+  "sources": {
+    "status": "runs/loop-sft/state.json",
+    "training_data": "runs/loop-sft/data/top/train.jsonl",
+    "metrics": "runs/loop-sft/curves/top.jsonl",
+    "results": "runs/loop-sft/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "条件与选样",
+      "path": "runs/loop-sft/plan.json"
+    },
+    {
+      "label": "数据摘要",
+      "path": "runs/loop-sft/data-summary.json"
+    },
+    {
+      "label": "训练结果与限制",
+      "path": "runs/loop-sft/result.json"
+    },
+    {
+      "label": "各组实际训练内容（思考长度、32K 截断、归因位置）",
+      "path": "runs/loop-sft/composition.json"
+    },
+    {
+      "label": "训练曲线 top",
+      "path": "runs/loop-sft/curves/top.jsonl"
+    },
+    {
+      "label": "训练曲线 bottom",
+      "path": "runs/loop-sft/curves/bottom.jsonl"
+    },
+    {
+      "label": "训练曲线 random",
+      "path": "runs/loop-sft/curves/random.jsonl"
+    },
+    {
+      "label": "训练曲线 random_len",
+      "path": "runs/loop-sft/curves/random_len.jsonl"
+    },
+    {
+      "label": "训练曲线 top_short",
+      "path": "runs/loop-sft/curves/top_short.jsonl"
+    }
+  ]
+}

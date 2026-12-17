@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "training_pairs": 48,
+    "benchmark_trial_pairs": 1,
+    "random_training_turns": 48,
+    "checkpoint_forwards_each": 1212,
+    "graded_stopping_tasks": 3,
+    "train_swap_observation_thought_gain_change": 0.2051874585552659,
+    "train_swap_observation_command_gain_change": 0.026498109672216646,
+    "train_swap_thought_command_gain_change": 0.002398359265092091,
+    "train_swap_analysis_plan_command_gain_change": -0.11790937153146301,
+    "benchmark_swap_observation_thought_gain_change": -0.031084268630224676,
+    "benchmark_swap_observation_command_gain_change": 0.0020886235334794034,
+    "benchmark_swap_thought_command_gain_change": -0.0034637086386373047,
+    "benchmark_swap_analysis_plan_command_gain_change": -0.6637975501393018
+  },
+  "comparison": "comparison.json",
+  "evidence": "per-source.json"
+}

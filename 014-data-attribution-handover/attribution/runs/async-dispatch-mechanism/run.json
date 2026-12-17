@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "async-dispatch-mechanism",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "异步任务已登记但未投递 · 六格原题测试",
+  "created_at": "2026-12-03T13:14:53.280659+00:00",
+  "parameters": {
+    "at": "2026-12-03T13:14:53.272405+00:00",
+    "task_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+    "image": "registry.rcp.epfl.ch/shuli/ota-eval-native-all@sha256:279a115bf8fd2e44c960e57be7fb1ffdce01b2f9d852830980e39ef8de297e7f",
+    "source_hashes": {
+      "3": "07eceff4bb143e567614d7e35cb2c0e3c65a2a1412fd451f2bcf88dd854cc1ee",
+      "4": "835df8c5e75ec662c57977700ddcc37f6a66f069857c44f4b21f74bb3ec74457"
+    },
+    "test_sha256": "5493edd063f01ceb74124c4ad8954291d71b86eac08bd7c13439b930866b8759",
+    "cases": {
+      "31": [
+        4,
+        false,
+        false
+      ],
+      "32": [
+        4,
+        false,
+        true
+      ],
+      "33": [
+        4,
+        true,
+        false
+      ],
+      "34": [
+        4,
+        true,
+        true
+      ],
+      "35": [
+        3,
+        true,
+        false
+      ],
+      "36": [
+        3,
+        true,
+        true
+      ]
+    },
+    "axes": "r004 original or corrected route, crossed with missing or inserted await. r003 original with missing enqueue, or insertion of one awaited enqueue.",
+    "outcomes": "fresh isolated worker-free fixture with returned ID, queue state and RuntimeWarnings; separately fresh service for all 11 official tests",
+    "selection": "Post-hoc selection from previously audited behaviors; no new corpus scores inspected."
+  },
+  "sources": {
+    "status": "runs/async-dispatch-mechanism/state.json",
+    "progress": "runs/async-dispatch-mechanism/progress.json",
+    "results": "runs/async-dispatch-mechanism/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "预登记协议",
+      "path": "runs/async-dispatch-mechanism/protocol.json"
+    },
+    {
+      "label": "逐项结果",
+      "path": "runs/async-dispatch-mechanism/REPORT.md"
+    }
+  ]
+}

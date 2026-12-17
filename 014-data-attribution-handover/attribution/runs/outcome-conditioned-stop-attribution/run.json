@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "outcome-conditioned-stop-attribution",
+  "kind": "analysis",
+  "title": "LoRIF · 验收结果与停止决定 · H200 双差分",
+  "status": "planned",
+  "created_at": "2026-12-03T13:04:12.702461+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "config": "configs/outcome-conditioned-stop.json",
+    "index": "19968 retained H200 turns"
+  },
+  "sources": {
+    "status": "runs/outcome-conditioned-stop-attribution/state.json",
+    "progress": "runs/outcome-conditioned-stop-attribution/progress.json",
+    "results": "runs/outcome-conditioned-stop-attribution/result.json",
+    "training_data": "runs/outcome-conditioned-stop-attribution/data/train.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "预先登记的方案与标准",
+      "path": "runs/outcome-conditioned-stop-attribution/PROTOCOL.md"
+    },
+    {
+      "label": "provenance.json",
+      "path": "runs/outcome-conditioned-stop-attribution/provenance.json"
+    },
+    {
+      "label": "query-plan.json",
+      "path": "runs/outcome-conditioned-stop-attribution/query-plan.json"
+    },
+    {
+      "label": "完整验收与正向事后分析报告",
+      "path": "runs/outcome-conditioned-stop-review/REPORT.md"
+    },
+    {
+      "label": "预先冻结的源码修改金标",
+      "path": "runs/outcome-conditioned-stop-gold/secondary-adjudications.json"
+    },
+    {
+      "label": "逐题图表与词面对照数据",
+      "path": "runs/outcome-conditioned-stop-review/positive-skill.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-outcome-stop-h200-1203"
+  }
+}

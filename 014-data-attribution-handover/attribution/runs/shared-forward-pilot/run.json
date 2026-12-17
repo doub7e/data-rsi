@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "shared-forward-pilot",
+  "title": "LoRIF Audit · H200 相邻 turns 共享前向对照",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T10:30:25.711601+00:00",
+  "job": {
+    "name": "lorif-audit-sharefw-1202a",
+    "namespace": "runai-cvlab-shuli",
+    "provider": "runai"
+  },
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "dataset_revision": "261a70c35c0b16327c01a745ab65cc5651fb00d9",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "gpus": 1,
+    "pool": "h200",
+    "groups": 6,
+    "turns_per_group": 4,
+    "rank": 4
+  },
+  "sources": {
+    "status": "runs/shared-forward-pilot/state.json",
+    "progress": "runs/shared-forward-pilot/progress.json",
+    "results": "runs/shared-forward-pilot/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "逐长度配对计时与显存",
+      "path": "runs/shared-forward-pilot/REPORT.md"
+    },
+    {
+      "label": "梯度误差及明细",
+      "path": "runs/shared-forward-pilot/result.json"
+    },
+    {
+      "label": "固定样本与 token 边界",
+      "path": "runs/shared-forward-pilot/cases.json"
+    }
+  ]
+}

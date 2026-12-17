@@ -1,0 +1,47 @@
+{
+  "metrics": {
+    "training_turns": 19968,
+    "eligible_test_transitions": 998,
+    "fail_then_stop_broad": 0,
+    "fail_then_stop_task_relevant": 0,
+    "fail_then_continue": 173,
+    "fail_then_continue_with_task_name_match": 106,
+    "pass_then_stop": 97,
+    "pass_then_continue": 728,
+    "top20_strict_hits": 0,
+    "top20_with_observed_test_context": 1,
+    "strong_case_criterion_passed": 0,
+    "beneficial_pass_stop_conditional_auc": 0.4862778973603716,
+    "beneficial_failed_repair_conditional_auc": 0.5803921568627451,
+    "gold_turn_15058_global_rank": 9574,
+    "gold_turn_15058_failed_opportunity_rank": 76
+  },
+  "primary": {
+    "strict_positives": 0,
+    "strict_metric_conditional_auc": null,
+    "strict_vs_all_failing_continue_auc": null,
+    "broad_failure_stop_vs_continue_auc": null,
+    "after_pass_stop_vs_continue_auc": 0.5137221026396284,
+    "strict_top20": 0,
+    "strict_bottom20": 0,
+    "strict_control20": 0,
+    "raw_top20_with_observed_test": 1,
+    "raw_top20_strict_gold_source_rows": 0
+  },
+  "ordinary_comparator": {
+    "strict_positives": 0,
+    "strict_metric_conditional_auc": null,
+    "strict_vs_all_failing_continue_auc": null,
+    "broad_failure_stop_vs_continue_auc": null,
+    "after_pass_stop_vs_continue_auc": 0.4921972357539368,
+    "strict_top20": 0,
+    "strict_bottom20": 0,
+    "strict_control20": 0,
+    "raw_top20_with_observed_test": 1,
+    "raw_top20_strict_gold_source_rows": 0
+  },
+  "rank_audit": "rank-audit.json",
+  "model_margins": "model-stop-logodds.json",
+  "secondary": "positive-skill.json",
+  "report": "REPORT.md"
+}

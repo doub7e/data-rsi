@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "id": "behavior-mine",
+ "title": "LoRIF · 新目标行为筛选：TB-dev 模型命令习惯与训练支撑行数（窄支撑候选）",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-07T04:15:35.378674+00:00",
+ "tags": [
+  "target-selection",
+  "diagnostic",
+  "tb-dev",
+  "narrow-support"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-bmine-1207",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "why": "loop line ended without causal support beyond reasoning length; next target should have a short decision, equal-length branches and narrow training support (few rows) so retrieval can be checked and SFT effects exceed seed noise",
+  "eval_source": "runs/eval-coldstart-chatml and runs/eval-coldstart-qwen3parser (70 tasks x 4 repeats each, final attempt per trial)",
+  "training_source": "9,437 published SFT trajectories (all assistant messages)",
+  "signatures": "command head, head+flags, normalised line, special keystrokes; heredoc bodies and quoted strings stripped",
+  "association": "within-task reward and AgentTimeoutError difference between repeats with vs without the signature",
+  "script": "scripts/behavior_mine.py",
+  "finding": "SFT data is 100% SWE-smith; benchmark-specific commands (ps, curl, chmod, ...) have 0-3 training rows, so they come from the base model and are not attributable; no SWE-smith path habits (/testbed, reproduce scripts, git diff) appear on TB-dev. Mid-support habits (5-400 training rows) with within-task association: pip install (62 trials, 150 rows, reward +0.14, timeout -0.24 over 22 mixed task-harness pairs), which, file, python3 --version, apt-get install. Signature-level associations are small and confounded; candidates are followed up as decision points in runs/behavior-decisions."
+ },
+ "sources": {
+  "status": "runs/behavior-mine/state.json",
+  "results": "runs/behavior-mine/summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "汇总（试验数、异常、平均奖励、定义）",
+   "path": "runs/behavior-mine/summary.json"
+  },
+  {
+   "label": "全部命令签名：评测出现、训练支撑行数、同题奖励/超时差",
+   "path": "runs/behavior-mine/signatures.json"
+  },
+  {
+   "label": "窄支撑与同题关联候选",
+   "path": "runs/behavior-mine/candidates.json"
+  },
+  {
+   "label": "评测逐 episode 动作解析",
+   "path": "runs/behavior-mine/eval-episodes.jsonl"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/behavior-mine/attempts/lorif-c-bmine-1207-0-0-20261207T041539Z.log"
+  }
+ ],
+ "metrics": {
+  "eval_trials": 560,
+  "eval_episodes": 11122,
+  "unparsed_episodes": 657,
+  "signatures_eval_ge4": 616,
+  "narrow_support_candidates": 72,
+  "training_rows": 9437,
+  "mean_reward_chatml": 0.2183304578754579,
+  "mean_reward_qwen3parser": 0.15326083333333332
+ }
+}

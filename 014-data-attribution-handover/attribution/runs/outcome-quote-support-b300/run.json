@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "outcome-quote-support-b300",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T15:43:35.862870+00:00",
+  "title": "LoRIF · 同样带引号时对比展开项 · b300",
+  "parameters": {
+    "adaptive_followup": true,
+    "reason": "Observed zero bare examples; initial signed result preserved",
+    "primary": "action__sensitivity__mean"
+  },
+  "sources": {
+    "status": "runs/outcome-quote-support-b300/state.json",
+    "progress": "runs/outcome-quote-support-b300/progress.json",
+    "results": "runs/outcome-quote-support-b300/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "预注册及证据门槛",
+      "path": "runs/outcome-quote-support-attribution/PROTOCOL.md"
+    },
+    {
+      "label": "检索结果",
+      "path": "runs/outcome-quote-support-b300/REPORT.md"
+    }
+  ],
+  "job": {
+    "name": "lorif-outcome-qvar-b300-1203",
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "outcome-file-delivery-feasibility",
+  "kind": "analysis",
+  "title": "LoRIF · 按指定路径交付数据产物 · 原题与训练语料可行性",
+  "created_at": "2026-12-03T15:17:53.955770+00:00",
+  "status": "planned",
+  "parameters": {
+    "index": "19,968 turn / 9,437 source trajectories",
+    "benchmark_candidates": [
+      "log-summary",
+      "jsonl-aggregator",
+      "jq-data-processing",
+      "csv-json-jsonl-merger",
+      "pandas-etl"
+    ],
+    "eligible": "user directly requires a named non-source result file; a producer either writes data to it or only prints data to stdout; exclude implementation fixes, scripts, tests, logs, temporary verification, file operations requested only as behavior of a program"
+  },
+  "sources": {
+    "status": "runs/outcome-file-delivery-feasibility/state.json",
+    "progress": "runs/outcome-file-delivery-feasibility/progress.json",
+    "results": "runs/outcome-file-delivery-feasibility/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原始可行性标准",
+      "path": "runs/outcome-file-delivery-feasibility/PROTOCOL.md"
+    },
+    {
+      "label": "结果与未经改写的模型来源",
+      "path": "runs/outcome-file-delivery-feasibility/REPORT.md"
+    },
+    {
+      "label": "manual-candidates.json",
+      "path": "runs/outcome-file-delivery-feasibility/manual-candidates.json"
+    },
+    {
+      "label": "corpus-screen.json",
+      "path": "runs/outcome-file-delivery-feasibility/corpus-screen.json"
+    },
+    {
+      "label": "log-summary/official-score.json",
+      "path": "runs/outcome-file-delivery-feasibility/log-summary/official-score.json"
+    },
+    {
+      "label": "pandas-etl/official-score.json",
+      "path": "runs/outcome-file-delivery-feasibility/pandas-etl/official-score.json"
+    }
+  ]
+}

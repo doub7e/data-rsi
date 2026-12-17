@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "external-observation-confirm",
+  "title": "训练外真实终端观察 · 010 原消息与 002 TBLite 外部补充",
+  "created_at": "2026-12-04T02:18:37.990097+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "parameters": {
+    "parent": "external-observation-pairs",
+    "primary": "matched literal previous command and duration, same start/end cwd, different real output and distinct next keystrokes; no extra restriction on length of NEXT action",
+    "sources": "010 raw API + ATIF agreement and supplementary 002 TBLite raw ATIF only, separate panels",
+    "safe_002_task_names": [
+      "amuse-install",
+      "bash-log-processor-fix",
+      "basic-message-queue",
+      "battery-charging-optimization",
+      "book-portfolio-analysis",
+      "bracket-sequence-restoration",
+      "broken-python",
+      "build-system-task-ordering",
+      "california-housing-api",
+      "convolutional-layers",
+      "csv-json-jsonl-merger",
+      "etl_checkpoint_resume_bug",
+      "fix_async_worker_queue",
+      "flood-monitoring-basic",
+      "floor-plan-geometry",
+      "game-of-stones",
+      "gomoku-planner",
+      "grid-pathfinding",
+      "grpc-plant-position-server",
+      "html-index-analysis",
+      "hydra-debug-slurm-mode",
+      "iris-dataset-classification",
+      "jq-data-processing",
+      "jsonl-aggregator",
+      "log-summary",
+      "maven-slf4j-conflict",
+      "mlflow-register",
+      "mnist-learning-fix",
+      "pandas-etl",
+      "pandas-sql-query",
+      "permutation-construction-100k",
+      "png-generation",
+      "recover-accuracy-log",
+      "schedule-vacation",
+      "sparql-professors-universities",
+      "vimscript-vim-quine",
+      "word-derangement-mapping"
+    ],
+    "source_coverage_threshold": "one source/within-or-cross stratum with at least six task clusters; separate short strata descriptively"
+  },
+  "sources": {
+    "status": "runs/external-observation-confirm/state.json",
+    "results": "runs/external-observation-confirm/result.json",
+    "progress": "runs/external-observation-confirm/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "筛选口径与局限",
+      "path": "runs/external-observation-confirm/PROTOCOL.md"
+    },
+    {
+      "label": "两来源各自分母",
+      "path": "runs/external-observation-confirm/screen.json"
+    },
+    {
+      "label": "任务等权结果",
+      "path": "runs/external-observation-confirm/task-scores.json"
+    },
+    {
+      "label": "独立任务验证",
+      "path": "runs/external-observation-confirm/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-tbconfirm-h200-1204"
+  }
+}

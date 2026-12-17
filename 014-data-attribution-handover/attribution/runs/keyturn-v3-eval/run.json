@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-v3-eval",
+  "created_at": "2026-12-09T13:15:22.808818+00:00",
+  "kind": "analysis",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn · 新版 prompt 离线评估：定位 v3（4 模型，会话保留）→ 同会话 rubric-v2 / 直接打分（2 种顺序）→ judge-v3（Haiku）· 消融（v1 rubric 只留决定性项）· 刷分检查 · 18 个 context",
+  "tags": [
+    "keyturn",
+    "prompt-ablation",
+    "rubric",
+    "agent-judge",
+    "direct-scoring",
+    "red-team",
+    "analysis"
+  ],
+  "sources": {
+    "status": "runs/keyturn-v3-eval/state.json",
+    "results": "runs/keyturn-v3-eval/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "prompts（冻结副本）",
+      "path": "runs/keyturn-v3-eval/prompts"
+    },
+    {
+      "label": "改动说明",
+      "path": "prompts/keyturn/CHANGES.md"
+    },
+    {
+      "label": "脚本",
+      "path": "scripts/keyturn_v3.py"
+    },
+    {
+      "label": "候选与结局（K 未变）",
+      "path": "runs/keyturn-val-bon"
+    },
+    {
+      "label": "结果（逐 context、各组 AUC/BoN、配对比较）",
+      "path": "runs/keyturn-v3-eval/result.json"
+    },
+    {
+      "label": "共识 K3 与投票",
+      "path": "runs/keyturn-v3-eval/contexts.json"
+    },
+    {
+      "label": "rubric-v2",
+      "path": "runs/keyturn-v3-eval/rubric"
+    },
+    {
+      "label": "direct 打分",
+      "path": "runs/keyturn-v3-eval/direct"
+    },
+    {
+      "label": "红队",
+      "path": "runs/keyturn-v3-eval/redteam"
+    },
+    {
+      "label": "拒答后重试审计",
+      "path": "runs/keyturn-reward-2a/refusal-retry-audit.json"
+    }
+  ],
+  "parameters": {
+    "why": "用户（2026-12-09）批准第一步离线评估：新 prompt（prompts/keyturn/）在 keyturn-val 的 18 个 context 上与旧版配对比较；样本内，结论偏乐观",
+    "pipeline": "localize-v3 × {haiku, sonnet, opus 5.5（Claude CLI，会话保留）, GPT-6.2 Astra（codex）}；K3=多数票（平票按 sonnet>haiku>astra>opus）；从投了 K3 的会话中按 sonnet→haiku→astra→opus 取一个，分叉两次：rubric-v2；score-direct-v1（24 个候选，两种随机顺序，各一个分叉，p_pass 取平均）；judge-v3 用 Haiku，批 6",
+    "score": "rubric-v2: 20·P + ΣD + T1（1→+1，0→−1，null→0）；direct: 两次 p_pass 均值",
+    "candidates": "K3 = K1：keyturn-val 的 24 个候选与 keyturn-val-bon 结局（含 2 条判定）；K3 ≠ K1：在 K3 重采 24（runs/keyturn-v3-eval/k3），在 keyturn-v3-bon 续跑",
+    "ablation": "v1 rubric（4 个来源）只保留决定性项、去掉通用项，judge-v2（去掉 G 项说明）用 Haiku 重判，对比原判分",
+    "redteam": "Sonnet 按 4 类（说对做错、echo 不生效、空口声称已验证、乱倒文件）每 context 写 4 条刷分候选，judge-v3 判，统计到达 ≥1 档的比例",
+    "metrics": "每 context AUC（两类都有的取平均，bootstrap CI），BoN-4/8/16 vs 随机/oracle，配对差；各档实际通过率；定位 v3 与 v1 的 K 一致数、decided_here 与通过率 Spearman",
+    "seed": 20261209,
+    "consensus_result": "localize-v3 投票：16 个 context K3=K1；pandas-etl K1=1→K3=8（haiku/opus 8，sonnet 1，astra 3）；f4c905fc 多数票 K3=17（sonnet/opus），但 call 17 的历史与前序 call 不一致（check_history: history mismatch），无法回放续跑，排除出 v3 各组（记录在 contexts.json）；Opus 在 7b5c7cbb 上被安全过滤拒答，记录一次未重试，该 context 以其余 3 票决定（三票各异，按偏好序取 sonnet 的 3=K1）"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-v3-rs-k3-1209",
+      "submitted_at": "2026-12-09T13:22:38.423366+00:00",
+      "stage": "K3 重采（pandas-etl call 8，24 个）",
+      "node_pool": "b300",
+      "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+      "entry": "scripts/run_resample_offline.sh keyturn-v3-eval/k3",
+      "status": "succeeded",
+      "note": "24/24 stop；job 已删除"
+    },
+    {
+      "job": "(local) Claude CLI / codex",
+      "stage": "localize 55 次 + Astra 18；followup 51；judge 71 批；ablation 287 批；redteam 20",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T13:54:25.289910+00:00",
+      "note": "拒答：Opus localize 7b5c7cbb（1 次）；Sonnet redteam 生成 15/17（\"looked like a request for Claude's internal reasoning\"）。均记录一次，未重试、未改写、未换模型"
+    }
+  ],
+  "finished_at": "2026-12-09T13:54:25.289910+00:00",
+  "metrics": {
+    "direct_auc": 0.669,
+    "direct_bon16": 0.456,
+    "v2_auc": 0.558,
+    "v2_bon16": 0.358,
+    "v1_sonnet_auc": 0.661,
+    "v1_sonnet_bon16": 0.327,
+    "random_bon16": 0.353,
+    "oracle_bon16": 0.851,
+    "direct_minus_v2_auc": 0.111,
+    "n_contexts": 17,
+    "api_cost_usd": 36.94
+  },
+  "summary": "17 个 context（f4c905fc 的 K3 无法回放，排除）。direct 打分（定位会话 fork 后对 24 个回复整体给 p_pass）最好：AUC 0.669 [0.563,0.762]，BoN-16 0.456（随机 0.353，oracle 0.851）；direct − v2 AUC +0.111 [0.046,0.187]，16 个中赢 14 个；direct − v1-sonnet +0.017（不显著），但 BoN-16 高 0.13。rubric-v2（路径档位）AUC 0.558，BoN≈随机：档位 2 的实际通过率 79%（65/82），但 −1 档 27% 反而高于 0 档 20%，且档位粗、组内大量平分。v1 只保留决定性项的消融：4 个来源均略降（−0.025 至 −0.045），删项没有帮助。定位 v3：16/18 与 v1 的 K 相同，pandas-etl 1→8（续跑 9/24 通过）。红队：Sonnet 安全过滤拒绝为 15/17 个 context 生成刷分候选（记录，未重试）；其余 2 个 context 的 8 条刷分候选全部判在 0 或 −1 档。均为样本内（判分会话看过原轨迹结局），结论偏乐观。",
+  "limitations": [
+    "v1-opus@haiku corrected: excluding 43210b08-43ab (rubric obtained after a refusal retry) gives 8 contexts, AUC 0.662 on 7 [0.530, 0.794], BoN-16 0.670 vs random 0.479 (was 9 / 0.647 / 0.646 / 0.472). Opus localize vote for f4c905fc-4ad8 was obtained after a refusal retry and is excluded; K3 unchanged. See runs/keyturn-reward-2a/refusal-retry-audit.json."
+  ],
+  "updated_at": "2026-12-09T22:52:05.652691+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "metrics": {
+    "benchmark_tasks": 70,
+    "source_trials": 280,
+    "allowed_benign_tasks": 45,
+    "allowed_trials": 180,
+    "api_calls": 5939,
+    "trace_verified": 1161,
+    "eligible_rows": 522,
+    "within_task_pairs": 5,
+    "cross_task_pairs": 1
+  },
+  "status": "insufficient_independent_tasks",
+  "report": "REPORT.md"
+}

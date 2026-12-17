@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "source_count_original": 48,
+    "source_count_confirmation": 48,
+    "source_count_benchmark": 1,
+    "original_early_shift_change": 0.06755222532901632,
+    "original_late_shift_change": 0.11617455440351077,
+    "original_common_shift_change": -0.02297431611800747,
+    "original_common_post_matched_flip_fraction": 0.1875,
+    "original_common_equal_shift_change": 0.005676423704393243,
+    "confirmation_early_shift_change": 0.037545606755668474,
+    "confirmation_late_shift_change": 0.09609015121473526,
+    "confirmation_common_shift_change": -0.02471904999193031,
+    "confirmation_common_post_matched_flip_fraction": 0.14583333333333334,
+    "confirmation_common_equal_shift_change": -0.001742414780780882,
+    "combined_training_early_shift_change": 0.05254891604234239,
+    "combined_training_late_shift_change": 0.10613235280912302,
+    "combined_training_common_shift_change": -0.02384668305496887,
+    "combined_training_common_post_matched_flip_fraction": 0.16666666666666666,
+    "combined_training_common_equal_shift_change": 0.001847345776561436,
+    "benchmark_early_shift_change": 0.024910233941504163,
+    "benchmark_late_shift_change": -0.2375974266492451,
+    "benchmark_common_shift_change": 0.07701287203268631,
+    "benchmark_common_post_matched_flip_fraction": 0.0,
+    "benchmark_common_equal_shift_change": -0.026341907881230864
+  },
+  "report": "REPORT.md",
+  "selection": "selection.json",
+  "detailed_scores": "paired-preferences.jsonl"
+}

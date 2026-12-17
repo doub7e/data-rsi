@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "outcome-quote-retrieval",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T14:15:55.200904+00:00",
+  "title": "LoRIF · 写入可运行日志脚本 · 敏感脚本、同形无变量与未引用对照",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "queries": "four original tool decisions in two distinct bash-log-processor-fix trials; no training updates"
+  },
+  "sources": {
+    "results": "runs/outcome-quote-retrieval/result.json",
+    "status": "runs/outcome-quote-retrieval/state.json",
+    "progress": "runs/outcome-quote-retrieval/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "评分前冻结的口径",
+      "path": "runs/outcome-quote-attribution/PROTOCOL.md"
+    },
+    {
+      "label": "结果与逐条样本",
+      "path": "runs/outcome-quote-retrieval/REPORT.md"
+    },
+    {
+      "label": "H200 数字及排名",
+      "path": "runs/outcome-quote-retrieval/outcome-quote-attribution.json"
+    },
+    {
+      "label": "B300 数字及排名",
+      "path": "runs/outcome-quote-retrieval/outcome-quote-b300.json"
+    }
+  ]
+}

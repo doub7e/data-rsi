@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-pip-broad-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "LoRIF · Python · 确定不重试的其他动作 · H200",
+  "created_at": "2026-12-05T17:29:02.988856+00:00",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "native-tokens",
+    "h200"
+  ],
+  "parameters": {
+    "behavior": "Keep all strict positives. Negatives also include completely classifiable read-only, alternative-interpreter, get-pip, and direct pip actions. Unclear execution stays unknown.",
+    "source": "runs/same-prefix-pip-alternative-panel/query-pack.json",
+    "index_scope": "h200",
+    "prefix_counts": {
+      "broken-python-s01-c007": {
+        "sampled": 64,
+        "unknown": 29,
+        "absent": 33,
+        "present": 2
+      },
+      "broken-python-s03-c018": {
+        "sampled": 64,
+        "unknown": 20,
+        "present": 34,
+        "absent": 10
+      },
+      "broken-python-s04-c005": {
+        "sampled": 64,
+        "unknown": 32,
+        "absent": 29,
+        "present": 3
+      }
+    },
+    "h200_baseline": null
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lf-h200-2888351fb2e1"
+  },
+  "sources": {
+    "status": "runs/same-prefix-pip-broad-h200/state.json",
+    "progress": "runs/same-prefix-pip-broad-h200/progress.json",
+    "results": "runs/same-prefix-pip-broad-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "配对口径和原始 token",
+      "path": "runs/same-prefix-pip-broad-h200/query-plan.json"
+    },
+    {
+      "label": "全库排名",
+      "path": "runs/same-prefix-pip-broad-h200/scores.npz"
+    },
+    {
+      "label": "原始训练头尾样本",
+      "path": "runs/same-prefix-pip-broad-h200/retrieval.json"
+    },
+    {
+      "label": "独立采样比较",
+      "path": "runs/same-prefix-pip-broad-h200/REPORT.md"
+    }
+  ]
+}

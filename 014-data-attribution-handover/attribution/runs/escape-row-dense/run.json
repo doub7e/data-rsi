@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "escape-row-dense",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-07T11:55:33.639508+00:00",
+  "title": "LoRIF · 非法 JSON 转义 · 整行稠密梯度 vs 存储秩（rank 4/16/32）：信号丢在 token 均值还是 rank-4 压缩（B300，636 行面板）",
+  "tags": [
+    "invalid-escape",
+    "attribution",
+    "dilution",
+    "storage-rank",
+    "b300"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-escrow-w0-1207",
+    "namespace": "runai-cvlab-shuli",
+    "others": [
+      "lorif-c-escrow-w1-1207"
+    ]
+  },
+  "parameters": {
+    "question": "row-level escape retrieval failed (pool AUROC 0.572); the index stores rank-4 bf16 factors of the whole-row token-mean gradient. Is the signal lost to the token mean or to rank-4 storage?",
+    "panel": "all 136 gold rows + 500 non-gold pool rows, seed 0, frozen before any score (runs/escape-row-dense/panel.json)",
+    "replay": "identical to the 32K index (cut rows: kept segments/spans of the truncation plan; others: make_inputs, window 40960)",
+    "representations": "dense projected gradient; collector.factors(r) for r = 4 (published), 16, 32",
+    "queries": "escape-attr query rows preconditioned against the 32K index (escape_span_attr.precondition, checked)",
+    "criterion_prespecified": "validity: recomputed rank-4 scores reproduce stored index scores (median Spearman over query rows >= 0.98). primary contrast json/site/unit, gold vs non-gold AUROC on the panel: storage if dense >= 0.70 and dense - rank4 >= 0.10; mean if dense < 0.65; otherwise intermediate",
+    "origin": "Codex review of the span-level test (~/.cache/codex-collab/runs/20261207-124743-escape-span-review-3012097/reply.md): span gradients are dense while index rows are rank-4, so a span-level pass alone cannot attribute the row failure to the token mean",
+    "scripts": "scripts/escape_row_dense.py (panel + B300 workers), scripts/escape_row_dense_analysis.py (CPU, written before scores)",
+    "panel_sha256": "887f32d3c05d87619a466d33e6e86998dd6c8cd8386cefce485b30695690ccaf"
+  },
+  "sources": {
+    "status": "runs/escape-row-dense/state.json",
+    "progress": "runs/escape-row-dense/progress-w0.json",
+    "results": "runs/escape-row-dense/analysis.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结面板",
+      "path": "runs/escape-row-dense/panel.json"
+    },
+    {
+      "label": "分析结果（各表示 × 各对比、复现检查、基线、判定）",
+      "path": "runs/escape-row-dense/analysis.json"
+    },
+    {
+      "label": "面板行对比值",
+      "path": "runs/escape-row-dense/contrasts.npz"
+    },
+    {
+      "label": "分析脚本",
+      "path": "scripts/escape_row_dense_analysis.py"
+    },
+    {
+      "label": "B300 脚本",
+      "path": "scripts/escape_row_dense.py"
+    },
+    {
+      "label": "日志",
+      "path": "runs/escape-row-dense/attempts/w0-lorif-c-escrow-w0-1207-0-0-20261207T115536Z.log"
+    },
+    {
+      "label": "日志",
+      "path": "runs/escape-row-dense/attempts/w1-lorif-c-escrow-w1-1207-0-0-20261207T115542Z.log"
+    }
+  ],
+  "finished_at": "2026-12-07T12:36:34.606773+00:00",
+  "metrics": {
+    "rows_scored": 636,
+    "rows_missing": 0,
+    "gold_rows": 136,
+    "non_gold_rows": 500,
+    "rank4_replay_spearman_median": 0.9991904184276362,
+    "rank4_replay_relative_l2": 0.033262541015961655,
+    "auroc_dense": 0.6236029411764706,
+    "auroc_rank32": 0.6237647058823529,
+    "auroc_rank16": 0.6162058823529412,
+    "auroc_rank4": 0.572485294117647,
+    "auroc_stored_index_same_rows": 0.5733088235294118,
+    "auroc_dense_stratified_by_backslashes": 0.6641578288009731,
+    "auroc_rank4_stratified_by_backslashes": 0.6112979539287816,
+    "p_at_20_dense": 0.65,
+    "p_at_20_rank4": 0.8,
+    "placebo_dense_direction_free": 0.5363088235294118,
+    "baseline_backslash_count_auroc": 0.7882205882352942,
+    "energy_rank4": 0.7622851240772975,
+    "energy_rank16": 0.9075208886130401,
+    "energy_rank32": 0.9696737458872307,
+    "verdict_mean": 1,
+    "verdict_storage": 0
+  },
+  "verdict": "mean: whole-row dense gradient AUROC 0.624 (< 0.65); rank-4 storage costs ~0.05 (rank4 0.572, rank16 0.616, rank32 0.624); backslash-count baseline 0.788 on the same rows"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-grpo-eval-b",
+  "kind": "evaluation",
+  "created_at": "2026-12-09T23:18:27.358405+00:00",
+  "status": "succeeded",
+  "finished_at": "2026-12-09T23:14:31.512628+00:00",
+  "title": "LoRIF · 关键 turn GRPO 评测分组 · B 组（direct 打分奖励）· 训练前缀 15×16 + 留出前缀 4×24 · 重采 + 环境续跑",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "continuation",
+    "evaluation",
+    "b"
+  ],
+  "sources": {
+    "status": "runs/keyturn-grpo-eval/b-bon/state.json",
+    "progress": "runs/keyturn-grpo-eval/b-bon/progress.json",
+    "results": "runs/keyturn-grpo-eval/b-bon/result.json",
+    "evaluation_plan": "runs/keyturn-grpo-eval/b-bon/evaluation-plan.json",
+    "trajectories": "runs/keyturn-grpo-eval/b-bon/jobs"
+  },
+  "parameters": {
+    "parent_evaluation": "keyturn-grpo-eval",
+    "model": "runs/keyturn-grpo-b/out/merged",
+    "training_run": "keyturn-grpo-b",
+    "prefixes": "训练前缀 15×16 + 留出前缀 4×24",
+    "resample": "runs/keyturn-grpo-eval/b-samples/resample-plan.json",
+    "continuation_plan": "runs/keyturn-grpo-eval/b-bon/plan.json",
+    "protocol": "见 keyturn-grpo-eval parameters.protocol 与 null_reward_rule"
+  },
+  "metrics": {
+    "trials": 336,
+    "full_pass": 130,
+    "reward_null_raw": 4,
+    "adjudicated_zero": 4
+  },
+  "summary": "336/336 续跑，130 次通过；4 个重复 null 按预先登记规则计 0。汇总与对比见 keyturn-grpo-eval。",
+  "artifacts": [
+    {
+      "label": "补跑归档",
+      "path": "runs/keyturn-grpo-eval/b-bon/recovery"
+    },
+    {
+      "label": "判定（null 计 0 的依据）",
+      "path": "runs/keyturn-grpo-eval/b-bon/adjudications.json"
+    },
+    {
+      "label": "训练记录",
+      "path": "runs/keyturn-grpo-b/run.json"
+    }
+  ]
+}

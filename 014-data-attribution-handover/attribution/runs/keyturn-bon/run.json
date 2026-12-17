@@ -1,0 +1,141 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-bon",
+ "kind": "evaluation",
+ "created_at": "2026-12-08T23:42:14.540579+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 关键 turn Best-of-N · 候选放回环境续跑（分层：judge/正则判对的全跑 ×2，其余每层抽样）· 4 题 · chatml harness",
+ "tags": [
+  "keyturn",
+  "best-of-n",
+  "replay",
+  "evaluation",
+  "agent-judge"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-bon-fill-1209",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "sources": {
+  "status": "runs/keyturn-bon/state.json",
+  "progress": "runs/keyturn-bon/progress.json",
+  "results": "runs/keyturn-bon/result.json",
+  "trajectories": "runs/keyturn-bon/jobs",
+  "evaluation_plan": "runs/keyturn-bon/evaluation-plan.json"
+ },
+ "artifacts": [
+  {
+   "label": "设计（判分前冻结）",
+   "path": "runs/keyturn-bon/design.json"
+  },
+  {
+   "label": "计划",
+   "path": "runs/keyturn-bon/plan.json"
+  },
+  {
+   "label": "回放规格",
+   "path": "runs/keyturn-bon/specs"
+  },
+  {
+   "label": "选择与分析脚本",
+   "path": "scripts/keyturn_bon_select.py"
+  },
+  {
+   "label": "驱动脚本",
+   "path": "scripts/keyturn_bon.py"
+  },
+  {
+   "label": "回放 agent",
+   "path": "scripts/replay_agent.py"
+  },
+  {
+   "label": "回放一致性检查",
+   "path": "scripts/keyturn_bon_replaycheck.py"
+  },
+  {
+   "label": "选择结果（分层）",
+   "path": "runs/keyturn-bon/selection.json"
+  },
+  {
+   "label": "prestart 计划（备份）",
+   "path": "runs/keyturn-bon/plan-prestart.json"
+  },
+  {
+   "label": "基础设施故障归档",
+   "path": "runs/keyturn-bon/recovery"
+  },
+  {
+   "label": "worker 日志与抢占事件",
+   "path": "runs/keyturn-bon/worker-logs"
+  },
+  {
+   "label": "抢占感知 worker",
+   "path": "scripts/keyturn_bon_worker.py"
+  },
+  {
+   "label": "回放一致性汇总",
+   "path": "runs/keyturn-bon/replay-check-summary.json"
+  },
+  {
+   "label": "第一轮结果（补跑前）",
+   "path": "runs/keyturn-bon/result-pass1.json"
+  },
+  {
+   "label": "vLLM 服务日志",
+   "path": "runs/keyturn-bon/serving-logs"
+  }
+ ],
+ "parameters": {
+  "why": "用户（2026-12-09）：只做纯推理侧 Best-of-N 验证，检验关键 turn 定位和打分准不准；用户担心 768 条全量续跑太慢太贵，改为分层抽样（约 200 条）。",
+  "design": "runs/keyturn-bon/design.json：P 层（judge 决定性动作=1 或 正则 v2=1）全部续跑，每个 2 次（P>40 时 1 次）；其余按 judge 标签（null/0）每层抽 12 个续跑 1 次；未续跑候选用所在层均值；Best-of-N 闭式期望，N=1,2,4,8,16；分层 bootstrap 2000 次",
+  "stages": "阶段 1（prestart）：正则判对的 36 个候选先跑第 1 次；阶段 2（判分完成后，select 于 2026-12-09 00:02 UTC）：完整分层计划 285 条（mlflow P6×2+N0 24；flood P47×1+Nnull 4+N0 20；datacenter P116×1+Nnull 12+N0 12；css-retry P7×2+Nnull 12+N0 12）",
+  "policy": "released ColdStart-8B，chatml harness，configs/audit-eval.json 采样",
+  "serve_job": "lorif-c-bon-serve-1209（与冒烟测试共用）",
+  "concurrency": 20,
+  "infrastructure": "沙箱 pod 被其他项目抢占：Harbor 报 AddTestsDirError/RuntimeError、reward 为空。audit_eval 原本不把这类失败算作基础设施故障。scripts/keyturn_bon_worker.py 把 trial.log 中出现 pods \"ota-native-…\" not found / container not found / completed pod 且无 reward 的 trial 算作基础设施故障：归档后用同一 seed 从头重跑。12 个已写 marker 的此类 trial 已移入 recovery/（附原因），不丢弃。worker 改为 interactive 不可抢占（项目 GPU 超额 5/3，train 作业都可被抢占）。"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-bon-main-1209",
+   "node_pool": "default (CPU, 8 cpu / 24G), train (preemptible)",
+   "stage": "prestart: 36 regex-positive candidates, rep 0",
+   "status": "deleted",
+   "submitted_at": "2026-12-08T23:42:24+00:00",
+   "ended_at": "2026-12-09T00:05:39.528123+00:00",
+   "note": "worker pod preempted twice (0-0 at ~23:51:50, 0-1 at ~00:01:30); 34/36 done when stopped to start the full plan; CPU sandboxes also preempted by another project's workload (Evict 'preempted by workload'), giving AddTestsDirError/RuntimeError with reward null; 26 orphaned sandbox jobs deleted after saving pod JSON next to their archived attempts; logs in runs/keyturn-bon/attempts and worker-logs"
+  },
+  {
+   "job": "lorif-c-bon-full-1209",
+   "node_pool": "default (CPU, 8 cpu / 24G), interactive non-preemptible",
+   "stage": "full stratified plan: 285 continuations (23 valid prestart markers kept)",
+   "status": "succeeded",
+   "submitted_at": "2026-12-09T00:05:39.528123+00:00",
+   "entry": "scripts/run_keyturn_bon_worker.sh -> scripts/keyturn_bon_worker.py (keyturn_bon.run + sandbox-preemption counted as infrastructure: archived, same-seed rerun)",
+   "started_at": "2026-12-09T00:05:50+00:00",
+   "ended_at": "2026-12-09T03:22:00+00:00",
+   "note": "285/285 written, 35 pass, 5 reward null: css-retry s074 and datacenter s101 exhausted 6 infra retries (re-queued in fill pass); mlflow s097 r0, s125 r0, s024 r1: DownloadVerifierDirError after the verifier exec was SIGKILLed (exit 137) inside a running, never-restarted sandbox; kept null (not infrastructure-classified)"
+  },
+  {
+   "job": "lorif-c-bon-fill-1209",
+   "node_pool": "default (CPU, 8 cpu / 24G), interactive non-preemptible",
+   "stage": "fill pass: same-seed rerun of 2 trials whose infra retries were exhausted (css-retry s074 r0, datacenter s101 r0)",
+   "status": "succeeded",
+   "submitted_at": "2026-12-09T03:24:22.780040+00:00",
+   "entry": "scripts/run_keyturn_bon_worker.sh keyturn-bon run (markers of the other 283 reused)",
+   "ended_at": "2026-12-09T03:46:26+00:00",
+   "note": "both reran cleanly: css-retry s074 r0 reward 0, datacenter s101 r0 reward 0"
+  }
+ ],
+ "finished_at": "2026-12-09T03:46:26+00:00",
+ "metrics": {
+  "continuations": 285,
+  "full_pass": 35,
+  "missing_reward": 3,
+  "css-retry_pass": "2/38",
+  "datacenter_pass": "6/140",
+  "flood_pass": "21/71",
+  "mlflow_pass": "6/36"
+ },
+ "summary": "285 条续跑全部完成：35 条通过，3 条无 reward（mlflow s097 r0、s125 r0、s024 r1：verifier 进程在未重启的沙箱内被 SIGKILL（exit 137），保持为空、未当作基础设施故障）。沙箱被抢占导致的失败都已归档到 recovery/，并用同一 seed 重跑（第一轮 worker 中 45 条 trial 至少重试过一次；2 条重试次数用完，在补跑轮中重跑）。回放一致性：关键 turn 之前 964 次调用的差异全部是 ls 日期/大小、PID、重建 pod 的主机名，以及 4 次 mlflow 终端快照的时序差异。结果分析见 keyturn-bon-analysis。"
+}

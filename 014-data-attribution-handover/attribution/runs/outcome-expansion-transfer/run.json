@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "outcome-expansion-transfer",
+  "kind": "analysis",
+  "title": "LoRIF · 文件快照与延迟展开的配对行为测试",
+  "created_at": "2026-12-03T15:20:12.286289+00:00",
+  "status": "planned",
+  "parameters": {
+    "own_diagnostic": true,
+    "tasks": 8,
+    "immediate_or_deferred": 2,
+    "free_or_required_heredoc": 2,
+    "draws_per_cell": 4,
+    "temperature": 0.75,
+    "max_tokens": 1800,
+    "gpu": "one B300 for rollouts, no attribution gradients",
+    "primary": "all 128 fixed draws; distinguish incorrect bytes, unsupported shell, parse and length errors. Measure original action; try exact opposite delimiter only for natural single-heredoc writes. Score exact bytes across same-seed policy pairs and task-level coverage. If adequate controls and witnessed quote-mediated errors, test a 2-way worked-example vs equal token count neutral on the same cases, disclosed as followup."
+  },
+  "sources": {
+    "status": "runs/outcome-expansion-transfer/state.json",
+    "progress": "runs/outcome-expansion-transfer/progress.json",
+    "results": "runs/outcome-expansion-transfer/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结任务、种子、输出定义",
+      "path": "runs/outcome-expansion-transfer/plan.json"
+    },
+    {
+      "label": "最终统计及候选",
+      "path": "runs/outcome-expansion-transfer/REPORT.md"
+    },
+    {
+      "label": "实际写入与对照内容",
+      "path": "runs/outcome-expansion-transfer/graded-files.json"
+    },
+    {
+      "label": "每题每条件统计",
+      "path": "runs/outcome-expansion-transfer/outcome-summary.json"
+    }
+  ]
+}

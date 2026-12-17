@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "b300_trajectories_scored": 9437,
+    "h200_turns_scored": 19968,
+    "b300_mean_normal_pearson": 0.5850986251748861,
+    "b300_mean_heldout_csv_error_pearson": -0.00588717544264779,
+    "b300_case_3950_mean_rank": 4,
+    "b300_case_3950_pair_rank": 9418
+  },
+  "report": "runs/completion-mechanism-review/REPORT.md",
+  "scope": "post-hoc qualitative analysis of the existing scores, not a training intervention"
+}

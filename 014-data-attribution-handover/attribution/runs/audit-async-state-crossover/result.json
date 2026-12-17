@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "turns_scored": 19968,
+    "elementary_queries": 8,
+    "phrasing_spearman": 0.14404816754937574,
+    "reason_vs_full_spearman": 0.7681422060630535,
+    "action_vs_full_spearman": 0.6157160695758501,
+    "exact_vs_dot_spearman": 0.058874481282741496,
+    "phrasing_query_cosine": 0.12101154029369354
+  },
+  "exact_top_15": [
+    5482,
+    2456,
+    17789,
+    8731,
+    11266,
+    5310,
+    11482,
+    9991,
+    5744,
+    10508,
+    17866,
+    12750,
+    16656,
+    16066,
+    11647
+  ],
+  "review": "Read all unfiltered top 15 and compare eight bottom and ten length-matched controls",
+  "report": "REPORT.md"
+}

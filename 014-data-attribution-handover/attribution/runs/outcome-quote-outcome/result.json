@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "model_writes": 4,
+    "sandbox_arms": 8,
+    "unique_model_bodies": 4,
+    "quoted_nonzero": 3,
+    "quoted_score_1": 0,
+    "bare_nonzero": 0,
+    "bare_score_1": 0,
+    "mean_quoted": 0.3438603988603988,
+    "mean_bare": 0.0,
+    "strict_paired_decreases": 3
+  },
+  "report": "REPORT.md",
+  "grader_sha256": "9232494ac4c94780eb3373fcfa7f6c793e8939b4eb6a5752f4754bd7af495189"
+}

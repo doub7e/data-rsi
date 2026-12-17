@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "prefixes": 2,
+    "fresh_samples": 128,
+    "archive_samples": 32,
+    "fresh_repeat": 93,
+    "fresh_single_nonempty": 34
+  },
+  "evidence": "sample-evidence.json",
+  "report": "REPORT.md"
+}

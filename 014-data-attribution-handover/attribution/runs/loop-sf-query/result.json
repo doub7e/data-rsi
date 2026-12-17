@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-07T18:18:38.468968+00:00",
+  "metrics": {
+    "loop_auroc": 0.677,
+    "loop_auroc_len_strat": 0.666,
+    "p_at_20": 0.1,
+    "shuffle_null_p": 0.009950248756218905,
+    "spearman_vs_old_qnorm": 0.649,
+    "top128_overlap_old": 104,
+    "retro_spearman_16step": 0.233,
+    "retro_spearman_16step_old_qnorm": -0.017
+  },
+  "decision": "S2",
+  "analysis": "runs/loop-sf-query/analysis.json"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-exception-sampling",
+  "title": "LoRIF Audit · 6 个执行异常上下文的同前缀复采",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-02T23:57:06.192770+00:00",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-except-sample-1203"
+  },
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "contexts": 6,
+    "samples": 96,
+    "temperature": 0.8,
+    "pool": "h200",
+    "gpu_count": 1,
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "plan_sha256": "1d0f7f7d19f43c8f54f76bdbcd63f33aaae63c0029d7046a66579a6714d1561f"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-exception-sampling/state.json",
+    "progress": "runs/behavior-scale-exception-sampling/progress.json",
+    "results": "runs/behavior-scale-exception-sampling/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "上下文、标签定义、提示哈希",
+      "path": "runs/behavior-scale-tool/exception-replay-plan.json"
+    },
+    {
+      "label": "96 个自然回复的逐例局部判定",
+      "path": "runs/behavior-scale-exception-sampling/semantic-labels.json"
+    }
+  ]
+}

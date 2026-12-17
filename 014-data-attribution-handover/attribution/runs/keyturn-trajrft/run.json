@@ -1,0 +1,133 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-trajrft",
+ "kind": "training",
+ "created_at": "2026-12-11T02:26:18.475694+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · RFT 基线（只用通过的轨迹做 SFT）· 1 epoch · 基座从头评测轨迹（训练任务 14 个、109 条通过轨迹）· 4×H200",
+ "tags": [
+  "keyturn",
+  "rft",
+  "sft",
+  "offline-fix",
+  "baseline",
+  "training"
+ ],
+ "sources": {
+  "status": "runs/keyturn-trajrft/out/state.json",
+  "metrics": "runs/keyturn-trajrft/out/metrics.jsonl",
+  "training_data": "runs/keyturn-trajrft/data/train.view.jsonl"
+ },
+ "job": {
+  "name": "lorif-c-rft-train-1211",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "question": "离线训练时负样本是否在伤害泛化？只用通过的轨迹做 SFT（RFT），与 traj-fix、traj 第 1 个 epoch 和基座比较。",
+  "approved": "用户（2026-12-11）：“做 1 和 2。如果有预期效果，就再做我们之前的实验”（1 = RFT 基线，2 = 修正目标函数 + 1 epoch，均在 traj 设置上）。",
+  "objective": "objective=sft：按采样温度 0.6 的负对数似然（等价于只用正样本、优势 +1 的 REINFORCE，不用重要性比、clip 或 KL）；每条轨迹 token 平均，再除以每步轨迹数（与 traj 相同的加权）；截断（finish_reason=length）的调用不计 loss。",
+  "data": "runs/keyturn-trajrft/data/train.jsonl：keyturn-trajgrpo 训练数据中 reward == 1.0 的 109 条轨迹（349 个 segment，82.4 万 loss token），行与 segment 原样保留（code/rft_data.py）；任务集合与 traj 相同（14 个；broken-python 全通过、traj 未用，此处也不用）。",
+  "model": "OpenThinkerAgent-8B-ColdStartSFTForRL @5f497cf；LoRA r=64 alpha=128（同 A/B/traj）",
+  "hyperparameters": "1 epoch；lr 5e-5 常数、AdamW betas (0.9,0.99)、grad clip 1.0、seed 20261209、logprob 温度 0.6；accum 见 train_config（每 epoch 11 步，与 traj 的第 1 个 epoch 对齐）",
+  "train_config": {
+   "model_path": "assets/hub/models--open-thoughts--OpenThinkerAgent-8B-ColdStartSFTForRL/snapshots/5f497cf74a99f67265ef41a4a91698b3e505c660",
+   "epochs": 1,
+   "lr": 5e-05,
+   "betas": [
+    0.9,
+    0.99
+   ],
+   "max_grad_norm": 1.0,
+   "lora_r": 64,
+   "lora_alpha": 128,
+   "clip_eps": 0.2,
+   "kl_beta": 0.01,
+   "temperature": 0.6,
+   "seed": 20261209,
+   "chunk": 1024,
+   "data": "runs/keyturn-trajrft/data/train.jsonl",
+   "out": "runs/keyturn-trajrft/out",
+   "base_cache_dir": "runs/keyturn-trajgrpo-base-cache",
+   "accum": 10,
+   "n_trajectories": 109,
+   "objective": "sft"
+  },
+  "train_config_path": "runs/keyturn-trajrft/train-config.json",
+  "code": "runs/keyturn-trajrft/code（traj_grpo.py v2：objective 参数；objective=grpo 时与原版一致；CPU 单测 15 项通过，日志 runs/keyturn-trajgrpo-fix/attempts/unittest-*.log；SHA256SUMS）",
+  "literature": "DeepSeek-V3.2 (arXiv 2512.02556): k3×重要性比的无偏 KL、off-policy sequence masking；verl 默认 dual-clip c=3；Bridging Offline and Online RL for LLMs (2506.21495)；RAFT (2504.11343)；AsymRE (2506.20520)",
+  "compute": "4×H200（torchrun），先跑 CPU 单测再训练；基座 logprob 复用 runs/keyturn-trajgrpo-base-cache",
+  "evaluation": "keyturn-scratch-eval-rft",
+  "analysis": "keyturn-offline-fix",
+  "caveat": "训练轨迹就是基座在从头评测中训练任务的 r1–r16，评测同 seed：训练任务上的比较偏向“训练集拟合”；留出任务 9 个是干净比较。",
+  "data_sha256": "6aae9855a04d3c8da19e1e5ca12c2fcc66430100b0719d9dc77dd500ede09d43",
+  "code_review": "Astra 只读审查（2026-12-11，codex-collab run ~/.cache/codex-collab/runs/20261211-032507-review-offfix-1814413/reply.md）：无阻断问题。采纳：(1) KL 低分支改为 FP64 计算（FP32 在 d≈0 时会算出 −1e-8 量级的负 KL）；(2) 测试补强：被 mask 的负样本段仍保留 KL 梯度、双 rank 对照强制触发 masking 计数；(3) 措辞：kl_is 是“截断重要性权重的 KL 目标”，不是对实际采样策略严格无偏的 KL——采样用 top_p 0.95/top_k 20，缓存的基座 logprob 是 T=0.6 全词表 softmax，且 r>3 的截断本身有偏；(4) 指标 kl_is 按全步 token 平均，与优化器的“轨迹内 token 平均再平均轨迹”加权不同，分析 KL 实际贡献时用 (loss − pg_loss)/β。"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-of-test-1211",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T02:30:42.944083+00:00",
+   "stage": "CPU 单测 v2（15 项通过）；job 已删除",
+   "log": "runs/keyturn-trajgrpo-fix/attempts/unittest-lorif-c-of-test-1211-0-0-022453.log"
+  },
+  {
+   "job": "lorif-c-of-test2-1211",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T02:30:42.944083+00:00",
+   "stage": "Astra 审查后的 CPU 单测（16 项通过）；job 已删除"
+  },
+  {
+   "job": "lorif-c-rft-train-1211",
+   "submitted_at": "2026-12-11T02:30:43.460539+00:00",
+   "stage": "训练（H200×4，code/train.sh：先跑 CPU 单测）",
+   "status": "succeeded",
+   "finished_at": "2026-12-11T02:46:48.789319+00:00",
+   "note": "训练完成：{'steps': 11, 'total_tokens': 824301, 'train_loop_elapsed_s': 732.6363603950012}；job 已删除"
+  }
+ ],
+ "artifacts": [
+  {
+   "label": "训练配置",
+   "path": "runs/keyturn-trajrft/train-config.json"
+  },
+  {
+   "label": "代码",
+   "path": "runs/keyturn-trajrft/code"
+  },
+  {
+   "label": "数据摘要",
+   "path": "runs/keyturn-trajrft/data/summary.json"
+  }
+ ],
+ "summary": "训练完成（1 epoch）；评测 runs/keyturn-scratch-eval-rft 已自动启动。",
+ "metrics": {
+  "steps": 11,
+  "loss_tokens": 824301,
+  "train_minutes": 12.2,
+  "max_grad_norm_preclip": 0.1351,
+  "max_k3_token_diag": 851000.0,
+  "min_ratio": 1.18e-06,
+  "max_ratio": 108000.0,
+  "mean_clip_frac": 0.0164
+ },
+ "findings": [
+  {
+   "at": "2026-12-11T03:11:19.732369+00:00",
+   "what": "训练平稳",
+   "detail": "11 步裁剪前梯度范数 0.09–0.1351；SFT 损失里没有 k3 项，梯度不随概率比变化。"
+  },
+  {
+   "at": "2026-12-11T03:11:19.732369+00:00",
+   "what": "只用正样本的 SFT 也会把个别 token 压到极低",
+   "detail": "第 8 步有 token 的 r 降到 1.2e-6（k3 诊断值 8.5e5，使该步平均 KL 诊断值为 7.9），最小 r 1.18e-06、最大 r 108000.0。说明之前 GRPO 中看到的 token 坍缩不只来自负样本；GRPO 的尖峰来自 k3 对这类 token 的 −1/r 梯度。"
+  },
+  {
+   "at": "2026-12-11T14:44:03.456640+00:00",
+   "what": "原始训练 checkpoint 已清理",
+   "detail": "按 AGENTS.md，在关联评测 keyturn-scratch-eval-rft 完成并通过看板核验后删除 out/ckpt.pt（2095658615 字节，LoRA 权重+AdamW 状态，仅用于断点续训）。保留 out/merged、out/adapter-epoch1、metrics.jsonl、train-summary.json。"
+  }
+ ],
+ "updated_at": "2026-12-11T14:44:03.456640+00:00",
+ "started_at": "2026-12-11T02:30:43.489532+00:00",
+ "finished_at": "2026-12-11T02:46:48.821494+00:00"
+}

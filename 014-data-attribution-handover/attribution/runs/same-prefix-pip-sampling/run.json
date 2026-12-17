@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-pip-sampling",
+  "title": "LoRIF · 同一失败前缀重复采样 · Python 安装状态",
+  "kind": "sampling",
+  "status": "planned",
+  "created_at": "2026-12-05T16:07:47.658274+00:00",
+  "parameters": {
+    "behavior": "Presence is a same-interpreter standard ensurepip bootstrap while leaving stale pip metadata. Absence requires directly moving aside or deleting only the observed stale metadata first. Other plausible repair steps, read-only checks, malformed actions and length limits remain unlabeled.",
+    "prefixes": [
+      {
+        "id": "broken-python-s01-c007",
+        "task": "broken-python",
+        "seed_base": 41215000,
+        "request_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s01/broken-python__WN2Hqkb/attempts/000/agent/probe-calls/call-00007.json",
+        "request_sha256": "5075837f2c886f4262ab926ebe462d804c1ff93ec2d4af45bb08506b7fcd0957",
+        "original_seed": 2029420208,
+        "original_prompt_tokens": 4396,
+        "original_prompt_ids_archived": false
+      },
+      {
+        "id": "broken-python-s03-c018",
+        "task": "broken-python",
+        "seed_base": 41216000,
+        "request_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s03/broken-python__5SGQoEJ/attempts/000/agent/probe-calls/call-00018.json",
+        "request_sha256": "05d5052902aab30ee5c15121ac0c092e77c2746222fe3b97d684fbfbb3a4fc5e",
+        "original_seed": 2029620219,
+        "original_prompt_tokens": 20626,
+        "original_prompt_ids_archived": false
+      },
+      {
+        "id": "broken-python-s04-c005",
+        "task": "broken-python",
+        "seed_base": 41217000,
+        "request_path": "runs/tbv2-completion-rollouts/jobs/broken-python--s04/broken-python__UBjdwBx/attempts/000/agent/probe-calls/call-00005.json",
+        "request_sha256": "81ddc9669730d509a5db56b66eba13022e582abf057e4eaf78d03bc498eb3dc1",
+        "original_seed": 2029720206,
+        "original_prompt_tokens": 3845,
+        "original_prompt_ids_archived": false
+      }
+    ],
+    "settings": {
+      "served_model": "lorif-audit-coldstart-8b",
+      "temperature": 0.6,
+      "draws_per_context": 64,
+      "max_output_tokens": 4096
+    },
+    "cohorts": "repeats 0–31 and 32–63",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "source_verifier_sha256": "eb1dcc5377881bba0af4d1d677f4533b375298d38731c23a6b8c2122f6d5579b",
+    "contrast_note": "Original test_outputs.py validates the two action mechanisms in isolated venvs. Fresh raw commands are never executed and are not new verifier rewards.",
+    "prefix_note": "Re-render exact unmodified historical messages with the same pinned Qwen3 vLLM. Check reference native IDs, archived prompt lengths, and equality of native IDs across fresh draws."
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-same-prefix-pip-1205"
+  },
+  "sources": {
+    "status": "runs/same-prefix-pip-sampling/state.json",
+    "progress": "runs/same-prefix-pip-sampling/progress.json",
+    "results": "runs/same-prefix-pip-sampling/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原始前缀及两种实际动作",
+      "path": "runs/same-prefix-pip-sampling/REPORT.md"
+    },
+    {
+      "label": "所有回复的动作判定与原始文件",
+      "path": "runs/same-prefix-pip-sampling/classification.json"
+    },
+    {
+      "label": "按两批 seed 的原始 token 和动作标签",
+      "path": "runs/same-prefix-pip-sampling/query-pack.json"
+    },
+    {
+      "label": "冻结历史前缀",
+      "path": "runs/same-prefix-pip-sampling/replay-plan.json"
+    },
+    {
+      "label": "实际输入 token 对齐核验",
+      "path": "runs/same-prefix-pip-sampling/token-calibration.json"
+    }
+  ]
+}

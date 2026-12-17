@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "all_replies": 71,
+    "unfiltered_turns": 19968,
+    "unique_first_two_prefixes": 11,
+    "rank128_without_first2_spearman": 0.8804019085223593,
+    "exact_without_first2_spearman": 0.8810361051306297,
+    "max_score_additivity_residual": 3.5602533898781985e-07
+  },
+  "report": "REPORT.md"
+}

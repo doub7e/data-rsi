@@ -1,0 +1,319 @@
+{
+  "at": "2026-12-07T04:48:07.467002+00:00",
+  "definition": "Invalid JSON escapes in the action object: how often per opportunity, in eval and in the SFT targets.\n\n    escape_mine.py   (CPU job) -> runs/escape-mine/{summary.json, eval-escapes.jsonl, train-escapes.jsonl}\n\nScanner (per reply): nothing if the reasoning is still open (a '<think>' after the last '</think>': a reply cut inside\nits reasoning has no action yet; fixed 2026-12-07 after review, v1 outputs in superseded-v1/); otherwise the text after\nthe last '</think>' (whole text if none), from its first '{'; a character state\nmachine tracks JSON string literals (an unescaped '\"' toggles).  Inside a string, a backslash followed by\n  '\\'                 -> a literal backslash written correctly (opp_valid)\n  one of \"/bfnrtu      -> an ordinary JSON escape (not counted)\n  anything else        -> an invalid escape (opp_invalid; the next character is recorded)\nA backslash opportunity is opp_valid + opp_invalid.  The scanner is checked against the harness itself: the next\nobservation (eval: episode i+1 prompt.txt; training: next user message) says 'Invalid \\escape' (harness_invalid).\nA malformed string (e.g. an unescaped quote) can put the state machine out of step; agreement with the harness\nmeasures that.\nEval: runs/eval-coldstart-{chatml,qwen3parser}, final attempt of each trial, every episode with a response.txt.\nTraining: every supervised assistant message of the 9,437 SFT trajectories; written to train-escapes.jsonl when it\nhas an opportunity or a harness flag.  after_feedback = the observation this reply answers reported an invalid\nescape; a reply after feedback is a repeat (opp_invalid > 0), a fix (opp_valid > 0, no invalid) or an avoid\n(no backslash opportunity).\n",
+  "eval": {
+    "replies": 11122,
+    "replies_with_opportunity": 1590,
+    "replies_with_invalid": 99,
+    "reply_invalid_rate": 0.062264150943396226,
+    "backslash_opportunities": 8849,
+    "invalid_escapes": 109,
+    "opportunity_invalid_rate": 0.012317776019889252,
+    "invalid_next_char": {
+      "]": 49,
+      "'": 23,
+      "$": 12,
+      "d": 11,
+      " ": 5,
+      "1": 5,
+      "s": 2,
+      "0": 2
+    },
+    "after_feedback": {
+      "repeat": 72,
+      "fix": 9,
+      "avoid": 11
+    },
+    "agreement_with_harness": {
+      "scanner_and_harness": 90,
+      "scanner_only": 8,
+      "harness_only": 3,
+      "harness_flags": 93
+    }
+  },
+  "eval_by_harness": {
+    "chatml": {
+      "replies_with_opportunity": 1390,
+      "replies_with_invalid": 92,
+      "reply_invalid_rate": 0.06618705035971223,
+      "backslash_opportunities": 7327,
+      "invalid_escapes": 98,
+      "opportunity_invalid_rate": 0.01337518766207179,
+      "invalid_next_char": {
+        "]": 49,
+        "'": 13,
+        "$": 12,
+        "d": 11,
+        "1": 5,
+        " ": 4,
+        "s": 2,
+        "0": 2
+      },
+      "after_feedback": {
+        "repeat": 70,
+        "fix": 8,
+        "avoid": 4
+      },
+      "agreement_with_harness": {
+        "scanner_and_harness": 83,
+        "scanner_only": 8,
+        "harness_only": 0,
+        "harness_flags": 83
+      }
+    },
+    "qwen3parser": {
+      "replies_with_opportunity": 200,
+      "replies_with_invalid": 7,
+      "reply_invalid_rate": 0.035,
+      "backslash_opportunities": 1522,
+      "invalid_escapes": 11,
+      "opportunity_invalid_rate": 0.007227332457293035,
+      "invalid_next_char": {
+        "'": 10,
+        " ": 1
+      },
+      "after_feedback": {
+        "avoid": 7,
+        "repeat": 2,
+        "fix": 1
+      },
+      "agreement_with_harness": {
+        "scanner_and_harness": 7,
+        "scanner_only": 0,
+        "harness_only": 3,
+        "harness_flags": 10
+      }
+    }
+  },
+  "train": {
+    "targets": 205393,
+    "replies_with_opportunity": 34146,
+    "replies_with_invalid": 202,
+    "reply_invalid_rate": 0.0059157734434487205,
+    "backslash_opportunities": 163410,
+    "invalid_escapes": 524,
+    "opportunity_invalid_rate": 0.0032066580992595314,
+    "invalid_next_char": {
+      "'": 111,
+      "$": 91,
+      "x": 59,
+      "`": 27,
+      "s": 24,
+      "{": 24,
+      ")": 20,
+      "[": 18,
+      "]": 16,
+      "(": 16,
+      "c": 15,
+      "}": 14,
+      ".": 14,
+      "w": 13,
+      "*": 12
+    },
+    "after_feedback": {
+      "avoid": 79,
+      "repeat": 13,
+      "fix": 63
+    },
+    "agreement_with_harness": {
+      "scanner_and_harness": 154,
+      "scanner_only": 48,
+      "harness_only": 1,
+      "harness_flags": 155
+    }
+  },
+  "eval_trials_with_invalid": [
+    {
+      "harness": "chatml",
+      "trial": "0e07948f-c624--r2",
+      "task": "0e07948f-c624-4bae-8d02-86081c43",
+      "invalid_replies": 49,
+      "longest_invalid_run": 49,
+      "replies": 164,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "67d895a6-8f50--r4",
+      "task": "67d895a6-8f50-4f8d-a4ff-1a31bdc2",
+      "invalid_replies": 12,
+      "longest_invalid_run": 12,
+      "replies": 284,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "0e07948f-c624--r3",
+      "task": "0e07948f-c624-4bae-8d02-86081c43",
+      "invalid_replies": 9,
+      "longest_invalid_run": 8,
+      "replies": 184,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "f19460df-fb63--r1",
+      "task": "f19460df-fb63-414d-9b32-9b88ac5e",
+      "invalid_replies": 6,
+      "longest_invalid_run": 3,
+      "replies": 88,
+      "reward": 0.39999999999999997,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "qwen3parser",
+      "trial": "a7de53df-43da--r4",
+      "task": "a7de53df-43da-49ad-9818-1722e92e",
+      "invalid_replies": 5,
+      "longest_invalid_run": 2,
+      "replies": 25,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "6920d458-889d--r3",
+      "task": "6920d458-889d-44cc-afa0-0d29e717",
+      "invalid_replies": 4,
+      "longest_invalid_run": 2,
+      "replies": 90,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "f4c905fc-4ad8--r1",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "invalid_replies": 3,
+      "longest_invalid_run": 2,
+      "replies": 16,
+      "reward": 0.0,
+      "exception": null
+    },
+    {
+      "harness": "chatml",
+      "trial": "235c441d-e785--r4",
+      "task": "235c441d-e785-4e86-9659-a434b9fd",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 34,
+      "reward": 0.0,
+      "exception": "RuntimeError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "531e1ca7-c794--r3",
+      "task": "531e1ca7-c794-4e7f-87cc-6350725e",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 25,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "67d895a6-8f50--r3",
+      "task": "67d895a6-8f50-4f8d-a4ff-1a31bdc2",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 77,
+      "reward": 0.35846153846153844,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "b3e41e4e-6d1b--r3",
+      "task": "b3e41e4e-6d1b-484a-8c8b-1dbf9a09",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 191,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "caf7699c-9d49--r4",
+      "task": "caf7699c-9d49-4206-9bad-673cc36c",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 50,
+      "reward": 0.5,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "f19460df-fb63--r3",
+      "task": "f19460df-fb63-414d-9b32-9b88ac5e",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 7,
+      "reward": 0.0,
+      "exception": "RuntimeError"
+    },
+    {
+      "harness": "chatml",
+      "trial": "f4c905fc-4ad8--r3",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 10,
+      "reward": 1.0,
+      "exception": null
+    },
+    {
+      "harness": "chatml",
+      "trial": "pandas-etl--r3",
+      "task": "pandas-etl",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 13,
+      "reward": 0.0,
+      "exception": null
+    },
+    {
+      "harness": "chatml",
+      "trial": "png-generatio--r1",
+      "task": "png-generation",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 52,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "qwen3parser",
+      "trial": "1a87dfeb-8ebb--r4",
+      "task": "1a87dfeb-8ebb-4124-b8ee-b76020ca",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 9,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    },
+    {
+      "harness": "qwen3parser",
+      "trial": "f4c905fc-4ad8--r4",
+      "task": "f4c905fc-4ad8-4509-a669-90eb8299",
+      "invalid_replies": 1,
+      "longest_invalid_run": 1,
+      "replies": 6,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError"
+    }
+  ],
+  "eval_trials_with_invalid_count": 18,
+  "eval_trials_with_invalid_run_ge2": 7,
+  "eval_task_harness_with_both": 12,
+  "train_rows": {
+    "harness_flagged_invalid_target": 120,
+    "scanner_invalid_target": 150,
+    "with_backslash_opportunity": 8162,
+    "total": 9437
+  },
+  "train_opp_per_target": {
+    "mean_valid": 4.759130485595746
+  }
+}

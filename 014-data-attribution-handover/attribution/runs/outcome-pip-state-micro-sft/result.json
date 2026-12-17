@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "conditions": 4,
+    "heldout_responses": 32,
+    "sft_steps_per_condition": 3
+  },
+  "results": "micro-sft-results.json"
+}

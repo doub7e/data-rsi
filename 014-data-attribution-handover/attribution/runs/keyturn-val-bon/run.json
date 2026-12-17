@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-val-bon",
+  "kind": "evaluation",
+  "created_at": "2026-12-09T06:35:24.330582+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn · 扩充验证集环境续跑：18 上下文 × 24 候选，各续跑 1 次（ReplayTerminus2 + ColdStart-8B + 原 verifier）",
+  "tags": [
+    "keyturn",
+    "validation-set",
+    "best-of-n",
+    "environment",
+    "evaluation"
+  ],
+  "sources": {
+    "status": "runs/keyturn-val-bon/state.json",
+    "progress": "runs/keyturn-val-bon/progress.json",
+    "results": "runs/keyturn-val-bon/result.json",
+    "evaluation_plan": "runs/keyturn-val-bon/evaluation-plan.json",
+    "trajectories": "runs/keyturn-val-bon/jobs"
+  },
+  "parameters": {
+    "why": "验证 keyturn-val 的定位/rubric/判分；仅作验证，管线本身不使用环境",
+    "plan": "runs/keyturn-val/resample-plan.json 的全部候选（无按判分分层），每个续跑 1 次",
+    "policy": "released ColdStart-8B，chatml harness，configs/audit-eval.json 采样，agent 超时 1800s",
+    "concurrency": 32,
+    "infrastructure": "scripts/run_keyturn_bon_worker.sh → keyturn_bon_worker.py（沙箱被抢占的 trial 归档后同 seed 重跑）；worker 用 interactive 不可抢占"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-val-serve-1209",
+      "node_pool": "h200",
+      "stage": "vLLM serve (chatml, MAX_NUM_SEQS=64)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-09T06:54:31.674903+00:00",
+      "finished_at": "2026-12-09T11:42:17.948565+00:00",
+      "note": "serve stopped after fill pass; job deleted after recording"
+    },
+    {
+      "job": "lorif-c-val-bon-1209",
+      "node_pool": "default CPU 8/24G, interactive (non-preemptible)",
+      "stage": "432 continuations, concurrency 32",
+      "status": "succeeded",
+      "submitted_at": "2026-12-09T06:54:31.674910+00:00",
+      "finished_at": "2026-12-09T10:55:58+00:00",
+      "note": "432/432 markers; 142 full passes; 8 reward null (2 infra, 5 verifier timeout, 1 agent killed its shell)"
+    },
+    {
+      "job": "lorif-c-val-bon-fill-1209",
+      "node_pool": "default CPU 8/24G, interactive",
+      "stage": "fill pass 1: same-seed rerun of 7 null-reward trials (see recovery/)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-09T10:58:21.467784+00:00",
+      "finished_at": "2026-12-09T11:40:11+00:00",
+      "note": "6/7 resolved (af2eb409 s003 0, amuse s006 0 (AgentTimeout), acl s012 0, acl s022 0, analyze s009 1, log-summary s008 1); log-summary s014 verifier timeout again -> adjudicated 0; job deleted"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-val-bon-fill-1209",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "finished_at": "2026-12-09T11:42:17.948597+00:00",
+  "summary": "432/432 continuations; 144 full passes from markers + 2 null rewards adjudicated as failures (43210b08 s022 agent ran kill -9 0 on its own shell; log-summary s014 verifier timeout twice). Fill pass 1 re-ran 7 null-reward trials with the same seed; originals archived in recovery/.",
+  "metrics": {
+    "trials": 432,
+    "full_pass": 144,
+    "reward_null": 2,
+    "adjudicated_failures": 2,
+    "pass_rate_with_adjudication": 0.3333
+  },
+  "artifacts": [
+    {
+      "label": "判定（null reward 计为失败的依据）",
+      "path": "runs/keyturn-val-bon/adjudications.json"
+    },
+    {
+      "label": "补跑归档",
+      "path": "runs/keyturn-val-bon/recovery"
+    }
+  ]
+}

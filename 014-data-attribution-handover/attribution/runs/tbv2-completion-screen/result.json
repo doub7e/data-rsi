@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "trace_rollouts": 48,
+    "tasks": 12,
+    "reviewed_candidate_trajectories": 15,
+    "confirmed_premature": 3,
+    "tasks_with_confirmed_premature": 2,
+    "normal_with_verified_output": 3,
+    "uncertain_completion_declarations": 9,
+    "no_parseable_completion_candidate": 33
+  },
+  "cohort": "adjudicated-screen.json"
+}

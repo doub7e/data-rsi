@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-07T20:05:08.067545+00:00",
+  "arms": {
+    "hz_top": {
+      "global_step": 1,
+      "loss": 0.3728,
+      "grad_norm": 0.1792099020276829,
+      "train_runtime_s": 463.9486
+    },
+    "hz_ctrl": {
+      "global_step": 1,
+      "loss": 0.374,
+      "grad_norm": 0.14855391170391052,
+      "train_runtime_s": 463.0783
+    },
+    "hz_bot": {
+      "global_step": 1,
+      "loss": 0.4278,
+      "grad_norm": 0.156446893323234,
+      "train_runtime_s": 457.6135
+    }
+  },
+  "metrics": {
+    "arms_trained": 3,
+    "grad_norm_hz_top": 0.1792,
+    "loss_hz_top": 0.3728,
+    "grad_norm_hz_ctrl": 0.1486,
+    "loss_hz_ctrl": 0.374,
+    "grad_norm_hz_bot": 0.1564,
+    "loss_hz_bot": 0.4278
+  }
+}

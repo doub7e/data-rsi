@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "think-repeat-same-prefix-attribution",
+  "title": "LoRIF · 同一失败前缀重复 think 的全库归因",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T16:08:49.159876+00:00",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-score-1205"
+  },
+  "parameters": {
+    "sampling_run": "think-repeat-same-prefix-sampling",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "score_pool": "All 19,968 previously committed H200 training turns",
+    "query": "Within exactly identical prefix, natural-termination mean of repeated opens minus single nonempty closed block. Equal prefix weight, full native per-token NLL.",
+    "min_labels_per_prefix_and_panel": 2
+  },
+  "sources": {
+    "status": "runs/think-repeat-same-prefix-attribution/state.json",
+    "progress": "runs/think-repeat-same-prefix-attribution/progress.json",
+    "results": "runs/think-repeat-same-prefix-attribution/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "实际样本、查询权重与原始 IDs",
+      "path": "runs/think-repeat-same-prefix-attribution/query-pack.json"
+    },
+    {
+      "label": "行为标签与原版解析回执",
+      "path": "runs/think-repeat-same-prefix-attribution/parser-comparison.json"
+    },
+    {
+      "label": "全部投影分数",
+      "path": "runs/think-repeat-same-prefix-attribution/scores.npz"
+    },
+    {
+      "label": "原始召回训练上下文",
+      "path": "runs/think-repeat-same-prefix-attribution/head-evidence.json"
+    },
+    {
+      "label": "样本解释与 split-half",
+      "path": "runs/think-repeat-same-prefix-attribution/REPORT.md"
+    }
+  ]
+}

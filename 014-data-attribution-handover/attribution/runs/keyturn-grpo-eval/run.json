@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-grpo-eval",
+  "created_at": "2026-12-09T13:15:22.883124+00:00",
+  "kind": "analysis",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn 单步 GRPO 可行性评测：基座 vs A 组（真实结局奖励）vs B 组（direct 打分奖励）· 训练前缀 15×16 + 留出前缀 4×24 · 关键 turn 重采 → 真实环境续跑",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "feasibility",
+    "continuation",
+    "evaluation"
+  ],
+  "sources": {
+    "status": "runs/keyturn-grpo-eval/state.json",
+    "results": "runs/keyturn-grpo-eval/result.json"
+  },
+  "parameters": {
+    "protocol": "每组模型在关键 turn 原始前缀上重采（T=0.6,top_p=0.95,top_k=20,max 16384），再由同一模型（vLLM serve）续跑到结束，原 verifier 判定。训练前缀：keyturn-val 中训练集实际用到的 15 个 context（两类结局都有），每个 16 个新 seed；基座在这些前缀上用 keyturn-val-bon 现有 24 条结局。留出前缀：mlflow(2)、flood(3)、datacenter(2)、css-retry(3)，每个 24，基座与训练后模型用相同 seed 各跑一次",
+    "subruns": "runs/keyturn-grpo-eval/<arm>-samples（重采）与 <arm>-bon（续跑）",
+    "status_of_result": "exploratory",
+    "hardware": "base-heldout 与 A 组的 serve 都在 B300；训练前缀上的基座结局来自 keyturn-val-bon（H200 serve），这一对比跨硬件，作为已知限制",
+    "null_reward_rule": "预先登记（2026-12-09 14:40 UTC，fill 之前）：reward=null 的 trial（基础设施错误、verifier 期间容器被杀 exit 137/DownloadVerifierDirError、RuntimeError）先归档到 <arm>-bon/recovery/ 并以同一 seed 重跑一次；若重跑仍以同类错误得到 null，主分析计为 0（失败），并报告排除这些 trial 的敏感性分析。各组使用同一规则。；修订（2026-12-09 15:40 UTC，在这些 trial 的结局未知时）：EnvironmentStartTimeoutError（沙箱 600 s 内未启动，agent 一次都没调用）不是结局，一律以同一 seed 重跑直到启动成功，不按\"重复 null 计 0\"处理。scripts/keyturn_bon_worker.py 同时把它列为基础设施失败（同一 pass 内最多重试 6 次）；修改前已在运行的 base-train 首轮 worker 仍用旧逻辑（其 start-timeout 由 fill 轮重跑）；旧版存于 runs/keyturn-grpo-eval/keyturn_bon_worker.before-1209-1540.py",
+    "base_train_arm": "2026-12-09 加入 base-train：基座在 15 个训练前缀上用与 A/B 相同的重采 seed（3950000000+1000i+j）、相同 B300 硬件重采并续跑（续跑 seed 也相同），作为训练前缀上的主对照；keyturn-val-bon 的原有结局（不同 seed、H200 serve）作为 base-val 次要对照",
+    "controller": "scripts/grpo_eval_controller.sh <arm>（本地轮询，每个 arm 一个进程；日志 runs/keyturn-grpo-eval/logs/controller-<arm>.log）",
+    "linked_runs": {
+      "training": [
+        "keyturn-grpo-a",
+        "keyturn-grpo-b"
+      ],
+      "arm_evaluations": [
+        "keyturn-grpo-eval-base-heldout",
+        "keyturn-grpo-eval-base-train",
+        "keyturn-grpo-eval-a",
+        "keyturn-grpo-eval-b"
+      ],
+      "reward_analysis": "keyturn-reward-2a"
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-grpo-eval-rs-base-1209",
+      "submitted_at": "2026-12-09T13:20:30.843874+00:00",
+      "stage": "resample base-heldout",
+      "node_pool": "b300",
+      "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+      "entry": "scripts/run_resample_offline.sh keyturn-grpo-eval/base-heldout-samples",
+      "model": "base（runs/assets/result.json model_path）",
+      "status": "succeeded",
+      "note": "96/24 个样本生成完毕；job 已删除"
+    },
+    {
+      "job": "lorif-c-v3g-serve-1209 (shared)",
+      "node_pool": "b300",
+      "stage": "vLLM serve 基座（chatml, MAX_NUM_SEQS=64），供 keyturn-v3-bon 与 keyturn-grpo-eval/base-heldout-bon 共用",
+      "submitted_at": "2026-12-09T13:26:16.693216+00:00",
+      "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+      "status": "cancelled",
+      "finished_at": "2026-12-09T13:27:51.406638+00:00",
+      "note": "CPU 节点满，worker Pending；为避免 GPU 空等先删除 serve，worker 开始运行后重新提交"
+    },
+    {
+      "job": "lorif-c-grpo-eval-bon-base-1209",
+      "node_pool": "default CPU 8/24G, interactive",
+      "stage": "base-heldout 96 个续跑，并发 32",
+      "submitted_at": "2026-12-09T13:26:16.693216+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T14:38:38.287978+00:00",
+      "note": "96/96 有标记；1 个 full pass；9 个 null（8 个 mlflow verifier 期间容器被杀 exit 137 → DownloadVerifierDirError，1 个 RuntimeError）；job 已删除"
+    },
+    {
+      "job": "lorif-c-v3g-serve-1209",
+      "node_pool": "b300",
+      "stage": "vLLM serve 基座（chatml, MAX_NUM_SEQS=64）第 2 次提交（worker 开始运行后）",
+      "submitted_at": "2026-12-09T13:40:11.893888+00:00",
+      "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T14:50:48.941802+00:00",
+      "note": "base serve 完成 keyturn-v3-bon 与 base-heldout-bon（含 fill）后删除"
+    },
+    {
+      "job": "lorif-c-grpo-eval-bon-base-fill-1209",
+      "submitted_at": "2026-12-09T14:38:38.287978+00:00",
+      "node_pool": "default CPU 8/24G, interactive",
+      "stage": "fill 1：9 个 null 同 seed 重跑（归档于 base-heldout-bon/recovery/）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T14:50:48.941802+00:00",
+      "note": "9 个重跑：5 个得到结果（均为 0），4 个 mlflow 再次 DownloadVerifierDirError → 按预先登记规则计 0（base-heldout-bon/adjudications.json）；job 已删除"
+    },
+    {
+      "job": "lorif-c-grpo-eval-rs-btrain-1209",
+      "submitted_at": "2026-12-09T14:51:32.886882+00:00",
+      "stage": "resample base-train（240）",
+      "node_pool": "b300",
+      "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+      "entry": "scripts/run_resample_offline.sh keyturn-grpo-eval/base-train-samples",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T15:01:52.363157+00:00",
+      "note": "240 samples generated; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-bt-bon-1209",
+      "submitted_at": "2026-12-09T15:02:01.544800+00:00",
+      "stage": "continuations base-train（并发 32）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T18:16:16.963674+00:00",
+      "note": "done: {'trials_done': 240, 'trials_planned': 240, 'full_pass': 91, 'missing_reward': 25, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 1, 'missing': 2}, '1d7ab372-5c14': {'done': 16, 'pass': 4, 'missing': 0}, '43210b08-43ab': {'done': 16, 'pass': 9, 'missing': 3}, '7b5c7cbb-5182': {'done': 16, 'pass': 0, 'missing': 2}, '949155ae-3b77': {'done': 16, 'pass': 10, 'missing': 0}, 'amuse-install': {'done': 16, 'pass': 1, 'missing': 1}, 'analyze-acces': {'done': 16, 'pass': 2, 'missing': 2}, 'broken-python': {'done': 16, 'pass': 10, 'missing': 3}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 0, 'missing': 2}, 'd8d92009-1ee1': {'done': 16, 'pass': 7, 'missing': 2}, 'jsonl-aggrega': {'done': 16, 'pass': 11, 'missing': 2}, 'log-summary': {'done': 16, 'pass': 12, 'missing': 3}, 'pandas-etl': {'done': 16, 'pass': 5, 'missing': 1}, 'pandas-sql-qu': {'done': 16, 'pass': 12, 'missing': 1}, 'recover-accur': {'done': 16, 'pass': 7, 'missing': 1}}}; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-bt-serve-1209",
+      "submitted_at": "2026-12-09T15:02:32.981911+00:00",
+      "stage": "vLLM serve base-train（chatml, MAX_NUM_SEQS=64, B300）",
+      "status": "cancelled",
+      "finished_at": "2026-12-09T18:47:16.673904+00:00",
+      "note": "base-train 首轮续跑完成后，fill1 的 CPU worker Pending 30 分钟，serve 在 B300 上空等；为不占用空闲 GPU 先删除。worker 运行后由 scripts/resubmit_serve_when_running.sh 以相同命令重新提交（控制器只在该名字的 job 不存在时才提交 serve，已删除 job 仍显示为 Deleted）"
+    },
+    {
+      "job": "lorif-c-ge-a-rs-1209",
+      "submitted_at": "2026-12-09T16:02:51.575957+00:00",
+      "stage": "resample a（B300，MODEL_DIR=runs/keyturn-grpo-a/out/merged）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T16:15:55.042750+00:00",
+      "note": "336 samples generated; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-a-bon-1209",
+      "submitted_at": "2026-12-09T16:16:05.699154+00:00",
+      "stage": "continuations a（并发 32）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:02:27.165719+00:00",
+      "note": "done: {'trials_done': 336, 'trials_planned': 336, 'full_pass': 120, 'missing_reward': 9, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 0, 'missing': 0}, '1d7ab372-5c14': {'done': 16, 'pass': 3, 'missing': 0}, '43210b08-43ab': {'done': 16, 'pass': 7, 'missing': 2}, '7b5c7cbb-5182': {'done': 16, 'pass': 0, 'missing': 0}, '949155ae-3b77': {'done': 16, 'pass': 13, 'missing': 1}, 'amuse-install': {'done': 16, 'pass': 0, 'missing': 0}, 'analyze-acces': {'done': 16, 'pass': 12, 'missing': 1}, 'broken-python': {'done': 16, 'pass': 14, 'missing': 0}, 'css-retry': {'done': 24, 'pass': 0, 'missing': 0}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 0, 'missing': 1}, 'd8d92009-1ee1': {'done': 16, 'pass': 11, 'missing': 0}, 'datacenter': {'done': 24, 'pass': 0, 'missing': 0}, 'flood': {'done': 24, 'pass': 7, 'missing': 0}, 'jsonl-aggrega': {'done': 16, 'pass': 14, 'missing': 0}, 'log-summary': {'done': 16, 'pass': 6, 'missing': 1}, 'mlflow': {'done': 24, 'pass': 0, 'missing': 2}, 'pandas-etl': {'done': 16, 'pass': 12, 'missing': 1}, 'pandas-sql-qu': {'done': 16, 'pass': 14, 'missing': 0}, 'recover-accur': {'done': 16, 'pass': 7, 'missing': 0}}}; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-a-serve-1209",
+      "submitted_at": "2026-12-09T16:24:40.342544+00:00",
+      "stage": "vLLM serve a（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-a/out/merged）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:44:29.462110+00:00",
+      "note": "serve 删除（a 续跑与 fill 完成）"
+    },
+    {
+      "job": "lorif-c-ge-b-rs-1209",
+      "submitted_at": "2026-12-09T17:16:52.936966+00:00",
+      "stage": "resample b（B300，MODEL_DIR=runs/keyturn-grpo-b/out/merged）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T17:25:55.901049+00:00",
+      "note": "336 samples generated; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-b-bon-1209",
+      "submitted_at": "2026-12-09T17:26:05.565917+00:00",
+      "stage": "continuations b（并发 32）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:43:42.172631+00:00",
+      "note": "done: {'trials_done': 336, 'trials_planned': 336, 'full_pass': 126, 'missing_reward': 12, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 0, 'missing': 0}, '1d7ab372-5c14': {'done': 16, 'pass': 0, 'missing': 1}, '43210b08-43ab': {'done': 16, 'pass': 7, 'missing': 1}, '7b5c7cbb-5182': {'done': 16, 'pass': 3, 'missing': 1}, '949155ae-3b77': {'done': 16, 'pass': 10, 'missing': 0}, 'amuse-install': {'done': 16, 'pass': 2, 'missing': 0}, 'analyze-acces': {'done': 16, 'pass': 6, 'missing': 4}, 'broken-python': {'done': 16, 'pass': 15, 'missing': 0}, 'css-retry': {'done': 24, 'pass': 0, 'missing': 1}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 1, 'missing': 0}, 'd8d92009-1ee1': {'done': 16, 'pass': 12, 'missing': 1}, 'datacenter': {'done': 24, 'pass': 0, 'missing': 0}, 'flood': {'done': 24, 'pass': 10, 'missing': 0}, 'jsonl-aggrega': {'done': 16, 'pass': 15, 'missing': 0}, 'log-summary': {'done': 16, 'pass': 15, 'missing': 0}, 'mlflow': {'done': 24, 'pass': 0, 'missing': 3}, 'pandas-etl': {'done': 16, 'pass': 9, 'missing': 0}, 'pandas-sql-qu': {'done': 16, 'pass': 14, 'missing': 0}, 'recover-accur': {'done': 16, 'pass': 7, 'missing': 0}}}; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-b-serve-1209",
+      "submitted_at": "2026-12-09T17:37:14.550378+00:00",
+      "stage": "vLLM serve b（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-b/out/merged）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T23:15:36.528613+00:00",
+      "note": "serve 删除（b 续跑与 fill 完成）"
+    },
+    {
+      "job": "lorif-c-ge-bt-fill-1209",
+      "submitted_at": "2026-12-09T18:16:23.607775+00:00",
+      "stage": "fill 1：null 同 seed 重跑（归档于 base-train-bon/recovery/）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:09:46.215088+00:00",
+      "note": "done: {'trials_done': 240, 'trials_planned': 240, 'full_pass': 103, 'missing_reward': 1, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 1, 'missing': 0}, '1d7ab372-5c14': {'done': 16, 'pass': 4, 'missing': 0}, '43210b08-43ab': {'done': 16, 'pass': 10, 'missing': 1}, '7b5c7cbb-5182': {'done': 16, 'pass': 0, 'missing': 0}, '949155ae-3b77': {'done': 16, 'pass': 10, 'missing': 0}, 'amuse-install': {'done': 16, 'pass': 1, 'missing': 0}, 'analyze-acces': {'done': 16, 'pass': 2, 'missing': 0}, 'broken-python': {'done': 16, 'pass': 13, 'missing': 0}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 0, 'missing': 0}, 'd8d92009-1ee1': {'done': 16, 'pass': 8, 'missing': 0}, 'jsonl-aggrega': {'done': 16, 'pass': 13, 'missing': 0}, 'log-summary': {'done': 16, 'pass': 15, 'missing': 0}, 'pandas-etl': {'done': 16, 'pass': 5, 'missing': 0}, 'pandas-sql-qu': {'done': 16, 'pass': 13, 'missing': 0}, 'recover-accur': {'done': 16, 'pass': 8, 'missing': 0}}}; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-bt-serve-1209 (fill1)",
+      "submitted_at": "2026-12-09T20:43:58Z",
+      "stage": "vLLM serve base-train for fill1（同一命令，B300）",
+      "note": "fill1 worker 在 Pending 约 2.5 小时后于 20:43 UTC 运行；此时已删除 job 的 Deleted 记录已消失，控制器自行以相同命令重新提交了 serve，因此停掉了 resubmit_serve_when_running.sh（未提交任何 job）"
+    },
+    {
+      "job": "lorif-c-ge-bt-serve-1209",
+      "submitted_at": "2026-12-09T20:43:58.782701+00:00",
+      "stage": "vLLM serve base-train（chatml, MAX_NUM_SEQS=64, B300）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:09:51.941484+00:00",
+      "note": "serve 删除（base-train 续跑与 fill 完成）"
+    },
+    {
+      "job": "lorif-c-ge-a-fill-1209",
+      "submitted_at": "2026-12-09T22:02:33.594991+00:00",
+      "stage": "fill 1：null 同 seed 重跑（归档于 a-bon/recovery/）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:44:23.754182+00:00",
+      "note": "done: {'trials_done': 336, 'trials_planned': 336, 'full_pass': 122, 'missing_reward': 0, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 0, 'missing': 0}, '1d7ab372-5c14': {'done': 16, 'pass': 3, 'missing': 0}, '43210b08-43ab': {'done': 16, 'pass': 7, 'missing': 0}, '7b5c7cbb-5182': {'done': 16, 'pass': 0, 'missing': 0}, '949155ae-3b77': {'done': 16, 'pass': 14, 'missing': 0}, 'amuse-install': {'done': 16, 'pass': 0, 'missing': 0}, 'analyze-acces': {'done': 16, 'pass': 12, 'missing': 0}, 'broken-python': {'done': 16, 'pass': 14, 'missing': 0}, 'css-retry': {'done': 24, 'pass': 0, 'missing': 0}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 0, 'missing': 0}, 'd8d92009-1ee1': {'done': 16, 'pass': 11, 'missing': 0}, 'datacenter': {'done': 24, 'pass': 0, 'missing': 0}, 'flood': {'done': 24, 'pass': 7, 'missing': 0}, 'jsonl-aggrega': {'done': 16, 'pass': 14, 'missing': 0}, 'log-summary': {'done': 16, 'pass': 7, 'missing': 0}, 'mlflow': {'done': 24, 'pass': 0, 'missing': 0}, 'pandas-etl': {'done': 16, 'pass': 12, 'missing': 0}, 'pandas-sql-qu': {'done': 16, 'pass': 14, 'missing': 0}, 'recover-accur': {'done': 16, 'pass': 7, 'missing': 0}}}; job deleted"
+    },
+    {
+      "at": "2026-12-09T22:04:45.020502+00:00",
+      "job": "lorif-c-ge-a-serve-1209",
+      "event": "deleted by Claude while lorif-c-ge-a-fill-1209 was Pending on CPU (B300 serve idle); scripts/resubmit_serve_when_running.sh resubmits it (MODEL_DIR=runs/keyturn-grpo-a/out/merged) once the fill worker is Running; log runs/keyturn-grpo-eval/logs/resubmit-a-serve.log",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:44:29.462110+00:00",
+      "note": "serve 删除（a 续跑与 fill 完成）"
+    },
+    {
+      "job": "lorif-c-ge-a-serve-1209",
+      "submitted_at": "2026-12-09T22:06:05.432208+00:00",
+      "stage": "vLLM serve a（chatml, MAX_NUM_SEQS=64, B300, MODEL_DIR=runs/keyturn-grpo-a/out/merged）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:44:29.462110+00:00",
+      "note": "serve 删除（a 续跑与 fill 完成）"
+    },
+    {
+      "at": "2026-12-09T22:06:16.008117+00:00",
+      "job": "lorif-c-ge-a-serve-1209",
+      "event": "a-fill went Running after ~3 min; the controller resubmitted the serve itself at 22:06:05Z; resubmit helper (PID 2365730) stopped unused",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:44:29.462110+00:00",
+      "note": "serve 删除（a 续跑与 fill 完成）"
+    },
+    {
+      "job": "lorif-c-ge-bt-fill2-1209",
+      "submitted_at": "2026-12-09T22:11:10.502850+00:00",
+      "stage": "fill 2：43210b08-43ab--s015 同 seed 再重跑一次（仅这些 trial）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:38:22.142136+00:00",
+      "note": "done: {'trials_done': 240, 'trials_planned': 240, 'full_pass': 103, 'missing_reward': 0, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 1, 'missing': 0}, '1d7ab372-5c14': {'done': 16, 'pass': 4, 'missing': 0}, '43210b08-43ab': {'done': 16, 'pass': 10, 'missing': 0}, '7b5c7cbb-5182': {'done': 16, 'pass': 0, 'missing': 0}, '949155ae-3b77': {'done': 16, 'pass': 10, 'missing': 0}, 'amuse-install': {'done': 16, 'pass': 1, 'missing': 0}, 'analyze-acces': {'done': 16, 'pass': 2, 'missing': 0}, 'broken-python': {'done': 16, 'pass': 13, 'missing': 0}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 0, 'missing': 0}, 'd8d92009-1ee1': {'done': 16, 'pass': 8, 'missing': 0}, 'jsonl-aggrega': {'done': 16, 'pass': 13, 'missing': 0}, 'log-summary': {'done': 16, 'pass': 15, 'missing': 0}, 'pandas-etl': {'done': 16, 'pass': 5, 'missing': 0}, 'pandas-sql-qu': {'done': 16, 'pass': 13, 'missing': 0}, 'recover-accur': {'done': 16, 'pass': 8, 'missing': 0}}}; job deleted"
+    },
+    {
+      "job": "lorif-c-ge-bt-serve2-1209",
+      "submitted_at": "2026-12-09T22:12:11.766655+00:00",
+      "stage": "vLLM serve base-train fill 2（B300）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T22:38:27.947120+00:00",
+      "note": "serve 删除（base-train fill 2 完成）"
+    },
+    {
+      "job": "lorif-c-ge-b-fill-1209",
+      "submitted_at": "2026-12-09T22:43:48.418748+00:00",
+      "stage": "fill 1：null 同 seed 重跑（归档于 b-bon/recovery/）",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T23:15:30.803873+00:00",
+      "note": "done: {'trials_done': 336, 'trials_planned': 336, 'full_pass': 130, 'missing_reward': 4, 'by_context': {'1a87dfeb-8ebb': {'done': 16, 'pass': 0, 'missing': 0}, '1d7ab372-5c14': {'done': 16, 'pass': 1, 'missing': 0}, '43210b08-43ab': {'done': 16, 'pass': 8, 'missing': 0}, '7b5c7cbb-5182': {'done': 16, 'pass': 3, 'missing': 0}, '949155ae-3b77': {'done': 16, 'pass': 10, 'missing': 0}, 'amuse-install': {'done': 16, 'pass': 2, 'missing': 0}, 'analyze-acces': {'done': 16, 'pass': 7, 'missing': 1}, 'broken-python': {'done': 16, 'pass': 15, 'missing': 0}, 'css-retry': {'done': 24, 'pass': 0, 'missing': 0}, 'd0dda5fa-b4e8': {'done': 16, 'pass': 1, 'missing': 0}, 'd8d92009-1ee1': {'done': 16, 'pass': 13, 'missing': 0}, 'datacenter': {'done': 24, 'pass': 0, 'missing': 0}, 'flood': {'done': 24, 'pass': 10, 'missing': 0}, 'jsonl-aggrega': {'done': 16, 'pass': 15, 'missing': 0}, 'log-summary': {'done': 16, 'pass': 15, 'missing': 0}, 'mlflow': {'done': 24, 'pass': 0, 'missing': 3}, 'pandas-etl': {'done': 16, 'pass': 9, 'missing': 0}, 'pandas-sql-qu': {'done': 16, 'pass': 14, 'missing': 0}, 'recover-accur': {'done': 16, 'pass': 7, 'missing': 0}}}; job deleted"
+    },
+    {
+      "at": "2026-12-09T23:16:13.222918+00:00",
+      "event": "b-bon final: 336 trials, 130 pass, 4 repeat nulls adjudicated 0 (b-bon/adjudications.json): analyze-acces--s015 (verifier timeout x2), mlflow--s003/s021/s022 (DownloadVerifierDirError x2). a-bon 0 null; base-train 0 null after fill2."
+    },
+    {
+      "at": "2026-12-09T23:24:57.928362+00:00",
+      "event": "kind evaluation → analysis: this record is the cross-arm comparison; each arm is now its own evaluation run with trajectories and plan (keyturn-grpo-eval-{base-heldout,base-train,a,b})"
+    }
+  ],
+  "finished_at": "2026-12-09T23:23:48.827019+00:00",
+  "summary": "训练前缀（15 个 context × 16，同 seed 同 B300）：基座 0.429，A 0.479（+0.050 [−0.07,0.18]，7胜6负），B 0.500（+0.071 [−0.00,0.15]，9胜4负），B−A +0.021。留出前缀（4×24）：基座 1/96，A 7/96，B 10/96，收益全部来自 flood。排除 8 个判 0 的重复 null 后结论不变。A 在 log-summary 退化（15/16→7/16，9/16 样本重复通配符）；B 在留出前缀上回复变长、截断增多。结论：小幅正向、不显著；B（打分奖励、无需续跑）不比 A 差。报告：runs/keyturn-grpo-eval/report.md",
+  "artifacts": [
+    {
+      "label": "报告（中文）",
+      "path": "runs/keyturn-grpo-eval/report.md"
+    },
+    {
+      "label": "敏感性分析（排除重复 null）",
+      "path": "runs/keyturn-grpo-eval/result-noadj.json"
+    },
+    {
+      "label": "重采回复统计",
+      "path": "runs/keyturn-grpo-eval/sample-sanity.json"
+    },
+    {
+      "label": "判定：留出基座",
+      "path": "runs/keyturn-grpo-eval/base-heldout-bon/adjudications.json"
+    },
+    {
+      "label": "判定：B 组",
+      "path": "runs/keyturn-grpo-eval/b-bon/adjudications.json"
+    },
+    {
+      "label": "控制器",
+      "path": "scripts/grpo_eval_controller.sh"
+    },
+    {
+      "label": "单条补跑脚本（fill 2）",
+      "path": "scripts/grpo_eval_fill2.sh"
+    },
+    {
+      "label": "评测脚本",
+      "path": "scripts/keyturn_grpo_eval.py"
+    },
+    {
+      "label": "拒答后重试审计",
+      "path": "runs/keyturn-reward-2a/refusal-retry-audit.json"
+    }
+  ],
+  "limitations": [
+    "训练前缀只有 15 个 context，单个 context 的 seed 间波动可达 0.3 以上；效果量级 +0.05 无法可靠检测。",
+    "4 个留出前缀里 3 个基座与训练后模型都≈0 通过；留出收益全部来自 flood。",
+    "训练只改关键回合，但评测时后续回合也由新模型续写，两种效应无法分开。"
+  ]
+}

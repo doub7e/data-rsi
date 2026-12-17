@@ -1,0 +1,38 @@
+{
+  "metrics": {
+    "draws": 384,
+    "eligible": 232,
+    "selected": 96
+  },
+  "panels": [
+    {
+      "cohort": "a",
+      "behavior": true,
+      "available": 68,
+      "before_span_filter": 78,
+      "selected": 24
+    },
+    {
+      "cohort": "a",
+      "behavior": false,
+      "available": 49,
+      "before_span_filter": 54,
+      "selected": 24
+    },
+    {
+      "cohort": "b",
+      "behavior": true,
+      "available": 83,
+      "before_span_filter": 94,
+      "selected": 24
+    },
+    {
+      "cohort": "b",
+      "behavior": false,
+      "available": 32,
+      "before_span_filter": 37,
+      "selected": 24
+    }
+  ],
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": "open-thoughts/OpenThoughts-TB-dev-v2",
+  "dataset_revision": "c30d468580d160141026738c6ecf986ff87cb29e",
+  "rollout_concurrency": 8,
+  "rollout_seed_base": 2026120201,
+  "temperature": 0.75,
+  "max_context": 32768,
+  "max_output_tokens": 4096,
+  "agent_timeout_sec": 360,
+  "served_model": "lorif-audit-coldstart-8b",
+  "serve_image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+  "worker_image": "registry.rcp.epfl.ch/shuli/ota-resample-worker@sha256:9fe543d474e27cd9d29c1f192a4ca8e043a9aaf0aebafde3ba426212829bc6d4",
+  "h200_profile": "turn-h200",
+  "curvature": {
+    "mode": "tail-corrected",
+    "example_unit": "assistant_turn",
+    "training_set": "all 19968 committed turn factors",
+    "rank": 128,
+    "oversample": 10,
+    "num_power_iterations": 3,
+    "damping_multiplier": 0.5,
+    "seed": 42
+  },
+  "run_prefix": "outcome-quote",
+  "sandbox_label": "lorif-tbv2-completion",
+  "repeats_per_task": 4,
+  "sampling": {
+    "per_context": 16,
+    "temperature": 0.8,
+    "min_directions": 2,
+    "use_exact_recorded_messages": true
+  },
+  "draws_per_context": 16,
+  "scopes": {
+    "full": "current assistant mean NLL including template end",
+    "visible": "actual parser input; all prior reasoning retained as context",
+    "edge": "first and last 32 visible tokens",
+    "local": "format-local regions chosen before scores",
+    "action": "command-local regions or recorded fallback"
+  },
+  "seed_split": "even vs odd seeds independently within each context",
+  "gradient_scopes": [
+    "full",
+    "action",
+    "local"
+  ]
+}

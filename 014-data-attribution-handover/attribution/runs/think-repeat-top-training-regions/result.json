@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "original_index_size": 19968,
+    "audited_training_turns": 7,
+    "tested_query_directions": 3,
+    "max_fresh_rank4_error": 0.0021324979400942357
+  },
+  "report": "REPORT.md"
+}

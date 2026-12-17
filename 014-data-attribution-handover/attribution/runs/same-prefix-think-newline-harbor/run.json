@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-think-newline-harbor",
+  "title": "LoRIF · 换行干预后的原版 Harbor 解析",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:55:37.041994+00:00",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-newline-harbor-1205"
+  },
+  "tags": [
+    "same-prefix",
+    "parser",
+    "paired-seeds"
+  ],
+  "sources": {
+    "status": "runs/same-prefix-think-newline-harbor/state.json",
+    "progress": "runs/same-prefix-think-newline-harbor/progress.json",
+    "results": "runs/same-prefix-think-newline-harbor/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "逐条独立解析",
+      "path": "runs/same-prefix-think-newline-harbor/replays.json"
+    },
+    {
+      "label": "配对解析差异",
+      "path": "runs/same-prefix-think-newline-harbor/REPORT.md"
+    }
+  ]
+}

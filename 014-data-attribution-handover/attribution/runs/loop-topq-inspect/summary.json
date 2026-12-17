@@ -1,0 +1,172 @@
+{
+  "at": "2026-12-06T22:59:07.785802+00:00",
+  "definition": "What distinguishes the qnorm top-128 rows from their reasoning-matched controls (runs/loop-sft-qnorm/plan.json)?\n\n    loop_topq_inspect.py   (CPU job; tokenizer for boundary turns) -> runs/loop-topq-inspect/{summary.json, examples.json}\n\nText = the reasoning upstream training kept: whole turns as published; the boundary turn of a truncated row decoded\nfrom its first max(0, t_upstream - 4) target tokens (same rule as scripts/loop_labels_retained.py); later turns\ndropped.  Per row, over turns with >= 1000 reasoning chars:\n  shingle_rep_max / _mean  share of word 8-gram positions whose 8-gram already occurred earlier in the same reasoning\n                           (catches near-verbatim repetition that the sentence detector splits differently)\n  norm_dup_max             sentence duplicate share after lower-casing and removing digits and punctuation\n  exact_dup_max, maxrep    the training-label detector (scripts/loop_labels.py)\n  summary_opener_rate      share of sentences opening with a first-person progress phrase (\"I see\", \"I'm tracking\",\n                           \"I notice\", \"The key insight\", ...), the form of the repeated sentences in looping rows\n  longest_at_last_turn     the longest reasoning is in the last retained turn\nComparison: top vs ctrl_a + ctrl_b (AUROC with midranks, top = positive), and per group medians.\n",
+  "groups": {
+    "top": {
+      "turns": {
+        "median": 22.0,
+        "mean": 21.2265625
+      },
+      "think_max": {
+        "median": 19293.5,
+        "mean": 19670.890625
+      },
+      "think_total": {
+        "median": 37879.5,
+        "mean": 39634.6875
+      },
+      "longest_at_last_turn": {
+        "median": 0.0,
+        "mean": 0.0390625
+      },
+      "typeerror": {
+        "median": 0.0,
+        "mean": 0.40625
+      },
+      "shingle_rep_max": {
+        "median": 0.02990858505564388,
+        "mean": 0.09582442482992878
+      },
+      "shingle_rep_mean": {
+        "median": 0.015903419309159072,
+        "mean": 0.05003699815044704
+      },
+      "norm_dup_max": {
+        "median": 0.0757142857142857,
+        "mean": 0.1312482652616745
+      },
+      "exact_dup_max": {
+        "median": 0.058823529411764705,
+        "mean": 0.11835969595191918
+      },
+      "maxrep": {
+        "median": 2.0,
+        "mean": 3.921875
+      },
+      "summary_opener_rate": {
+        "median": 0.06491595735781726,
+        "mean": 0.06790529006784984
+      },
+      "source": {
+        "swesmith": 128
+      },
+      "rows_shingle_rep_max_ge_0.2": 21,
+      "rows_shingle_rep_max_ge_0.4": 5
+    },
+    "ctrl_a": {
+      "turns": {
+        "median": 21.0,
+        "mean": 21.2265625
+      },
+      "think_max": {
+        "median": 18685.5,
+        "mean": 19667.9765625
+      },
+      "think_total": {
+        "median": 38199.0,
+        "mean": 39678.7890625
+      },
+      "longest_at_last_turn": {
+        "median": 0.0,
+        "mean": 0.0546875
+      },
+      "typeerror": {
+        "median": 0.0,
+        "mean": 0.40625
+      },
+      "shingle_rep_max": {
+        "median": 0.04575433905847601,
+        "mean": 0.08939331925254314
+      },
+      "shingle_rep_mean": {
+        "median": 0.017318937514054104,
+        "mean": 0.042566997911118086
+      },
+      "norm_dup_max": {
+        "median": 0.08695652173913043,
+        "mean": 0.12398288812002828
+      },
+      "exact_dup_max": {
+        "median": 0.067816091954023,
+        "mean": 0.11191638447615848
+      },
+      "maxrep": {
+        "median": 2.0,
+        "mean": 4.0859375
+      },
+      "summary_opener_rate": {
+        "median": 0.06046195064146359,
+        "mean": 0.06268672332355889
+      },
+      "source": {
+        "swesmith": 128
+      },
+      "rows_shingle_rep_max_ge_0.2": 16,
+      "rows_shingle_rep_max_ge_0.4": 4
+    },
+    "ctrl_b": {
+      "turns": {
+        "median": 20.0,
+        "mean": 21.2265625
+      },
+      "think_max": {
+        "median": 19361.0,
+        "mean": 19662.40625
+      },
+      "think_total": {
+        "median": 37038.0,
+        "mean": 39702.6953125
+      },
+      "longest_at_last_turn": {
+        "median": 0.0,
+        "mean": 0.0546875
+      },
+      "typeerror": {
+        "median": 0.0,
+        "mean": 0.40625
+      },
+      "shingle_rep_max": {
+        "median": 0.04635651663142602,
+        "mean": 0.0821343751724163
+      },
+      "shingle_rep_mean": {
+        "median": 0.023171411601399138,
+        "mean": 0.040649534078760756
+      },
+      "norm_dup_max": {
+        "median": 0.08166666666666667,
+        "mean": 0.12170497904539809
+      },
+      "exact_dup_max": {
+        "median": 0.0605043725849095,
+        "mean": 0.10566774235399878
+      },
+      "maxrep": {
+        "median": 2.0,
+        "mean": 3.53125
+      },
+      "summary_opener_rate": {
+        "median": 0.05448941569764655,
+        "mean": 0.053396774311193856
+      },
+      "source": {
+        "swesmith": 128
+      },
+      "rows_shingle_rep_max_ge_0.2": 16,
+      "rows_shingle_rep_max_ge_0.4": 2
+    }
+  },
+  "auroc_top_vs_controls": {
+    "turns": 0.5092926025390625,
+    "think_max": 0.5017852783203125,
+    "think_total": 0.5013427734375,
+    "longest_at_last_turn": 0.4921875,
+    "typeerror": 0.5,
+    "shingle_rep_max": 0.459197998046875,
+    "shingle_rep_mean": 0.4784088134765625,
+    "norm_dup_max": 0.488250732421875,
+    "exact_dup_max": 0.482147216796875,
+    "maxrep": 0.47857666015625,
+    "summary_opener_rate": 0.565948486328125
+  }
+}

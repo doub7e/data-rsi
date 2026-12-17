@@ -1,0 +1,431 @@
+{
+  "metrics": {
+    "trajectory_groups": 6,
+    "turns_compared": 24,
+    "shared2_oom_groups": 4,
+    "shared2_median_matched_speedup": 1.3446164258446078,
+    "shared2_min_projected_cosine": 1.0000510215759277,
+    "shared4_oom_groups": 3,
+    "shared4_median_matched_speedup": 1.263717036478889,
+    "shared4_min_projected_cosine": 1.000029444694519,
+    "separate_no_checkpoint_oom_groups": 0,
+    "separate_no_checkpoint_median_matched_speedup": 1.1979595620573873,
+    "separate_no_checkpoint_min_projected_cosine": 1.0000251531600952
+  },
+  "cases": [
+    {
+      "band": [
+        1024,
+        4096
+      ],
+      "row": 7508,
+      "ends": [
+        1221,
+        2200,
+        3658,
+        3984
+      ],
+      "target_tokens": [
+        288,
+        156,
+        291,
+        142
+      ],
+      "baseline": {
+        "seconds": 2.2456636037677526,
+        "peak_allocated_mib": 19266.283203125,
+        "peak_reserved_mib": 20516.0
+      },
+      "shared2": {
+        "seconds": 1.67813940346241,
+        "peak_allocated_mib": 47745.9658203125,
+        "peak_reserved_mib": 52752.0,
+        "speedup": 1.3381865649149303,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010319676250219345,
+            "cosine": 1.0000543594360352
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011983475647866726,
+            "cosine": 1.0001509189605713
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01153277326375246,
+            "cosine": 1.0001765489578247
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011735464446246624,
+            "cosine": 1.0001112222671509
+          }
+        ]
+      },
+      "shared4": {
+        "seconds": 1.777030410245061,
+        "peak_allocated_mib": 44076.1484375,
+        "peak_reserved_mib": 44488.0,
+        "speedup": 1.263717036478889,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010154587216675282,
+            "cosine": 1.0000526905059814
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.013614547438919544,
+            "cosine": 1.0001355409622192
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012011338025331497,
+            "cosine": 1.0001733303070068
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011256304569542408,
+            "cosine": 1.0001176595687866
+          }
+        ]
+      },
+      "separate_no_checkpoint": {
+        "seconds": 1.874573796056211,
+        "peak_allocated_mib": 43748.82568359375,
+        "peak_reserved_mib": 57464.0,
+        "speedup": 1.1979595620573873,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010228502564132214,
+            "cosine": 1.0000522136688232
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012479353696107864,
+            "cosine": 1.000144362449646
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012876501306891441,
+            "cosine": 1.0001596212387085
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011194630526006222,
+            "cosine": 1.0001180171966553
+          }
+        ]
+      }
+    },
+    {
+      "band": [
+        4096,
+        8192
+      ],
+      "row": 1750,
+      "ends": [
+        1205,
+        2541,
+        5963,
+        6465
+      ],
+      "target_tokens": [
+        249,
+        238,
+        267,
+        226
+      ],
+      "baseline": {
+        "seconds": 3.0513223903253675,
+        "peak_allocated_mib": 20630.44482421875,
+        "peak_reserved_mib": 22654.0
+      },
+      "shared2": {
+        "seconds": 2.2584884176030755,
+        "peak_allocated_mib": 64899.91162109375,
+        "peak_reserved_mib": 68502.0,
+        "speedup": 1.3510462867742856,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010657678358256817,
+            "cosine": 1.0000591278076172
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012539957650005817,
+            "cosine": 1.000060796737671
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012233893387019634,
+            "cosine": 1.0000779628753662
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.0117100290954113,
+            "cosine": 1.0000510215759277
+          }
+        ]
+      },
+      "shared4": {
+        "seconds": 2.711143894121051,
+        "peak_allocated_mib": 60822.01025390625,
+        "peak_reserved_mib": 61912.0,
+        "speedup": 1.1254741575841742,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01015224028378725,
+            "cosine": 1.000063180923462
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012919222004711628,
+            "cosine": 1.0000567436218262
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011473051272332668,
+            "cosine": 1.0000864267349243
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011936872266232967,
+            "cosine": 1.0000499486923218
+          }
+        ]
+      },
+      "separate_no_checkpoint": {
+        "seconds": 2.5758050233125687,
+        "peak_allocated_mib": 60309.52294921875,
+        "peak_reserved_mib": 82002.0,
+        "speedup": 1.1846092241878106,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010339510627090931,
+            "cosine": 1.0000638961791992
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.013528953306376934,
+            "cosine": 1.0000487565994263
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012279346585273743,
+            "cosine": 1.0000807046890259
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010843873023986816,
+            "cosine": 1.0000617504119873
+          }
+        ]
+      }
+    },
+    {
+      "band": [
+        8192,
+        16384
+      ],
+      "row": 2848,
+      "ends": [
+        10292,
+        12641,
+        13699,
+        14242
+      ],
+      "target_tokens": [
+        170,
+        1485,
+        162,
+        190
+      ],
+      "baseline": {
+        "seconds": 9.525815532542765,
+        "peak_allocated_mib": 24908.1953125,
+        "peak_reserved_mib": 29346.0
+      },
+      "shared2": {
+        "seconds": 3.68530585616827,
+        "peak_allocated_mib": 126279.08984375,
+        "peak_reserved_mib": 141896.0,
+        "oom": "CUDA out of memory. Tried to allocate 668.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 607.12 MiB is free. Including non-PyTorch memory, this process has 139.20 GiB memory in use. Of the allocated memory 123.32 GiB is allocated by PyTorch, and 14.87 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 6.143193488009274,
+        "peak_allocated_mib": 112927.5107421875,
+        "peak_reserved_mib": 113830.0,
+        "speedup": 1.5506292535203288,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01047302782535553,
+            "cosine": 1.0000889301300049
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.01200888305902481,
+            "cosine": 1.000029444694519
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.010208536870777607,
+            "cosine": 1.0000874996185303
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011601879261434078,
+            "cosine": 1.000058650970459
+          }
+        ]
+      },
+      "separate_no_checkpoint": {
+        "seconds": 7.508764870464802,
+        "peak_allocated_mib": 112228.22021484375,
+        "peak_reserved_mib": 141624.0,
+        "speedup": 1.2686261584793912,
+        "per_turn_parity": [
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.011289810761809349,
+            "cosine": 1.00007963180542
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012412806041538715,
+            "cosine": 1.0000251531600952
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.009600444696843624,
+            "cosine": 1.00009286403656
+          },
+          {
+            "loss_abs_delta": 0.0,
+            "relative_l2": 0.012132526375353336,
+            "cosine": 1.0000545978546143
+          }
+        ]
+      }
+    },
+    {
+      "band": [
+        16384,
+        24576
+      ],
+      "row": 7278,
+      "ends": [
+        18101,
+        19155,
+        20232,
+        20998
+      ],
+      "target_tokens": [
+        1687,
+        978,
+        201,
+        542
+      ],
+      "baseline": {
+        "seconds": 16.337964105419815,
+        "peak_allocated_mib": 28627.4228515625,
+        "peak_reserved_mib": 36896.0
+      },
+      "shared2": {
+        "seconds": 1.0821554837748408,
+        "peak_allocated_mib": 141432.693359375,
+        "peak_reserved_mib": 141894.0,
+        "oom": "CUDA out of memory. Tried to allocate 300.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 219.12 MiB is free. Including non-PyTorch memory, this process has 139.58 GiB memory in use. Of the allocated memory 137.97 GiB is allocated by PyTorch, and 608.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 1.0983362952247262,
+        "peak_allocated_mib": 140454.92529296875,
+        "peak_reserved_mib": 141538.0,
+        "oom": "CUDA out of memory. Tried to allocate 986.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 905.12 MiB is free. Including non-PyTorch memory, this process has 138.91 GiB memory in use. Of the allocated memory 137.16 GiB is allocated by PyTorch, and 753.07 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    },
+    {
+      "band": [
+        24576,
+        32768
+      ],
+      "row": 4410,
+      "ends": [
+        23227,
+        24074,
+        24544,
+        25573
+      ],
+      "target_tokens": [
+        1278,
+        430,
+        134,
+        163
+      ],
+      "baseline": {
+        "seconds": 21.871172755025327,
+        "peak_allocated_mib": 31144.5224609375,
+        "peak_reserved_mib": 42086.0
+      },
+      "shared2": {
+        "seconds": 1.1364520685747266,
+        "peak_allocated_mib": 140939.55810546875,
+        "peak_reserved_mib": 141932.0,
+        "oom": "CUDA out of memory. Tried to allocate 1.10 GiB. GPU 0 has a total capacity of 139.80 GiB of which 559.12 MiB is free. Including non-PyTorch memory, this process has 139.25 GiB memory in use. Of the allocated memory 137.64 GiB is allocated by PyTorch, and 614.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 1.1652782363817096,
+        "peak_allocated_mib": 141271.123046875,
+        "peak_reserved_mib": 141778.0,
+        "oom": "CUDA out of memory. Tried to allocate 400.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 335.12 MiB is free. Including non-PyTorch memory, this process has 139.46 GiB memory in use. Of the allocated memory 137.96 GiB is allocated by PyTorch, and 506.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    },
+    {
+      "band": [
+        32768,
+        40961
+      ],
+      "row": 162,
+      "ends": [
+        30802,
+        32149,
+        33491,
+        33796
+      ],
+      "target_tokens": [
+        155,
+        144,
+        356,
+        249
+      ],
+      "baseline": {
+        "seconds": 33.08614086359739,
+        "peak_allocated_mib": 35669.58984375,
+        "peak_reserved_mib": 50322.0
+      },
+      "shared2": {
+        "seconds": 1.242540568113327,
+        "peak_allocated_mib": 141457.07373046875,
+        "peak_reserved_mib": 141940.0,
+        "oom": "CUDA out of memory. Tried to allocate 1.47 GiB. GPU 0 has a total capacity of 139.80 GiB of which 173.12 MiB is free. Including non-PyTorch memory, this process has 139.62 GiB memory in use. Of the allocated memory 138.14 GiB is allocated by PyTorch, and 482.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "shared4": {
+        "seconds": 1.3172599105164409,
+        "peak_allocated_mib": 141330.26025390625,
+        "peak_reserved_mib": 141872.0,
+        "oom": "CUDA out of memory. Tried to allocate 266.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 245.12 MiB is free. Including non-PyTorch memory, this process has 139.55 GiB memory in use. Of the allocated memory 138.02 GiB is allocated by PyTorch, and 537.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      }
+    }
+  ],
+  "gpu": "NVIDIA H200",
+  "attention": "flash_attention_2",
+  "scope": "Frozen checkpoint, six untruncated four-turn groups, no change to production shards",
+  "projection_hashes_match_production": true
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "top-readback-all-first2",
+  "title": "LoRIF · 原 71 个回复的最初两 token 对全库排名的贡献",
+  "created_at": "2026-12-04T01:00:34.394703+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "parameters": {
+    "source_query": "full__hard_rejection__mean",
+    "training_pool": 19968,
+    "source_replies": 71,
+    "scope": "sum first 2 token losses / original whole reply label count",
+    "remainder": "original full gradient minus first-two contribution",
+    "models": [
+      "published 128 tail-corrected",
+      "FP64 complete Gram using same archived damping"
+    ]
+  },
+  "sources": {
+    "status": "runs/top-readback-all-first2/state.json",
+    "progress": "runs/top-readback-all-first2/progress.json",
+    "results": "runs/top-readback-all-first2/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "所有原始排序的前后12",
+      "path": "runs/top-readback-all-first2/rank-lists.json"
+    },
+    {
+      "label": "原始前三、精确前五、分数贡献",
+      "path": "runs/top-readback-all-first2/anchor-scores.json"
+    },
+    {
+      "label": "全部 71 个采样及其原分母",
+      "path": "runs/top-readback-all-first2/weights.json"
+    },
+    {
+      "label": "数值与解读",
+      "path": "runs/top-readback-all-first2/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-all-first2-h200-1204"
+  }
+}

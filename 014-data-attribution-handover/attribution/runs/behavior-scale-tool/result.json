@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "screened_trajectories": 48,
+    "screened_tasks": 12,
+    "explicit_missing_tool_events": 5,
+    "missing_tool_trajectories": 3,
+    "missing_tool_tasks": 1,
+    "broader_exception_events": 45,
+    "broader_exception_trajectories": 16,
+    "broader_exception_tasks": 7,
+    "reviewed_same_exception_after_edit_events": 4
+  },
+  "evidence": "evidence.json",
+  "report": "REPORT.md",
+  "conclusion": "Narrow missing-command phenotype has only one task. Repeated unchanged exceptions after edits has two candidate tasks."
+}

@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "scored_directions": 24,
+    "elementary_queries": 15,
+    "full_trajectory_pool": 9437,
+    "heldout_pool": 8461,
+    "heldout_pip_local_strict_import_auc": 0.6174,
+    "heldout_pip_local_strict_import_auc_equal_opportunities": 0.6172,
+    "heldout_strict_import_trajectories": 204,
+    "heldout_weak_local_top12_strict_import_hits": 2
+  },
+  "profile": "trajectory-b300",
+  "source": "behavior-scale-verification-attribution",
+  "review": "semantic-rank-review.json",
+  "qualitative_review_status": "complete",
+  "qualitative_review": "runs/behavior-scale-verification-b300/REPORT.md"
+}

@@ -1,0 +1,101 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-judge",
+ "kind": "analysis",
+ "created_at": "2026-12-08T23:37:17.365762+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 关键 turn · Agent 判分（rubric v3：动作项 + thinking 项，前缀可判性约束）· Haiku 子 agent 给 4 个上下文 × 192 个候选判分 + 12/上下文 重判",
+ "tags": [
+  "keyturn",
+  "agent-judge",
+  "rubric-v3",
+  "haiku",
+  "best-of-n",
+  "analysis"
+ ],
+ "sources": {
+  "status": "runs/keyturn-judge/state.json",
+  "results": "runs/keyturn-judge/result.json"
+ },
+ "artifacts": [
+  {
+   "label": "rubric v3（诊断 agent 输出：根因/症状/可判性 + 分项标准）",
+   "path": "runs/keyturn-judge/rubrics-v3.json"
+  },
+  {
+   "label": "判分说明",
+   "path": "runs/keyturn-judge/judge-instructions.md"
+  },
+  {
+   "label": "判分输入（rubric/前缀/候选渲染）",
+   "path": "runs/keyturn-judge/inputs"
+  },
+  {
+   "label": "批次与重判子集",
+   "path": "runs/keyturn-judge/batches.json"
+  },
+  {
+   "label": "每批提示词",
+   "path": "runs/keyturn-judge/batch-prompts"
+  },
+  {
+   "label": "前缀审查",
+   "path": "runs/keyturn-judge/prefix-audit.json"
+  },
+  {
+   "label": "判分结果",
+   "path": "runs/keyturn-judge/judgments"
+  },
+  {
+   "label": "脚本",
+   "path": "scripts/keyturn_judge.py"
+  },
+  {
+   "label": "重判一致性",
+   "path": "runs/keyturn-judge/retest.json"
+  },
+  {
+   "label": "重判一致性脚本",
+   "path": "scripts/keyturn_judge_retest.py"
+  },
+  {
+   "label": "判分标签（汇总）",
+   "path": "runs/keyturn-judge/judge-labels.json"
+  }
+ ],
+ "parameters": {
+  "why": "用户（2026-12-09）：正则规则不够灵活，改由 agent 按详细 rubric 打分，thinking 也要打分；诊断可用未来信息，但 verifier 不得要求 policy 使用尚未获得的信息。判分结果直接用 keyturn-bon 的环境续跑成败检验。",
+  "judge": "Claude Code 子 agent，模型 Haiku（用户指定便宜模型），只读 rubric（不含根因叙述）、关键 turn 前缀与候选；看不到后续轨迹和 reward",
+  "items": "每项 1/0/null + 置信度 + 证据；动作项只看 harness 实际执行的命令，thinking 项看思考与 analysis/plan",
+  "bon_score": "预注册：Σ w·s，s=+1/−1/0（1/0/null），权重 决定性动作 4、决定性 thinking 2、其余 1；同分随机",
+  "samples": "keyturn-probe 的 on-policy 候选：mlflow、flood、datacenter、css-retry 各 192（css 第 2 次调用的 64 条未纳入）",
+  "retest": "每上下文种子抽 12 条，换批次重判（p2）"
+ },
+ "attempts": [
+  {
+   "stage": "prefix audit (Haiku)",
+   "status": "succeeded"
+  },
+  {
+   "stage": "43 judge batches (Haiku subagents, ≤20 concurrent)",
+   "status": "succeeded",
+   "finished_at": "2026-12-09T00:07:44.119693+00:00"
+  }
+ ],
+ "finished_at": "2026-12-09T00:07:44.119693+00:00",
+ "metrics": {
+  "judged_p1": 768,
+  "judged_p2_retest": 48,
+  "malformed_or_missing": 0,
+  "batches": 43,
+  "retest_action_agree": "43/48",
+  "retest_action_kappa": 0.8,
+  "retest_thinking_kappa": 0.878,
+  "retest_item_kappa": 0.853,
+  "mlflow_action_1": 4,
+  "flood_action_1": 46,
+  "datacenter_action_1": 115,
+  "css-retry_action_1": 5
+ },
+ "summary": "43 个 Haiku 子 agent 批次完成：p1 768 条、p2 重判 48 条，格式问题 0。决定性动作项判 1 的数量：mlflow 4/192，flood 46/192，datacenter 115/192，css-retry 5/192。重判一致性：决定性动作 43/48（κ=0.8），thinking κ=0.878，逐项 κ=0.853；flood 的 bon_score 秩相关仅 0.237（不稳定）。已知问题：datacenter A4 写成“所选点的代价”，但任务样例意味着应报未取整的最优代价（判分途中发现，未改）；datacenter 决定性动作项较宽松（115/192 判 1）。一个批次误写了占位文件 css-retry__s054.json.tmp，已移到 stray/。"
+}

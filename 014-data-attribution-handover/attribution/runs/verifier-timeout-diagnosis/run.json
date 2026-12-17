@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "verifier-timeout-diagnosis",
+  "kind": "analysis",
+  "created_at": "2026-12-10T07:45:56.675176+00:00",
+  "status": "succeeded",
+  "finished_at": "2026-12-10T07:45:56.675176+00:00",
+  "title": "诊断 · TB-dev verifier 超时（VerifierTimeoutError）来源：联网安装卡住 vs agent 行为",
+  "tags": [
+    "diagnosis",
+    "verifier",
+    "infra",
+    "keyturn"
+  ],
+  "sources": {
+    "status": "runs/verifier-timeout-diagnosis/state.json",
+    "results": "runs/verifier-timeout-diagnosis/result.json"
+  },
+  "parameters": {
+    "question": "analyze-access-logs、log-summary 等任务反复出现 verifier 超时，是 agent 行为（遗留进程、改坏环境）还是基础设施？会不会影响组间比较与 null 规则？",
+    "data": "eval-coldstart-chatml、keyturn-scratch-eval-{base,a,b}（截至 2026-12-10 07:50 UTC）、keyturn-grpo-eval/*-bon、keyturn-val-bon 的 trial marker、harbor result.json、native-events.jsonl、终端 pane、tests/test.sh",
+    "method": "只读统计，CPU，无 GPU/API 调用"
+  },
+  "summary": "verifier 超时是 tests/test.sh 现场联网安装（apt-get update/install curl、curl 下载 uv、uv pip install pytest）在部分时刻卡满 900 s 所致：受影响任务的 verifier 时长本就长尾（中位 40–55 s，约 25% 超过 100 s），不需要联网安装或镜像已装好依赖的任务中位 7–13 s；两条超时轨迹的最终终端状态干净（任务已完成、shell 空闲），没有遗留进程。与模型组别无明显关系。唯一的行为依赖：agent 若自己先跑过 apt-get update，verifier 会更快（5 例）。",
+  "artifacts": [
+    {
+      "label": "结果",
+      "path": "runs/verifier-timeout-diagnosis/result.json"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "completion-mechanism-review",
+  "kind": "analysis",
+  "title": "LoRIF Audit · 提前结束的间接行为联系与差分分解",
+  "created_at": "2026-12-02T22:41:52.804813+00:00",
+  "status": "planned",
+  "parameters": {
+    "type": "post-hoc descriptive review of saved scores and transcripts",
+    "paired_query": "historical CSV",
+    "no_new_rollouts": true
+  },
+  "sources": {
+    "status": "runs/completion-mechanism-review/state.json",
+    "results": "runs/completion-mechanism-review/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "机制假设和排名两端证据",
+      "path": "runs/completion-mechanism-review/REPORT.md"
+    },
+    {
+      "label": "差分分解与逐项分数",
+      "path": "runs/completion-mechanism-review/score-decomposition.json"
+    },
+    {
+      "label": "跨 query 的全库分数相关和样本名次",
+      "path": "runs/completion-mechanism-review/cross-query.json"
+    },
+    {
+      "label": "复查样本原始分数及看板位置",
+      "path": "runs/completion-mechanism-review/reviewed-examples.json"
+    },
+    {
+      "label": "H200 同前缀候选原文",
+      "path": "runs/tbv2-completion-attribution/data/train.jsonl"
+    },
+    {
+      "label": "B300 完整轨迹候选原文",
+      "path": "runs/tbv2-completion-b300-attribution/data/train.jsonl"
+    }
+  ]
+}

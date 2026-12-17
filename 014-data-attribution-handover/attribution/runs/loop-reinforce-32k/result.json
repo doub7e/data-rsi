@@ -1,0 +1,213 @@
+{
+  "at": "2026-12-08T08:30:18.686309+00:00",
+  "definition": "Scaling check of the general turn-level probe: REINFORCE on the first segment over existing generations\n(criteria frozen in runs/loop-reinforce/run.json).\n\nWhy: runs/loop-mcadv-32k (M2) showed that the label-only MC-advantage probe predicts the one-step arms at the arm level\n(rho12 0.872) but its row ranking is dominated by trajectory sampling noise (split-half 0.073 at 176 trajectories);\npost hoc, the first 512 tokens carried most of the arm signal.  For a fixed generation budget, A = R - V(0) on the first\nsegment (no rollouts) is cheaper per unit of information than rollout values, and ~1,200 full generations of the\nreleased checkpoint with the same sampler already exist.\n\nTrajectories (no new generation; same model, sampler T 0.6 / top_p 0.95 / top_k 20):\n  * runs/loop-resample: the 11 query prefixes x 48 resamples, R from runs/loop-mcadv/relabel.json (loop at E = 12,288);\n  * runs/loop-onestep-eval/base_b300: all 33 evaluation contexts (12 in-sample x 16, 21 held-out x 24; budget E),\n    R = 1[label == 'loop'].  (runs/loop-sft-eval/base is NOT used: same seeds, it shares a median of 129 initial tokens\n    with base_b300.)\nPer trajectory j of context g: A_j = R_j - V0_loo(g) (leave-one-out loop rate over all of g's trajectories in the pack);\nquery gradient 'pi_seg0' = grad of -sum_{t < min(512, n)} log pi(y_t) (sampling policy, scripts/mcadv_grads.py).\n    c_i = mean over contexts g of mean_{j in g} A_j S_(j,i);   c_i > 0 = loop-promoting.\nVariants: all 33 contexts (primary), the 11 query prefixes, the 21 held-out contexts, the 12 in-sample contexts.\n\n    reinforce_probe.py pack      (CPU) -> runs/loop-reinforce/query-pack.json\n    reinforce_probe.py evaluate  (CPU) -> runs/loop-reinforce-32k/result.json, result.txt\n",
+  "reliability": {
+    "all33": {
+      "rows_split_half": 0.1141262112484844,
+      "rows_spearman_brown_full": 0.20487124366384868
+    },
+    "query11": {
+      "rows_split_half": 0.15324780744634167,
+      "rows_spearman_brown_full": 0.2657673510529904
+    },
+    "heldout21": {
+      "rows_split_half": 0.08990722129490639,
+      "rows_spearman_brown_full": 0.1649814214242725
+    },
+    "insample12": {
+      "rows_split_half": 0.11683409142919358,
+      "rows_spearman_brown_full": 0.20922371966579742
+    }
+  },
+  "tests": {
+    "all33": {
+      "rho12": 0.7390554240969553,
+      "rho12_ci95": [
+        0.6363636363636365,
+        0.7740817475138726
+      ],
+      "rho7_unselected": 0.054056247761733546,
+      "rho7_ci95": [
+        -0.5,
+        0.21428571428571433
+      ],
+      "partial12_given_length": 0.8755821415099134,
+      "random_lt_ctrl_a": false,
+      "rows_spearman_vs_hazard": 0.15702652255915234,
+      "rows_spearman_vs_mcadv_pi": 0.15536943865433747,
+      "top128_overlap_hazard": 1
+    },
+    "query11": {
+      "rho12": 0.6900185713132712,
+      "rho12_ci95": [
+        0.5944055944055945,
+        0.7460606887803388
+      ],
+      "rho7_unselected": 0.12613124477737825,
+      "rho7_ci95": [
+        -0.25,
+        0.30631873731649006
+      ],
+      "partial12_given_length": 0.6995592961256829,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.016214650054671993,
+      "rows_spearman_vs_mcadv_pi": 0.2126068617543796,
+      "top128_overlap_hazard": 0
+    },
+    "heldout21": {
+      "rho12": 0.7845896445389478,
+      "rho12_ci95": [
+        0.7040291006800381,
+        0.8181818181818183
+      ],
+      "rho7_unselected": 0.2522624895547565,
+      "rho7_ci95": [
+        -0.14285714285714288,
+        0.3214285714285715
+      ],
+      "partial12_given_length": 0.8702290641015542,
+      "random_lt_ctrl_a": false,
+      "rows_spearman_vs_hazard": 0.1620907660463234,
+      "rows_spearman_vs_mcadv_pi": 0.0874737419773676,
+      "top128_overlap_hazard": 4
+    },
+    "insample12": {
+      "rho12": 0.5429080129622184,
+      "rho12_ci95": [
+        0.4728553661283838,
+        0.6503496503496504
+      ],
+      "rho7_unselected": 0.01801874925391118,
+      "rho7_ci95": [
+        -0.2522624895547565,
+        0.3571428571428572
+      ],
+      "partial12_given_length": 0.537637254637674,
+      "random_lt_ctrl_a": false,
+      "rows_spearman_vs_hazard": 0.028293644788150014,
+      "rows_spearman_vs_mcadv_pi": 0.19186190007586224,
+      "top128_overlap_hazard": 0
+    },
+    "mcadv_pi": {
+      "rho12": 0.8721554530812412,
+      "rho12_ci95": [
+        0.8441343943477073,
+        0.9457107322567676
+      ],
+      "rho7_unselected": 0.4504687313477795,
+      "rho7_ci95": [
+        0.3571428571428572,
+        0.8288624656799143
+      ],
+      "partial12_given_length": 0.8695858982503344,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 0.2024297758217665,
+      "rows_spearman_vs_mcadv_pi": 1.0,
+      "top128_overlap_hazard": 23
+    },
+    "hazard": {
+      "rho12": 0.9457107322567676,
+      "rho12_ci95": [
+        0.8671328671328673,
+        0.9720279720279721
+      ],
+      "rho7_unselected": 0.900937462695559,
+      "rho7_ci95": [
+        0.5,
+        0.9642857142857145
+      ],
+      "partial12_given_length": 0.9513781848057121,
+      "random_lt_ctrl_a": true,
+      "rows_spearman_vs_hazard": 1.0,
+      "rows_spearman_vs_mcadv_pi": 0.2024297758217665,
+      "top128_overlap_hazard": 128
+    }
+  },
+  "pred": {
+    "all33": {
+      "band2": 103.49536838402899,
+      "bottom": -162.95499538579392,
+      "ctrl_a": -76.76205182885407,
+      "ctrl_b": -56.782747158526234,
+      "ctrl_band2": -28.46911679099506,
+      "ctrl_c": -8.6781811947002,
+      "ctrl_d": -31.11326235047216,
+      "hz_bot": -309.4444099386541,
+      "hz_ctrl": 8.396951439496158,
+      "hz_top": 163.88016506023033,
+      "random": -8.195959928670499,
+      "top": 115.83247549325327
+    },
+    "query11": {
+      "band2": 156.9473855808576,
+      "bottom": 5.207930852934815,
+      "ctrl_a": 59.29551642338089,
+      "ctrl_b": 5.596667540857324,
+      "ctrl_band2": -44.94610123377051,
+      "ctrl_c": -7.658947838023608,
+      "ctrl_d": 30.152548209341983,
+      "hz_bot": -7.780532118056839,
+      "hz_ctrl": 113.56066800716793,
+      "hz_top": 73.26460049518911,
+      "random": 45.421391500796275,
+      "top": 173.7602327986583
+    },
+    "heldout21": {
+      "band2": 80.73092817444955,
+      "bottom": -240.87240205417248,
+      "ctrl_a": -141.5599634026573,
+      "ctrl_b": -98.24202898078184,
+      "ctrl_band2": -8.561301416805378,
+      "ctrl_c": 3.6163787759358472,
+      "ctrl_d": -101.4472913225941,
+      "hz_bot": -475.7023691368118,
+      "hz_ctrl": -42.442045186521526,
+      "hz_top": 208.8833376068208,
+      "random": -59.39921934497123,
+      "top": 78.43893772171121
+    },
+    "insample12": {
+      "band2": 143.33313875079298,
+      "bottom": -26.599533716131564,
+      "ctrl_a": 36.63429342530163,
+      "ctrl_b": 15.770996030421145,
+      "ctrl_band2": -63.30779369582697,
+      "ctrl_c": -30.19366114331327,
+      "ctrl_d": 91.97128835074129,
+      "hz_bot": -18.49298134187787,
+      "hz_ctrl": 97.36519553502714,
+      "hz_top": 85.124613103697,
+      "random": 81.40974404985576,
+      "top": 181.27116659345182
+    },
+    "mcadv_pi": {
+      "band2": 1075.723410345574,
+      "bottom": 211.41183105170379,
+      "ctrl_a": 530.0375051598179,
+      "ctrl_b": 974.6503138274792,
+      "ctrl_band2": 162.33873338126676,
+      "ctrl_c": 583.1356540749267,
+      "ctrl_d": 849.8201539537265,
+      "hz_bot": -284.1433783811515,
+      "hz_ctrl": 525.875428483741,
+      "hz_top": 2197.791224971934,
+      "random": 361.0814007918518,
+      "top": 1575.2937525423752
+    },
+    "hazard": {
+      "band2": 2564.623768481857,
+      "bottom": -2061.925952092326,
+      "ctrl_a": 161.4277197416644,
+      "ctrl_b": 896.4502923973064,
+      "ctrl_band2": -121.97383775989154,
+      "ctrl_c": 1399.5559850561756,
+      "ctrl_d": -197.13994014865654,
+      "hz_bot": -10918.996338959265,
+      "hz_ctrl": 368.61641844111796,
+      "hz_top": 12486.592860132252,
+      "random": -468.63713277586004,
+      "top": 4136.506094297554
+    }
+  },
+  "decision": "R3"
+}

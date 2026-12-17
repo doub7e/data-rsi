@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "elementary_queries": 8,
+    "query_scopes": 5,
+    "aggregate_directions": 20,
+    "curvature_turns": 19968,
+    "layers": 252,
+    "matched_tasks": 3,
+    "matched_pairs": 4,
+    "full_same_error_auc": 0.5797659471258793,
+    "action_same_error_auc": 0.6069609507640067,
+    "action_loo_no_async_auc": 0.493,
+    "action_top12_after_error_repeats": 0
+  },
+  "score_file": "scores.npz",
+  "review": "runs/behavior-scale-exception-attribution/REPORT.md",
+  "behavioral_eval": "runs/behavior-scale-exception-retrieval/rank-review.json"
+}

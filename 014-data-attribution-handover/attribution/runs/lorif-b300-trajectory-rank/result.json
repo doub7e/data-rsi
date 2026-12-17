@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "real_trajectories": 128,
+    "panels": 2,
+    "b300_queries": 4,
+    "passing_queries_rank_1": 0,
+    "passing_queries_rank_4": 0,
+    "passing_queries_rank_8": 0,
+    "passing_queries_rank_16": 0,
+    "passing_queries_rank_32": 0
+  },
+  "file": "comparison.json"
+}

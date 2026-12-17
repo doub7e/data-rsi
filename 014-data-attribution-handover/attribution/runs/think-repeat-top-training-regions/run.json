@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "think-repeat-top-training-regions",
+  "title": "LoRIF · 重复 think 后续标签的真实训练 turn 分段",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:27:18.794169+00:00",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-training-regions-1205"
+  },
+  "parameters": {
+    "source": "think-repeat-common-opening-control",
+    "turns": [
+      7893,
+      1443,
+      890,
+      19657,
+      4778,
+      12578,
+      18697
+    ],
+    "directions": [
+      "A:fresh",
+      "B:fresh",
+      "A:format:monorepo-changelog-cli--s02--c003"
+    ],
+    "selection": "Actual A/B full-bank later-tag top four and absolute bottom two, plus the screenshot-specific top one",
+    "paired_thought_only_denominator": 32
+  },
+  "sources": {
+    "status": "runs/think-repeat-top-training-regions/state.json",
+    "progress": "runs/think-repeat-top-training-regions/progress.json",
+    "results": "runs/think-repeat-top-training-regions/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "原训练文本与对照改写",
+      "path": "runs/think-repeat-top-training-regions/frozen-training-cases.json"
+    },
+    {
+      "label": "互换文本和固定动作的输入核验",
+      "path": "runs/think-repeat-top-training-regions/input-preflight.json"
+    },
+    {
+      "label": "RunAI 认证与未提交状态",
+      "path": "runs/think-repeat-top-training-regions/attempts/submission-auth.json"
+    },
+    {
+      "label": "每段 token 和三个已冻结 query 的分数",
+      "path": "runs/think-repeat-top-training-regions/training-regions.json"
+    },
+    {
+      "label": "机制检查结果",
+      "path": "runs/think-repeat-top-training-regions/REPORT.md"
+    }
+  ]
+}

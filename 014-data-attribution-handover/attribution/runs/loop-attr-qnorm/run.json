@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "loop-attr-qnorm",
+  "title": "LoRIF · 思考失控循环 · 同前缀对比归因 · 查询样本单位范数归一化（修正 loop/非 loop 梯度尺度失衡）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T15:58:30.818869+00:00",
+  "tags": [
+    "attribution",
+    "same-prefix-contrast",
+    "runaway-think",
+    "query-normalisation",
+    "post-hoc"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-qnorm-cpu-1206",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "finding": "capped loop samples (~16k near-deterministic tokens, median NLL 0.028) have token-mean gradients ~8x smaller (score-row norm median 2.8 vs 22.0) than the short non-loop replies, so the unnormalised contrast mean(loop) - mean(non-loop) is ~ minus the non-loop mean and tracks high-loss rows; the first principal component of the per-sample score rows correlates 0.977 with the contrast",
+    "method": "loop_analysis.py --qnorm unit: each per-sample score row divided by its L2 norm over the index before the contrast, null, split halves; everything else unchanged",
+    "status_of_choice": "post hoc (chosen after seeing that PC1 removal and row normalisation raise loop AUROC on the 32K index); primary variant fixed before running this job: loop-attr-32k / exact / full scope",
+    "variants": "loop-attr-32k exact + relatif, loop-attr-reliable, loop-attr (original index), loop-attr-h200 (turn index)",
+    "scripts": "scripts/run_loop_qnorm.sh, scripts/loop_analysis.py --qnorm, scripts/loop_qnorm_summary.py",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a (CPU)"
+  },
+  "sources": {
+    "status": "runs/loop-attr-qnorm/state.json",
+    "results": "runs/loop-attr-qnorm/summary.json"
+  },
+  "artifacts": [
+    {
+      "label": "汇总（各索引归一化前后）",
+      "path": "runs/loop-attr-qnorm/summary.json"
+    },
+    {
+      "label": "主结果：32K 索引 exact + qnorm",
+      "path": "runs/loop-attr-32k/analysis-b300-loop-qnorm.json"
+    },
+    {
+      "label": "32K 索引 RelatIF + qnorm",
+      "path": "runs/loop-attr-32k/analysis-b300-loop-relatif-qnorm.json"
+    },
+    {
+      "label": "可靠行 + qnorm",
+      "path": "runs/loop-attr-reliable/analysis-b300-loop-qnorm.json"
+    },
+    {
+      "label": "原索引 + qnorm",
+      "path": "runs/loop-attr/analysis-b300-loop-qnorm.json"
+    },
+    {
+      "label": "H200 turn 索引 + qnorm",
+      "path": "runs/loop-attr-h200/analysis-h200-loop-qnorm.json"
+    },
+    {
+      "label": "对比分数（主结果 full）",
+      "path": "runs/loop-attr-32k/contrast-b300-loop-qnorm-full.npy"
+    }
+  ],
+  "limitations": [
+    "post-hoc normalisation choice: needs the causal test before any claim",
+    "split-half Spearman falls to ~0.5 (top-20 overlap rises to ~13/20): the tail is noisier, the head more stable"
+  ],
+  "metrics": {
+    "loop_auroc": 0.6862602754350379,
+    "loop_auroc_length_stratified": 0.6608990949849359,
+    "loop_auroc_within_think10k": 0.7418547835434379,
+    "loop_p_at_20": 0.15,
+    "loop_p_at_100": 0.09,
+    "shuffle_null_loop_auroc_p": 0.004975124378109453,
+    "split_half_spearman": 0.5190221027203685,
+    "split_half_top20_overlap": 12.7,
+    "unnormalised_loop_auroc": 0.5501319220973325,
+    "unnormalised_loop_auroc_length_stratified": 0.47641125675285767,
+    "loop_attr_32k_relatif_qnorm_loop_auroc": 0.696774390336897,
+    "loop_attr_32k_relatif_qnorm_loop_auroc_length_stratified": 0.6664769009893315,
+    "loop_attr_reliable_exact_qnorm_loop_auroc": 0.6079361610031843,
+    "loop_attr_reliable_exact_qnorm_loop_auroc_length_stratified": 0.6208590135689235,
+    "loop_attr_exact_qnorm_loop_auroc": 0.6957327395568027,
+    "loop_attr_exact_qnorm_loop_auroc_length_stratified": 0.67785617546999,
+    "loop_attr_h200_exact_qnorm_loop_auroc": 0.6940687305881175,
+    "loop_attr_h200_exact_qnorm_loop_auroc_length_stratified": 0.7124560522350579
+  },
+  "finished_at": "2026-12-06T16:04:52.559446+00:00"
+}

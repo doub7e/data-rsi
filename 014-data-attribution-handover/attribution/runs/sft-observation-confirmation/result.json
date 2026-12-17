@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "eligible_sources": 625,
+    "evaluated_sources": 625,
+    "distinct_task_ids": 625,
+    "observation_command_post_minus_pre": 0.02011451050921139,
+    "equal_length_observation_command_post_minus_pre": 0.010644633704528561,
+    "observation_thought_after_16_post_minus_pre": 0.08832240759867283,
+    "equal_length_observation_thought_after_16_post_minus_pre": 0.06203766655386001,
+    "thought_command_post_minus_pre": 0.004170561029213416,
+    "equal_length_thought_command_post_minus_pre": 0.005330906617459189,
+    "layout_command_post_minus_pre": -0.03226682814175078
+  },
+  "table": "comparison.json",
+  "all_source_gaps": "per-source.csv"
+}

@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "query_replies": 16,
+    "indexed_turns": 19968,
+    "aggregate_gradients": 21,
+    "projection_layers": 252
+  },
+  "raw_head_archive": "head-review.json"
+}

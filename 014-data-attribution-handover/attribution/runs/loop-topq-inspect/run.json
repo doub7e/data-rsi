@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "id": "loop-topq-inspect",
+ "title": "LoRIF · 思考失控循环 · qnorm 召回 top-128 与推理量匹配对照的文本特征对比（近似重复、复述句式）",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-06T22:58:44.653896+00:00",
+ "tags": [
+  "diagnostic",
+  "runaway-think",
+  "qnorm",
+  "retrieved-samples"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-topq-inspect-1206",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "groups": "top, ctrl_a, ctrl_b from runs/loop-sft-qnorm/plan.json (v2)",
+  "text": "reasoning retained by upstream 32K truncation",
+  "features": "8-gram shingle repetition, normalised sentence duplicates, exact sentence duplicates, max sentence repeats, first-person summary-opener rate, longest think position, TypeError, task source",
+  "comparison": "AUROC top vs ctrl_a+ctrl_b (midranks), group medians",
+  "script": "scripts/loop_topq_inspect.py",
+  "note_prose_count": "prose vs code most-repeated 8-gram counted on the 20+20 example rows with a regex for code characters (post-hoc, descriptive)"
+ },
+ "sources": {
+  "status": "runs/loop-topq-inspect/state.json",
+  "results": "runs/loop-topq-inspect/summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "组间对比与 AUROC",
+   "path": "runs/loop-topq-inspect/summary.json"
+  },
+  {
+   "label": "top-20 与 ctrl_a 前 20 的例子（最常重复的 8-gram）",
+   "path": "runs/loop-topq-inspect/examples.json"
+  },
+  {
+   "label": "逐行特征",
+   "path": "runs/loop-topq-inspect/features.json"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/loop-topq-inspect/attempts/lorif-c-topq-inspect-1206-0-0-20261206T225850Z.log"
+  }
+ ],
+ "metrics": {
+  "auroc_top_vs_ctrl_turns": 0.5092926025390625,
+  "auroc_top_vs_ctrl_think_max": 0.5017852783203125,
+  "auroc_top_vs_ctrl_think_total": 0.5013427734375,
+  "auroc_top_vs_ctrl_longest_at_last_turn": 0.4921875,
+  "auroc_top_vs_ctrl_typeerror": 0.5,
+  "auroc_top_vs_ctrl_shingle_rep_max": 0.459197998046875,
+  "auroc_top_vs_ctrl_shingle_rep_mean": 0.4784088134765625,
+  "auroc_top_vs_ctrl_norm_dup_max": 0.488250732421875,
+  "auroc_top_vs_ctrl_exact_dup_max": 0.482147216796875,
+  "auroc_top_vs_ctrl_maxrep": 0.47857666015625,
+  "auroc_top_vs_ctrl_summary_opener_rate": 0.565948486328125,
+  "top_rows_shingle_rep_ge_0.2": 21,
+  "ctrl_a_rows_shingle_rep_ge_0.2": 16,
+  "ctrl_b_rows_shingle_rep_ge_0.2": 16,
+  "top20_prose_most_repeated_8gram": 12,
+  "ctrl_a20_prose_most_repeated_8gram": 8
+ }
+}

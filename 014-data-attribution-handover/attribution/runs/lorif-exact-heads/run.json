@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "lorif-exact-heads",
+  "created_at": "2026-12-04T00:44:35.417173+00:00",
+  "title": "LoRIF · 同阻尼精确曲率前五名、分解与开销",
+  "kind": "analysis",
+  "status": "planned",
+  "parameters": {
+    "source": "lorif-rank-calibration/full-rankings.npz",
+    "selection": "entire unfiltered exact top-5 union original top-3",
+    "damping": "archived rank-128 layer lambda exactly reused"
+  },
+  "sources": {
+    "results": "runs/lorif-exact-heads/result.json",
+    "status": "runs/lorif-exact-heads/state.json",
+    "progress": "runs/lorif-exact-heads/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "前五的训练原文信息与原排名",
+      "path": "runs/lorif-exact-heads/heads.json"
+    },
+    {
+      "label": "相同阻尼、耗时及全库数值检验",
+      "path": "runs/lorif-exact-heads/numerics.json"
+    },
+    {
+      "label": "前五及分解说明",
+      "path": "runs/lorif-exact-heads/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-exact-heads-h200-1204"
+  }
+}

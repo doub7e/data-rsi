@@ -1,0 +1,237 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-probe",
+ "kind": "analysis",
+ "created_at": "2026-12-08T16:40:50.512308+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · Claude 定位关键 turn · 单条轨迹 + 终局 reward → 关键 turn 重采样 + 判分规则 → 对比查询归因（TB-dev 4 题 5 上下文 × 192，B300）",
+ "tags": [
+  "keyturn",
+  "turn-level-probe",
+  "claude-localization",
+  "rubric",
+  "attribution",
+  "b300"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-kt-grad-x-1208",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "sources": {
+  "status": "runs/keyturn-probe/state.json",
+  "progress": "runs/keyturn-probe/progress.json",
+  "results": "runs/keyturn-probe/result.json"
+ },
+ "artifacts": [
+  {
+   "label": "Claude 的关键 turn 定位与判分规则（冻结）",
+   "path": "runs/keyturn-probe/keyturn-plan.json"
+  },
+  {
+   "label": "重采样计划",
+   "path": "runs/keyturn-probe/resample-plan.json"
+  },
+  {
+   "label": "判分规则代码",
+   "path": "scripts/keyturn_rubrics.py"
+  },
+  {
+   "label": "修订 1（GPT 审查后、打分前）",
+   "path": "runs/keyturn-probe/amendment-1.json"
+  },
+  {
+   "label": "修订 3（css 提前停采、css 包与提示包合并打分）",
+   "path": "runs/keyturn-probe/amendment-3.json"
+  },
+  {
+   "label": "分析结果（pack A + css 包）",
+   "path": "runs/keyturn-probe/result.txt"
+  },
+  {
+   "label": "32K 打分元数据",
+   "path": "runs/keyturn-probe-32k/scores-b300.json"
+  },
+  {
+   "label": "原始分析结果（JSON）",
+   "path": "runs/keyturn-probe/result.json"
+  }
+ ],
+ "parameters": {
+  "why": "User 2026-12-08: realistic setting = real trajectories, no environment, one trajectory per dev-benchmark task with its final reward. Claude (the AI agent) locates the key turn and writes a turn-level rubric; the key turn is resampled many times from its exact served prompt; rubric scores give a same-context contrast query (REINFORCE = mean(pass) - mean(fail)) for LoRIF attribution. Question: does localizing the decision to one turn make the row-level probe less noisy than the trajectory-level probes of the runaway-loop line (row split-half reliability 0.07-0.2)?",
+  "definition": "scripts/keyturn_probe.py docstring; rubrics scripts/keyturn_rubrics.py",
+  "scripts": [
+   "scripts/keyturn_probe.py",
+   "scripts/keyturn_rubrics.py",
+   "scripts/resample_offline.py",
+   "scripts/run_resample_offline.sh",
+   "scripts/mcadv_grads.py",
+   "scripts/rescore_index.py",
+   "scripts/run_keyturn_grads.sh",
+   "scripts/run_keyturn_grads_wait.sh",
+   "scripts/keyturn_analyze.py",
+   "scripts/resample_offline_once.py",
+   "scripts/run_resample_offline_once.sh",
+   "scripts/keyturn_extra_pack.py",
+   "scripts/run_query_grads.sh"
+  ],
+  "data": "runs/eval-coldstart-chatml repeat r1 of 4 failed TB-dev tasks (mlflow-register, 7871a8ce CSS prediction, flood-monitor, 35e44800 data-center placement); Claude read only the r1 trajectory and its final reward (not verifier output, not r2-r4)",
+  "task_selection": "Claude skimmed the r1 trajectories of failed tasks and kept the 4 where one turn's action is a clear, decisive error that a static rubric on the turn's JSON action can check; rubrics were checked to give 0 on the recorded key-turn responses before sampling",
+  "sampling": "exact served prompt_token_ids of the key-turn probe call; T 0.6, top_p 0.95, top_k 20, max_tokens 16384 (harness cap); 192 samples per context, seed = seed_base + j; vLLM offline on B300",
+  "contexts": "mlflow (call 2), css (call 2, the first answer attempt after reading the JS, which ran away in r1), css-retry (call 3, the recorded committed answer; secondary), flood (call 3), datacenter (call 2)",
+  "query": "per sample: gradients of the whole turn (turn) and of the JSON action after the last </think> (act), under the sampling policy pi (T 0.6, top-k 20, nucleus 0.95; scripts/mcadv_grads.py) and at T=1 (nll), token sums; scored on runs/trajectory-index-32k (9,437 rows, damping as every 32K probe). Contrast c = mean over pass samples - mean over fail samples (None-labelled turns left out).",
+  "prespecified": {
+   "at": "before sampling",
+   "primary_scope": "pi_turn",
+   "eligible_context": "min(pass, fail) >= 8 among the 192 samples",
+   "reliability": "row-level split-half reliability of c over the 9,437 rows: 50 label-stratified random halves, median Pearson r, Spearman-Brown 2r/(1+r); null = same with labels permuted within the context (50 permutations)",
+   "decision": "P1 if at least one eligible primary context (mlflow, css, flood, datacenter; css-retry is secondary) has full-sample reliability (pi_turn) >= 0.5 -> one-step arms (top-128 / bottom-128 per eligible task + one shared random 128-row control, recipe of runs/loop-hzstep) evaluated by resampling every eligible key turn with fresh seeds; P2 if the best is in [0.3, 0.5) -> arms for those contexts only; P3 otherwise (localizing to one turn does not make the row-level probe reliable; no arms)",
+   "secondary": "reliability of nll_turn, pi_act, nll_act; cross-context correlation of c; keyword enrichment of the top-50 rows (exploratory)",
+   "amendment_1": "runs/keyturn-probe/amendment-1.json (before any sample was labelled)",
+   "amendment_2": "exploratory hint-elicited positives (runs/keyturn-hint), registered at 2026-12-08T17:17:38.538053+00:00 after the mlflow labels (6/192 pass) and 64 css samples (56 at the token cap) were seen, before the flood, datacenter and css-retry labels; cannot change the decision above"
+  }
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-kt-sample-1208",
+   "node_pool": "b300",
+   "stage": "key-turn resampling",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:40:55Z",
+   "note": "B300 pool full (all nodes 8/8); deleted while Pending, nothing ran"
+  },
+  {
+   "job": "lorif-c-kt-sample-h-1208",
+   "node_pool": "h200",
+   "stage": "key-turn resampling",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:43:30Z",
+   "note": "H200 pool full; deleted while Pending, nothing ran"
+  },
+  {
+   "job": "lorif-c-kt-sample-a-1208",
+   "node_pool": "default (A100-80GB)",
+   "stage": "key-turn resampling (vLLM offline, 5 contexts x 192)",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:44:40Z",
+   "note": "pod 0-0 preempted at ~17:56 by another department workload (cvlab over its 8-GPU quota, partly because of idle B300 gradient holders); pod 0-1 restarted and was deleted at 18:18 in favour of 3 parallel jobs; 256 samples (mlflow 192, css 64) kept",
+   "log": "runs/keyturn-probe/attempts/lorif-c-kt-sample-a-1208-0-0-20261208T164221Z.log"
+  },
+  {
+   "job": "lorif-c-kt-grad-0-1208",
+   "node_pool": "b300",
+   "stage": "query gradients shard 0/4 (+ 32K scoring if last); waits for query-pack.json",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:45:14Z",
+   "note": "deleted at 18:17 while waiting for query-pack.json (held B300s idle and pushed cvlab over quota); nothing computed; to be resubmitted when the pack exists"
+  },
+  {
+   "job": "lorif-c-kt-grad-1-1208",
+   "node_pool": "b300",
+   "stage": "query gradients shard 1/4 (+ 32K scoring if last); waits for query-pack.json",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:45:14Z",
+   "note": "deleted at 18:17 while waiting for query-pack.json (held B300s idle and pushed cvlab over quota); nothing computed; to be resubmitted when the pack exists"
+  },
+  {
+   "job": "lorif-c-kt-grad-2-1208",
+   "node_pool": "b300",
+   "stage": "query gradients shard 2/4 (+ 32K scoring if last); waits for query-pack.json",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:45:14Z",
+   "note": "deleted at 18:17 while waiting for query-pack.json (held B300s idle and pushed cvlab over quota); nothing computed; to be resubmitted when the pack exists"
+  },
+  {
+   "job": "lorif-c-kt-grad-3-1208",
+   "node_pool": "b300",
+   "stage": "query gradients shard 3/4 (+ 32K scoring if last); waits for query-pack.json",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T16:45:14Z",
+   "note": "deleted at 18:17 while waiting for query-pack.json (held B300s idle and pushed cvlab over quota); nothing computed; to be resubmitted when the pack exists"
+  },
+  {
+   "job": "lorif-c-kt-s-fd-1208",
+   "node_pool": "default (A100-80GB)",
+   "stage": "key-turn resampling, contexts flood,datacenter (scripts/resample_offline_once.py: one generate call, existing samples kept)",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T18:19Z",
+   "ended_at": "2026-12-08T18:30Z",
+   "note": "generated 384/384 (flood, datacenter); job deleted after recording"
+  },
+  {
+   "job": "lorif-c-kt-s-cr-1208",
+   "node_pool": "default (A100-80GB)",
+   "stage": "key-turn resampling, contexts css-retry (scripts/resample_offline_once.py: one generate call, existing samples kept)",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T18:19Z",
+   "ended_at": "2026-12-08T19:08Z",
+   "note": "generated 192/192 css-retry (2517 s); labels pass 4, fail 100, none 88 (56 length-capped); job deleted after recording"
+  },
+  {
+   "job": "lorif-c-kt-s-cs-1208",
+   "node_pool": "default (A100-80GB)",
+   "stage": "key-turn resampling, contexts css (scripts/resample_offline_once.py: one generate call, existing samples kept)",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T18:19Z",
+   "events": [
+    "2026-12-08T18:39Z pod 0-0 preempted by another department workload (A100 reclaim); pod 0-1 Pending, generation restarts from the kept samples",
+    "2026-12-08T18:46Z pod 0-1 preempted again (A100 reclaim by another department)"
+   ],
+   "ended_at": "2026-12-08T18:50Z",
+   "note": "stopped by Claude: css stays at the 64 samples drawn before (56 hit the length cap, 6 scorable: 1 pass, 5 fail); at that rate the remaining 128 draws give about 12 more scorable samples and about 2 passes, so css cannot reach min(pass, fail) >= 8 and is reported as ineligible (runaway-dominated) instead; the job was preempted twice and the project (deserved 3 GPUs) is over quota. No sample is dropped: all 64 stay in samples/css and are labelled."
+  },
+  {
+   "job": "lorif-c-kt-grad-a0-1208",
+   "node_pool": "b300",
+   "stage": "query gradients of pack A (mlflow 192, flood 139, datacenter 172 = 503 samples; shard 0 of 2), then 32K rescore by the last shard",
+   "status": "cancelled",
+   "submitted_at": "2026-12-08T18:34Z",
+   "note": "deleted while Pending (nothing ran): the project deserves 3 GPUs and the user's opd job uses 4 on the same B300 pool, so the gradients now run as ONE single-shard B300 job (lorif-c-kt-grad-a-1208) to keep at most one extra B300 GPU in use",
+   "ended_at": "2026-12-08T18:45Z"
+  },
+  {
+   "job": "lorif-c-kt-grad-a-1208",
+   "node_pool": "b300",
+   "stage": "query gradients of pack A (mlflow 192, flood 139, datacenter 172 = 503 samples, single shard 0 of 1), then the 32K rescore",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T18:46Z",
+   "started_at": "2026-12-08T18:47Z",
+   "ended_at": "2026-12-08T19:12Z",
+   "note": "503/503 gradients (12 min) + 32K rescore (all 9,437 rows) -> runs/keyturn-probe-32k/scores-b300.npz; job deleted after recording"
+  },
+  {
+   "job": "lorif-c-kt-grad-x-1208",
+   "node_pool": "b300",
+   "stage": "gradients + 32K rescore of runs/keyturn-extra (hint pack 671 + css pack 110 = 781 samples, single shard) -> runs/keyturn-extra-32k",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T19:13Z",
+   "started_at": "2026-12-08T19:20Z",
+   "ended_at": "2026-12-08T20:11Z",
+   "note": "781/781 gradients + 32K rescore -> runs/keyturn-extra-32k/scores-b300.npz (3,124 query rows; pack sha 430b713a12fc...); job deleted after recording"
+  }
+ ],
+ "metrics": {
+  "decision": "P3",
+  "best_eligible_pi_turn_reliability": 0.168,
+  "mlflow_pass": 6,
+  "mlflow_fail": 186,
+  "mlflow_pi_turn_SB": 0.337,
+  "mlflow_pi_turn_null_max": 0.585,
+  "flood_pass": 14,
+  "flood_fail": 125,
+  "flood_pi_turn_SB": 0.168,
+  "flood_pi_turn_null_max": 0.21,
+  "datacenter_pass": 12,
+  "datacenter_fail": 160,
+  "datacenter_pi_turn_SB": 0.043,
+  "datacenter_pi_turn_null_max": 0.141,
+  "css_pass": 1,
+  "css_fail": 5,
+  "css-retry_pass": 4,
+  "css-retry_fail": 100,
+  "css-retry_pi_turn_SB": 0.069,
+  "css-retry_pi_turn_null_max": 0.322,
+  "score_files_missing": 0
+ },
+ "decision": "P3: no eligible primary context reaches pi_turn reliability 0.3 (flood 0.168, datacenter 0.043; css and mlflow ineligible) -> no confirmatory arms. Exploratory hint arms follow runs/keyturn-hint/amendment-4.json."
+}

@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "source_rows": 9437,
+    "h200_source_rows": 976,
+    "b300_turns": 205393,
+    "b300_accepted_turns": 178654,
+    "b300_turns_with_accepted_writes": 16562,
+    "b300_file_writes": 16660,
+    "b300_sensitive_quoted": 912,
+    "b300_neutral_quoted": 15748,
+    "b300_pure_sensitive_quoted_turns": 911,
+    "b300_pure_sensitive_bare_turns": 0,
+    "b300_bare_writes": 0,
+    "h200_turns": 19968,
+    "h200_accepted_turns": 17212,
+    "h200_turns_with_accepted_writes": 1992,
+    "h200_file_writes": 1996,
+    "h200_sensitive_quoted": 77,
+    "h200_neutral_quoted": 1919,
+    "h200_pure_sensitive_quoted_turns": 77,
+    "h200_pure_sensitive_bare_turns": 0,
+    "h200_bare_writes": 0
+  },
+  "report": "REPORT.md",
+  "source_summary_sha256": "9121a202816b95fa8597538cb98ea0c12139d0bd48acaff4f64b4c0aee54fac9"
+}

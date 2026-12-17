@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "loop-hzstep-eval",
+  "title": "LoRIF · 思考失控循环 · 关闭风险排序一步因果检验：留出循环率（21 上下文 × 24 样本，B300 vLLM）",
+  "kind": "evaluation",
+  "status": "succeeded",
+  "created_at": "2026-12-07T19:16:40.388720+00:00",
+  "tags": [
+    "runaway-think",
+    "causal-test",
+    "one-step",
+    "hazard",
+    "evaluation",
+    "b300"
+  ],
+  "sources": {
+    "status": "runs/loop-hzstep-eval/state.json",
+    "results": "runs/loop-hzstep-eval/result.json",
+    "evaluation_plan": "runs/loop-hzstep-eval/evaluation-plan.json",
+    "progress": [
+      "runs/loop-hzstep-eval/hz_top/progress.json",
+      "runs/loop-hzstep-eval/hz_ctrl/progress.json",
+      "runs/loop-hzstep-eval/hz_bot/progress.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "label": "判定、配对 bootstrap 与预设主检验",
+      "path": "runs/loop-hzstep-eval/result.json"
+    },
+    {
+      "label": "结果文本摘要",
+      "path": "runs/loop-hzstep-eval/result.txt"
+    },
+    {
+      "label": "评分脚本",
+      "path": "scripts/loop_hzstep_eval.py"
+    },
+    {
+      "label": "逐样本输出（hz_top 臂；其余臂同目录结构）",
+      "path": "runs/loop-hzstep-eval/hz_top/samples"
+    }
+  ],
+  "parameters": {
+    "protocol": "identical to runs/loop-onestep-eval: scripts/run_resample_server.sh, the frozen runs/loop-sft-eval/base resample plan (21 held-out contexts x 24 + 12 in-sample x 16, T 0.6, top_p 0.95, max_tokens 12288, same seeds), label scripts/loop_sft_eval.py::label, paired 21-context bootstrap (10,000 draws, seed 0)",
+    "reused": "base_b300, top, ctrl_a, ctrl_b, random, bottom from runs/loop-onestep-eval; ctrl_c, ctrl_d, band2, ctrl_band2 from runs/loop-onestep2-eval (same contexts, seeds, sampling, image)",
+    "predictions_frozen": {
+      "hazard_P_arm": {
+        "hz_top": 12486.6,
+        "hz_ctrl": 368.6,
+        "hz_bot": -10919.0,
+        "ref_top": 4136.5,
+        "ref_ctrl_a": 161.4,
+        "ref_ctrl_b": 896.5,
+        "ref_bottom": -2061.9
+      },
+      "old_qnorm_P_arm": {
+        "hz_top": 0.74,
+        "hz_ctrl": 0.083,
+        "hz_bot": -0.811,
+        "ref_top": 2.049,
+        "ref_ctrl_a": -0.264,
+        "ref_ctrl_b": -0.343,
+        "ref_bottom": -2.257
+      },
+      "note": "the two queries disagree on size: hazard predicts hz_top - hz_ctrl about 3.4x and hz_ctrl - hz_bot about 5x the old top/bottom gaps; the old query predicts about 0.3x"
+    },
+    "prespecified": {
+      "at": "before any hzstep training",
+      "primary": "held-out loop rate hz_top - hz_ctrl > 0 AND hz_ctrl - hz_bot > 0, each with the paired-bootstrap 95% interval excluding 0",
+      "secondary_size": "descriptive: hz_top - hz_ctrl vs old top - mean(ctrl_a..d); hz_bot vs old bottom loop rate (52.6%): hazard predicts hz_bot lower, old query predicts higher (hz_bot is not reasoning-matched, so descriptive only)",
+      "secondary_local": "Spearman(hazard P_arm, held-out loop rate) over all distinct-row one-step arms (top, ctrl_a..d, random, bottom, band2, ctrl_band2, hz_top, hz_ctrl, hz_bot); same for the old query",
+      "ceiling_note": "matched long-reasoning controls already loop ~80% after one step, so hz_top has little headroom; hz_ctrl - hz_bot is the more sensitive half",
+      "decision": {
+        "C1": "primary met -> the hazard ranking is causal in this regime: report its top rows as the attributed sources",
+        "C2": "only one half met -> report which direction is supported",
+        "C3": "neither -> the hazard ranking's local ordering of arms does not extend to its extremes; report"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-hzseval-hztop-1207",
+      "arm": "hz_top",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T21:46:43.791803+00:00",
+      "samples": 696
+    },
+    {
+      "job": "lorif-c-hzseval-hzbot-1207",
+      "arm": "hz_bot",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T21:46:12.230676+00:00",
+      "samples": 696
+    },
+    {
+      "job": "lorif-c-hzseval-hzctrl-1207",
+      "arm": "hz_ctrl",
+      "node_pool": "b300",
+      "status": "succeeded",
+      "updated_at": "2026-12-07T22:42:00.564553+00:00",
+      "samples": 696
+    }
+  ],
+  "metrics": {
+    "hz_top_heldout_loop_percent": 96.23,
+    "hz_ctrl_heldout_loop_percent": 81.55,
+    "hz_bot_heldout_loop_percent": 2.18,
+    "hz_top_minus_hz_ctrl_pp": 14.68,
+    "hz_top_minus_hz_ctrl_ci_low_pp": 7.54,
+    "hz_ctrl_minus_hz_bot_pp": 79.37,
+    "hz_ctrl_minus_hz_bot_ci_low_pp": 72.02,
+    "old_top_minus_ctrl_pp": 10.12,
+    "old_ctrl_minus_bottom_pp": 28.97,
+    "local_rho_hazard": 0.951,
+    "local_rho_old_qnorm": 0.636,
+    "n_arms_local": 12,
+    "decision_C": 1
+  },
+  "decision": "C1",
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-hzseval-hzctrl-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "interpretation": "预设判定 C1（两半都满足）：留出循环率 hz_top 96.2%、hz_ctrl 81.5%、hz_bot 2.2%（发布模型 35.5%）。hz_top − hz_ctrl = +14.7 pp [7.5, 22.8]（15/1 上下文）；hz_ctrl − hz_bot = +79.4 pp [72.0, 85.9]（21/0）。hz_ctrl 与此前 4 个匹配对照一致（81.5% vs 81.5%）。hz_bot 只训一步就把循环率从 35.5% 降到 2.2%（−33.3 pp [−41.3, −25.8]，21/21 上下文下降），尽管这些行推理很长（think_total 35K）；旧排序 bottom 为 52.6%。次要：hz_top 高于旧 top +4.6 pp [1.6, 7.9]（受天花板限制）；12 个一步臂上 Spearman(关闭风险预测, 循环率) = 0.951，旧 qnorm 0.636。固定文本 H4 也同向：hz_top −8.71、hz_ctrl −2.65、hz_bot +0.83（发布模型 −1.10）。in-sample 12 个上下文：hz_ctrl − hz_bot +72.4 pp 显著，hz_top − hz_ctrl +5.7 pp 不显著（天花板）。局限：一步 Adam 近似 sign 更新、效应大且受天花板压缩；21 个留出上下文。"
+}

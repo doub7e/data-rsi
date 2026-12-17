@@ -1,0 +1,68 @@
+{
+  "id": "sft-neutral-action-choice",
+  "schema_version": 1,
+  "kind": "analysis",
+  "created_at": "2026-12-04T01:54:53.827967+00:00",
+  "status": "planned",
+  "title": "SFT 前后 · 无理由提示的观测与两个真实命令交叉",
+  "parameters": {
+    "base": "Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218",
+    "sft": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "panels": [
+      "original 48 training sources",
+      "up to 48 separate sources, fixed hash",
+      "one existing eligible TB task"
+    ],
+    "generation": false,
+    "history_conditions": [
+      "actual path early",
+      "actual path late",
+      "shared initial task and last literal prior command",
+      "shared-history equalized observations"
+    ]
+  },
+  "sources": {
+    "status": "runs/sft-neutral-action-choice/state.json",
+    "results": "runs/sft-neutral-action-choice/result.json",
+    "progress": "runs/sft-neutral-action-choice/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "事前说明与零泄漏设计",
+      "path": "runs/sft-neutral-action-choice/PROTOCOL.md"
+    },
+    {
+      "label": "冻结配对及排除",
+      "path": "runs/sft-neutral-action-choice/selection.json"
+    },
+    {
+      "label": "各来源、各方向的偏好",
+      "path": "runs/sft-neutral-action-choice/paired-preferences.jsonl"
+    },
+    {
+      "label": "结果与限制",
+      "path": "runs/sft-neutral-action-choice/REPORT.md"
+    },
+    {
+      "label": "各面板的成对数值",
+      "path": "runs/sft-neutral-action-choice/comparison.json"
+    },
+    {
+      "label": "输入 token 相同的证明",
+      "path": "runs/sft-neutral-action-choice/input-proof.json"
+    },
+    {
+      "label": "运行时设置",
+      "path": "runs/sft-neutral-action-choice/runtime.json"
+    },
+    {
+      "path": "runs/sft-neutral-action-choice/CASES.md",
+      "label": "事先固定的三个实例"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-neutral-action-h200-1204",
+    "namespace": "runai-cvlab-shuli"
+  }
+}

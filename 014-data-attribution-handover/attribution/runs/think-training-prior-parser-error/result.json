@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "unique_prior_rejections": 13,
+    "whole_replay_exact_error_matches": 13,
+    "selected_same_object_as_in_thought": 13,
+    "raw_reject_and_suffix_recover": 13
+  },
+  "report": "REPORT.md"
+}

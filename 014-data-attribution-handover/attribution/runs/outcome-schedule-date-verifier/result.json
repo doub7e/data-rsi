@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "paired_cases": 2,
+    "date_before_comment_verifier_pass": 1,
+    "last_word_verifier_pass": 0
+  },
+  "original_verifier_sha256": "bbbfe5b548e082a202f6bede2659de8bca28ed47040f508fb5e1f9f4dc9d4164",
+  "evidence": "paired-results.json"
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-07T21:30:03.872785+00:00",
+  "decision": "H1",
+  "metrics": {
+    "loop_auroc": 0.602,
+    "loop_auroc_len_strat": 0.57,
+    "spearman_old_qnorm": 0.28,
+    "spearman_think_max": -0.024,
+    "local_rho_dHq4": 0.967,
+    "local_rho_loop_rate": 0.883,
+    "old_qnorm_rho_loop_rate": 0.333,
+    "n_arms": 9
+  }
+}

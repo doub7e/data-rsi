@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-pip-alternative-panel",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T16:55:22.206281+00:00",
+  "title": "LoRIF · 同前缀重试 Python 安装 · 明确替代动作对照",
+  "parameters": {
+    "source": "same-prefix-pip-sampling",
+    "rule": "Keep all strict positives. Negatives also include completely classifiable read-only, alternative-interpreter, get-pip, and direct pip actions. Unclear execution stays unknown."
+  },
+  "sources": {
+    "status": "runs/same-prefix-pip-alternative-panel/state.json",
+    "progress": "runs/same-prefix-pip-alternative-panel/progress.json",
+    "results": "runs/same-prefix-pip-alternative-panel/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "counts.json",
+      "path": "runs/same-prefix-pip-alternative-panel/counts.json"
+    },
+    {
+      "label": "query-pack.json",
+      "path": "runs/same-prefix-pip-alternative-panel/query-pack.json"
+    },
+    {
+      "label": "实际原始话术与命令",
+      "path": "runs/same-prefix-pip-alternative-panel/REVIEW.md"
+    },
+    {
+      "label": "示例来源和真实内容",
+      "path": "runs/same-prefix-pip-alternative-panel/examples.json"
+    }
+  ]
+}

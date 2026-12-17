@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "loop-attr-reliable",
+  "title": "LoRIF · 思考失控循环 · 同前缀对比归因 · 仅可靠行索引（原训练完整覆盖的 7,558 条轨迹）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-06T14:16:32.330004+00:00",
+  "tags": [
+    "attribution",
+    "same-prefix-contrast",
+    "runaway-think",
+    "b300",
+    "cutoff-32768",
+    "reliable-subset"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-attr-reliable-1206c",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "question": "Re-run the loop attribution on the part of the B300 trajectory index that is exactly what upstream training saw",
+    "query": "unchanged: runs/loop-attr query pack and B300 query gradients (same-prefix contrast, loop minus close-and-act; 11 prefixes, 254 samples, scopes full/think/head)",
+    "index_rows": "the 7,558 rows the upstream LLaMA-Factory 32K truncation leaves whole (not in runs/trajectory-index-32k/truncation-plan.json affected); 1,879 rows excluded",
+    "index": "runs/trajectory-index/factors (unchanged factors for these rows)",
+    "solve": "per layer (G^T G + damping)^{-1}, G^T G and damping (0.5 x trace / dim) from the 7,558 rows only",
+    "reference_check": "same job solves on all 9,437 rows and must reproduce runs/loop-attr/scores-b300.npz (max diff / max < 1e-3, every row correlation > 0.9999)",
+    "evaluation": "scripts/loop_analysis.py restricted to the 7,558 rows: loop labels (31 of 70 positive rows remain), AUROC, precision@k, length-stratified AUROC, split-half, label-shuffle null, think-length baselines; comparison with runs/loop-attr restricted to the same rows",
+    "scripts": "scripts/rescore_index.py, scripts/run_rescore_index.sh, scripts/loop_analysis.py",
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9 (profile trajectory-b300)",
+    "attempts": [
+      "lorif-c-attr-reliable-1206: Failed at import (no scipy in image); attempts/attempt-1-failed.json",
+      "lorif-c-attr-reliable-1206b: resubmitted after the import fix",
+      "lorif-c-attr-reliable-1206b: Failed at the reference comparison (row-order assertion, no numbers compared); attempts/attempt-2-failed.json",
+      "lorif-c-attr-reliable-1206c: resubmitted after the fix"
+    ]
+  },
+  "sources": {
+    "status": "runs/loop-attr-reliable/state.json",
+    "progress": "runs/loop-attr-reliable/progress.json",
+    "results": "runs/loop-attr-reliable/analysis-b300-loop.json"
+  },
+  "artifacts": [
+    {
+      "label": "截断计划（哪些行被排除）",
+      "path": "runs/trajectory-index-32k/truncation-plan.json"
+    },
+    {
+      "label": "打分脚本",
+      "path": "scripts/rescore_index.py"
+    },
+    {
+      "label": "检索分析（AUROC/precision@k/split-half/null）",
+      "path": "runs/loop-attr-reliable/analysis-b300-loop.json"
+    },
+    {
+      "label": "与原排名（runs/loop-attr）的对比",
+      "path": "runs/loop-attr-reliable/ranking-comparison.json"
+    },
+    {
+      "label": "打分记录（damping、求解残差、参考复现核对）",
+      "path": "runs/loop-attr-reliable/scores-b300.json"
+    },
+    {
+      "label": "对比分数（full scope，与 scores-b300.npz index_ids 对齐）",
+      "path": "runs/loop-attr-reliable/contrast-b300-loop-full.npy"
+    },
+    {
+      "label": "逐样本分数",
+      "path": "runs/loop-attr-reliable/scores-b300.npz"
+    }
+  ],
+  "limitations": [
+    "reliable rows are shorter by construction (whole trajectory <= 32,768 tokens incl. 4 empty-think tokens per turn): 31 of the 70 loop rows and 149 of the 349 think>=20k rows remain",
+    "curvature from the subset only: the scores answer \"which of these rows\" as if the index held only them",
+    "result: on these rows the contrast ranking is stable across prefix halves (split-half rho 0.77) but does not retrieve the loop rows (AUROC 0.544, length-stratified 0.471, label-shuffle p 0.17; think-length baseline 0.892)",
+    "the score tracks row training loss (Spearman with row NLL 0.28; top-20 median NLL 0.37 vs 0.20 overall), the usual influence bias toward high-loss, high-gradient rows"
+  ],
+  "metrics": {
+    "index_rows": 7558,
+    "query_score_rows": 762,
+    "loop_positive_rows": 31,
+    "loop_auroc": 0.5443457317099303,
+    "loop_auroc_length_stratified": 0.4710702523215631,
+    "loop_auroc_within_think10k": 0.4036910669975186,
+    "loop_p_at_20": 0.0,
+    "loop_p_at_100": 0.0,
+    "think_max_baseline_loop_auroc": 0.8918988415896322,
+    "typeerror_auroc": 0.654085210238113,
+    "split_half_spearman": 0.7680800343206081,
+    "split_half_top20_overlap": 5.35,
+    "shuffle_null_loop_auroc_p": 0.17412935323383086,
+    "spearman_vs_loop_attr_common_rows": 0.9756859549260545,
+    "top20_overlap_vs_loop_attr": 12,
+    "top100_overlap_vs_loop_attr": 69,
+    "truncated_rows_share_top20": 0.0,
+    "damping_ratio_median": 0.9047691087500161,
+    "reference_check_max_rel_diff": 9.366493386754282e-08,
+    "reference_check_min_row_corr": 0.9999999999999973
+  },
+  "finished_at": "2026-12-06T14:56:22.668697+00:00"
+}

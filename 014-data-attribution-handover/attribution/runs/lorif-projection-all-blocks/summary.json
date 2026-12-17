@@ -1,0 +1,102 @@
+{
+  "dot": {
+    "s42-w0.5": {
+      "spearman": 0.1876899696048632,
+      "top10_overlap": 0.3,
+      "bottom10_overlap": 0.2,
+      "rel_l2": 2.048029578124194
+    },
+    "s42-w1": {
+      "spearman": 0.4068606165870604,
+      "top10_overlap": 0.4,
+      "bottom10_overlap": 0.3,
+      "rel_l2": 1.9004883407143196
+    },
+    "s42-w2": {
+      "spearman": 0.3432479374728615,
+      "top10_overlap": 0.5,
+      "bottom10_overlap": 0.3,
+      "rel_l2": 1.1439798285605458
+    },
+    "s42-w4": {
+      "spearman": 0.6253799392097265,
+      "top10_overlap": 0.4,
+      "bottom10_overlap": 0.6,
+      "rel_l2": 0.814831126504403
+    },
+    "s314-w0.5": {
+      "spearman": 0.4578810247503257,
+      "top10_overlap": 0.4,
+      "bottom10_overlap": 0.5,
+      "rel_l2": 1.5405502436093235
+    },
+    "s314-w1": {
+      "spearman": 0.4866478506296135,
+      "top10_overlap": 0.4,
+      "bottom10_overlap": 0.4,
+      "rel_l2": 1.4678837441812773
+    },
+    "s314-w2": {
+      "spearman": 0.5370169344333477,
+      "top10_overlap": 0.5,
+      "bottom10_overlap": 0.6,
+      "rel_l2": 1.1653267007211139
+    },
+    "s314-w4": {
+      "spearman": 0.6594659140251845,
+      "top10_overlap": 0.6,
+      "bottom10_overlap": 0.6,
+      "rel_l2": 0.8206765665442824
+    }
+  },
+  "ridge": {
+    "s42-w0.5": {
+      "spearman": 0.628419452887538,
+      "top10_overlap": 0.6,
+      "bottom10_overlap": 0.6,
+      "rel_l2": 0.7352320258011894
+    },
+    "s42-w1": {
+      "spearman": 0.7209075119409466,
+      "top10_overlap": 0.6,
+      "bottom10_overlap": 0.6,
+      "rel_l2": 0.548763670959558
+    },
+    "s42-w2": {
+      "spearman": 0.8293530178028659,
+      "top10_overlap": 0.8,
+      "bottom10_overlap": 0.8,
+      "rel_l2": 0.38894470998273234
+    },
+    "s42-w4": {
+      "spearman": 0.9061007381676074,
+      "top10_overlap": 0.8,
+      "bottom10_overlap": 0.9,
+      "rel_l2": 0.27985517087482126
+    },
+    "s314-w0.5": {
+      "spearman": 0.7221016066000869,
+      "top10_overlap": 0.7,
+      "bottom10_overlap": 0.7,
+      "rel_l2": 0.6946372333289745
+    },
+    "s314-w1": {
+      "spearman": 0.8307642205818498,
+      "top10_overlap": 0.8,
+      "bottom10_overlap": 0.6,
+      "rel_l2": 0.42462687133079163
+    },
+    "s314-w2": {
+      "spearman": 0.8636561007381676,
+      "top10_overlap": 0.7,
+      "bottom10_overlap": 0.8,
+      "rel_l2": 0.37524404525052163
+    },
+    "s314-w4": {
+      "spearman": 0.9559270516717325,
+      "top10_overlap": 0.8,
+      "bottom10_overlap": 0.9,
+      "rel_l2": 0.23774608349125104
+    }
+  }
+}

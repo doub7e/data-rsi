@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-07T18:23:34.298907+00:00",
+  "metrics": {
+    "calib_models": 11,
+    "H4_spearman": -0.491,
+    "Hq4_spearman": -0.218,
+    "H_all_spearman": -0.491,
+    "H4_any_spearman": -0.645,
+    "C_true_spearman": -0.745,
+    "H_loop_spearman": -0.418,
+    "H4_pearson": -0.758,
+    "Hq4_pearson": -0.518,
+    "C_true_pearson": -0.901,
+    "H4_A43_minus_A42": -1.007,
+    "H4_top_short_minus_base": 1.129,
+    "tracks_any": 0,
+    "one_H4_top": -3.75,
+    "one_H4_top_s2": -3.751,
+    "one_H4_ctrl_a": -1.623,
+    "one_H4_ctrl_b": -2.094,
+    "one_H4_random": 0.145,
+    "one_H4_bottom": -0.47,
+    "one_Hq4_top": -3.747,
+    "one_Hq4_top_s2": -3.758,
+    "one_Hq4_ctrl_a": -1.415,
+    "one_Hq4_ctrl_b": -2.086,
+    "one_Hq4_random": 0.238,
+    "one_Hq4_bottom": -0.391
+  },
+  "analysis": "runs/loop-hazard/analysis.json"
+}

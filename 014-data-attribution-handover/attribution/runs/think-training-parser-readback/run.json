@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "think-training-parser-readback",
+  "title": "LoRIF · 召回训练目标的原版解析器离线检查",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:57:02.993617+00:00",
+  "parameters": {
+    "input_runs": [
+      "think-repeat-common-opening-control",
+      "think-repeat-heldout-attribution"
+    ],
+    "protocol": "pinned Harbor text-only parser, raw target and exact suffix"
+  },
+  "sources": {
+    "status": "runs/think-training-parser-readback/state.json",
+    "progress": "runs/think-training-parser-readback/progress.json",
+    "results": "runs/think-training-parser-readback/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "预注册检查与输入哈希",
+      "path": "runs/think-training-parser-readback/protocol.json"
+    },
+    {
+      "label": "逐条文本与原始反馈",
+      "path": "runs/think-training-parser-readback/parser-readback.json"
+    },
+    {
+      "label": "检查结果",
+      "path": "runs/think-training-parser-readback/REPORT.md"
+    }
+  ]
+}

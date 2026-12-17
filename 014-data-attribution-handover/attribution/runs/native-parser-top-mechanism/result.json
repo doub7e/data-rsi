@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "unfiltered_index_turns": 19968,
+    "audited_turns": 3,
+    "max_rank4_replay_error": 0.0005556719175072999,
+    "max_dense_additivity_error": 0.0006401129589139742
+  },
+  "report": "REPORT.md",
+  "scores": "scores.json"
+}

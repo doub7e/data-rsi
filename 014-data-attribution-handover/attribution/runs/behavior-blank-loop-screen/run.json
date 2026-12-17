@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "behavior-blank-loop-screen",
+  "kind": "analysis",
+  "title": "LoRIF · 极端重复字符在监督中的基数",
+  "status": "planned",
+  "created_at": "2026-12-03T13:57:34.538226+00:00",
+  "parameters": {
+    "protocol": "All indexed assistant turn targets; count repeated newline runs and pre-action identical tokens."
+  },
+  "sources": {
+    "status": "runs/behavior-blank-loop-screen/state.json",
+    "results": "runs/behavior-blank-loop-screen/result.json",
+    "progress": "runs/behavior-blank-loop-screen/progress.json"
+  },
+  "artifacts": [
+    {
+      "path": "runs/behavior-blank-loop-screen/REPORT.md",
+      "label": "结果与核查"
+    },
+    {
+      "path": "runs/behavior-blank-loop-screen/source-screen.json",
+      "label": "实际监督区间、逐例重复 token 及长度基数"
+    }
+  ],
+  "job": {
+    "name": "lorif-blank-source-1203",
+    "namespace": "runai-cvlab-shuli",
+    "provider": "runai"
+  }
+}

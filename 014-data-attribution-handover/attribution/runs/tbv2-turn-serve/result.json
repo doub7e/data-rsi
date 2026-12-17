@@ -1,0 +1,7 @@
+{
+  "metrics": {
+    "gpus_released": 1
+  },
+  "served_model": "lorif-audit-coldstart-8b",
+  "reason": "single-task attribution and review complete"
+}

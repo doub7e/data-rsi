@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "top-readback-rest-training",
+  "title": "LoRIF · 去掉 query 首两 token 后的真实前三训练文本",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-04T01:15:53.964349+00:00",
+  "parameters": {
+    "query": "exact, original 71 replies minus first two weighted token losses",
+    "source": "top-readback-all-first2",
+    "entire_unfiltered_top3": [
+      8683,
+      8981,
+      12354
+    ],
+    "selection_before_interventions": [
+      {
+        "turn": 8683,
+        "score": 0.2792557991289117,
+        "positive_rank": 1
+      },
+      {
+        "turn": 8981,
+        "score": 0.2548266969316698,
+        "positive_rank": 2
+      },
+      {
+        "turn": 12354,
+        "score": 0.23500659430605195,
+        "positive_rank": 3
+      }
+    ]
+  },
+  "sources": {
+    "status": "runs/top-readback-rest-training/state.json",
+    "progress": "runs/top-readback-rest-training/progress.json",
+    "results": "runs/top-readback-rest-training/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "训练前后回执、原文与冻结对照",
+      "path": "runs/top-readback-rest-training/cases.json"
+    },
+    {
+      "label": "分段及完整改写分数",
+      "path": "runs/top-readback-rest-training/scores.json"
+    },
+    {
+      "label": "逐条结果",
+      "path": "runs/top-readback-rest-training/REPORT.md"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-rest-train-h200-1204"
+  }
+}

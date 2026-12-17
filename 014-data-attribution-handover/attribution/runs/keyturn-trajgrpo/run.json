@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-trajgrpo",
+  "kind": "training",
+  "created_at": "2026-12-10T08:41:15.722957+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 普通（轨迹级）GRPO 对照 · ColdStart-8B LoRA · 基座从头评测轨迹（训练任务 15 × 16）· 4×H200 · 3 epoch（accum=ceil(N/11)，约 33 步，与 A 对齐）",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "trajectory-grpo",
+    "baseline",
+    "training"
+  ],
+  "sources": {
+    "status": "runs/keyturn-trajgrpo/out/state.json",
+    "metrics": "runs/keyturn-trajgrpo/out/metrics.jsonl",
+    "training_data": "runs/keyturn-trajgrpo/data/train.view.jsonl"
+  },
+  "job": {
+    "name": "lorif-c-tg-train-1210",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "question": "对照基线：同一基座、同样 15 个训练任务，不挑关键 turn，直接用整条轨迹的结局奖励做普通 GRPO。关键 turn GRPO（A/B）是否比它更好？",
+    "data": "runs/keyturn-trajgrpo/code/train.sh 在容器内运行 code/traj_grpo_data.py，读取 runs/keyturn-scratch-eval-base 在 ARM_DONE（含 fill 1 补跑）时的最终 marker；只用训练任务 15 个；结局全同的任务丢弃；reward=null 的轨迹丢弃（之后若有补跑不再并入）；通过 = reward==1.0；优势 (r-mean)/(pstdev+1e-4)（按任务，对所有有分数的轨迹）；每条轨迹按只追加链切成 segment；finish_reason=length 的调用不进 loss、仍作上下文（与 A 一致）。",
+    "objective": "与 A/B 完全相同：PPO clip 0.2，k3 KL β=0.01，π_old=π_ref=基座（基座 logprob 按 content_sha1 缓存于 runs/keyturn-trajgrpo-base-cache），logprob 温度 0.6；每条轨迹 token 平均、再除以组大小。不加 KL 截断或 dual-clip（保证可比，见 smoke2 的 findings）。",
+    "hyperparameters": "runs/keyturn-grpo-a/train-config.json 的 lr 5e-5、betas (0.9, 0.99)、max_grad_norm 1.0、LoRA r64/α128、3 epoch、seed 20261209、chunk 1024；accum = ceil(N/11)，由 train.sh 在数据建好后计算写入 train-config.json（模板 train-config.template.json），每 epoch 约 11 步，与 A 的 33 步对齐。",
+    "compute": "4×H200（torchrun，LoRA 梯度 all_reduce）；预计约 1.5 h（smoke2 吞吐约 14K token/s）。",
+    "code": "runs/keyturn-trajgrpo/code（traj_grpo.py、traj_grpo_data.py、test_traj_grpo.py、run_traj_grpo.sh 与 smoke2 相同，SHA256SUMS；Astra 实现、Claude 审）",
+    "pipeline": "scripts/trajgrpo_pipeline.sh（跳板机轮询）：等 base ARM_DONE → 提交训练 → 成功后删 job → 冻结并启动第 4 组从头评测 runs/keyturn-scratch-eval-traj。日志 runs/keyturn-trajgrpo/pipeline.log",
+    "eval": "runs/keyturn-scratch-eval-traj",
+    "smoke": [
+      "runs/keyturn-trajgrpo-smoke",
+      "runs/keyturn-trajgrpo-smoke2"
+    ],
+    "caveat": "训练轨迹就是基座在从头评测中的 r1–r16（训练任务），traj 组评测时这些 trial 用同一 seed：同 seed 下采样噪声相同，训练任务上的比较更接近“训练集拟合”，比 A/B 更有利；留出任务 9 个是干净比较。"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-tg-train-1210",
+      "submitted_at": "2026-12-10T11:00:00.531785+00:00",
+      "stage": "数据构建 + 训练 + 合并（4×H200，code/train.sh）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T12:14:16.961690+00:00",
+      "note": "完成：{'steps': 33, 'n_trajectories': 223, 'n_segments': 1077}；job 已删除"
+    },
+    {
+      "at": "2026-12-10T16:01:45.549534+00:00",
+      "event": "raw training checkpoint out/ckpt.pt (2.1 GB: trainable weights + optimizer state + step, resume only) deleted per AGENTS.md after the linked evaluation keyturn-scratch-eval-traj was finalized and verified on the board. Kept: adapter-epoch1-3, merged, metrics.jsonl, train-summary.json, state.json."
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "配置模板",
+      "path": "runs/keyturn-trajgrpo/train-config.template.json"
+    },
+    {
+      "label": "代码",
+      "path": "runs/keyturn-trajgrpo/code"
+    },
+    {
+      "label": "流程日志",
+      "path": "runs/keyturn-trajgrpo/pipeline.log"
+    },
+    {
+      "label": "冒烟测试 v2",
+      "path": "runs/keyturn-trajgrpo-smoke2/run.json"
+    },
+    {
+      "label": "epoch adapters",
+      "path": "runs/keyturn-trajgrpo/out"
+    },
+    {
+      "label": "训练摘要",
+      "path": "runs/keyturn-trajgrpo/out/train-summary.json"
+    }
+  ],
+  "summary": "训练与合并完成（33 步，223 条轨迹，1077 段，4×H200）。从头评测（keyturn-scratch-eval-traj）：训练任务 0.588（基座 0.525），留出任务 0.299（基座 0.382）；traj − base 训练 +0.063 [−0.038, 0.179]、留出 −0.083 [−0.181, 0.007]；与关键 turn GRPO A 无差别。KL 尖峰（逐 token >1e4）各 epoch 2/6/5。",
+  "started_at": "2026-12-10T11:02:01.229368+00:00",
+  "finished_at": "2026-12-10T12:14:17.031439+00:00",
+  "metrics": {
+    "steps": 33,
+    "n_trajectories": 223,
+    "n_segments": 1077,
+    "loss_tokens_total": 7434288,
+    "train_loop_s": 3967,
+    "final_kl": 0.0028,
+    "spike_steps_klmax_gt_1e4": 13,
+    "max_kl_token": 3059788021760.0,
+    "max_grad_norm_preclip": 349406816.0
+  },
+  "findings": [
+    {
+      "at": "2026-12-10T12:14:38.717955+00:00",
+      "what": "KL 尖峰集中在第 2、3 个 epoch（与 A/B 同一模式）",
+      "detail": "33 步中 13 步单 token k3 KL > 1e4（各 epoch：1: 2、2: 6、3: 5）；最大在第 26 步（单 token 3.1e12，43210b08 r09 seg024，裁剪前 grad 3.5e8）与第 7 步（5.0e11）。每次尖峰几乎全部 KL 来自单个 token，ratio 均值保持约 1.000，下一步恢复。A：epoch 1/2/3 尖峰步数 0/5/1；B：0/5/3。说明同一批数据反复优化（lr 5e-5 恒定、无 warmup、π_old 固定为基座）时少数 token 被推到极低概率。",
+      "decision": "按既定可比性原则未改目标函数；已向用户提出用各 epoch adapter 检验“优化过度”假设。"
+    }
+  ],
+  "updated_at": "2026-12-10T16:01:16.273584+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "metrics": {
+    "turns_scanned": 19968,
+    "recorded_rejections": 790,
+    "full_error_exact_matches": 790,
+    "visible_accepted_after_exact_full_rejection": 758,
+    "strict_brace_capture": 718,
+    "strict_gold_distinct_rows": 255,
+    "reasoning_brace_both_replay_accepted": 353
+  },
+  "mechanism_search_counts": {
+    "not_rejected": 19178,
+    "verified_brace_capture": 718,
+    "parser_fragment_not_wholly_before_final_action": 6,
+    "no_independently_valid_terminal_action": 31,
+    "brace_only_edit_not_sufficient_within_search_budget": 33,
+    "no_first_balanced_fragment": 2
+  },
+  "preselected_8981": {
+    "turn": 8981,
+    "published_row": 440,
+    "message_index": 25,
+    "task": "swesmith-00506",
+    "target_tokens": 276,
+    "window_tokens": 13597,
+    "prior_feedback": "parser_rejected",
+    "observed_status": "parser_rejected",
+    "next_index": 26,
+    "target_sha256": "323dcb73b53ad3bcc5c0d000a064aeb17a77efaf1e654230967ddf5e1de463a1",
+    "next_feedback_sha256": "f9302a0d44a3858ff95c600afc3b7a2e124ceb377f30d666e19557ac53e67fdc",
+    "literal_brace_in_reasoning": true,
+    "recorded_error": "Invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) | Content: \"{'read', 'write'}\"",
+    "full_error": "Invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) | Content: \"{'read', 'write'}\"",
+    "visible_error": "",
+    "feedback_excerpt": "Previous response had parsing errors:\nERROR: Invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) | Content: \"{'read', 'write'}\"\nWARNINGS: - Extra text detected before JSON object\n- Extra text detected after JSON object\n\nPlease fix these issues and provide a proper JSON response.",
+    "full_exact": true,
+    "has_reasoning_wrapper": true,
+    "visible_recovers": true,
+    "mechanism_search": "verified_brace_capture",
+    "strict_brace_capture": true,
+    "proof": {
+      "error": "Invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) | Content: \"{'read', 'write'}\"",
+      "first_selected": "{'read', 'write'}",
+      "first_sha256": "c442c4f6e373edfe8de71a68baa05901695e11a564d0cf104e9a2b14453ba205",
+      "action_start": 332,
+      "action_end": 1119,
+      "action_sha256": "969aaceb75f66396373f29bfba2e0f38fc79d9d4fae2a7530a374298ea48ef8b",
+      "edits": [
+        {
+          "i": 123,
+          "old": "{",
+          "new": "("
+        },
+        {
+          "i": 139,
+          "old": "}",
+          "new": ")"
+        }
+      ],
+      "minimality": "fewest substitutions among braces in selected leading fragments",
+      "repaired_warning": "- Extra text detected before JSON object",
+      "action_commands": 1
+    }
+  },
+  "cache": "runs/behavior-scale-brace-retrieval/corpus-label-cache.json"
+}

@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "verified_conditions": 4,
+    "same_prefix_natural_responses": 2,
+    "weak_detected_fault": 0,
+    "sensitive_detected_fault": 1
+  },
+  "evidence": "sandbox-results.json"
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "loop-onestep-eval",
+  "title": "LoRIF · 思考失控循环 · 一步检验评测：6 个一步模型在 21 个留出上下文 × 24 次采样上的循环率（同种子）",
+  "kind": "evaluation",
+  "status": "succeeded",
+  "created_at": "2026-12-07T15:44:47.444668+00:00",
+  "tags": [
+    "causal-check",
+    "runaway-think",
+    "one-step",
+    "evaluation",
+    "h200"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-onestepeval-top-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-onestep-eval/state.json",
+    "results": "runs/loop-onestep-eval/result.json",
+    "evaluation_plan": "runs/loop-onestep-eval/evaluation-plan.json",
+    "progress": [
+      "runs/loop-onestep-eval/top/progress.json",
+      "runs/loop-onestep-eval/top_s2/progress.json",
+      "runs/loop-onestep-eval/ctrl_a/progress.json",
+      "runs/loop-onestep-eval/ctrl_b/progress.json",
+      "runs/loop-onestep-eval/random/progress.json",
+      "runs/loop-onestep-eval/bottom/progress.json",
+      "runs/loop-onestep-eval/base_b300/progress.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "label": "判定、配对 bootstrap 与预设主检验",
+      "path": "runs/loop-onestep-eval/result.json"
+    },
+    {
+      "label": "结果文本摘要",
+      "path": "runs/loop-onestep-eval/result.txt"
+    },
+    {
+      "label": "评分脚本",
+      "path": "scripts/loop_onestep_eval.py"
+    },
+    {
+      "label": "逐样本输出（top 臂；其余臂同目录结构）",
+      "path": "runs/loop-onestep-eval/top/samples"
+    }
+  ],
+  "parameters": {
+    "conditions": [
+      "top",
+      "top_s2",
+      "ctrl_a",
+      "ctrl_b",
+      "random",
+      "bottom",
+      "base_b300"
+    ],
+    "reused_from_loop_sft_eval": [
+      "base"
+    ],
+    "contexts": {
+      "heldout": 21,
+      "insample": 12
+    },
+    "samples": {
+      "heldout": 24,
+      "insample": 16
+    },
+    "sampling": "temperature 0.6, top_p 0.95, top_k 20, max_tokens 12288, same seeds for every condition (identical to runs/loop-sft-eval)",
+    "metric": "loop rate = share of samples that reach the cap with sentence-dup>=0.3; also act rate and completion tokens",
+    "prespecified_primary": "held-out loop rate top - mean(ctrl_a, ctrl_b) > 0 with paired context-bootstrap 95% interval excluding 0",
+    "secondary": "mean(ctrl_a, ctrl_b) - bottom > 0; top - top_s2 (replicate, expected within sampling noise); each arm - base",
+    "expected_power_note": "16 AdamW steps moved arms by 3-30 pp; one step may move loop rate by less than the ~2-3 pp context-bootstrap SE. The teacher-forced log-prob outcome (runs/loop-logprob) is the sensitive measure.",
+    "jobs": {
+      "top": "lorif-c-onestepeval-top-1207",
+      "top_s2": "lorif-c-onestepeval-tops2-1207",
+      "ctrl_a": "lorif-c-onestepeval-ctrla-1207",
+      "ctrl_b": "lorif-c-onestepeval-ctrlb-1207",
+      "random": "lorif-c-onestepeval-random-1207",
+      "bottom": "lorif-c-onestepeval-bottom-1207",
+      "base_b300": "lorif-c-onestepeval-baseb300-1207"
+    },
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "hardware": "all one-step arms and base_b300 (released model re-sampled) on B300 with the same vLLM image and seeds; runs/loop-sft-eval base was sampled on H200, so arm - base uses base_b300 and base_b300 - base is reported as a hardware check"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-onestepeval-baseb300-1207",
+      "arm": "base_b300",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T15:47Z",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-onestepeval-ctrla-1207",
+      "arm": "ctrl_a",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T15:57Z",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-onestepeval-top-1207",
+      "arm": "top",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T16:06Z",
+      "status": "succeeded"
+    },
+    {
+      "job": "lorif-c-onestepeval-tops2-1207",
+      "arm": "top_s2",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T16:17Z",
+      "status": "succeeded",
+      "note": "pod -0-0 preempted on B300 ~17:00Z (job back to Pending); pod -0-1 resumes: scripts/resample.py skips samples already written"
+    },
+    {
+      "job": "lorif-c-onestepeval-ctrlb-1207",
+      "arm": "ctrl_b",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T16:27Z",
+      "status": "succeeded",
+      "note": "pod -0-0 preempted on B300 ~17:00Z (job back to Pending); pod -0-1 resumes: scripts/resample.py skips samples already written"
+    },
+    {
+      "job": "lorif-c-onestepeval-random-1207",
+      "arm": "random",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T16:36Z",
+      "status": "succeeded",
+      "note": "pod -0-0 preempted on B300 ~17:00Z (job back to Pending); pod -0-1 resumes: scripts/resample.py skips samples already written"
+    },
+    {
+      "job": "lorif-c-onestepeval-bottom-1207",
+      "arm": "bottom",
+      "node_pool": "b300",
+      "submitted": "2026-12-07T16:41Z",
+      "status": "succeeded",
+      "note": "pod -0-0 preempted on B300 ~17:00Z (job back to Pending); pod -0-1 resumes: scripts/resample.py skips samples already written"
+    }
+  ],
+  "metrics": {
+    "loop_top": 0.917,
+    "loop_top_s2": 0.913,
+    "loop_ctrl_a": 0.806,
+    "loop_ctrl_b": 0.806,
+    "loop_random": 0.29,
+    "loop_bottom": 0.526,
+    "loop_base_b300": 0.355,
+    "top_minus_ctrl": 0.111,
+    "top_minus_ctrl_ci_lo": 0.074,
+    "top_minus_ctrl_ci_hi": 0.152,
+    "ctrl_minus_bottom": 0.28,
+    "top_minus_top_s2": 0.004,
+    "primary_passed": 1
+  },
+  "interpretation": "Pre-registered primary PASSED. One fresh-AdamW step (lr 2e-5) on 128 rows as one batch: held-out loop rate top 91.7%, top_s2 91.3% (replicate +0.4 pp [-2.4, 2.8]: seed plays no role), ctrl_a 80.6%, ctrl_b 80.6% (matched controls agree: 0.0 [-4.6, 5.6]), bottom 52.6%, random 29.0%, base on B300 35.5%. top - mean(ctrl) +11.1 pp [+7.4, +15.2], 20/21 contexts up, 0 down; ctrl - bottom +28.0 pp [+18.9, +37.3], 18/2. bottom has MORE reasoning than the controls (think_total 47.9K vs 39.7K chars) yet loops 28 pp less; random (short reasoning) slightly below base. Among the long-reasoning arms the loop rate follows the LoRIF ranking (top > matched ctrl > bottom); length alone sets the level (random). One step is not small: it moves long-reasoning arms by +17 to +56 pp. In-sample contexts (12): top - ctrl +4.4 [-2.6, +12.8], ctrl - bottom +22.1 [+11.7, +32.6]."
+}

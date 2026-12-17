@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-d0-prompt-iter",
+  "kind": "analysis",
+  "created_at": "2026-12-10T11:40:42.630307+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn 直接打分（d0）prompt 迭代 · 第 1 轮 v2/v3/v4 加规则 + 第 2 轮 v5/v6/v8 减规则 · 2A 现有 49 组 · dev 8 / test 7 context · Sonnet 会话 fork",
+  "tags": [
+    "keyturn",
+    "reward",
+    "scorer",
+    "prompt-iteration",
+    "analysis"
+  ],
+  "sources": {
+    "status": "runs/keyturn-d0-prompt-iter/state.json",
+    "results": "runs/keyturn-d0-prompt-iter/result.json"
+  },
+  "parameters": {
+    "why": "用户（2026-12-10）批准 50–75 美元 Sonnet 预算：在已有 turn 采样上迭代直接打分 prompt。",
+    "baseline": "v1 = runs/keyturn-reward-2a 的 d0 分数（score-direct-v1，fork 投了该 K 的 localize-v3 会话）：全部 49 组 Pearson 0.317 [0.155, 0.491]",
+    "error_analysis": "2A 误差分析（全部 context 上做出）：(1) 继承定位会话可能错误的诊断（recover-accuracy-log：被认为是故障的紧凑 JSON、时间戳顺序其实不影响通过）；(2) 偏好大胆的根因修复、低估检查类步骤（43210b08）；(3) p_pass 区间压缩。",
+    "versions": {
+      "v2": "v2-skeptic：诊断只是假设；先区分任务明确要求与自己的推断；只按确信测试会检查的程度扣分",
+      "v3": "v3-trajectory：这只是长 episode 的一步；只读/检查步骤打在平均附近，不因“还没修”排在大胆改动之下；改动只有可能正确且持久才给高分",
+      "v4": "v2 + v3 两段都加"
+    },
+    "design": "每个新版本与 2A 的 d0 完全相同地发送：同一 localize-v3 会话的 fork、同样的回复与固定顺序，只差 prompt 文本（以及 CLI 版本 2.1.339→当前）。组 = 2A 中已打分的 d0 组（49 组；4 个被安全过滤中断的组仍排除）。",
+    "split": "预先登记：形成假设时检查过的 3 个 context（recover-accur、43210b08-43ab、7b5c7cbb-5182）放 dev；其余 12 个用 seed 20261210 打乱，5 个进 dev、7 个进 test（split.json）。",
+    "rule": "预先登记：v2、v3、v4 只在 dev 上打分；dev 平均 Pearson 最高的版本若在 dev 上优于 v1，才在 test 上打分；仅当 test 上配对差 vN−v1（context bootstrap 95% CI）下界 > 0 才采用。dev 上的提升会因 3 个最差 context 被强制放入 dev 而偏高（回归均值），所以只以 test 结论为准。",
+    "metric": "组内 Pearson(p_pass, 通过)（GRPO 可用行），context 等权平均；次要 AUC。复用 keyturn_reward2a.metrics_for / boot_mean。",
+    "budget": "50–75 美元；脚本在累计花费超过 75 美元后停止新调用。预计 dev 约 27 组 × 3 版本 + test 约 22 组 × 1 版本，单次约 0.56 美元，共约 55 美元。 第 2 轮：用户（2026-12-10）取消预算上限，脚本去掉了花费停止。",
+    "refusals": "安全过滤拒答只记录一次，不重试、不改写、不换模型；配对比较只用两版都有分数的组。",
+    "code": "scripts/keyturn_d0_iter.py；prompts 冻结在 runs/keyturn-d0-prompt-iter/prompts/（sha256.json）；失败分析 scripts/keyturn_d0_failure.py",
+    "round2": {
+      "why": "用户（2026-12-10）：继续迭代，但规则越复杂不一定越好；先分析打分在哪些情况下严重失败。第 1 轮加规则（v2–v4）在 test 上无提升，拒答增多。",
+      "failure_analysis": "37 个有信息的组（dev+test，v1 分数）：组内 Pearson 与组内分数极差相关 0.69、与平均 p_pass 相关 0.76；极差 < 40 的 13 组平均 r ≈ 0，极差 ≥ 40 的 24 组平均 r 0.63。失败类型：(A) 题面比测试严格（recover-accuracy-log 题面要求紧凑、按时间排序的 JSON，但不满足的输出也通过）——打分器忠实于题面，prompt 改不了；(B) 回复无法区分（7b5c7cbb|b 全是检查类回复，分数 9–13 挤在一起，结果近似噪声）；(C) 偏好大胆修复、低估检查（43210b08|bt）。详见 failure-analysis.md。",
+      "versions": {
+        "v5": "v5-minimal：只保留情境说明（同一策略从同一前缀重采 N 次、继续到结束、隐藏测试判定、截断回复不执行）和一句“估计每个回复之后通过的概率”；删掉全部判断规则和“利用你对原始运行的所有了解”。",
+        "v6": "v6-relative：同 v5 的情境，但要求与本列表的典型回复比较：score 50 = 与典型回复同样可能通过，越高越可能；输出键为 score（Pearson/AUC 对仿射变换不变，可直接与 v1 比）。",
+        "v8": "v8-noanchor：v1 只删掉“Use everything you know about this episode, including what went wrong after call K in the original run.”这一句（检验对原始运行失败的锚定）。"
+      },
+      "rule": "预先登记（第 2 轮）：v5、v6、v8 在同一 dev 上打分；dev 平均 Pearson 最高者若在 dev 上优于 v1，才在 test 上打分；仅当 test 配对差 vN−v1 的 95% CI 下界 > 0 才采用。这是第 2 次看 test（第 1 轮看过 v4），存在多重比较，结论需更保守。",
+      "prompts_sha256": {
+        "v5": "e2590aef8df7b70696417ee79140364de9c991bbafb6bfda8aef8d4de772d875",
+        "v6": "d652576960c61a90fca070f4bdfd7b6c3105af7ff0ce38e4131f3a4fc987e7b5",
+        "v8": "13460c152561ca7a1408e5e1dc23dbef86af8bec79aa62a9388b952a1600cd8f"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "stage": "dev 打分 v2/v3/v4（各 4 并发，本地 Claude CLI）",
+      "submitted_at": "2026-12-10T11:42:26.297053+00:00",
+      "note": "首批 10 次调用后曾暂停约 5 分钟重新估算花费（val 组 24 个回复、单次约 1.3 美元）；按实际组大小估算总计约 62 美元，在 75 美元上限内后继续；已完成的 10 组保留；dev 完成：v2 23/25、v3 19/25、v4 23/25 组有分数（其余为安全过滤中断，按规则只记录一次）",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T11:46:57.702558+00:00"
+    },
+    {
+      "stage": "test 打分 v4（4 并发）",
+      "submitted_at": "2026-12-10T11:46:57.702558+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T11:50:59.626413+00:00",
+      "note": "test 完成：19/24 组有分数（3 组安全过滤中断，2 组输出缺回复——均按规则只记录一次，不重试）"
+    },
+    {
+      "stage": "第 2 轮 dev 打分 v5/v6/v8（各 4 并发，本地 Claude CLI）",
+      "submitted_at": "2026-12-10T14:06:39.388591+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T14:10:41.876497+00:00",
+      "note": "dev 完成：v5 25/25、v6 24/25（949155ae-3b77|a 被安全过滤中断，只记录一次）、v8 25/25。dev Pearson 差 vN−v1：v5 +0.016 [−0.030, 0.081]，v6 −0.020 [−0.071, 0.033]，v8 +0.033 [−0.018, 0.107]。按规则 v8（dev 最高且优于 v1）上 test。"
+    },
+    {
+      "stage": "第 2 轮 test 打分 v8（4 并发）",
+      "submitted_at": "2026-12-10T14:10:41.876518+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T14:15:15.582918+00:00",
+      "note": "test 完成：24/24 组有分数。v8 − v1 Pearson −0.011 [−0.026, 0.002]（7 胜 17 负），不采用。"
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "划分",
+      "path": "runs/keyturn-d0-prompt-iter/split.json"
+    },
+    {
+      "label": "prompts",
+      "path": "runs/keyturn-d0-prompt-iter/prompts"
+    },
+    {
+      "label": "2A 基线",
+      "path": "runs/keyturn-reward-2a/run.json"
+    },
+    {
+      "label": "dev 结果",
+      "path": "runs/keyturn-d0-prompt-iter/result-dev.json"
+    },
+    {
+      "label": "结果",
+      "path": "runs/keyturn-d0-prompt-iter/result.json"
+    },
+    {
+      "path": "runs/keyturn-d0-prompt-iter/failure-analysis.md",
+      "label": "失败分析与第 2 轮报告"
+    },
+    {
+      "path": "runs/keyturn-d0-prompt-iter/failure-analysis.json",
+      "label": "失败分析数据（逐组统计、优势对齐）"
+    }
+  ],
+  "summary": "两轮迭代均为阴性，保留 v1。第 1 轮（加规则）v4 test +0.016 [−0.015, 0.056]；第 2 轮（减规则）dev 上 v5 +0.016、v6 −0.020、v8 +0.033，v8 test −0.011 [−0.026, 0.002]。失败分析：打分失败集中在分数挤在一起的难任务组（极差 < 40 的组平均 Pearson ≈ 0，≥ 40 的为 0.63）；v6 把这些组的分数拉开（极差 19→33）却没分得更对——挤在一起是信息不足的结果。离线检验：打分奖励只减组均值、不除组内标准差时，与真实结局优势的余弦从 0.362 升到 0.469（+0.107 [0.045, 0.165]），在 7 个版本上都重复。报告：runs/keyturn-d0-prompt-iter/failure-analysis.md。花费 111.14 美元（第 2 轮无预算上限）。",
+  "started_at": "2026-12-10T11:42:26.297053+00:00",
+  "findings": [
+    {
+      "at": "2026-12-10T11:46:57.702558+00:00",
+      "what": "dev 结果（选择用）",
+      "detail": "dev 8 context：v1 Pearson 0.158（25 组）；v2 0.214（23 组），配对 v2−v1 +0.033 [−0.010, 0.095]；v3 0.217（19 组），+0.054 [−0.002, 0.132]；v4 0.226（23 组），+0.046 [−0.025, 0.134]。v3 被安全过滤中断 6 次，v2/v4 各 2 次（d0dda5fa|b、pandas-sql-qu|b）。",
+      "decision": "按预先登记规则（dev 平均 Pearson 最高且优于 v1）选 v4 进入 test；v4 同时避免了 v3 的高拒答率。"
+    },
+    {
+      "at": "2026-12-10T11:50:59.626413+00:00",
+      "what": "test 结果（决定用）：v4 未达到采用标准",
+      "detail": "test 7 context：v1 Pearson 0.499（24 组）；v4 0.517（19 组）；配对 v4−v1 +0.016 [−0.015, 0.056]（9 胜 10 负），CI 含 0，按预先登记规则不采用。次要指标 AUC +0.023 [0.000, 0.046]（10 胜 5 负），边界。v4 在 test 上 3 组被安全过滤中断、2 组输出缺回复（jsonl-aggrega|val 23/24、1d7ab372|b 15/16），配对比较只用两版都有分数的 19 组。",
+      "decision": "保留 v1 作为直接打分 prompt。三种针对性改写在 dev 上提升 0.03–0.05、test 上 0.02，均不显著：已识别的偏差不是 d0 误差的主要来源；新版本拒答/格式失败略多（dev v2 2、v3 6、v4 2 组；test v4 5 组）。"
+    },
+    "第 2 轮（减规则）：v5-minimal、v6-relative、v8-noanchor 在 dev 上相对 v1 为 +0.016 / −0.020 / +0.033；v8 test −0.011 [−0.026, 0.002]，不采用。两轮 6 个版本的 dev 提升都没在 test 上重现。",
+    "失败集中在分数挤在一起的组：37 组（≥2 通过且 ≥2 失败）中极差 < 40 的 13 组平均 Pearson ≈ 0，≥ 40 的 24 组 0.63；组内 Pearson 与极差相关 0.70、与组平均分 0.76；整体偏悲观（约 18 分）在两类组中相同，不是原因。",
+    "三类失败：(A) 题面比测试严格（recover-accuracy-log：按时间戳排序不被测试检查），prompt 改不了；(B) 回复不可分辨（7b5c7cbb|b，分数 9–13）；(C) 偏好大胆修复、低估检查（43210b08|bt：检查类 8 个中 5 个通过却只得 18–23 分）。",
+    "v6 在 v1 极差 < 40 的 14 个 dev 组上把平均极差从 19 拉到 33，平均 Pearson 仍为 −0.08（v1 −0.06）：拉开分数不等于分得更对。",
+    "探索性离线检验：打分奖励的优势只减组均值、不除组内标准差，与真实结局优势 y−ȳ 的余弦 0.469 vs 0.362（+0.107 [0.045, 0.165]，v1，49 组）；标准差下限 20 为 +0.101；7 个版本都重复（+0.07 至 +0.11）。建议 B 类打分奖励不除标准差或设下限；需训练验证。"
+  ],
+  "metrics": {
+    "dev_v1_pearson": 0.158,
+    "dev_v2_pearson": 0.214,
+    "dev_v2-v1_pearson": 0.033,
+    "dev_v3_pearson": 0.217,
+    "dev_v3-v1_pearson": 0.054,
+    "dev_v4_pearson": 0.226,
+    "dev_v4-v1_pearson": 0.046,
+    "test_v1_pearson": 0.499,
+    "test_v4_pearson": 0.517,
+    "test_v4-v1_pearson": 0.016,
+    "api_cost_usd": 111.14,
+    "test_v4_minus_v1_pearson": 0.016,
+    "test_v4_minus_v1_auc": 0.023,
+    "dev_v5_pearson": 0.174,
+    "dev_v5-v1_pearson": 0.016,
+    "dev_v6_pearson": 0.131,
+    "dev_v6-v1_pearson": -0.02,
+    "dev_v8_pearson": 0.191,
+    "dev_v8-v1_pearson": 0.033,
+    "test_v8_pearson": 0.488,
+    "test_v8-v1_pearson": -0.011,
+    "adv_cos_std_v1": 0.362,
+    "adv_cos_center_v1": 0.469
+  },
+  "finished_at": "2026-12-10T14:15:15.588224+00:00"
+}

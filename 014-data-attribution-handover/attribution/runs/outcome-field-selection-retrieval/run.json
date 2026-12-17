@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "outcome-field-selection-retrieval",
+  "title": "LoRIF · 提取末字段 · 训练机会、原文与对照",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T13:43:32.321902+00:00",
+  "parameters": {
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "data_revision": "261a70c35c0b16327c01a745ab65cc5651fb00d9",
+    "config": "configs/outcome-field-selection.json"
+  },
+  "sources": {
+    "status": "runs/outcome-field-selection-retrieval/state.json",
+    "results": "runs/outcome-field-selection-retrieval/result.json",
+    "progress": "runs/outcome-field-selection-retrieval/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "冻结口径",
+      "path": "runs/outcome-audit-round2/PROTOCOL.md"
+    },
+    {
+      "label": "结果及实例",
+      "path": "runs/outcome-field-selection-retrieval/REPORT.md"
+    },
+    {
+      "label": "H200 数字及排名",
+      "path": "runs/outcome-field-selection-retrieval/outcome-field-selection-attribution.json"
+    },
+    {
+      "label": "B300 数字及排名",
+      "path": "runs/outcome-field-selection-retrieval/outcome-field-selection-b300.json"
+    },
+    {
+      "label": "原始头部人工复核",
+      "path": "runs/outcome-field-selection-retrieval/RAW_HEADS.md"
+    },
+    {
+      "label": "前十二名逐条语义核验",
+      "path": "runs/outcome-field-selection-retrieval/RAW_HEADS.md"
+    },
+    {
+      "label": "24 个原始排名与动作证据",
+      "path": "runs/outcome-field-selection-retrieval/raw-heads-readback.json"
+    }
+  ]
+}

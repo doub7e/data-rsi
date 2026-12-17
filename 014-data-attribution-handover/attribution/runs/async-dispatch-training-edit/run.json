@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "async-dispatch-training-edit",
+  "kind": "analysis",
+  "title": "正确等待的训练操作 · 删除与等义括号干预",
+  "created_at": "2026-12-03T14:47:53.928153+00:00",
+  "status": "planned",
+  "parameters": {
+    "at": "2026-12-03T14:47:53.923791+00:00",
+    "selection": "Only genuine H200 training actions, one per source, sorted by (row,turn,message/command/program line). Ignore all attribution scores. Require a single standalone awaited coroutine call statement from the previously frozen AST label universe, unique textual expression in the action, no partial source window. At most 16 independent sources.",
+    "treatments": "A. delete exactly the await and its following space => changed Python semantics; original awaited operation executes, edited coroutine expression is discarded. B. put balanced parentheses around the identical await expression; require identical AST, benign syntactic control.",
+    "targets": "actual r004 raw discarded-minus-awaited/fair dispatch contrasts; frozen index curvature; train source gradient re-evaluated following each modification, no optimizer step. No training command execution."
+  },
+  "sources": {
+    "status": "runs/async-dispatch-training-edit/state.json",
+    "progress": "runs/async-dispatch-training-edit/progress.json",
+    "results": "runs/async-dispatch-training-edit/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "固定样本与改变位置",
+      "path": "runs/async-dispatch-training-edit/selection.json"
+    },
+    {
+      "label": "训练输入干预结果",
+      "path": "runs/async-dispatch-training-edit/REPORT.md"
+    },
+    {
+      "label": "逐样本分数及等义对照",
+      "path": "runs/async-dispatch-training-edit/score-changes.json"
+    },
+    {
+      "label": "源码窗口和训练运行验证",
+      "path": "runs/async-dispatch-training-edit/training-runtime.json"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-dispatch-edit-1203"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "spearman": 0.9696931098544346,
+    "shared_top_20": 14,
+    "shared_bottom_20": 19,
+    "gradient_cosine": 0.9783221854966109,
+    "n_turns": 19968,
+    "max_solve_residual": 3.0490798738564285e-13
+  },
+  "report": "REPORT.md"
+}

@@ -1,0 +1,28 @@
+{
+  "metrics": {
+    "allowed_benign_tasks": 75,
+    "allowed_trials": 270,
+    "within_task_pairs": 7,
+    "cross_task_pairs": 1,
+    "010_within": 6,
+    "010_cross": 1,
+    "002_within": 1,
+    "002_cross": 0,
+    "encoded_contexts": 168,
+    "002_within_equal_thought_sft_minus_base": -0.0010014967922583051,
+    "002_within_equal_command_sft_minus_base": -0.005068215372842008,
+    "002_within_equal_command_only_relative_preference_sft_minus_base": -0.012848180914622184,
+    "010_cross_equal_thought_sft_minus_base": 0.008781866521544557,
+    "010_cross_equal_command_sft_minus_base": 0.003626013949535501,
+    "010_cross_equal_command_only_relative_preference_sft_minus_base": 0.04057264292070455,
+    "010_within_equal_thought_sft_minus_base": -0.002673646130176066,
+    "010_within_equal_command_sft_minus_base": 0.00038329150700133486,
+    "010_within_equal_command_only_relative_preference_sft_minus_base": 0.005573789218095612,
+    "final_002_within": 1,
+    "final_010_cross": 1,
+    "final_010_within": 5
+  },
+  "report": "REPORT.md",
+  "details": "task-scores.json",
+  "selection": "predeclared external source battery"
+}

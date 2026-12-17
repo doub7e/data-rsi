@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-07T21:38:01.916742+00:00",
+  "metrics": {
+    "rows": 256,
+    "pearson_dec_vs_full": 0.9996,
+    "pearson_dec_vs_stored": 0.9492,
+    "hz_top_close_after_dot_pct": -31.6,
+    "hz_top_think_after_dot_pct": 126.7,
+    "hz_top_think_other_pct": 8.4,
+    "hz_top_action_pct": -2.1,
+    "hz_bot_close_after_dot_pct": 109.1,
+    "hz_bot_think_after_dot_pct": -36.4,
+    "hz_bot_think_other_pct": 19.1,
+    "hz_bot_action_pct": -0.6
+  }
+}

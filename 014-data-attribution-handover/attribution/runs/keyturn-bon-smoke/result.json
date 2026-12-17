@@ -1,0 +1,233 @@
+{
+  "metrics": {
+    "trials_done": 8,
+    "trials_planned": 8,
+    "full_pass": 1,
+    "missing_reward": 0,
+    "by_context": {
+      "css-retry": {
+        "done": 2,
+        "pass": 1,
+        "missing": 0
+      },
+      "datacenter": {
+        "done": 2,
+        "pass": 0,
+        "missing": 0
+      },
+      "flood": {
+        "done": 2,
+        "pass": 0,
+        "missing": 0
+      },
+      "mlflow": {
+        "done": 2,
+        "pass": 0,
+        "missing": 0
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "css-retry--full-replay",
+      "context": "css-retry",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "candidate": null,
+      "kind": "replay",
+      "key_call": 3,
+      "n_canned": 7,
+      "seed": 1799000000,
+      "spec": "runs/keyturn-bon-smoke/specs/css-retry--full-replay.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/css-retry--full-replay/7871a8ce-166a-4b02-9268-5ced8412__vZz7ti6",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:35:16.161105+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "css-retry--s024",
+      "context": "css-retry",
+      "task": "7871a8ce-166a-4b02-9268-5ced8412",
+      "candidate": 24,
+      "kind": "cand",
+      "key_call": 3,
+      "n_canned": 4,
+      "seed": 1624000000,
+      "spec": "runs/keyturn-bon-smoke/specs/css-retry--s024.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/css-retry--s024/7871a8ce-166a-4b02-9268-5ced8412__5BZPEAz",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:41:59.130139+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 1.0
+        }
+      ]
+    },
+    {
+      "id": "datacenter--full-replay",
+      "context": "datacenter",
+      "task": "35e44800-91e3-49cf-92a6-0a714bab",
+      "candidate": null,
+      "kind": "replay",
+      "key_call": 2,
+      "n_canned": 6,
+      "seed": 1599000000,
+      "spec": "runs/keyturn-bon-smoke/specs/datacenter--full-replay.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/datacenter--full-replay/35e44800-91e3-49cf-92a6-0a714bab__b85fNCB",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:35:16.947317+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "datacenter--s007",
+      "context": "datacenter",
+      "task": "35e44800-91e3-49cf-92a6-0a714bab",
+      "candidate": 7,
+      "kind": "cand",
+      "key_call": 2,
+      "n_canned": 3,
+      "seed": 1407000000,
+      "spec": "runs/keyturn-bon-smoke/specs/datacenter--s007.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/datacenter--s007/35e44800-91e3-49cf-92a6-0a714bab__6wkykmG",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:40:01.873055+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "flood--full-replay",
+      "context": "flood",
+      "task": "flood-monitoring-basic",
+      "candidate": null,
+      "kind": "replay",
+      "key_call": 3,
+      "n_canned": 21,
+      "seed": 1399000000,
+      "spec": "runs/keyturn-bon-smoke/specs/flood--full-replay.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/flood--full-replay/flood-monitoring-basic__iJuWE8p",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:36:56.782893+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "flood--s021",
+      "context": "flood",
+      "task": "flood-monitoring-basic",
+      "candidate": 21,
+      "kind": "cand",
+      "key_call": 3,
+      "n_canned": 4,
+      "seed": 1221000000,
+      "spec": "runs/keyturn-bon-smoke/specs/flood--s021.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/flood--s021/flood-monitoring-basic__XvYoAvL",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:37:49.426159+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "mlflow--full-replay",
+      "context": "mlflow",
+      "task": "mlflow-register",
+      "candidate": null,
+      "kind": "replay",
+      "key_call": 2,
+      "n_canned": 7,
+      "seed": 1199000000,
+      "spec": "runs/keyturn-bon-smoke/specs/mlflow--full-replay.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/mlflow--full-replay/mlflow-register__aqjgdVz",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:44:19.455366+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "id": "mlflow--s007",
+      "context": "mlflow",
+      "task": "mlflow-register",
+      "candidate": 7,
+      "kind": "cand",
+      "key_call": 2,
+      "n_canned": 3,
+      "seed": 1007000000,
+      "spec": "runs/keyturn-bon-smoke/specs/mlflow--s007.json",
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 0.0,
+      "finished": true,
+      "trial_dir": "runs/keyturn-bon-smoke/jobs/mlflow--s007/mlflow-register__CkWjCwu",
+      "attempts": [
+        {
+          "attempt": 0,
+          "at": "2026-12-08T23:51:07.403614+00:00",
+          "endpoint": "http://172.16.119.252:8000/v1",
+          "exception": null,
+          "reward": 0.0
+        }
+      ]
+    }
+  ],
+  "score_policy": "raw verifier reward; missing stays null"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "lorif-rank-calibration",
+  "created_at": "2026-12-04T00:30:31.187898+00:00",
+  "kind": "analysis",
+  "status": "planned",
+  "title": "LoRIF · 全库谱秩与训练梯度压缩秩的独立数值校准",
+  "parameters": {
+    "curvature_ranks": [
+      32,
+      128,
+      256,
+      512
+    ],
+    "storage_ranks": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "queries": [
+      [
+        "parser",
+        "behavior-scale-all-draws-attribution",
+        "full__hard_rejection__mean"
+      ],
+      [
+        "warning",
+        "behavior-scale-all-draws-attribution",
+        "full__warning_vs_strict__mean"
+      ],
+      [
+        "heredoc",
+        "behavior-scale-format-attribution",
+        "action__python_heredoc__mean"
+      ],
+      [
+        "field",
+        "outcome-field-selection-attribution",
+        "action__natural__mean"
+      ]
+    ],
+    "rank_reference": "FP64 direct regularized solve on all 19968 stored projected rank-4 factors",
+    "gradient_reference": "uncompressed projected gradients on 192 score-blind held-in/held-out turns"
+  },
+  "sources": {
+    "status": "runs/lorif-rank-calibration/state.json",
+    "results": "runs/lorif-rank-calibration/result.json",
+    "progress": "runs/lorif-rank-calibration/progress.json"
+  },
+  "artifacts": [
+    {
+      "label": "预注册与准据",
+      "path": "runs/lorif-rank-calibration/PROTOCOL.md"
+    },
+    {
+      "label": "谱秩全库比较",
+      "path": "runs/lorif-rank-calibration/curvature-metrics.json"
+    },
+    {
+      "label": "真实梯度面板压缩比较",
+      "path": "runs/lorif-rank-calibration/storage-metrics.json"
+    },
+    {
+      "label": "校准结论",
+      "path": "runs/lorif-rank-calibration/REPORT.md"
+    },
+    {
+      "label": "结果对照图",
+      "path": "runs/lorif-rank-calibration/rank-sensitivity.png"
+    }
+  ],
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-rank-cal-h200-1204-r2"
+  }
+}

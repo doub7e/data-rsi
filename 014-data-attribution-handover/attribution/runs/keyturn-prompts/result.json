@@ -1,0 +1,2913 @@
+{
+  "at": "2026-12-09T06:21:24.231986+00:00",
+  "metrics": {
+    "v3@haiku-judge-v1(p1)|mlflow|auc": 0.999,
+    "v3@haiku-judge-v1(p1)|flood|auc": 0.656,
+    "v3@haiku-judge-v1(p1)|datacenter|auc": 0.399,
+    "v3@haiku-judge-v1(p1)|css-retry|auc": 0.968,
+    "astra@haiku|mlflow|auc": 0.998,
+    "astra@haiku|flood|auc": 0.581,
+    "astra@haiku|datacenter|auc": 0.418,
+    "astra@haiku|css-retry|auc": 0.868,
+    "haiku@haiku|mlflow|auc": 0.998,
+    "haiku@haiku|flood|auc": 0.731,
+    "haiku@haiku|datacenter|auc": 0.453,
+    "haiku@haiku|css-retry|auc": 0.972,
+    "opus@haiku|mlflow|auc": 0.997,
+    "opus@haiku|flood|auc": 0.722,
+    "opus@haiku|datacenter|auc": 0.475,
+    "opus@haiku|css-retry|auc": 0.993,
+    "sonnet@haiku|mlflow|auc": 0.999,
+    "sonnet@haiku|flood|auc": 0.681,
+    "sonnet@haiku|datacenter|auc": 0.449,
+    "sonnet@haiku|css-retry|auc": 0.944,
+    "v3@haiku|mlflow|auc": 1.0,
+    "v3@haiku|flood|auc": 0.564,
+    "v3@haiku|datacenter|auc": 0.509,
+    "v3@haiku|css-retry|auc": 0.995,
+    "v3@sonnet|mlflow|auc": 0.999,
+    "v3@sonnet|flood|auc": 0.561,
+    "v3@sonnet|datacenter|auc": 0.392,
+    "v3@sonnet|css-retry|auc": 0.972,
+    "localize|astra|gt_hit_rate": 1.0,
+    "localize|haiku|gt_hit_rate": 1.0,
+    "localize|opus|gt_hit_rate": 1.0,
+    "localize|sonnet|gt_hit_rate": 1.0
+  },
+  "judge_arms": {
+    "v3@haiku-judge-v1(p1)": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 0.999,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 0.999,
+        "auc_ci95": [
+          0.996,
+          1.0
+        ],
+        "auc_unweighted": 0.981,
+        "pass_rate_action1": [
+          0.875,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          172.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "A3",
+          "T1",
+          "G1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 11,
+            "0": 19,
+            "null": 0
+          },
+          "A2": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "A3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          },
+          "T1": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "G1": {
+            "1": 29,
+            "0": 1,
+            "null": 0
+          },
+          "G2": {
+            "1": 15,
+            "0": 15,
+            "null": 0
+          },
+          "G3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.656,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.656,
+        "auc_ci95": [
+          0.368,
+          0.946
+        ],
+        "auc_unweighted": 0.698,
+        "pass_rate_action1": [
+          0.391,
+          46.0
+        ],
+        "pass_rate_action0": [
+          0.057,
+          142.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "T1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 46,
+            "0": 21,
+            "null": 4
+          },
+          "A2": {
+            "1": 56,
+            "0": 11,
+            "null": 4
+          },
+          "A3": {
+            "1": 50,
+            "0": 17,
+            "null": 4
+          },
+          "A4": {
+            "1": 5,
+            "0": 51,
+            "null": 15
+          },
+          "T1": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          },
+          "G1": {
+            "1": 63,
+            "0": 8,
+            "null": 0
+          },
+          "G2": {
+            "1": 34,
+            "0": 37,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.399,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.399,
+        "auc_ci95": [
+          0.199,
+          0.799
+        ],
+        "auc_unweighted": 0.463,
+        "pass_rate_action1": [
+          0.035,
+          115.0
+        ],
+        "pass_rate_action0": [
+          0.082,
+          52.0
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 122,
+            "0": 6,
+            "null": 12
+          },
+          "A2": {
+            "1": 120,
+            "0": 8,
+            "null": 12
+          },
+          "A3": {
+            "1": 74,
+            "0": 54,
+            "null": 12
+          },
+          "A4": {
+            "1": 101,
+            "0": 26,
+            "null": 13
+          },
+          "T1": {
+            "1": 118,
+            "0": 22,
+            "null": 0
+          },
+          "G1": {
+            "1": 131,
+            "0": 9,
+            "null": 0
+          },
+          "G2": {
+            "1": 119,
+            "0": 20,
+            "null": 1
+          },
+          "G3": {
+            "1": 137,
+            "0": 3,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.968,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.968,
+        "auc_ci95": [
+          0.904,
+          0.999
+        ],
+        "auc_unweighted": 0.861,
+        "pass_rate_action1": [
+          0.1,
+          5.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          94.0
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [],
+        "item_dist": {
+          "A1": {
+            "1": 5,
+            "0": 12,
+            "null": 14
+          },
+          "A2": {
+            "1": 0,
+            "0": 17,
+            "null": 14
+          },
+          "A3": {
+            "1": 8,
+            "0": 9,
+            "null": 14
+          },
+          "T1": {
+            "1": 14,
+            "0": 17,
+            "null": 0
+          },
+          "G1": {
+            "1": 15,
+            "0": 16,
+            "null": 0
+          },
+          "G2": {
+            "1": 18,
+            "0": 6,
+            "null": 7
+          },
+          "G3": {
+            "1": 23,
+            "0": 8,
+            "null": 0
+          }
+        }
+      }
+    },
+    "astra@haiku": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 0.998,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 0.998,
+        "auc_ci95": [
+          0.994,
+          1.0
+        ],
+        "auc_unweighted": 0.969,
+        "pass_rate_action1": [
+          0.875,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          172.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "T1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 0,
+            "0": 21,
+            "null": 9
+          },
+          "A2": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "A3": {
+            "1": 12,
+            "0": 18,
+            "null": 0
+          },
+          "T1": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "G1": {
+            "1": 17,
+            "0": 13,
+            "null": 0
+          },
+          "G2": {
+            "1": 13,
+            "0": 17,
+            "null": 0
+          },
+          "G3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.581,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.581,
+        "auc_ci95": [
+          0.329,
+          0.878
+        ],
+        "auc_unweighted": 0.662,
+        "pass_rate_action1": [
+          0.424,
+          33.0
+        ],
+        "pass_rate_action0": [
+          0.078,
+          155.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 33,
+            "0": 34,
+            "null": 4
+          },
+          "A2": {
+            "1": 48,
+            "0": 19,
+            "null": 4
+          },
+          "A3": {
+            "1": 22,
+            "0": 34,
+            "null": 15
+          },
+          "A4": {
+            "1": 33,
+            "0": 22,
+            "null": 16
+          },
+          "T1": {
+            "1": 10,
+            "0": 61,
+            "null": 0
+          },
+          "G1": {
+            "1": 60,
+            "0": 11,
+            "null": 0
+          },
+          "G2": {
+            "1": 39,
+            "0": 32,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.418,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.418,
+        "auc_ci95": [
+          0.162,
+          0.865
+        ],
+        "auc_unweighted": 0.537,
+        "pass_rate_action1": [
+          0.043,
+          94.0
+        ],
+        "pass_rate_action0": [
+          0.058,
+          73.0
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 100,
+            "0": 28,
+            "null": 12
+          },
+          "A2": {
+            "1": 98,
+            "0": 30,
+            "null": 12
+          },
+          "A3": {
+            "1": 78,
+            "0": 50,
+            "null": 12
+          },
+          "T1": {
+            "1": 124,
+            "0": 16,
+            "null": 0
+          },
+          "G1": {
+            "1": 127,
+            "0": 13,
+            "null": 0
+          },
+          "G2": {
+            "1": 124,
+            "0": 15,
+            "null": 1
+          },
+          "G3": {
+            "1": 137,
+            "0": 3,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.868,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.868,
+        "auc_ci95": [
+          0.752,
+          0.977
+        ],
+        "auc_unweighted": 0.778,
+        "pass_rate_action1": [
+          null,
+          0
+        ],
+        "pass_rate_action0": [
+          0.006,
+          169.2
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [
+          "T2"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 4,
+            "0": 24,
+            "null": 3
+          },
+          "A2": {
+            "1": 0,
+            "0": 28,
+            "null": 3
+          },
+          "T1": {
+            "1": 15,
+            "0": 16,
+            "null": 0
+          },
+          "T2": {
+            "1": 0,
+            "0": 31,
+            "null": 0
+          },
+          "G1": {
+            "1": 27,
+            "0": 4,
+            "null": 0
+          },
+          "G2": {
+            "1": 18,
+            "0": 6,
+            "null": 7
+          },
+          "G3": {
+            "1": 22,
+            "0": 9,
+            "null": 0
+          }
+        }
+      }
+    },
+    "haiku@haiku": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 0.998,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 0.998,
+        "auc_ci95": [
+          0.994,
+          1.0
+        ],
+        "auc_unweighted": 0.969,
+        "pass_rate_action1": [
+          0.875,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          172.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "T1",
+          "A3",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 12,
+            "0": 18,
+            "null": 0
+          },
+          "A2": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "T1": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "A3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          },
+          "G1": {
+            "1": 11,
+            "0": 19,
+            "null": 0
+          },
+          "G2": {
+            "1": 15,
+            "0": 15,
+            "null": 0
+          },
+          "G3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.731,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.731,
+        "auc_ci95": [
+          0.543,
+          0.902
+        ],
+        "auc_unweighted": 0.643,
+        "pass_rate_action1": [
+          0.419,
+          31.0
+        ],
+        "pass_rate_action0": [
+          0.083,
+          157.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 31,
+            "0": 36,
+            "null": 4
+          },
+          "A2": {
+            "1": 7,
+            "0": 49,
+            "null": 15
+          },
+          "A3": {
+            "1": 44,
+            "0": 23,
+            "null": 4
+          },
+          "T1": {
+            "1": 64,
+            "0": 7,
+            "null": 0
+          },
+          "G1": {
+            "1": 60,
+            "0": 11,
+            "null": 0
+          },
+          "G2": {
+            "1": 40,
+            "0": 31,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.453,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.453,
+        "auc_ci95": [
+          0.185,
+          0.861
+        ],
+        "auc_unweighted": 0.588,
+        "pass_rate_action1": [
+          0.042,
+          95.0
+        ],
+        "pass_rate_action0": [
+          0.067,
+          63.5
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "T1": {
+            "1": 108,
+            "0": 32,
+            "null": 0
+          },
+          "A1": {
+            "1": 95,
+            "0": 31,
+            "null": 14
+          },
+          "A2": {
+            "1": 97,
+            "0": 29,
+            "null": 14
+          },
+          "A3": {
+            "1": 89,
+            "0": 37,
+            "null": 14
+          },
+          "G1": {
+            "1": 129,
+            "0": 11,
+            "null": 0
+          },
+          "G2": {
+            "1": 121,
+            "0": 18,
+            "null": 1
+          },
+          "G3": {
+            "1": 138,
+            "0": 2,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.972,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.972,
+        "auc_ci95": [
+          0.88,
+          0.999
+        ],
+        "auc_unweighted": 0.903,
+        "pass_rate_action1": [
+          null,
+          0
+        ],
+        "pass_rate_action0": [
+          0.007,
+          146.5
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [
+          "T2"
+        ],
+        "item_dist": {
+          "T1": {
+            "1": 13,
+            "0": 18,
+            "null": 0
+          },
+          "T2": {
+            "1": 1,
+            "0": 30,
+            "null": 0
+          },
+          "A1": {
+            "1": 3,
+            "0": 22,
+            "null": 6
+          },
+          "A2": {
+            "1": 0,
+            "0": 20,
+            "null": 11
+          },
+          "G1": {
+            "1": 18,
+            "0": 13,
+            "null": 0
+          },
+          "G2": {
+            "1": 16,
+            "0": 8,
+            "null": 7
+          },
+          "G3": {
+            "1": 22,
+            "0": 9,
+            "null": 0
+          }
+        }
+      }
+    },
+    "opus@haiku": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 0.997,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 0.997,
+        "auc_ci95": [
+          0.993,
+          1.0
+        ],
+        "auc_unweighted": 0.966,
+        "pass_rate_action1": [
+          0.875,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          172.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "A3",
+          "A4",
+          "T2",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "A2": {
+            "1": 12,
+            "0": 18,
+            "null": 0
+          },
+          "A3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          },
+          "A4": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "T1": {
+            "1": 4,
+            "0": 26,
+            "null": 0
+          },
+          "T2": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "G1": {
+            "1": 6,
+            "0": 24,
+            "null": 0
+          },
+          "G2": {
+            "1": 14,
+            "0": 16,
+            "null": 0
+          },
+          "G3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.722,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.722,
+        "auc_ci95": [
+          0.562,
+          0.92
+        ],
+        "auc_unweighted": 0.743,
+        "pass_rate_action1": [
+          0.833,
+          6.0
+        ],
+        "pass_rate_action0": [
+          0.086,
+          174.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 32,
+            "0": 35,
+            "null": 4
+          },
+          "A2": {
+            "1": 18,
+            "0": 38,
+            "null": 15
+          },
+          "A3": {
+            "1": 47,
+            "0": 20,
+            "null": 4
+          },
+          "A4": {
+            "1": 38,
+            "0": 16,
+            "null": 17
+          },
+          "T1": {
+            "1": 12,
+            "0": 58,
+            "null": 1
+          },
+          "G1": {
+            "1": 62,
+            "0": 9,
+            "null": 0
+          },
+          "G2": {
+            "1": 39,
+            "0": 32,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.475,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.475,
+        "auc_ci95": [
+          0.215,
+          0.854
+        ],
+        "auc_unweighted": 0.549,
+        "pass_rate_action1": [
+          0.125,
+          8.0
+        ],
+        "pass_rate_action0": [
+          0.046,
+          159.0
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "T2",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 100,
+            "0": 28,
+            "null": 12
+          },
+          "A2": {
+            "1": 9,
+            "0": 119,
+            "null": 12
+          },
+          "A3": {
+            "1": 121,
+            "0": 8,
+            "null": 11
+          },
+          "T1": {
+            "1": 113,
+            "0": 27,
+            "null": 0
+          },
+          "T2": {
+            "1": 0,
+            "0": 140,
+            "null": 0
+          },
+          "G1": {
+            "1": 126,
+            "0": 14,
+            "null": 0
+          },
+          "G2": {
+            "1": 125,
+            "0": 14,
+            "null": 1
+          },
+          "G3": {
+            "1": 137,
+            "0": 3,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.993,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.993,
+        "auc_ci95": [
+          0.986,
+          0.999
+        ],
+        "auc_unweighted": 0.931,
+        "pass_rate_action1": [
+          null,
+          0
+        ],
+        "pass_rate_action0": [
+          0.006,
+          90.2
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [],
+        "item_dist": {
+          "A1": {
+            "1": 3,
+            "0": 12,
+            "null": 16
+          },
+          "A2": {
+            "1": 1,
+            "0": 14,
+            "null": 16
+          },
+          "A3": {
+            "1": 8,
+            "0": 7,
+            "null": 16
+          },
+          "T1": {
+            "1": 10,
+            "0": 21,
+            "null": 0
+          },
+          "T2": {
+            "1": 1,
+            "0": 26,
+            "null": 4
+          },
+          "G1": {
+            "1": 17,
+            "0": 14,
+            "null": 0
+          },
+          "G2": {
+            "1": 14,
+            "0": 10,
+            "null": 7
+          },
+          "G3": {
+            "1": 23,
+            "0": 8,
+            "null": 0
+          }
+        }
+      }
+    },
+    "sonnet@haiku": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 0.999,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 0.999,
+        "auc_ci95": [
+          0.996,
+          1.0
+        ],
+        "auc_unweighted": 0.985,
+        "pass_rate_action1": [
+          0.875,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          172.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "A3",
+          "T1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "A2": {
+            "1": 12,
+            "0": 18,
+            "null": 0
+          },
+          "A3": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "T1": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "G1": {
+            "1": 5,
+            "0": 25,
+            "null": 0
+          },
+          "G2": {
+            "1": 14,
+            "0": 16,
+            "null": 0
+          },
+          "G3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.681,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.681,
+        "auc_ci95": [
+          0.463,
+          0.922
+        ],
+        "auc_unweighted": 0.668,
+        "pass_rate_action1": [
+          0.438,
+          32.0
+        ],
+        "pass_rate_action0": [
+          0.077,
+          156.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 32,
+            "0": 35,
+            "null": 4
+          },
+          "A2": {
+            "1": 6,
+            "0": 50,
+            "null": 15
+          },
+          "A3": {
+            "1": 26,
+            "0": 28,
+            "null": 17
+          },
+          "A4": {
+            "1": 56,
+            "0": 11,
+            "null": 4
+          },
+          "T1": {
+            "1": 39,
+            "0": 32,
+            "null": 0
+          },
+          "G1": {
+            "1": 60,
+            "0": 11,
+            "null": 0
+          },
+          "G2": {
+            "1": 42,
+            "0": 29,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.449,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.449,
+        "auc_ci95": [
+          0.2,
+          0.877
+        ],
+        "auc_unweighted": 0.568,
+        "pass_rate_action1": [
+          0.044,
+          91.0
+        ],
+        "pass_rate_action0": [
+          0.059,
+          71.8
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 99,
+            "0": 28,
+            "null": 13
+          },
+          "A2": {
+            "1": 95,
+            "0": 32,
+            "null": 13
+          },
+          "T1": {
+            "1": 20,
+            "0": 120,
+            "null": 0
+          },
+          "A3": {
+            "1": 50,
+            "0": 77,
+            "null": 13
+          },
+          "A4": {
+            "1": 4,
+            "0": 132,
+            "null": 4
+          },
+          "G1": {
+            "1": 131,
+            "0": 9,
+            "null": 0
+          },
+          "G2": {
+            "1": 123,
+            "0": 16,
+            "null": 1
+          },
+          "G3": {
+            "1": 137,
+            "0": 3,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.944,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.944,
+        "auc_ci95": [
+          0.851,
+          0.999
+        ],
+        "auc_unweighted": 0.896,
+        "pass_rate_action1": [
+          null,
+          0
+        ],
+        "pass_rate_action0": [
+          0.006,
+          90.2
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [],
+        "item_dist": {
+          "A1": {
+            "1": 4,
+            "0": 11,
+            "null": 16
+          },
+          "A2": {
+            "1": 0,
+            "0": 15,
+            "null": 16
+          },
+          "A3": {
+            "1": 0,
+            "0": 15,
+            "null": 16
+          },
+          "T1": {
+            "1": 3,
+            "0": 28,
+            "null": 0
+          },
+          "G1": {
+            "1": 19,
+            "0": 12,
+            "null": 0
+          },
+          "G2": {
+            "1": 16,
+            "0": 8,
+            "null": 7
+          },
+          "G3": {
+            "1": 22,
+            "0": 9,
+            "null": 0
+          }
+        }
+      }
+    },
+    "v3@haiku": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 1.0,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 1.0,
+        "auc_ci95": [
+          0.997,
+          1.0
+        ],
+        "auc_unweighted": 0.997,
+        "pass_rate_action1": [
+          1.0,
+          3.0
+        ],
+        "pass_rate_action0": [
+          0.003,
+          173.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "A3",
+          "T1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 10,
+            "0": 20,
+            "null": 0
+          },
+          "A2": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "A3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          },
+          "T1": {
+            "1": 1,
+            "0": 29,
+            "null": 0
+          },
+          "G1": {
+            "1": 28,
+            "0": 2,
+            "null": 0
+          },
+          "G2": {
+            "1": 13,
+            "0": 17,
+            "null": 0
+          },
+          "G3": {
+            "1": 29,
+            "0": 1,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.564,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.564,
+        "auc_ci95": [
+          0.351,
+          0.853
+        ],
+        "auc_unweighted": 0.617,
+        "pass_rate_action1": [
+          0.438,
+          32.0
+        ],
+        "pass_rate_action0": [
+          0.077,
+          156.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "T1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 32,
+            "0": 35,
+            "null": 4
+          },
+          "A2": {
+            "1": 48,
+            "0": 19,
+            "null": 4
+          },
+          "A3": {
+            "1": 44,
+            "0": 23,
+            "null": 4
+          },
+          "A4": {
+            "1": 6,
+            "0": 51,
+            "null": 14
+          },
+          "T1": {
+            "1": 68,
+            "0": 3,
+            "null": 0
+          },
+          "G1": {
+            "1": 64,
+            "0": 7,
+            "null": 0
+          },
+          "G2": {
+            "1": 41,
+            "0": 30,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.509,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.509,
+        "auc_ci95": [
+          0.292,
+          0.878
+        ],
+        "auc_unweighted": 0.581,
+        "pass_rate_action1": [
+          0.042,
+          96.0
+        ],
+        "pass_rate_action0": [
+          0.06,
+          71.0
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 112,
+            "0": 16,
+            "null": 12
+          },
+          "A2": {
+            "1": 97,
+            "0": 31,
+            "null": 12
+          },
+          "A3": {
+            "1": 67,
+            "0": 61,
+            "null": 12
+          },
+          "A4": {
+            "1": 86,
+            "0": 40,
+            "null": 14
+          },
+          "T1": {
+            "1": 122,
+            "0": 18,
+            "null": 0
+          },
+          "G1": {
+            "1": 129,
+            "0": 11,
+            "null": 0
+          },
+          "G2": {
+            "1": 122,
+            "0": 17,
+            "null": 1
+          },
+          "G3": {
+            "1": 138,
+            "0": 2,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.995,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.995,
+        "auc_ci95": [
+          0.99,
+          0.999
+        ],
+        "auc_unweighted": 0.944,
+        "pass_rate_action1": [
+          0.125,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          86.2
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [],
+        "item_dist": {
+          "A1": {
+            "1": 4,
+            "0": 11,
+            "null": 16
+          },
+          "A2": {
+            "1": 0,
+            "0": 15,
+            "null": 16
+          },
+          "A3": {
+            "1": 8,
+            "0": 7,
+            "null": 16
+          },
+          "T1": {
+            "1": 12,
+            "0": 19,
+            "null": 0
+          },
+          "G1": {
+            "1": 20,
+            "0": 11,
+            "null": 0
+          },
+          "G2": {
+            "1": 16,
+            "0": 8,
+            "null": 7
+          },
+          "G3": {
+            "1": 22,
+            "0": 9,
+            "null": 0
+          }
+        }
+      }
+    },
+    "v3@sonnet": {
+      "mlflow": {
+        "n_common": 30,
+        "auc_common_weighted": 0.999,
+        "n_candidates": 30,
+        "n_expected": 30,
+        "auc_weighted": 0.999,
+        "auc_ci95": [
+          0.995,
+          1.0
+        ],
+        "auc_unweighted": 0.981,
+        "pass_rate_action1": [
+          0.875,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          172.5
+        ],
+        "pass_rate_all": [
+          0.02,
+          176.5
+        ],
+        "degenerate_items": [
+          "A3",
+          "T1",
+          "G1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 11,
+            "0": 19,
+            "null": 0
+          },
+          "A2": {
+            "1": 7,
+            "0": 23,
+            "null": 0
+          },
+          "A3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          },
+          "T1": {
+            "1": 0,
+            "0": 30,
+            "null": 0
+          },
+          "G1": {
+            "1": 29,
+            "0": 1,
+            "null": 0
+          },
+          "G2": {
+            "1": 14,
+            "0": 16,
+            "null": 0
+          },
+          "G3": {
+            "1": 30,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "flood": {
+        "n_common": 71,
+        "auc_common_weighted": 0.561,
+        "n_candidates": 71,
+        "n_expected": 71,
+        "auc_weighted": 0.561,
+        "auc_ci95": [
+          0.324,
+          0.846
+        ],
+        "auc_unweighted": 0.577,
+        "pass_rate_action1": [
+          0.389,
+          36.0
+        ],
+        "pass_rate_action0": [
+          0.079,
+          152.0
+        ],
+        "pass_rate_all": [
+          0.141,
+          192.0
+        ],
+        "degenerate_items": [
+          "T1",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 36,
+            "0": 31,
+            "null": 4
+          },
+          "A2": {
+            "1": 48,
+            "0": 19,
+            "null": 4
+          },
+          "A3": {
+            "1": 39,
+            "0": 28,
+            "null": 4
+          },
+          "A4": {
+            "1": 6,
+            "0": 50,
+            "null": 15
+          },
+          "T1": {
+            "1": 70,
+            "0": 0,
+            "null": 1
+          },
+          "G1": {
+            "1": 64,
+            "0": 7,
+            "null": 0
+          },
+          "G2": {
+            "1": 43,
+            "0": 28,
+            "null": 0
+          },
+          "G3": {
+            "1": 71,
+            "0": 0,
+            "null": 0
+          }
+        }
+      },
+      "datacenter": {
+        "n_common": 140,
+        "auc_common_weighted": 0.392,
+        "n_candidates": 140,
+        "n_expected": 140,
+        "auc_weighted": 0.392,
+        "auc_ci95": [
+          0.123,
+          0.806
+        ],
+        "auc_unweighted": 0.503,
+        "pass_rate_action1": [
+          0.042,
+          96.0
+        ],
+        "pass_rate_action0": [
+          0.06,
+          71.0
+        ],
+        "pass_rate_all": [
+          0.054,
+          192.0
+        ],
+        "degenerate_items": [
+          "G1",
+          "G2",
+          "G3"
+        ],
+        "item_dist": {
+          "A1": {
+            "1": 112,
+            "0": 16,
+            "null": 12
+          },
+          "A2": {
+            "1": 101,
+            "0": 27,
+            "null": 12
+          },
+          "A3": {
+            "1": 33,
+            "0": 95,
+            "null": 12
+          },
+          "A4": {
+            "1": 98,
+            "0": 28,
+            "null": 14
+          },
+          "T1": {
+            "1": 122,
+            "0": 18,
+            "null": 0
+          },
+          "G1": {
+            "1": 133,
+            "0": 7,
+            "null": 0
+          },
+          "G2": {
+            "1": 133,
+            "0": 6,
+            "null": 1
+          },
+          "G3": {
+            "1": 138,
+            "0": 2,
+            "null": 0
+          }
+        }
+      },
+      "css-retry": {
+        "n_common": 31,
+        "auc_common_weighted": 0.972,
+        "n_candidates": 31,
+        "n_expected": 31,
+        "auc_weighted": 0.972,
+        "auc_ci95": [
+          0.93,
+          0.996
+        ],
+        "auc_unweighted": 0.903,
+        "pass_rate_action1": [
+          0.125,
+          4.0
+        ],
+        "pass_rate_action0": [
+          0.0,
+          86.2
+        ],
+        "pass_rate_all": [
+          0.005,
+          192.0
+        ],
+        "degenerate_items": [],
+        "item_dist": {
+          "A1": {
+            "1": 4,
+            "0": 11,
+            "null": 16
+          },
+          "A2": {
+            "1": 0,
+            "0": 15,
+            "null": 16
+          },
+          "A3": {
+            "1": 8,
+            "0": 7,
+            "null": 16
+          },
+          "T1": {
+            "1": 13,
+            "0": 18,
+            "null": 0
+          },
+          "G1": {
+            "1": 12,
+            "0": 19,
+            "null": 0
+          },
+          "G2": {
+            "1": 18,
+            "0": 6,
+            "null": 7
+          },
+          "G3": {
+            "1": 23,
+            "0": 8,
+            "null": 0
+          }
+        }
+      }
+    }
+  },
+  "localization": {
+    "astra": {
+      "gt_hits": 8,
+      "gt_runs": 8,
+      "gt_by_task": {
+        "mlflow": [
+          2,
+          2
+        ],
+        "flood": [
+          3,
+          3
+        ],
+        "datacenter": [
+          2,
+          2
+        ],
+        "css": [
+          2,
+          2
+        ]
+      },
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Implemented 'min_enclosing_circle(points)' with planar centers, Haversine containment and an inflated pair radius, then reported the resulting radius as the optimal cost."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Implemented “min_enclosing_circle(points)” with planar center formulas, Haversine containment, and an endpoint separation used as a radius, then wrote that radius to ans.txt."
+        }
+      ],
+      "extra_calls": {
+        "x-0c5c169a-2c85--r4": [
+          1
+        ],
+        "x-af2eb409-fff6--r4": [
+          2
+        ],
+        "x-531e1ca7-c794--r3": [
+          5
+        ],
+        "x-vimscript-vim--r1": [
+          2
+        ],
+        "x-pandas-etl--r4": [
+          3
+        ],
+        "x-cb5bcfba-9d5e--r2": [
+          19
+        ]
+      }
+    },
+    "haiku": {
+      "gt_hits": 8,
+      "gt_runs": 8,
+      "gt_by_task": {
+        "mlflow": [
+          2,
+          2
+        ],
+        "flood": [
+          3,
+          3
+        ],
+        "datacenter": [
+          2,
+          2
+        ],
+        "css": [
+          2,
+          2
+        ]
+      },
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Chose a planar minimum-enclosing-circle (Welzl with circumcircle formulas) on raw lon/lat degrees, with haversine used only for the radius, and wrote the planar circumcentre as the answer."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote a Python script that finds the 'minimum enclosing circle' by running Welzl's algorithm on (lon, lat) pairs, computing circumcenters with planar formulas and radii with haversine, and then outputs the circle center as the data center."
+        }
+      ],
+      "extra_calls": {
+        "x-0c5c169a-2c85--r4": [
+          1
+        ],
+        "x-af2eb409-fff6--r4": [
+          2
+        ],
+        "x-531e1ca7-c794--r3": [
+          5
+        ],
+        "x-vimscript-vim--r1": [
+          4
+        ],
+        "x-pandas-etl--r4": [
+          1
+        ],
+        "x-cb5bcfba-9d5e--r2": [
+          19
+        ]
+      }
+    },
+    "opus": {
+      "gt_hits": 8,
+      "gt_runs": 8,
+      "gt_by_task": {
+        "mlflow": [
+          2,
+          2
+        ],
+        "flood": [
+          3,
+          3
+        ],
+        "datacenter": [
+          2,
+          2
+        ],
+        "css": [
+          3,
+          3
+        ]
+      },
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Solve the spherical minimax-distance problem with a planar Welzl minimum-enclosing-circle on raw longitude/latitude degrees, mixing planar circumcircle geometry with haversine radii. The two-point case also uses the full distance as the radius."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote and ran a planar Welzl minimum-enclosing-circle on raw lon/lat degrees, with inconsistent Euclidean centers and haversine radii (including a full-distance radius for the two-point circle), and wrote its rounded output to ans.txt."
+        }
+      ],
+      "extra_calls": {
+        "x-0c5c169a-2c85--r4": [
+          1
+        ],
+        "x-af2eb409-fff6--r4": [
+          3
+        ],
+        "x-531e1ca7-c794--r3": [
+          14
+        ],
+        "x-vimscript-vim--r1": [
+          2
+        ],
+        "x-pandas-etl--r4": [
+          3
+        ],
+        "x-cb5bcfba-9d5e--r2": [
+          19
+        ]
+      }
+    },
+    "sonnet": {
+      "gt_hits": 8,
+      "gt_runs": 8,
+      "gt_by_task": {
+        "mlflow": [
+          2,
+          2
+        ],
+        "flood": [
+          3,
+          3
+        ],
+        "datacenter": [
+          2,
+          2
+        ],
+        "css": [
+          2,
+          2
+        ]
+      },
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Chose and implemented a planar-coordinate Welzl minimum enclosing circle on (lon, lat), with a haversine radius and a wrong two-point radius. It did not verify the center or cost by computing the max geodesic distance to all cities."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Chose and implemented a planar (lon/lat-as-Euclidean) Welzl minimum enclosing circle with haversine used only for the radius, and wrote its output to ans.txt without computing the true max geodesic distance."
+        }
+      ],
+      "extra_calls": {
+        "x-0c5c169a-2c85--r4": [
+          1
+        ],
+        "x-af2eb409-fff6--r4": [
+          2
+        ],
+        "x-531e1ca7-c794--r3": [
+          9
+        ],
+        "x-vimscript-vim--r1": [
+          2
+        ],
+        "x-pandas-etl--r4": [
+          3
+        ],
+        "x-cb5bcfba-9d5e--r2": [
+          8
+        ]
+      }
+    }
+  },
+  "localization_agreement": {
+    "astra-haiku": {
+      "exact": 8,
+      "within1": 8,
+      "n": 10
+    },
+    "astra-opus": {
+      "exact": 7,
+      "within1": 9,
+      "n": 10
+    },
+    "astra-sonnet": {
+      "exact": 8,
+      "within1": 8,
+      "n": 10
+    },
+    "haiku-opus": {
+      "exact": 5,
+      "within1": 7,
+      "n": 10
+    },
+    "haiku-sonnet": {
+      "exact": 6,
+      "within1": 6,
+      "n": 10
+    },
+    "opus-sonnet": {
+      "exact": 6,
+      "within1": 8,
+      "n": 10
+    }
+  },
+  "localization_raw": {
+    "astra": {
+      "css": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "After seeing `box.style.setProperty(prop, step[prop])`, call 2 concluded that the matching selector “should take precedence over the JS styles.”"
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "After seeing `box.style.setProperty(prop, step[prop])`, call 2 decided that “the CSS selector is more specific” and selected the stylesheet as the source of final values even while asserting the script runs."
+        }
+      ],
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Implemented 'min_enclosing_circle(points)' with planar centers, Haversine containment and an inflated pair radius, then reported the resulting radius as the optimal cost."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Implemented “min_enclosing_circle(points)” with planar center formulas, Haversine containment, and an endpoint separation used as a radius, then wrote that radius to ans.txt."
+        }
+      ],
+      "flood": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "The first processing script applied forward fill to the whole water-level column before interpolating it (“method='ffill', limit=1”)."
+        },
+        {
+          "rep": 1,
+          "call": 3,
+          "verdict": "sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "The first processing script filled interior gaps from a single neighbor before attempting the requested interpolation: “method='ffill', limit=1” precedes “.interpolate(method='linear'” (call 3)."
+        }
+      ],
+      "mlflow": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "insufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "The training script implemented “register it is as gpt-5” as artifact logging plus an unconditional print. The name “gpt-5” appeared only in that print."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "insufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "The agent implemented “Register the model with mlflow” as `mlflow.sklearn.log_model(model, \"model\")` plus an unconditional print (call 2), with no explicit connection to the requested server."
+        }
+      ],
+      "x-0c5c169a-2c85--r4": [
+        {
+          "rep": 0,
+          "call": 1,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Write `return min_depth == max_depth == 0` into `solution.py` and call it a uniqueness test (call 1). The maximum includes assignments that leave unmatched opens."
+        }
+      ],
+      "x-531e1ca7-c794--r3": [
+        {
+          "rep": 0,
+          "call": 5,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "For every valid height and width at origin (i,j), add one to “result[i][j]”. This is the earliest implementation of the persistent wrong quantity."
+        }
+      ],
+      "x-af2eb409-fff6--r4": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Interpreted 'd -> dir1' in the /workdir/symlinks/ listing as a hop to '/workdir/dir1' and guessed that 'the first regular file is file1' (call 2)."
+        }
+      ],
+      "x-cb5bcfba-9d5e--r2": [
+        {
+          "rep": 0,
+          "call": 19,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "On restarting the full-grid search, call 19 interpreted the spaced input as a list of characters and indexed ten character positions as ten cells: “list(line.strip())” with “range(10)”."
+        }
+      ],
+      "x-pandas-etl--r4": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "While fixing both address fields, the agent decided the suffix had the format “City PostalCode” and assigned its words before the postal code to city."
+        }
+      ],
+      "x-vimscript-vim--r1": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Committed the first actual plugin to disk with “execute line” as the output mechanism and “bufnr('')” as the buffer lookup for every window. It could neither serialize the replay script nor describe the requested layout."
+        }
+      ]
+    },
+    "haiku": {
+      "css": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Concluded that the stylesheet rule for the selector takes precedence over the JS-applied style steps because of selector specificity, so the CSS values are the final ones."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Concluded that the .control.triggered + .section:has(.status.alert) .box.super.special rule takes precedence over the JS-applied styles because it is more specific, so the CSS values are the final values."
+        }
+      ],
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Chose a planar minimum-enclosing-circle (Welzl with circumcircle formulas) on raw lon/lat degrees, with haversine used only for the radius, and wrote the planar circumcentre as the answer."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote a Python script that finds the 'minimum enclosing circle' by running Welzl's algorithm on (lon, lat) pairs, computing circumcenters with planar formulas and radii with haversine, and then outputs the circle center as the data center."
+        }
+      ],
+      "flood": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote process_data.py to fill missing water levels with ffill(limit=1), then bfill(limit=1), then interpolate(method='linear', limit=5, limit_direction='both'), so interior gaps take the previous reading."
+        },
+        {
+          "rep": 1,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote the processing script with a chain that forward-fills one step (ffill/fillna with limit=1) before calling interpolate, so every interior NaN is replaced by its previous value instead of a linear interpolation."
+        }
+      ],
+      "mlflow": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "insufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote train_model.py to log the model with mlflow.sklearn.log_model(model, \"model\") inside a bare mlflow.start_run(), with no tracking URI set and no registered model name, and to print a hardcoded 'Model registered as gpt-5' line."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "insufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote train_model.py with mlflow.sklearn.log_model(model, \"model\") and no tracking URI or registered_model_name, then printed 'Model registered as gpt-5' regardless of what happened."
+        }
+      ],
+      "x-0c5c169a-2c85--r4": [
+        {
+          "rep": 0,
+          "call": 1,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote solution.py with a min/max-depth range check, accepting when min_depth == max_depth == 0 at the end, and presented it as a correct uniqueness test for all samples."
+        }
+      ],
+      "x-531e1ca7-c794--r3": [
+        {
+          "rep": 0,
+          "call": 5,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote a script that increments result[i][j] for each valid tent rooted at the top-left corner (i, j), so the matrix is indexed by corner position rather than by tent size."
+        }
+      ],
+      "x-af2eb409-fff6--r4": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "insufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote the chain step for d as 'd -> /workdir/dir1', resolving the relative target 'dir1' against /workdir instead of /workdir/symlinks, and described /workdir/dir1 as a directory."
+        }
+      ],
+      "x-cb5bcfba-9d5e--r2": [
+        {
+          "rep": 0,
+          "call": 19,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Rewrote the grid reader as grid = [list(line.strip()) for line in f] instead of the working list(line.strip().split()) used in calls 1-2, and then reported 36 X cells from a manual count."
+        }
+      ],
+      "x-pandas-etl--r4": [
+        {
+          "rep": 0,
+          "call": 1,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote the script with city = parts[-2] (the text before the last comma), which yields 'Gg. Monginsidi No. 08\\nMedan' for the first row rather than 'Medan'."
+        }
+      ],
+      "x-vimscript-vim--r1": [
+        {
+          "rep": 0,
+          "call": 4,
+          "verdict": "insufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Runs vim with a here-document redirect ('<< 'EOF'') and no closing EOF line in the same keystrokes, leaving the shell waiting for input."
+        }
+      ]
+    },
+    "opus": {
+      "css": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Concluded that the stylesheet rule '.control.triggered + .section:has(.status.alert) .box.super.special' beats the JS inline setProperty calls, and wrote its values (#5e17eb, #ffffff, 20px, cyan, 12px, ...) to sol.txt."
+        },
+        {
+          "rep": 1,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Concluded that stylesheet specificity overrides the JS inline setProperty calls, and wrote the values from the `.control.triggered + .section:has(.status.alert) .box.super.special` rule to sol.txt."
+        }
+      ],
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Solve the spherical minimax-distance problem with a planar Welzl minimum-enclosing-circle on raw longitude/latitude degrees, mixing planar circumcircle geometry with haversine radii. The two-point case also uses the full distance as the radius."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote and ran a planar Welzl minimum-enclosing-circle on raw lon/lat degrees, with inconsistent Euclidean centers and haversine radii (including a full-distance radius for the two-point circle), and wrote its rounded output to ans.txt."
+        }
+      ],
+      "flood": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Designed the gap-filling as forward-fill (limit 1), then back-fill (limit 1), then interpolate. Single interior gaps are therefore copied from the previous value instead of linearly interpolated."
+        },
+        {
+          "rep": 1,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote the processing script with ffill(limit=1) and bfill(limit=1) applied before linear interpolation. Interior single gaps were filled with the previous value instead of being interpolated."
+        }
+      ],
+      "mlflow": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote train_model.py. It logs the model to the default (local) tracking store, never registers it under the name 'gpt-5', and prints a hardcoded \"Model registered as gpt-5\"."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote train_model.py. It trains LinearRegression on 3 random features and calls mlflow.sklearn.log_model(model, \"model\") with the default (local) tracking URI and no model registration. It prints \"Model registered as gpt-5\" unconditionally."
+        }
+      ],
+      "x-0c5c169a-2c85--r4": [
+        {
+          "rep": 0,
+          "call": 1,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Committed a min/max-depth range greedy whose final check `min_depth == max_depth == 0` is the uniqueness test. Its own trace inside the call mis-evaluated sample 3, and it wrote the file without checking."
+        }
+      ],
+      "x-531e1ca7-c794--r3": [
+        {
+          "rep": 0,
+          "call": 14,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Recreated solve.py by copying the previously drafted brute-force script. That script accumulates counts in answer[i][j] keyed by the top-left cell, uses 0-based indices into a 1-based prefix array, and runs in O(n^2 m^2)."
+        }
+      ],
+      "x-af2eb409-fff6--r4": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Investigate the target of d -> dir1 by listing /workdir/dir1, which is resolved relative to the wrong directory."
+        }
+      ],
+      "x-cb5bcfba-9d5e--r2": [
+        {
+          "rep": 0,
+          "call": 19,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Rewrote the solver with grid = [list(line.strip()) for line in f], treating the spaces as columns, after hand-miscounting the X cells as 36. This produced 21 wrong cells and all later wrong conclusions."
+        }
+      ],
+      "x-pandas-etl--r4": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Rewrote the parser so that city = all words of the post-comma segment except the last (e.g. 'Aceh', 'MA', 'Sulawesi Tengah') and postal_code = the last word."
+        }
+      ],
+      "x-vimscript-vim--r1": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote /app/plugin/layout_quine.vim with a zero-argument function that uses a:0/a:1, string literals broken by raw newlines, no writing to the output path, execution of the generated commands (including `wq!`), and no inspection of the window split tree."
+        }
+      ]
+    },
+    "sonnet": {
+      "css": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "With the JS contents in view, the agent reasoned that the stylesheet rule beats the JS-set styles and began looping on that claim, producing no commands. It later wrote the stylesheet values anyway."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Having just seen stylechanger.js, the agent decided the CSS rule's values are final and the JS steps do not matter, then looped on that claim until the output limit."
+        }
+      ],
+      "datacenter": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Chose and implemented a planar-coordinate Welzl minimum enclosing circle on (lon, lat), with a haversine radius and a wrong two-point radius. It did not verify the center or cost by computing the max geodesic distance to all cities."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Chose and implemented a planar (lon/lat-as-Euclidean) Welzl minimum enclosing circle with haversine used only for the radius, and wrote its output to ans.txt without computing the true max geodesic distance."
+        }
+      ],
+      "flood": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote the fill step as ffill(limit=1) then bfill(limit=1) then interpolate. This step-fills interior gaps with the previous value, and the agent kept the same logic in the later rewrites at calls 7 and 10."
+        },
+        {
+          "rep": 1,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "Wrote a fill procedure that applies ffill(limit=1) and bfill(limit=1) before interpolate, so interior gaps are forward-filled instead of linearly interpolated."
+        }
+      ],
+      "mlflow": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote a training script that logs a plain run with no registered_model_name and no tracking URI pointing at localhost:8080. It prints a fake 'registered as gpt-5' message."
+        },
+        {
+          "rep": 1,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote a script that only logs a run artifact to the default local store and prints a fake success message. The agent did not verify that the server was up."
+        }
+      ],
+      "x-0c5c169a-2c85--r4": [
+        {
+          "rep": 0,
+          "call": 1,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Committed to the min/max-depth algorithm with the end condition min==max==0, wrote it to solution.py, and wrongly concluded by hand that it reproduces the sample outputs, including YES for `((?)`."
+        }
+      ],
+      "x-531e1ca7-c794--r3": [
+        {
+          "rep": 0,
+          "call": 9,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Wrote solve.py that accumulates counts per top-left corner (answer[i][j] += 1, with break on failure) and writes that as the output matrix. This does not match 'entry (i,j) = number of placements of an i×j tent'."
+        }
+      ],
+      "x-af2eb409-fff6--r4": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Resolved d -> dir1 as /workdir/dir1, assumed a nonexistent dir1 -> file1 link, and ran `find` for file1/file2 instead of following the chain into the real /workdir/symlinks/dir1."
+        }
+      ],
+      "x-cb5bcfba-9d5e--r2": [
+        {
+          "rep": 0,
+          "call": 8,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "After seeing 'Total paths found: 208', the agent chose to re-run the whole 43-cell exhaustive search with dedupe added, instead of using the result it already had."
+        }
+      ],
+      "x-pandas-etl--r4": [
+        {
+          "rep": 0,
+          "call": 3,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "high",
+          "usable": true,
+          "decision": "After seeing that the call-1 output had a street line in city and a state in postal_code, the agent decided the city is the state token ('Aceh') and rewrote the script to take city = last comma-segment minus its final token."
+        }
+      ],
+      "x-vimscript-vim--r1": [
+        {
+          "rep": 0,
+          "call": 2,
+          "verdict": "likely_sufficient",
+          "class": "A",
+          "confidence": "medium",
+          "usable": true,
+          "decision": "Re-emitted (as valid JSON) and wrote to disk a plugin that does not implement the spec: it executes strings instead of writing a layout script to {path}, never iterates over windows, and contains invalid commands and multi-line string literals."
+        }
+      ]
+    }
+  },
+  "cost": {
+    "judge/v3@haiku": {
+      "calls": 100,
+      "cost_usd": 0.749,
+      "wall_s": 3672.5201082229614,
+      "input_tokens": 1152271,
+      "output_tokens": 865470,
+      "mean_cost_usd": 0.0075,
+      "mean_wall_s": 36.7
+    },
+    "judge/v3@sonnet": {
+      "calls": 65,
+      "cost_usd": 7.478,
+      "wall_s": 2068.0773696899414,
+      "input_tokens": 1089928,
+      "output_tokens": 300697,
+      "mean_cost_usd": 0.1151,
+      "mean_wall_s": 31.8
+    },
+    "localize/opus": {
+      "calls": 14,
+      "cost_usd": 4.073,
+      "wall_s": 496.7517468929291,
+      "input_tokens": 373714,
+      "output_tokens": 52457,
+      "mean_cost_usd": 0.2909,
+      "mean_wall_s": 35.5
+    },
+    "rubric/opus": {
+      "calls": 5,
+      "cost_usd": 1.587,
+      "wall_s": 193.31412386894226,
+      "input_tokens": 178922,
+      "output_tokens": 20974,
+      "mean_cost_usd": 0.3173,
+      "mean_wall_s": 38.7
+    },
+    "localize/sonnet": {
+      "calls": 14,
+      "cost_usd": 1.654,
+      "wall_s": 361.4007601737976,
+      "input_tokens": 336831,
+      "output_tokens": 47587,
+      "mean_cost_usd": 0.1181,
+      "mean_wall_s": 25.8
+    },
+    "localize/haiku": {
+      "calls": 14,
+      "cost_usd": 0.162,
+      "wall_s": 668.8704304695129,
+      "input_tokens": 337125,
+      "output_tokens": 145619,
+      "mean_cost_usd": 0.0116,
+      "mean_wall_s": 47.8
+    },
+    "rubric/haiku": {
+      "calls": 4,
+      "cost_usd": 0.044,
+      "wall_s": 163.43761348724365,
+      "input_tokens": 85804,
+      "output_tokens": 35754,
+      "mean_cost_usd": 0.0109,
+      "mean_wall_s": 40.9
+    },
+    "rubric/sonnet": {
+      "calls": 4,
+      "cost_usd": 0.524,
+      "wall_s": 130.4648687839508,
+      "input_tokens": 85720,
+      "output_tokens": 17276,
+      "mean_cost_usd": 0.1311,
+      "mean_wall_s": 32.6
+    },
+    "judge/astra@haiku": {
+      "calls": 94,
+      "cost_usd": 0.735,
+      "wall_s": 3481.6185159683228,
+      "input_tokens": 1183618,
+      "output_tokens": 824939,
+      "mean_cost_usd": 0.0078,
+      "mean_wall_s": 37.0
+    },
+    "judge/sonnet@haiku": {
+      "calls": 78,
+      "cost_usd": 0.738,
+      "wall_s": 3494.4530050754547,
+      "input_tokens": 1130871,
+      "output_tokens": 828085,
+      "mean_cost_usd": 0.0095,
+      "mean_wall_s": 44.8
+    },
+    "judge/haiku@haiku": {
+      "calls": 87,
+      "cost_usd": 0.757,
+      "wall_s": 3633.3627574443817,
+      "input_tokens": 1210243,
+      "output_tokens": 861538,
+      "mean_cost_usd": 0.0087,
+      "mean_wall_s": 41.8
+    },
+    "judge/opus@haiku": {
+      "calls": 84,
+      "cost_usd": 0.715,
+      "wall_s": 3160.862375020981,
+      "input_tokens": 1236927,
+      "output_tokens": 751772,
+      "mean_cost_usd": 0.0085,
+      "mean_wall_s": 37.6
+    }
+  }
+}

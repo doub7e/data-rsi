@@ -1,0 +1,41 @@
+{
+  "metrics": {
+    "target_behaviors": 3,
+    "new_natural_replies": 1408,
+    "paired_decoder_intervention_replies": 384,
+    "h200_training_turns": 19968,
+    "b300_training_trajectories": 9437,
+    "monorepo_single_token_vs_natural_spearman": 0.9932,
+    "heldout_later_tag_gradient_cosine": 0.9783
+  },
+  "natural_reply_counts": {
+    "repeat_think": 320,
+    "date_annotation": 256,
+    "pip_stale_metadata": 832
+  },
+  "completed_runs": {
+    "same-prefix-pip-action-h200": "succeeded",
+    "same-prefix-pip-heldout": "succeeded",
+    "same-prefix-pip-sampling": "succeeded",
+    "same-prefix-pip-sampling-extra": "succeeded",
+    "same-prefix-pip-wrapper-h200": "succeeded",
+    "same-prefix-think-newline-harbor": "succeeded",
+    "same-prefix-think-newline-intervention": "succeeded",
+    "same-prefix-think-newline-token-h200": "succeeded",
+    "same-prefix-think-parser-effect": "succeeded",
+    "schedule-same-prefix-b300": "succeeded",
+    "schedule-same-prefix-h200": "succeeded",
+    "schedule-same-prefix-sampling": "succeeded",
+    "schedule-same-prefix-sampling-replicate": "succeeded",
+    "think-repeat-common-opening-control": "succeeded",
+    "think-repeat-controlled-b300": "succeeded",
+    "think-repeat-heldout-attribution": "succeeded",
+    "think-repeat-heldout-sampling": "succeeded",
+    "think-repeat-same-prefix-sampling": "succeeded",
+    "think-repeat-top-training-regions": "succeeded",
+    "think-repeat-training-rank-sweep": "succeeded"
+  },
+  "declared_window_end": "2026-12-05T21:31:45+00:00",
+  "recorded_at": "2026-12-05T21:32:07.311708+00:00",
+  "review": "REVIEW.html"
+}

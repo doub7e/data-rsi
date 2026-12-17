@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "analysis",
+  "created_at": "2026-12-08T07:26:11.641330+00:00",
+  "tags": [
+    "runaway-think",
+    "turn-level-probe",
+    "mc-advantage",
+    "policy-gradient",
+    "b300"
+  ],
+  "id": "loop-mcadv-32k",
+  "title": "LoRIF · 思考失控循环 · 蒙特卡洛优势轮级探针 × 32K 索引：一步臂预测检验（12 个 Adam 臂）",
+  "status": "succeeded",
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-mcadv-grad-0-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-mcadv-32k/state.json",
+    "results": "runs/loop-mcadv-32k/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "查询包（冻结）",
+      "path": "runs/loop-mcadv/query-pack.json"
+    },
+    {
+      "label": "结果摘要",
+      "path": "runs/loop-mcadv-32k/result.txt"
+    },
+    {
+      "label": "完整结果",
+      "path": "runs/loop-mcadv-32k/result.json"
+    },
+    {
+      "label": "事后诊断（未预注册）",
+      "path": "runs/loop-mcadv-32k/exploratory.txt"
+    },
+    {
+      "label": "事后诊断 JSON",
+      "path": "runs/loop-mcadv-32k/exploratory.json"
+    },
+    {
+      "label": "逐行分数（π，主）",
+      "path": "runs/loop-mcadv-32k/contrast-mcadv_pi.npy"
+    },
+    {
+      "label": "逐行分数（NLL）",
+      "path": "runs/loop-mcadv-32k/contrast-mcadv_nll.npy"
+    },
+    {
+      "label": "逐行分数（R−V 基线）",
+      "path": "runs/loop-mcadv-32k/contrast-rbase_pi.npy"
+    },
+    {
+      "label": "打分元数据",
+      "path": "runs/loop-mcadv-32k/scores-b300.json"
+    }
+  ],
+  "parameters": {
+    "query_run": "runs/loop-mcadv",
+    "evaluation": "scripts/mcadv_probe.py evaluate (CPU)",
+    "prespecified": "see runs/loop-mcadv/run.json parameters.prespecified (frozen there)",
+    "pack_sha256": "6ab67f35d06967038f5fb7aabf9b46151aec6303980d5d34fd805abef0a0738b",
+    "plan_sha256": "ea5f84a1b9c0ebc1d80254f0036aebe1fe6e049bf81e361d088862a08f81ab6d",
+    "exploratory_post_hoc": "scripts/mcadv_explore.py, written after result.json: bootstrap intervals for rho12/rho7, per-segment probes, row split-half reliability vs the hazard query, top-128 overlap"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-mcadv-grad-2-1208",
+      "node_pool": "b300",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "stage": "32K index scoring (rescore_index.py --index 32k --rows all)",
+      "status": "succeeded",
+      "finished_at": "2026-12-08T07:56:19Z",
+      "log": "runs/loop-mcadv-32k/attempts/score-lorif-c-mcadv-grad-2-1208-0-0-20261208T074432Z.log",
+      "updated_at": "2026-12-08T07:56:19.994158+00:00"
+    }
+  ],
+  "metrics": {
+    "decision_M1_2_M3": 2,
+    "rho12_mcadv_pi": 0.872,
+    "rho7_unselected_mcadv_pi": 0.45,
+    "partial12_given_length_mcadv_pi": 0.87,
+    "delta_rho12_vs_hazard": -0.028,
+    "delta_rho12_vs_sf_pq_full": 0.268,
+    "rho12_mcadv_nll": 0.641,
+    "rho12_rbase_pi": 0.827,
+    "rho12_hazard_ref": 0.946,
+    "rho12_sf_pq_full_ref": 0.658,
+    "reliability_arms_rollout_halves": 0.986,
+    "reliability_arms_trajectory_halves": 0.916,
+    "reliability_rows_rollout_halves": 0.765,
+    "reliability_rows_trajectory_halves": 0.073,
+    "posthoc_rows_reliability_hazard_halves": 0.96,
+    "posthoc_rho12_seg0_only": 0.844,
+    "posthoc_rho7_seg0_only": 0.757,
+    "posthoc_top128_overlap_hazard": 23
+  },
+  "finished_at": "2026-12-08T08:05:27.126368+00:00",
+  "result_summary": "判定 M2（冻结标准）：只用轮级标签的蒙特卡洛优势探针（采样策略 π 的分段梯度）在 12 个一步 Adam 臂上 midrank ρ=0.872（≥0.85），长度顺序 random<ctrl_a 正确，偏相关|长度 0.870；但 7 个未被任何探针选中的臂 ρ=0.450（<0.70，未达 M1）。与手工关闭风险查询相比 Δρ12=−0.028 [−0.091,+0.049]（不显著）；比此前轮级探针 sf_pq_full 高 +0.268 [+0.154,+0.403]。T=1 NLL 版本 ρ12=0.641，与旧探针相同：对采样策略求导是关键。可靠性：臂级两半续写 0.986、两半轨迹 0.916；行级两半续写 0.765，但两半轨迹仅 0.073（关闭风险查询 0.96）。事后诊断（未预注册）：7 臂 ρ 的区间很宽（mcadv [0.36,0.83]，hazard [0.50,0.96]）；信号主要来自前 512 token（只用段 0：ρ12 0.844、ρ7 0.757）；按 Spearman–Brown 外推，行级可靠性达到 0.8 约需 4,500 条轨迹。结论：通用轮级差分在臂（群体）层面恢复了因果顺序，但在 176 条轨迹下还不能可靠地定位单行。"
+}

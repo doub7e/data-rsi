@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "loop-onestep",
+  "title": "LoRIF · 思考失控循环 · 一步检验：128 行全批次只训 1 步（top / 复制 / 2 组匹配对照 / 随机 / bottom，6 组）",
+  "kind": "training",
+  "status": "succeeded",
+  "created_at": "2026-12-07T15:39:49.052974+00:00",
+  "tags": [
+    "causal-check",
+    "continued-sft",
+    "runaway-think",
+    "coldstart",
+    "h200",
+    "qnorm",
+    "one-step"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-onestep-top-1207",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-onestep/state.json",
+    "training_data": "runs/loop-onestep/data/top/train.jsonl",
+    "results": "runs/loop-onestep/result.json",
+    "metrics": "runs/loop-onestep/curves/top.jsonl"
+  },
+  "artifacts": [
+    {
+      "label": "冻结计划（条件、种子、LoRIF 预测）",
+      "path": "runs/loop-onestep/plan.json"
+    },
+    {
+      "label": "数据摘要",
+      "path": "runs/loop-onestep/data-summary.json"
+    },
+    {
+      "label": "格式核对",
+      "path": "runs/loop-onestep/format-check.json"
+    }
+  ],
+  "parameters": {
+    "init": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf7 (released checkpoint)",
+    "why": "Causal test 2 (runs/loop-sft-qnorm, 16 AdamW steps) was dominated by training-path noise: same ctrl_a rows, seed 42 vs 43, 34.1% vs 60.9% held-out loop rate; top-ctrl_a flips sign between seeds. One full-batch step has no data order and stays near the released checkpoint.",
+    "conditions": {
+      "top": "128 rows, seed 42",
+      "top_s2": "128 rows, seed 43",
+      "ctrl_a": "128 rows, seed 42",
+      "ctrl_b": "128 rows, seed 42",
+      "random": "128 rows, seed 42",
+      "bottom": "128 rows, seed 42"
+    },
+    "condition_sources": "top/top_s2 = qnorm top-128 (= loop-sft-qnorm top); ctrl_a, ctrl_b = loop-sft-qnorm matched controls; random = loop-sft random; bottom = qnorm bottom-128",
+    "predicted_contrast_sum": {
+      "top": 2.024452577112698,
+      "top_s2": 2.024452577112698,
+      "ctrl_a": -0.21462740437291972,
+      "ctrl_b": -0.2895526262006353,
+      "random": -0.035728392266312005,
+      "bottom": -2.2530537243063367
+    },
+    "recipe": "identical to runs/loop-sft-qnorm (LLaMA-Factory full SFT, qwen3_nothink + empty think prefix, cutoff 32768, AdamW b2 0.98 wd 0.04, lr 2e-5, clip 1.0, ZeRO-3 bf16) except per-device batch 1, gradient accumulation 128/n_gpu (2 GPUs -> 64), max_steps 1: one optimizer step on all 128 rows",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "jobs": {
+      "top": "lorif-c-onestep-top-1207",
+      "top_s2": "lorif-c-onestep-tops2-1207",
+      "ctrl_a": "lorif-c-onestep-ctrla-1207",
+      "ctrl_b": "lorif-c-onestep-ctrlb-1207",
+      "random": "lorif-c-onestep-random-1207",
+      "bottom": "lorif-c-onestep-bottom-1207"
+    },
+    "outcomes": "runs/loop-onestep-eval (held-out loop rate) and runs/loop-logprob (teacher-forced log-prob)"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-onestep-*-1207 (6 jobs, --memory 256G)",
+      "status": "cancelled",
+      "at": "2026-12-07T15:45:41.629070+00:00",
+      "note": "never scheduled: H200 node lacked host memory for 256G; deleted while Pending and resubmitted with --memory 128G (same names, same script)"
+    },
+    {
+      "job": "lorif-c-onestep-ctrla-1207",
+      "arm": "ctrl_a",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.16411963637163343,
+      "loss": 0.4066,
+      "train_runtime_s": 481.5739
+    },
+    {
+      "job": "lorif-c-onestep-top-1207",
+      "arm": "top",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.16556752778929637,
+      "loss": 0.4048,
+      "train_runtime_s": 478.2492
+    },
+    {
+      "job": "lorif-c-onestep-tops2-1207",
+      "arm": "top_s2",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.16555376594988105,
+      "loss": 0.4048,
+      "train_runtime_s": 486.1665
+    },
+    {
+      "job": "lorif-c-onestep-ctrlb-1207",
+      "arm": "ctrl_b",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.13931518245016866,
+      "loss": 0.4066,
+      "train_runtime_s": 483.0186
+    },
+    {
+      "job": "lorif-c-onestep-random-1207",
+      "arm": "random",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.15688268179433476,
+      "loss": 0.2658,
+      "train_runtime_s": 395.056
+    },
+    {
+      "job": "lorif-c-onestep-bottom-1207",
+      "arm": "bottom",
+      "node_pool": "h200",
+      "memory": "128G",
+      "status": "succeeded",
+      "global_step": 1,
+      "grad_norm": 0.1525157990325266,
+      "loss": 0.4766,
+      "train_runtime_s": 502.8011
+    }
+  ],
+  "metrics": {
+    "arms_trained": 6,
+    "grad_norm_ctrl_a": 0.1641,
+    "grad_norm_top": 0.1656,
+    "grad_norm_top_s2": 0.1656,
+    "grad_norm_ctrl_b": 0.1393,
+    "grad_norm_random": 0.1569,
+    "grad_norm_bottom": 0.1525,
+    "loss_ctrl_a": 0.4066,
+    "loss_top": 0.4048,
+    "loss_top_s2": 0.4048,
+    "loss_ctrl_b": 0.4066,
+    "loss_random": 0.2658,
+    "loss_bottom": 0.4766
+  }
+}

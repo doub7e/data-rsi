@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "samples": 80,
+    "prompts": 2,
+    "tasks": 2,
+    "pass": 44,
+    "ungraded_parser": 36
+  },
+  "fixture_sha256": "ada87dd19a171c10f75460ea28759917c0bd11f456a83f82991a3946b4954d39"
+}

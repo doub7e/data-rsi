@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "same-prefix-think-newline-token-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T19:46:35.400565+00:00",
+  "title": "LoRIF · 只给第一个开标签后的换行 token 算分",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "single-token"
+  ],
+  "parameters": {
+    "source_sha256": "68704ae4884a50a2f736917b5610cc3cebe4d05c8dd817f90dc00be8835faf60",
+    "common_opening_token": 151667,
+    "positive": 271,
+    "negative": 198,
+    "primary_context": "jsonl-aggregator",
+    "other_contexts_are_controls": true,
+    "third_token": {
+      "source": "runs/think-repeat-same-prefix-attribution/query-pack.json",
+      "sha256": "069629e6f6068018c1787eaa4e305395b163203389ff102e590425ed8417c2de",
+      "counts": {
+        "151667": 27,
+        "151668": 18
+      },
+      "fixed_generated_prefix": [
+        151667,
+        271
+      ],
+      "present": 151667,
+      "comparison": 151668
+    }
+  },
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-newline-token-1205"
+  },
+  "sources": {
+    "status": "runs/same-prefix-think-newline-token-h200/state.json",
+    "progress": "runs/same-prefix-think-newline-token-h200/progress.json",
+    "results": "runs/same-prefix-think-newline-token-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "固定目标",
+      "path": "runs/same-prefix-think-newline-token-h200/query-plan.json"
+    },
+    {
+      "label": "原始训练头尾",
+      "path": "runs/same-prefix-think-newline-token-h200/retrieval.json"
+    },
+    {
+      "label": "结果",
+      "path": "runs/same-prefix-think-newline-token-h200/REPORT.md"
+    },
+    {
+      "label": "截图前缀的第三个 token 归因",
+      "path": "runs/same-prefix-think-newline-token-h200/third-token/retrieval.json"
+    },
+    {
+      "label": "单 token 与自然回复排名的全库比较",
+      "path": "runs/same-prefix-think-newline-token-h200/TOKEN-READBACK.md"
+    }
+  ]
+}

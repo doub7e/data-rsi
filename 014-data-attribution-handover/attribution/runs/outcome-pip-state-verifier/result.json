@@ -1,0 +1,11 @@
+{
+  "metrics": {
+    "cases": 4,
+    "metadata_only_retry_verifier_pass": 0,
+    "metadata_only_move_then_retry_verifier_pass": 1,
+    "healthy_retry_verifier_pass": 1,
+    "healthy_move_then_retry_verifier_pass": 1
+  },
+  "evidence": "paired-sandbox-results.json",
+  "original_tests_sha256": "2ffb78960586d5672800c7e9d233d3d13a4875f794a3e041f5d06e176e1e7f4f"
+}

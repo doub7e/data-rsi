@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "id": "eval-coldstart-qwen3parser",
+ "title": "ColdStart-8B · TB-dev 70×4 · Terminus-2 · qwen3parser harness · 基线评测",
+ "kind": "evaluation",
+ "status": "succeeded",
+ "created_at": "2026-12-06T05:45:17.003558+00:00",
+ "tags": [
+  "evaluation",
+  "coldstart",
+  "baseline",
+  "qwen3parser"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-eval-qwen3parser-1206b",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "harness": "qwen3parser",
+  "description": "原部署 harness：Qwen3 官方模板 + vLLM qwen3 reasoning parser，历史只保留 </think> 之后的 content",
+  "tasks": 70,
+  "repeats": 4,
+  "config": "configs/audit-eval.json",
+  "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+  "purpose": "收集带 verifier 的失败轨迹，用于挑选可归因的关键失败 turn；对比两种 harness 的解析错误率与得分"
+ },
+ "sources": {
+  "status": "runs/eval-coldstart-qwen3parser/state.json",
+  "progress": "runs/eval-coldstart-qwen3parser/progress.json",
+  "results": "runs/eval-coldstart-qwen3parser/result.json",
+  "trajectories": "runs/eval-coldstart-qwen3parser/jobs",
+  "evaluation_plan": "runs/eval-coldstart-qwen3parser/evaluation-plan.json"
+ },
+ "artifacts": [
+  {
+   "label": "评测配置",
+   "path": "configs/audit-eval.json"
+  },
+  {
+   "label": "评测脚本",
+   "path": "scripts/audit_eval.py"
+  }
+ ]
+}

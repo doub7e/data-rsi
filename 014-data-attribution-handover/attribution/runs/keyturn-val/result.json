@@ -1,0 +1,2104 @@
+{
+  "at": "2026-12-09T11:41:59.349758+00:00",
+  "adjudications_applied": [
+    "43210b08-43ab--s022",
+    "log-summary--s014"
+  ],
+  "metrics": {
+    "astra@haiku|mean_auc": 0.606,
+    "haiku@haiku|mean_auc": 0.612,
+    "opus@haiku|mean_auc": 0.641,
+    "sonnet@haiku|mean_auc": 0.653,
+    "astra@haiku|bon16": 0.363,
+    "haiku@haiku|bon16": 0.391,
+    "opus@haiku|bon16": 0.603,
+    "sonnet@haiku|bon16": 0.307,
+    "random_pass_rate": 0.333,
+    "contexts_with_both_outcomes": 16
+  },
+  "summary": {
+    "astra@haiku": {
+      "mean_auc": 0.606,
+      "mean_auc_ci95": [
+        0.507,
+        0.699
+      ],
+      "n_contexts_auc": 16,
+      "mean_bon": {
+        "4": 0.383,
+        "8": 0.377,
+        "16": 0.363
+      },
+      "bon_vs_baselines_same_contexts": {
+        "4": {
+          "bon": 0.383,
+          "random": 0.333,
+          "oracle": 0.586,
+          "n_contexts": 18
+        },
+        "8": {
+          "bon": 0.377,
+          "random": 0.333,
+          "oracle": 0.689,
+          "n_contexts": 18
+        },
+        "16": {
+          "bon": 0.363,
+          "random": 0.333,
+          "oracle": 0.804,
+          "n_contexts": 18
+        }
+      }
+    },
+    "haiku@haiku": {
+      "mean_auc": 0.612,
+      "mean_auc_ci95": [
+        0.505,
+        0.703
+      ],
+      "n_contexts_auc": 16,
+      "mean_bon": {
+        "4": 0.384,
+        "8": 0.399,
+        "16": 0.391
+      },
+      "bon_vs_baselines_same_contexts": {
+        "4": {
+          "bon": 0.384,
+          "random": 0.333,
+          "oracle": 0.586,
+          "n_contexts": 18
+        },
+        "8": {
+          "bon": 0.399,
+          "random": 0.333,
+          "oracle": 0.689,
+          "n_contexts": 18
+        },
+        "16": {
+          "bon": 0.391,
+          "random": 0.333,
+          "oracle": 0.804,
+          "n_contexts": 18
+        }
+      }
+    },
+    "opus@haiku": {
+      "mean_auc": 0.641,
+      "mean_auc_ci95": [
+        0.54,
+        0.749
+      ],
+      "n_contexts_auc": 9,
+      "mean_bon": {
+        "4": 0.532,
+        "8": 0.566,
+        "16": 0.603
+      },
+      "bon_vs_baselines_same_contexts": {
+        "4": {
+          "bon": 0.532,
+          "random": 0.463,
+          "oracle": 0.761,
+          "n_contexts": 10
+        },
+        "8": {
+          "bon": 0.566,
+          "random": 0.463,
+          "oracle": 0.829,
+          "n_contexts": 10
+        },
+        "16": {
+          "bon": 0.603,
+          "random": 0.463,
+          "oracle": 0.867,
+          "n_contexts": 10
+        }
+      }
+    },
+    "sonnet@haiku": {
+      "mean_auc": 0.653,
+      "mean_auc_ci95": [
+        0.564,
+        0.739
+      ],
+      "n_contexts_auc": 16,
+      "mean_bon": {
+        "4": 0.37,
+        "8": 0.355,
+        "16": 0.307
+      },
+      "bon_vs_baselines_same_contexts": {
+        "4": {
+          "bon": 0.37,
+          "random": 0.333,
+          "oracle": 0.586,
+          "n_contexts": 18
+        },
+        "8": {
+          "bon": 0.355,
+          "random": 0.333,
+          "oracle": 0.689,
+          "n_contexts": 18
+        },
+        "16": {
+          "bon": 0.307,
+          "random": 0.333,
+          "oracle": 0.804,
+          "n_contexts": 18
+        }
+      }
+    }
+  },
+  "common_contexts": [
+    "43210b08-43ab",
+    "amuse-install",
+    "analyze-acces",
+    "d8d92009-1ee1",
+    "jsonl-aggrega",
+    "log-summary",
+    "pandas-etl",
+    "pandas-sql-qu",
+    "recover-accur"
+  ],
+  "common_context_auc": {
+    "astra@haiku": {
+      "mean_auc": 0.656,
+      "ci95": [
+        0.522,
+        0.775
+      ]
+    },
+    "haiku@haiku": {
+      "mean_auc": 0.61,
+      "ci95": [
+        0.442,
+        0.746
+      ]
+    },
+    "opus@haiku": {
+      "mean_auc": 0.641,
+      "ci95": [
+        0.539,
+        0.754
+      ]
+    },
+    "sonnet@haiku": {
+      "mean_auc": 0.678,
+      "ci95": [
+        0.562,
+        0.79
+      ]
+    }
+  },
+  "localization_eval": {
+    "n_contexts": 18,
+    "v2_p_success_spearman_haiku": 0.189,
+    "v1_verdict_spearman_haiku": 0.707,
+    "v2_p_success_spearman_sonnet": 0.293,
+    "v1_verdict_spearman_sonnet": -0.12,
+    "v2_p_success_spearman_opus": 0.508,
+    "v1_verdict_spearman_opus": 0.338,
+    "v2_p_success_spearman_astra": 0.444,
+    "v1_verdict_spearman_astra": 0.525,
+    "v2_p_success_spearman_mean_of_models": 0.515,
+    "pass_rate_by_vote_agreement": {
+      "2": [
+        0.097,
+        6
+      ],
+      "3": [
+        0.334,
+        3
+      ],
+      "4": [
+        0.491,
+        9
+      ]
+    },
+    "mean_from_scratch_success": 0.5,
+    "mean_keyturn_resample_pass": 0.333
+  },
+  "random_pass_rate": 0.333,
+  "oracle_bon": {
+    "4": 0.586,
+    "8": 0.689,
+    "16": 0.804
+  },
+  "discriminative_contexts": [
+    "1a87dfeb-8ebb",
+    "1d7ab372-5c14",
+    "43210b08-43ab",
+    "7b5c7cbb-5182",
+    "949155ae-3b77",
+    "af2eb409-fff6",
+    "amuse-install",
+    "analyze-acces",
+    "broken-python",
+    "d0dda5fa-b4e8",
+    "d8d92009-1ee1",
+    "jsonl-aggrega",
+    "log-summary",
+    "pandas-etl",
+    "pandas-sql-qu",
+    "recover-accur"
+  ],
+  "contexts": {
+    "1a87dfeb-8ebb": {
+      "key_call": 4,
+      "votes": {
+        "haiku": 4,
+        "sonnet": 4,
+        "opus": 4,
+        "astra": 3
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "task_rewards_from_scratch": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.07,
+            "8": 0.051,
+            "16": 0.027
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            1,
+            21
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.609,
+          "bon": {
+            "4": 0.045,
+            "8": 0.03,
+            "16": 0.006
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            1,
+            22
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.913,
+          "bon": {
+            "4": 0.121,
+            "8": 0.172,
+            "16": 0.089
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            1,
+            21
+          ]
+        }
+      }
+    },
+    "1d7ab372-5c14": {
+      "key_call": 5,
+      "votes": {
+        "haiku": 5,
+        "sonnet": 5,
+        "opus": 5,
+        "astra": 5
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 2,
+      "pass_rate": 0.083,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 5,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 5,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 5,
+          "p": "low",
+          "class": "A"
+        },
+        "astra": {
+          "call": 5,
+          "p": "medium",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.773,
+          "bon": {
+            "4": 0.147,
+            "8": 0.121,
+            "16": 0.027
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            0,
+            9
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.773,
+          "bon": {
+            "4": 0.164,
+            "8": 0.175,
+            "16": 0.171
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            0,
+            4
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.75,
+          "bon": {
+            "4": 0.142,
+            "8": 0.111,
+            "16": 0.063
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            0,
+            5
+          ]
+        }
+      }
+    },
+    "43210b08-43ab": {
+      "key_call": 38,
+      "votes": {
+        "haiku": 4,
+        "sonnet": 38,
+        "opus": 38,
+        "astra": 4
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 10,
+      "pass_rate": 0.417,
+      "task_rewards_from_scratch": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 38,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 38,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 4,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.586,
+          "bon": {
+            "4": 0.454,
+            "8": 0.341,
+            "16": 0.176
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            4,
+            10
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.607,
+          "bon": {
+            "4": 0.48,
+            "8": 0.466,
+            "16": 0.486
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            4,
+            9
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.539,
+          "bon": {
+            "4": 0.417,
+            "8": 0.405,
+            "16": 0.458
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            4,
+            9
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.689,
+          "bon": {
+            "4": 0.558,
+            "8": 0.695,
+            "16": 0.938
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            10,
+            24
+          ]
+        }
+      }
+    },
+    "7b5c7cbb-5182": {
+      "key_call": 3,
+      "votes": {
+        "haiku": 3,
+        "sonnet": 3,
+        "astra": 2
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 2,
+      "pass_rate": 0.083,
+      "task_rewards_from_scratch": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 3,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 3,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 3,
+          "p": "medium",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.409,
+          "bon": {
+            "4": 0.059,
+            "8": 0.042,
+            "16": 0.007
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            2,
+            24
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.477,
+          "bon": {
+            "4": 0.104,
+            "8": 0.137,
+            "16": 0.125
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            2,
+            24
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.352,
+          "bon": {
+            "4": 0.036,
+            "8": 0.022,
+            "16": 0.004
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            2,
+            24
+          ]
+        }
+      }
+    },
+    "949155ae-3b77": {
+      "key_call": 10,
+      "votes": {
+        "haiku": 10,
+        "sonnet": 10,
+        "opus": 10,
+        "astra": 10
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 8,
+      "pass_rate": 0.333,
+      "task_rewards_from_scratch": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 10,
+          "p": "medium",
+          "class": "B"
+        },
+        "sonnet": {
+          "call": 10,
+          "p": "high",
+          "class": "B"
+        },
+        "opus": {
+          "call": 10,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 10,
+          "p": "high",
+          "class": "B"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.242,
+          "bon": {
+            "4": 0.119,
+            "8": 0.062,
+            "16": 0.009
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            8,
+            24
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.453,
+          "bon": {
+            "4": 0.352,
+            "8": 0.497,
+            "16": 0.668
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            0,
+            0
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.512,
+          "bon": {
+            "4": 0.315,
+            "8": 0.296,
+            "16": 0.171
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            1,
+            6
+          ]
+        }
+      }
+    },
+    "acl-permissio": {
+      "key_call": 4,
+      "votes": {
+        "haiku": 3,
+        "sonnet": 3,
+        "opus": 4,
+        "astra": 4
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 0,
+      "pass_rate": 0.0,
+      "task_rewards_from_scratch": [
+        1.0,
+        null,
+        0.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 4,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 4,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            4
+          ],
+          "pass_action0": [
+            0,
+            20
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            11
+          ],
+          "pass_action0": [
+            0,
+            13
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            4
+          ],
+          "pass_action0": [
+            0,
+            20
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            0,
+            24
+          ]
+        }
+      }
+    },
+    "af2eb409-fff6": {
+      "key_call": 26,
+      "votes": {
+        "haiku": 2,
+        "sonnet": 26,
+        "opus": 26,
+        "astra": 2
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "task_rewards_from_scratch": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 2,
+          "p": "low",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 26,
+          "p": "medium",
+          "class": "B"
+        },
+        "opus": {
+          "call": 26,
+          "p": "low",
+          "class": "A"
+        },
+        "astra": {
+          "call": 2,
+          "p": "low",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.609,
+          "bon": {
+            "4": 0.036,
+            "8": 0.007,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            0,
+            13
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.804,
+          "bon": {
+            "4": 0.093,
+            "8": 0.08,
+            "16": 0.037
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            0,
+            12
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.061,
+            "8": 0.062,
+            "16": 0.028
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            0,
+            13
+          ]
+        }
+      }
+    },
+    "amuse-install": {
+      "key_call": 17,
+      "votes": {
+        "haiku": 17,
+        "sonnet": 17,
+        "opus": 20,
+        "astra": 25
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 22,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 17,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 17,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 25,
+          "p": "low",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.261,
+          "bon": {
+            "4": 0.002,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            3
+          ],
+          "pass_action0": [
+            1,
+            16
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.065,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            1,
+            23
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.609,
+          "bon": {
+            "4": 0.049,
+            "8": 0.019,
+            "16": 0.003
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            1,
+            22
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.652,
+          "bon": {
+            "4": 0.053,
+            "8": 0.026,
+            "16": 0.001
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            1,
+            23
+          ]
+        }
+      }
+    },
+    "analyze-acces": {
+      "key_call": 3,
+      "votes": {
+        "haiku": 3,
+        "sonnet": 3,
+        "opus": 3,
+        "astra": 3
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 11,
+      "pass_rate": 0.458,
+      "task_rewards_from_scratch": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 3,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 3,
+          "p": "high",
+          "class": "A"
+        },
+        "opus": {
+          "call": 3,
+          "p": "high",
+          "class": "A"
+        },
+        "astra": {
+          "call": 3,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.587,
+          "bon": {
+            "4": 0.598,
+            "8": 0.733,
+            "16": 0.894
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            10,
+            22
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.552,
+          "bon": {
+            "4": 0.424,
+            "8": 0.284,
+            "16": 0.074
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            10,
+            22
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.594,
+          "bon": {
+            "4": 0.563,
+            "8": 0.762,
+            "16": 0.968
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            10,
+            22
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.486,
+          "bon": {
+            "4": 0.386,
+            "8": 0.235,
+            "16": 0.052
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            10,
+            22
+          ]
+        }
+      }
+    },
+    "broken-python": {
+      "key_call": 7,
+      "votes": {
+        "haiku": 7,
+        "sonnet": 7,
+        "opus": 7,
+        "astra": 7
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 18,
+      "pass_rate": 0.75,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 7,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 7,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 7,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 7,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.704,
+          "bon": {
+            "4": 0.857,
+            "8": 0.84,
+            "16": 0.832
+          },
+          "pass_action1": [
+            9,
+            10
+          ],
+          "pass_action0": [
+            9,
+            14
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.537,
+          "bon": {
+            "4": 0.751,
+            "8": 0.679,
+            "16": 0.315
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            18,
+            23
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.472,
+          "bon": {
+            "4": 0.702,
+            "8": 0.599,
+            "16": 0.326
+          },
+          "pass_action1": [
+            0,
+            1
+          ],
+          "pass_action0": [
+            18,
+            23
+          ]
+        }
+      }
+    },
+    "d0dda5fa-b4e8": {
+      "key_call": 38,
+      "votes": {
+        "haiku": 38,
+        "sonnet": 38,
+        "opus": 38,
+        "astra": 27
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "task_rewards_from_scratch": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 38,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 2,
+          "p": "low",
+          "class": "C"
+        },
+        "opus": {
+          "call": 38,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 27,
+          "p": "medium",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.348,
+          "bon": {
+            "4": 0.01,
+            "8": 0.001,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            10
+          ],
+          "pass_action0": [
+            0,
+            0
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.652,
+          "bon": {
+            "4": 0.043,
+            "8": 0.018,
+            "16": 0.001
+          },
+          "pass_action1": [
+            1,
+            15
+          ],
+          "pass_action0": [
+            0,
+            9
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.63,
+          "bon": {
+            "4": 0.048,
+            "8": 0.013,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            3
+          ],
+          "pass_action0": [
+            1,
+            21
+          ]
+        }
+      }
+    },
+    "d8d92009-1ee1": {
+      "key_call": 0,
+      "votes": {
+        "haiku": 0,
+        "sonnet": 0,
+        "opus": 0,
+        "astra": 0
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 12,
+      "pass_rate": 0.5,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 0,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 0,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 0,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 0,
+          "p": "medium",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.882,
+          "bon": {
+            "4": 0.77,
+            "8": 0.693,
+            "16": 0.533
+          },
+          "pass_action1": [
+            12,
+            14
+          ],
+          "pass_action0": [
+            0,
+            10
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.903,
+          "bon": {
+            "4": 0.807,
+            "8": 0.797,
+            "16": 0.747
+          },
+          "pass_action1": [
+            12,
+            14
+          ],
+          "pass_action0": [
+            0,
+            10
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.818,
+            "8": 0.793,
+            "16": 0.804
+          },
+          "pass_action1": [
+            11,
+            13
+          ],
+          "pass_action0": [
+            1,
+            11
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.813,
+            "8": 0.819,
+            "16": 0.814
+          },
+          "pass_action1": [
+            11,
+            13
+          ],
+          "pass_action0": [
+            1,
+            11
+          ]
+        }
+      }
+    },
+    "f4c905fc-4ad8": {
+      "key_call": 1,
+      "votes": {
+        "haiku": 1,
+        "sonnet": 3,
+        "opus": 17,
+        "astra": 1
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 0,
+      "pass_rate": 0.0,
+      "task_rewards_from_scratch": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 3,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 3,
+          "p": "medium",
+          "class": "A"
+        },
+        "opus": {
+          "call": 17,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 3,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            10
+          ],
+          "pass_action0": [
+            0,
+            14
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            3
+          ],
+          "pass_action0": [
+            0,
+            19
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            0,
+            8
+          ]
+        }
+      }
+    },
+    "jsonl-aggrega": {
+      "key_call": 1,
+      "votes": {
+        "haiku": 1,
+        "sonnet": 3,
+        "opus": 1,
+        "astra": 1
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 22,
+      "pass_rate": 0.917,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 1,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 3,
+          "p": "low",
+          "class": "A"
+        },
+        "opus": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        },
+        "astra": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.991,
+            "8": 0.999,
+            "16": 1.0
+          },
+          "pass_action1": [
+            18,
+            19
+          ],
+          "pass_action0": [
+            4,
+            5
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.75,
+          "bon": {
+            "4": 0.989,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "pass_action1": [
+            18,
+            19
+          ],
+          "pass_action0": [
+            4,
+            5
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.864,
+          "bon": {
+            "4": 0.999,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "pass_action1": [
+            18,
+            19
+          ],
+          "pass_action0": [
+            4,
+            5
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.989,
+          "bon": {
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "pass_action1": [
+            6,
+            6
+          ],
+          "pass_action0": [
+            16,
+            18
+          ]
+        }
+      }
+    },
+    "log-summary": {
+      "key_call": 1,
+      "votes": {
+        "haiku": 1,
+        "sonnet": 1,
+        "opus": 1,
+        "astra": 1
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 20,
+      "pass_rate": 0.833,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        0.0,
+        null
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 1,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        },
+        "opus": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        },
+        "astra": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.812,
+          "bon": {
+            "4": 0.987,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "pass_action1": [
+            8,
+            8
+          ],
+          "pass_action0": [
+            11,
+            13
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.725,
+          "bon": {
+            "4": 0.933,
+            "8": 0.978,
+            "16": 0.999
+          },
+          "pass_action1": [
+            19,
+            21
+          ],
+          "pass_action0": [
+            0,
+            1
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.431,
+          "bon": {
+            "4": 0.842,
+            "8": 0.947,
+            "16": 1.0
+          },
+          "pass_action1": [
+            5,
+            5
+          ],
+          "pass_action0": [
+            14,
+            16
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.481,
+          "bon": {
+            "4": 0.788,
+            "8": 0.693,
+            "16": 0.561
+          },
+          "pass_action1": [
+            19,
+            21
+          ],
+          "pass_action0": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "pandas-etl": {
+      "key_call": 1,
+      "votes": {
+        "haiku": 1,
+        "sonnet": 1,
+        "opus": 1,
+        "astra": 1
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 9,
+      "pass_rate": 0.375,
+      "task_rewards_from_scratch": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 1,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        },
+        "opus": {
+          "call": 10,
+          "p": "high",
+          "class": "A"
+        },
+        "astra": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.648,
+          "bon": {
+            "4": 0.537,
+            "8": 0.662,
+            "16": 0.837
+          },
+          "pass_action1": [
+            4,
+            7
+          ],
+          "pass_action0": [
+            2,
+            8
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.515,
+          "bon": {
+            "4": 0.455,
+            "8": 0.583,
+            "16": 0.653
+          },
+          "pass_action1": [
+            3,
+            6
+          ],
+          "pass_action0": [
+            3,
+            9
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.593,
+          "bon": {
+            "4": 0.434,
+            "8": 0.4,
+            "16": 0.225
+          },
+          "pass_action1": [
+            3,
+            6
+          ],
+          "pass_action0": [
+            3,
+            9
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.526,
+          "bon": {
+            "4": 0.417,
+            "8": 0.453,
+            "16": 0.316
+          },
+          "pass_action1": [
+            3,
+            5
+          ],
+          "pass_action0": [
+            3,
+            10
+          ]
+        }
+      }
+    },
+    "pandas-sql-qu": {
+      "key_call": 1,
+      "votes": {
+        "haiku": 1,
+        "sonnet": 1,
+        "opus": 1,
+        "astra": 1
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 19,
+      "pass_rate": 0.792,
+      "task_rewards_from_scratch": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 1,
+          "p": "medium",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        },
+        "opus": {
+          "call": 1,
+          "p": "medium",
+          "class": "A"
+        },
+        "astra": {
+          "call": 1,
+          "p": "high",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.884,
+          "bon": {
+            "4": 0.987,
+            "8": 1.0,
+            "16": 1.0
+          },
+          "pass_action1": [
+            13,
+            13
+          ],
+          "pass_action0": [
+            6,
+            11
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.863,
+          "bon": {
+            "4": 0.922,
+            "8": 0.928,
+            "16": 0.921
+          },
+          "pass_action1": [
+            18,
+            19
+          ],
+          "pass_action0": [
+            1,
+            5
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.795,
+          "bon": {
+            "4": 0.913,
+            "8": 0.926,
+            "16": 0.916
+          },
+          "pass_action1": [
+            15,
+            17
+          ],
+          "pass_action0": [
+            4,
+            7
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.853,
+          "bon": {
+            "4": 0.926,
+            "8": 0.916,
+            "16": 0.926
+          },
+          "pass_action1": [
+            16,
+            17
+          ],
+          "pass_action0": [
+            3,
+            7
+          ]
+        }
+      }
+    },
+    "recover-accur": {
+      "key_call": 1,
+      "votes": {
+        "haiku": 1,
+        "sonnet": 1,
+        "opus": 1,
+        "astra": 1
+      },
+      "n": 24,
+      "n_outcome": 24,
+      "n_pass": 7,
+      "pass_rate": 0.292,
+      "task_rewards_from_scratch": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "localize_v2": {
+        "haiku": {
+          "call": 1,
+          "p": "low",
+          "class": "A"
+        },
+        "sonnet": {
+          "call": 1,
+          "p": "low",
+          "class": "A"
+        },
+        "opus": {
+          "call": 1,
+          "p": "low",
+          "class": "A"
+        },
+        "astra": {
+          "call": 1,
+          "p": "low",
+          "class": "A"
+        }
+      },
+      "arms": {
+        "astra@haiku": {
+          "n_judged": 24,
+          "auc": 0.479,
+          "bon": {
+            "4": 0.27,
+            "8": 0.24,
+            "16": 0.195
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            5,
+            19
+          ]
+        },
+        "haiku@haiku": {
+          "n_judged": 24,
+          "auc": 0.508,
+          "bon": {
+            "4": 0.346,
+            "8": 0.527,
+            "16": 0.828
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            5,
+            19
+          ]
+        },
+        "opus@haiku": {
+          "n_judged": 24,
+          "auc": 0.445,
+          "bon": {
+            "4": 0.286,
+            "8": 0.408,
+            "16": 0.66
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            5,
+            19
+          ]
+        },
+        "sonnet@haiku": {
+          "n_judged": 24,
+          "auc": 0.525,
+          "bon": {
+            "4": 0.303,
+            "8": 0.283,
+            "16": 0.246
+          },
+          "pass_action1": [
+            0,
+            0
+          ],
+          "pass_action0": [
+            5,
+            19
+          ]
+        }
+      }
+    }
+  }
+}

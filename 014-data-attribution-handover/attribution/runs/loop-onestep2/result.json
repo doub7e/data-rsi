@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-07T20:05:08.067545+00:00",
+  "arms": {
+    "ctrl_c": {
+      "global_step": 1,
+      "loss": 0.4073,
+      "grad_norm": 0.13146516994987137,
+      "train_runtime_s": 479.9707
+    },
+    "ctrl_d": {
+      "global_step": 1,
+      "loss": 0.4194,
+      "grad_norm": 0.14293549355084126,
+      "train_runtime_s": 481.9975
+    },
+    "band2": {
+      "global_step": 1,
+      "loss": 0.3288,
+      "grad_norm": 0.15440503941164713,
+      "train_runtime_s": 430.8573
+    },
+    "ctrl_band2": {
+      "global_step": 1,
+      "loss": 0.3287,
+      "grad_norm": 0.16225550626541801,
+      "train_runtime_s": 438.6031
+    }
+  },
+  "metrics": {
+    "arms_trained": 4,
+    "grad_norm_ctrl_c": 0.1315,
+    "loss_ctrl_c": 0.4073,
+    "grad_norm_ctrl_d": 0.1429,
+    "loss_ctrl_d": 0.4194,
+    "grad_norm_band2": 0.1544,
+    "loss_band2": 0.3288,
+    "grad_norm_ctrl_band2": 0.1623,
+    "loss_ctrl_band2": 0.3287
+  }
+}

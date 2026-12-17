@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "raw_top_turns": 3,
+    "training_text_versions": 54,
+    "full_index_size": 19968,
+    "max_abs_original_minus_historical": 0.0024430804938920803,
+    "max_abs_duplicate_score_change": 0.0030859126538738124,
+    "max_abs_group_reconstruction_error": 0.007843100995255758
+  },
+  "report": "REPORT.md",
+  "per_variant_and_task": "scores.json"
+}

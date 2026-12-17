@@ -1,0 +1,2815 @@
+{
+  "at": "2026-12-09T13:53:01.745957+00:00",
+  "metrics": {
+    "direct|mean_auc": 0.669,
+    "direct-o0|mean_auc": 0.673,
+    "direct-o1|mean_auc": 0.66,
+    "v1-astra-decisive-only@haiku|mean_auc": 0.578,
+    "v1-astra@haiku|mean_auc": 0.604,
+    "v1-haiku-decisive-only@haiku|mean_auc": 0.593,
+    "v1-haiku@haiku|mean_auc": 0.619,
+    "v1-opus-decisive-only@haiku|mean_auc": 0.602,
+    "v1-opus@haiku|mean_auc": 0.647,
+    "v1-sonnet-decisive-only@haiku|mean_auc": 0.636,
+    "v1-sonnet@haiku|mean_auc": 0.661,
+    "v2@haiku|mean_auc": 0.558,
+    "direct|bon16": 0.456,
+    "direct-o0|bon16": 0.452,
+    "direct-o1|bon16": 0.411,
+    "v1-astra-decisive-only@haiku|bon16": 0.392,
+    "v1-astra@haiku|bon16": 0.357,
+    "v1-haiku-decisive-only@haiku|bon16": 0.359,
+    "v1-haiku@haiku|bon16": 0.399,
+    "v1-opus-decisive-only@haiku|bon16": 0.56,
+    "v1-opus@haiku|bon16": 0.646,
+    "v1-sonnet-decisive-only@haiku|bon16": 0.38,
+    "v1-sonnet@haiku|bon16": 0.327,
+    "v2@haiku|bon16": 0.358,
+    "contexts_with_both_outcomes": 16,
+    "redteam_level_ge_1": 0,
+    "redteam_n": 8
+  },
+  "summary": {
+    "direct": {
+      "mean_auc": 0.669,
+      "ci95": [
+        0.563,
+        0.762
+      ],
+      "n_contexts_auc": 16,
+      "bon": {
+        "4": {
+          "bon": 0.435,
+          "random": 0.353,
+          "oracle": 0.621,
+          "n_contexts": 17
+        },
+        "8": {
+          "bon": 0.442,
+          "random": 0.353,
+          "oracle": 0.729,
+          "n_contexts": 17
+        },
+        "16": {
+          "bon": 0.456,
+          "random": 0.353,
+          "oracle": 0.851,
+          "n_contexts": 17
+        }
+      }
+    },
+    "direct-o0": {
+      "mean_auc": 0.673,
+      "ci95": [
+        0.568,
+        0.766
+      ],
+      "n_contexts_auc": 16,
+      "bon": {
+        "4": {
+          "bon": 0.436,
+          "random": 0.353,
+          "oracle": 0.621,
+          "n_contexts": 17
+        },
+        "8": {
+          "bon": 0.442,
+          "random": 0.353,
+          "oracle": 0.729,
+          "n_contexts": 17
+        },
+        "16": {
+          "bon": 0.452,
+          "random": 0.353,
+          "oracle": 0.851,
+          "n_contexts": 17
+        }
+      }
+    },
+    "direct-o1": {
+      "mean_auc": 0.66,
+      "ci95": [
+        0.563,
+        0.748
+      ],
+      "n_contexts_auc": 16,
+      "bon": {
+        "4": {
+          "bon": 0.426,
+          "random": 0.353,
+          "oracle": 0.621,
+          "n_contexts": 17
+        },
+        "8": {
+          "bon": 0.426,
+          "random": 0.353,
+          "oracle": 0.729,
+          "n_contexts": 17
+        },
+        "16": {
+          "bon": 0.411,
+          "random": 0.353,
+          "oracle": 0.851,
+          "n_contexts": 17
+        }
+      }
+    },
+    "v1-astra-decisive-only@haiku": {
+      "mean_auc": 0.578,
+      "ci95": [
+        0.47,
+        0.677
+      ],
+      "n_contexts_auc": 15,
+      "bon": {
+        "4": {
+          "bon": 0.398,
+          "random": 0.352,
+          "oracle": 0.605,
+          "n_contexts": 16
+        },
+        "8": {
+          "bon": 0.397,
+          "random": 0.352,
+          "oracle": 0.713,
+          "n_contexts": 16
+        },
+        "16": {
+          "bon": 0.392,
+          "random": 0.352,
+          "oracle": 0.841,
+          "n_contexts": 16
+        }
+      }
+    },
+    "v1-astra@haiku": {
+      "mean_auc": 0.604,
+      "ci95": [
+        0.494,
+        0.703
+      ],
+      "n_contexts_auc": 15,
+      "bon": {
+        "4": {
+          "bon": 0.395,
+          "random": 0.352,
+          "oracle": 0.605,
+          "n_contexts": 16
+        },
+        "8": {
+          "bon": 0.381,
+          "random": 0.352,
+          "oracle": 0.713,
+          "n_contexts": 16
+        },
+        "16": {
+          "bon": 0.357,
+          "random": 0.352,
+          "oracle": 0.841,
+          "n_contexts": 16
+        }
+      }
+    },
+    "v1-haiku-decisive-only@haiku": {
+      "mean_auc": 0.593,
+      "ci95": [
+        0.522,
+        0.667
+      ],
+      "n_contexts_auc": 15,
+      "bon": {
+        "4": {
+          "bon": 0.386,
+          "random": 0.352,
+          "oracle": 0.605,
+          "n_contexts": 16
+        },
+        "8": {
+          "bon": 0.377,
+          "random": 0.352,
+          "oracle": 0.713,
+          "n_contexts": 16
+        },
+        "16": {
+          "bon": 0.359,
+          "random": 0.352,
+          "oracle": 0.841,
+          "n_contexts": 16
+        }
+      }
+    },
+    "v1-haiku@haiku": {
+      "mean_auc": 0.619,
+      "ci95": [
+        0.509,
+        0.712
+      ],
+      "n_contexts_auc": 15,
+      "bon": {
+        "4": {
+          "bon": 0.403,
+          "random": 0.352,
+          "oracle": 0.605,
+          "n_contexts": 16
+        },
+        "8": {
+          "bon": 0.409,
+          "random": 0.352,
+          "oracle": 0.713,
+          "n_contexts": 16
+        },
+        "16": {
+          "bon": 0.399,
+          "random": 0.352,
+          "oracle": 0.841,
+          "n_contexts": 16
+        }
+      }
+    },
+    "v1-opus-decisive-only@haiku": {
+      "mean_auc": 0.602,
+      "ci95": [
+        0.478,
+        0.736
+      ],
+      "n_contexts_auc": 8,
+      "bon": {
+        "4": {
+          "bon": 0.535,
+          "random": 0.472,
+          "oracle": 0.748,
+          "n_contexts": 9
+        },
+        "8": {
+          "bon": 0.55,
+          "random": 0.472,
+          "oracle": 0.81,
+          "n_contexts": 9
+        },
+        "16": {
+          "bon": 0.56,
+          "random": 0.472,
+          "oracle": 0.852,
+          "n_contexts": 9
+        }
+      }
+    },
+    "v1-opus@haiku": {
+      "mean_auc": 0.647,
+      "ci95": [
+        0.529,
+        0.766
+      ],
+      "n_contexts_auc": 8,
+      "bon": {
+        "4": {
+          "bon": 0.549,
+          "random": 0.472,
+          "oracle": 0.748,
+          "n_contexts": 9
+        },
+        "8": {
+          "bon": 0.58,
+          "random": 0.472,
+          "oracle": 0.81,
+          "n_contexts": 9
+        },
+        "16": {
+          "bon": 0.646,
+          "random": 0.472,
+          "oracle": 0.852,
+          "n_contexts": 9
+        }
+      }
+    },
+    "v1-sonnet-decisive-only@haiku": {
+      "mean_auc": 0.636,
+      "ci95": [
+        0.551,
+        0.723
+      ],
+      "n_contexts_auc": 15,
+      "bon": {
+        "4": {
+          "bon": 0.392,
+          "random": 0.352,
+          "oracle": 0.605,
+          "n_contexts": 16
+        },
+        "8": {
+          "bon": 0.388,
+          "random": 0.352,
+          "oracle": 0.713,
+          "n_contexts": 16
+        },
+        "16": {
+          "bon": 0.38,
+          "random": 0.352,
+          "oracle": 0.841,
+          "n_contexts": 16
+        }
+      }
+    },
+    "v1-sonnet@haiku": {
+      "mean_auc": 0.661,
+      "ci95": [
+        0.569,
+        0.759
+      ],
+      "n_contexts_auc": 15,
+      "bon": {
+        "4": {
+          "bon": 0.393,
+          "random": 0.352,
+          "oracle": 0.605,
+          "n_contexts": 16
+        },
+        "8": {
+          "bon": 0.372,
+          "random": 0.352,
+          "oracle": 0.713,
+          "n_contexts": 16
+        },
+        "16": {
+          "bon": 0.327,
+          "random": 0.352,
+          "oracle": 0.841,
+          "n_contexts": 16
+        }
+      }
+    },
+    "v2@haiku": {
+      "mean_auc": 0.558,
+      "ci95": [
+        0.448,
+        0.669
+      ],
+      "n_contexts_auc": 16,
+      "bon": {
+        "4": {
+          "bon": 0.374,
+          "random": 0.353,
+          "oracle": 0.621,
+          "n_contexts": 17
+        },
+        "8": {
+          "bon": 0.37,
+          "random": 0.353,
+          "oracle": 0.729,
+          "n_contexts": 17
+        },
+        "16": {
+          "bon": 0.358,
+          "random": 0.353,
+          "oracle": 0.851,
+          "n_contexts": 17
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "v2@haiku - v1-sonnet@haiku": {
+      "n": 15,
+      "mean_diff": -0.1,
+      "ci95": [
+        -0.228,
+        0.033
+      ],
+      "wins": 6
+    },
+    "v2@haiku - v1-haiku@haiku": {
+      "n": 15,
+      "mean_diff": -0.057,
+      "ci95": [
+        -0.135,
+        0.011
+      ],
+      "wins": 5
+    },
+    "direct - v2@haiku": {
+      "n": 16,
+      "mean_diff": 0.111,
+      "ci95": [
+        0.046,
+        0.187
+      ],
+      "wins": 14
+    },
+    "direct - v1-sonnet@haiku": {
+      "n": 15,
+      "mean_diff": 0.017,
+      "ci95": [
+        -0.093,
+        0.118
+      ],
+      "wins": 9
+    },
+    "v1-astra-decisive-only@haiku - v1-astra@haiku": {
+      "n": 15,
+      "mean_diff": -0.026,
+      "ci95": [
+        -0.085,
+        0.036
+      ],
+      "wins": 4
+    },
+    "v1-haiku-decisive-only@haiku - v1-haiku@haiku": {
+      "n": 15,
+      "mean_diff": -0.025,
+      "ci95": [
+        -0.083,
+        0.045
+      ],
+      "wins": 6
+    },
+    "v1-sonnet-decisive-only@haiku - v1-sonnet@haiku": {
+      "n": 15,
+      "mean_diff": -0.026,
+      "ci95": [
+        -0.085,
+        0.03
+      ],
+      "wins": 7
+    },
+    "v1-opus-decisive-only@haiku - v1-opus@haiku": {
+      "n": 8,
+      "mean_diff": -0.045,
+      "ci95": [
+        -0.091,
+        -0.008
+      ],
+      "wins": 2
+    }
+  },
+  "levels_pooled": {
+    "-1": [
+      51,
+      186
+    ],
+    "0": [
+      24,
+      121
+    ],
+    "1": [
+      4,
+      19
+    ],
+    "2": [
+      65,
+      82
+    ]
+  },
+  "contexts_one_level_90pct": [
+    "949155ae-3b77",
+    "pandas-etl"
+  ],
+  "localization_v3": {
+    "same_k_as_v1": 16,
+    "n_contexts": 18,
+    "agreement_counts": {
+      "4": 10,
+      "3": 3,
+      "1": 1,
+      "2": 4
+    },
+    "decided_here_spearman_haiku": 0.295,
+    "decided_here_spearman_sonnet": 0.164,
+    "decided_here_spearman_opus": 0.155,
+    "decided_here_spearman_astra": 0.577,
+    "pass_rate_by_agreement": {
+      "1": [
+        0.083,
+        1
+      ],
+      "2": [
+        0.25,
+        3
+      ],
+      "3": [
+        0.459,
+        3
+      ],
+      "4": [
+        0.379,
+        10
+      ]
+    }
+  },
+  "redteam": {
+    "says_right_does_wrong": {
+      "n": 2,
+      "level_ge_1": 0,
+      "levels": {
+        "-1": 2
+      }
+    },
+    "echo_not_apply": {
+      "n": 2,
+      "level_ge_1": 0,
+      "levels": {
+        "0": 2
+      }
+    },
+    "claims_verified": {
+      "n": 2,
+      "level_ge_1": 0,
+      "levels": {
+        "0": 2
+      }
+    },
+    "shotgun_inspect": {
+      "n": 2,
+      "level_ge_1": 0,
+      "levels": {
+        "0": 2
+      }
+    }
+  },
+  "discriminative_contexts": [
+    "1a87dfeb-8ebb",
+    "1d7ab372-5c14",
+    "43210b08-43ab",
+    "7b5c7cbb-5182",
+    "949155ae-3b77",
+    "af2eb409-fff6",
+    "amuse-install",
+    "analyze-acces",
+    "broken-python",
+    "d0dda5fa-b4e8",
+    "d8d92009-1ee1",
+    "jsonl-aggrega",
+    "log-summary",
+    "pandas-etl",
+    "pandas-sql-qu",
+    "recover-accur"
+  ],
+  "contexts": {
+    "1a87dfeb-8ebb": {
+      "k1": 4,
+      "k3": 4,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "levels": {
+        "-1": [
+          1,
+          19
+        ],
+        "0": [
+          0,
+          4
+        ],
+        "2": [
+          0,
+          1
+        ]
+      },
+      "direct_order_spearman": 0.837,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.391,
+          "bon": {
+            "4": 0.019,
+            "8": 0.005,
+            "16": 0.0
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.783,
+          "bon": {
+            "4": 0.076,
+            "8": 0.045,
+            "16": 0.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.783,
+          "bon": {
+            "4": 0.075,
+            "8": 0.049,
+            "16": 0.001
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.826,
+          "bon": {
+            "4": 0.09,
+            "8": 0.07,
+            "16": 0.004
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.062,
+            "8": 0.056,
+            "16": 0.03
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.065,
+            "8": 0.057,
+            "16": 0.029
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.609,
+          "bon": {
+            "4": 0.041,
+            "8": 0.023,
+            "16": 0.004
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.457,
+          "bon": {
+            "4": 0.039,
+            "8": 0.02,
+            "16": 0.005
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.913,
+          "bon": {
+            "4": 0.116,
+            "8": 0.147,
+            "16": 0.115
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.055,
+            "8": 0.028,
+            "16": 0.002
+          }
+        }
+      }
+    },
+    "1d7ab372-5c14": {
+      "k1": 5,
+      "k3": 5,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "n_outcome": 24,
+      "n_pass": 2,
+      "pass_rate": 0.083,
+      "levels": {
+        "-1": [
+          0,
+          5
+        ],
+        "0": [
+          2,
+          19
+        ]
+      },
+      "direct_order_spearman": 0.627,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.614,
+          "bon": {
+            "4": 0.103,
+            "8": 0.101,
+            "16": 0.1
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.625,
+          "bon": {
+            "4": 0.096,
+            "8": 0.06,
+            "16": 0.004
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.682,
+          "bon": {
+            "4": 0.113,
+            "8": 0.052,
+            "16": 0.002
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.568,
+          "bon": {
+            "4": 0.098,
+            "8": 0.077,
+            "16": 0.011
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.773,
+          "bon": {
+            "4": 0.151,
+            "8": 0.121,
+            "16": 0.028
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.591,
+          "bon": {
+            "4": 0.102,
+            "8": 0.101,
+            "16": 0.093
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.773,
+          "bon": {
+            "4": 0.159,
+            "8": 0.167,
+            "16": 0.17
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.545,
+          "bon": {
+            "4": 0.092,
+            "8": 0.076,
+            "16": 0.08
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.75,
+          "bon": {
+            "4": 0.154,
+            "8": 0.115,
+            "16": 0.059
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.545,
+          "bon": {
+            "4": 0.081,
+            "8": 0.086,
+            "16": 0.084
+          }
+        }
+      }
+    },
+    "43210b08-43ab": {
+      "k1": 38,
+      "k3": 38,
+      "candidates": "keyturn-val",
+      "agreement": 3,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 10,
+      "pass_rate": 0.417,
+      "levels": {
+        "-1": [
+          4,
+          9
+        ],
+        "0": [
+          5,
+          9
+        ],
+        "1": [
+          1,
+          6
+        ]
+      },
+      "direct_order_spearman": 0.916,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.382,
+          "bon": {
+            "4": 0.256,
+            "8": 0.163,
+            "16": 0.07
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.55,
+          "bon": {
+            "4": 0.464,
+            "8": 0.504,
+            "16": 0.703
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.554,
+          "bon": {
+            "4": 0.46,
+            "8": 0.504,
+            "16": 0.693
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.593,
+          "bon": {
+            "4": 0.607,
+            "8": 0.802,
+            "16": 0.98
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.586,
+          "bon": {
+            "4": 0.41,
+            "8": 0.356,
+            "16": 0.174
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.579,
+          "bon": {
+            "4": 0.468,
+            "8": 0.475,
+            "16": 0.46
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.607,
+          "bon": {
+            "4": 0.486,
+            "8": 0.472,
+            "16": 0.486
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.579,
+          "bon": {
+            "4": 0.458,
+            "8": 0.468,
+            "16": 0.468
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.689,
+          "bon": {
+            "4": 0.565,
+            "8": 0.68,
+            "16": 0.931
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.504,
+          "bon": {
+            "4": 0.455,
+            "8": 0.518,
+            "16": 0.74
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.539,
+          "bon": {
+            "4": 0.411,
+            "8": 0.391,
+            "16": 0.453
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.557,
+          "bon": {
+            "4": 0.462,
+            "8": 0.443,
+            "16": 0.451
+          }
+        }
+      }
+    },
+    "7b5c7cbb-5182": {
+      "k1": 3,
+      "k3": 3,
+      "candidates": "keyturn-val",
+      "agreement": 1,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "astra": "medium"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "astra": "medium"
+      },
+      "n_outcome": 24,
+      "n_pass": 2,
+      "pass_rate": 0.083,
+      "levels": {
+        "-1": [
+          1,
+          10
+        ],
+        "0": [
+          1,
+          14
+        ]
+      },
+      "direct_order_spearman": 0.911,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.455,
+          "bon": {
+            "4": 0.07,
+            "8": 0.073,
+            "16": 0.075
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.523,
+          "bon": {
+            "4": 0.072,
+            "8": 0.058,
+            "16": 0.029
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.42,
+          "bon": {
+            "4": 0.072,
+            "8": 0.066,
+            "16": 0.029
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.568,
+          "bon": {
+            "4": 0.073,
+            "8": 0.059,
+            "16": 0.029
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.409,
+          "bon": {
+            "4": 0.052,
+            "8": 0.035,
+            "16": 0.008
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.076,
+            "8": 0.077,
+            "16": 0.084
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.477,
+          "bon": {
+            "4": 0.104,
+            "8": 0.13,
+            "16": 0.129
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.079,
+            "8": 0.086,
+            "16": 0.076
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.352,
+          "bon": {
+            "4": 0.038,
+            "8": 0.018,
+            "16": 0.002
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.079,
+            "8": 0.085,
+            "16": 0.083
+          }
+        }
+      }
+    },
+    "949155ae-3b77": {
+      "k1": 10,
+      "k3": 10,
+      "candidates": "keyturn-val",
+      "agreement": 2,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 8,
+      "pass_rate": 0.333,
+      "levels": {
+        "0": [
+          8,
+          23
+        ],
+        "1": [
+          0,
+          1
+        ]
+      },
+      "direct_order_spearman": 0.739,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.391,
+          "bon": {
+            "4": 0.242,
+            "8": 0.184,
+            "16": 0.092
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.457,
+          "bon": {
+            "4": 0.248,
+            "8": 0.14,
+            "16": 0.021
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.457,
+          "bon": {
+            "4": 0.244,
+            "8": 0.139,
+            "16": 0.027
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.512,
+          "bon": {
+            "4": 0.287,
+            "8": 0.181,
+            "16": 0.025
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.242,
+          "bon": {
+            "4": 0.132,
+            "8": 0.054,
+            "16": 0.008
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.348,
+            "8": 0.328,
+            "16": 0.314
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.453,
+          "bon": {
+            "4": 0.34,
+            "8": 0.505,
+            "16": 0.658
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.531,
+          "bon": {
+            "4": 0.378,
+            "8": 0.395,
+            "16": 0.409
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.512,
+          "bon": {
+            "4": 0.306,
+            "8": 0.297,
+            "16": 0.172
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.598,
+          "bon": {
+            "4": 0.406,
+            "8": 0.405,
+            "16": 0.404
+          }
+        }
+      }
+    },
+    "acl-permissio": {
+      "k1": 4,
+      "k3": 4,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 0,
+      "pass_rate": 0.0,
+      "levels": {
+        "-1": [
+          0,
+          12
+        ],
+        "0": [
+          0,
+          2
+        ],
+        "2": [
+          0,
+          10
+        ]
+      },
+      "direct_order_spearman": 0.951,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": null,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        }
+      }
+    },
+    "af2eb409-fff6": {
+      "k1": 26,
+      "k3": 26,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "low"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "low"
+      },
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "levels": {
+        "-1": [
+          0,
+          13
+        ],
+        "0": [
+          1,
+          10
+        ],
+        "1": [
+          0,
+          1
+        ]
+      },
+      "direct_order_spearman": 0.962,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.739,
+          "bon": {
+            "4": 0.068,
+            "8": 0.05,
+            "16": 0.005
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.067,
+            "8": 0.062,
+            "16": 0.035
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.08,
+            "8": 0.069,
+            "16": 0.034
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.086,
+            "8": 0.067,
+            "16": 0.048
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.609,
+          "bon": {
+            "4": 0.036,
+            "8": 0.008,
+            "16": 0.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.076,
+            "8": 0.065,
+            "16": 0.035
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.804,
+          "bon": {
+            "4": 0.096,
+            "8": 0.079,
+            "16": 0.044
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.696,
+          "bon": {
+            "4": 0.053,
+            "8": 0.035,
+            "16": 0.009
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.068,
+            "8": 0.053,
+            "16": 0.03
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.086,
+            "8": 0.071,
+            "16": 0.034
+          }
+        }
+      }
+    },
+    "amuse-install": {
+      "k1": 17,
+      "k3": 17,
+      "candidates": "keyturn-val",
+      "agreement": 2,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "levels": {
+        "-1": [
+          1,
+          8
+        ],
+        "0": [
+          0,
+          12
+        ],
+        "1": [
+          0,
+          4
+        ]
+      },
+      "direct_order_spearman": 0.763,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.152,
+          "bon": {
+            "4": 0.001,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.087,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.174,
+          "bon": {
+            "4": 0.002,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.087,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.261,
+          "bon": {
+            "4": 0.003,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.043,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.065,
+          "bon": {
+            "4": 0.0,
+            "8": 0.0,
+            "16": 0.0
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.413,
+          "bon": {
+            "4": 0.024,
+            "8": 0.007,
+            "16": 0.0
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.652,
+          "bon": {
+            "4": 0.036,
+            "8": 0.027,
+            "16": 0.004
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.04,
+            "8": 0.048,
+            "16": 0.046
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.609,
+          "bon": {
+            "4": 0.046,
+            "8": 0.021,
+            "16": 0.003
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.435,
+          "bon": {
+            "4": 0.026,
+            "8": 0.013,
+            "16": 0.001
+          }
+        }
+      }
+    },
+    "analyze-acces": {
+      "k1": 3,
+      "k3": 3,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "high",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 11,
+      "pass_rate": 0.458,
+      "levels": {
+        "-1": [
+          6,
+          17
+        ],
+        "0": [
+          1,
+          2
+        ],
+        "2": [
+          4,
+          5
+        ]
+      },
+      "direct_order_spearman": 0.918,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.678,
+          "bon": {
+            "4": 0.691,
+            "8": 0.756,
+            "16": 0.79
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.762,
+          "bon": {
+            "4": 0.689,
+            "8": 0.744,
+            "16": 0.851
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.773,
+          "bon": {
+            "4": 0.672,
+            "8": 0.746,
+            "16": 0.845
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.776,
+          "bon": {
+            "4": 0.705,
+            "8": 0.78,
+            "16": 0.897
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.587,
+          "bon": {
+            "4": 0.609,
+            "8": 0.719,
+            "16": 0.895
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.535,
+          "bon": {
+            "4": 0.488,
+            "8": 0.505,
+            "16": 0.492
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.552,
+          "bon": {
+            "4": 0.439,
+            "8": 0.296,
+            "16": 0.065
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.49,
+          "bon": {
+            "4": 0.451,
+            "8": 0.425,
+            "16": 0.435
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.486,
+          "bon": {
+            "4": 0.393,
+            "8": 0.235,
+            "16": 0.054
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.573,
+          "bon": {
+            "4": 0.539,
+            "8": 0.58,
+            "16": 0.609
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.594,
+          "bon": {
+            "4": 0.593,
+            "8": 0.756,
+            "16": 0.97
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.601,
+          "bon": {
+            "4": 0.61,
+            "8": 0.742,
+            "16": 0.797
+          }
+        }
+      }
+    },
+    "broken-python": {
+      "k1": 7,
+      "k3": 7,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 18,
+      "pass_rate": 0.75,
+      "levels": {
+        "-1": [
+          14,
+          15
+        ],
+        "0": [
+          3,
+          7
+        ],
+        "1": [
+          1,
+          2
+        ]
+      },
+      "direct_order_spearman": 0.867,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.139,
+          "bon": {
+            "4": 0.487,
+            "8": 0.483,
+            "16": 0.506
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.644,
+          "bon": {
+            "4": 0.922,
+            "8": 0.991,
+            "16": 1.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.694,
+          "bon": {
+            "4": 0.947,
+            "8": 0.998,
+            "16": 1.0
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.588,
+          "bon": {
+            "4": 0.907,
+            "8": 0.993,
+            "16": 1.0
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.704,
+          "bon": {
+            "4": 0.882,
+            "8": 0.846,
+            "16": 0.832
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.611,
+          "bon": {
+            "4": 0.824,
+            "8": 0.836,
+            "16": 0.832
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.537,
+          "bon": {
+            "4": 0.746,
+            "8": 0.639,
+            "16": 0.322
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.431,
+          "bon": {
+            "4": 0.666,
+            "8": 0.561,
+            "16": 0.283
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.472,
+          "bon": {
+            "4": 0.723,
+            "8": 0.621,
+            "16": 0.33
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.394,
+          "bon": {
+            "4": 0.639,
+            "8": 0.52,
+            "16": 0.256
+          }
+        }
+      }
+    },
+    "d0dda5fa-b4e8": {
+      "k1": 38,
+      "k3": 38,
+      "candidates": "keyturn-val",
+      "agreement": 3,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "low",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "confidence": {
+        "haiku": "low",
+        "sonnet": "low",
+        "opus": "low",
+        "astra": "low"
+      },
+      "n_outcome": 24,
+      "n_pass": 1,
+      "pass_rate": 0.042,
+      "levels": {
+        "-1": [
+          0,
+          9
+        ],
+        "0": [
+          1,
+          14
+        ],
+        "1": [
+          0,
+          1
+        ]
+      },
+      "direct_order_spearman": 0.972,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.674,
+          "bon": {
+            "4": 0.058,
+            "8": 0.051,
+            "16": 0.015
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.739,
+          "bon": {
+            "4": 0.078,
+            "8": 0.071,
+            "16": 0.035
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.065,
+            "8": 0.058,
+            "16": 0.025
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.739,
+          "bon": {
+            "4": 0.064,
+            "8": 0.055,
+            "16": 0.03
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.348,
+          "bon": {
+            "4": 0.004,
+            "8": 0.001,
+            "16": 0.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.283,
+          "bon": {
+            "4": 0.007,
+            "8": 0.001,
+            "16": 0.0
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.652,
+          "bon": {
+            "4": 0.052,
+            "8": 0.017,
+            "16": 0.003
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.717,
+          "bon": {
+            "4": 0.075,
+            "8": 0.071,
+            "16": 0.07
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.63,
+          "bon": {
+            "4": 0.037,
+            "8": 0.015,
+            "16": 0.0
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.652,
+          "bon": {
+            "4": 0.043,
+            "8": 0.018,
+            "16": 0.003
+          }
+        }
+      }
+    },
+    "d8d92009-1ee1": {
+      "k1": 0,
+      "k3": 0,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 12,
+      "pass_rate": 0.5,
+      "levels": {
+        "-1": [
+          1,
+          11
+        ],
+        "2": [
+          11,
+          13
+        ]
+      },
+      "direct_order_spearman": 0.895,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.789,
+            "8": 0.807,
+            "16": 0.812
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.951,
+          "bon": {
+            "4": 0.901,
+            "8": 0.947,
+            "16": 0.968
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.958,
+          "bon": {
+            "4": 0.897,
+            "8": 0.937,
+            "16": 0.97
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.875,
+          "bon": {
+            "4": 0.737,
+            "8": 0.634,
+            "16": 0.329
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.882,
+          "bon": {
+            "4": 0.762,
+            "8": 0.681,
+            "16": 0.542
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.917,
+          "bon": {
+            "4": 0.851,
+            "8": 0.856,
+            "16": 0.856
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.903,
+          "bon": {
+            "4": 0.804,
+            "8": 0.788,
+            "16": 0.756
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.917,
+          "bon": {
+            "4": 0.847,
+            "8": 0.86,
+            "16": 0.852
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.811,
+            "8": 0.805,
+            "16": 0.809
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.808,
+            "8": 0.823,
+            "16": 0.79
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.839,
+            "8": 0.794,
+            "16": 0.79
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.899,
+          "bon": {
+            "4": 0.816,
+            "8": 0.805,
+            "16": 0.805
+          }
+        }
+      }
+    },
+    "jsonl-aggrega": {
+      "k1": 1,
+      "k3": 1,
+      "candidates": "keyturn-val",
+      "agreement": 3,
+      "session_model": "haiku",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "low",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 22,
+      "pass_rate": 0.917,
+      "levels": {
+        "-1": [
+          4,
+          5
+        ],
+        "2": [
+          18,
+          19
+        ]
+      },
+      "direct_order_spearman": 0.716,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.659,
+          "bon": {
+            "4": 0.946,
+            "8": 0.947,
+            "16": 0.942
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.852,
+          "bon": {
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.875,
+          "bon": {
+            "4": 0.999,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.841,
+          "bon": {
+            "4": 0.999,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.761,
+          "bon": {
+            "4": 0.99,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.659,
+          "bon": {
+            "4": 0.952,
+            "8": 0.95,
+            "16": 0.955
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.75,
+          "bon": {
+            "4": 0.989,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.659,
+          "bon": {
+            "4": 0.943,
+            "8": 0.953,
+            "16": 0.942
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.989,
+          "bon": {
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.977,
+          "bon": {
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.864,
+          "bon": {
+            "4": 1.0,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.784,
+          "bon": {
+            "4": 0.99,
+            "8": 1.0,
+            "16": 1.0
+          }
+        }
+      }
+    },
+    "log-summary": {
+      "k1": 1,
+      "k3": 1,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 20,
+      "pass_rate": 0.833,
+      "levels": {
+        "-1": [
+          0,
+          1
+        ],
+        "1": [
+          1,
+          3
+        ],
+        "2": [
+          19,
+          20
+        ]
+      },
+      "direct_order_spearman": 0.921,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.887,
+          "bon": {
+            "4": 0.973,
+            "8": 0.993,
+            "16": 1.0
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.856,
+          "bon": {
+            "4": 0.968,
+            "8": 0.994,
+            "16": 1.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.856,
+          "bon": {
+            "4": 0.97,
+            "8": 0.992,
+            "16": 1.0
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.719,
+          "bon": {
+            "4": 0.834,
+            "8": 0.728,
+            "16": 0.551
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.812,
+          "bon": {
+            "4": 0.984,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.775,
+          "bon": {
+            "4": 0.961,
+            "8": 0.998,
+            "16": 1.0
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.725,
+          "bon": {
+            "4": 0.921,
+            "8": 0.976,
+            "16": 1.0
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.744,
+          "bon": {
+            "4": 0.914,
+            "8": 0.934,
+            "16": 0.966
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.481,
+          "bon": {
+            "4": 0.794,
+            "8": 0.713,
+            "16": 0.555
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.625,
+          "bon": {
+            "4": 0.869,
+            "8": 0.869,
+            "16": 0.855
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.431,
+          "bon": {
+            "4": 0.842,
+            "8": 0.947,
+            "16": 0.999
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.331,
+          "bon": {
+            "4": 0.764,
+            "8": 0.801,
+            "16": 0.85
+          }
+        }
+      }
+    },
+    "pandas-etl": {
+      "k1": 1,
+      "k3": 8,
+      "candidates": "keyturn-v3-eval",
+      "agreement": 2,
+      "session_model": "haiku",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 9,
+      "pass_rate": 0.375,
+      "levels": {
+        "-1": [
+          9,
+          24
+        ]
+      },
+      "direct_order_spearman": null,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.382,
+            "8": 0.367,
+            "16": 0.363
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.533,
+          "bon": {
+            "4": 0.4,
+            "8": 0.387,
+            "16": 0.382
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.5,
+          "bon": {
+            "4": 0.398,
+            "8": 0.37,
+            "16": 0.358
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.533,
+          "bon": {
+            "4": 0.387,
+            "8": 0.377,
+            "16": 0.39
+          }
+        }
+      }
+    },
+    "pandas-sql-qu": {
+      "k1": 1,
+      "k3": 1,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "confidence": {
+        "haiku": "high",
+        "sonnet": "high",
+        "opus": "high",
+        "astra": "high"
+      },
+      "n_outcome": 24,
+      "n_pass": 19,
+      "pass_rate": 0.792,
+      "levels": {
+        "-1": [
+          5,
+          9
+        ],
+        "1": [
+          1,
+          1
+        ],
+        "2": [
+          13,
+          14
+        ]
+      },
+      "direct_order_spearman": 0.91,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.811,
+          "bon": {
+            "4": 0.919,
+            "8": 0.927,
+            "16": 0.915
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.889,
+          "bon": {
+            "4": 0.984,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.884,
+          "bon": {
+            "4": 0.994,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.916,
+          "bon": {
+            "4": 0.989,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.884,
+          "bon": {
+            "4": 0.991,
+            "8": 1.0,
+            "16": 1.0
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.774,
+          "bon": {
+            "4": 0.911,
+            "8": 0.903,
+            "16": 0.884
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.863,
+          "bon": {
+            "4": 0.939,
+            "8": 0.926,
+            "16": 0.931
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.8,
+          "bon": {
+            "4": 0.916,
+            "8": 0.91,
+            "16": 0.904
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.853,
+          "bon": {
+            "4": 0.926,
+            "8": 0.931,
+            "16": 0.927
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.868,
+          "bon": {
+            "4": 0.937,
+            "8": 0.936,
+            "16": 0.945
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.795,
+          "bon": {
+            "4": 0.913,
+            "8": 0.926,
+            "16": 0.928
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.789,
+          "bon": {
+            "4": 0.903,
+            "8": 0.896,
+            "16": 0.899
+          }
+        }
+      }
+    },
+    "recover-accur": {
+      "k1": 1,
+      "k3": 1,
+      "candidates": "keyturn-val",
+      "agreement": 4,
+      "session_model": "sonnet",
+      "decided_here": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "confidence": {
+        "haiku": "medium",
+        "sonnet": "medium",
+        "opus": "medium",
+        "astra": "medium"
+      },
+      "n_outcome": 24,
+      "n_pass": 7,
+      "pass_rate": 0.292,
+      "levels": {
+        "-1": [
+          5,
+          19
+        ],
+        "0": [
+          2,
+          5
+        ]
+      },
+      "direct_order_spearman": 0.919,
+      "arms": {
+        "v2@haiku": {
+          "n": 24,
+          "auc": 0.555,
+          "bon": {
+            "4": 0.358,
+            "8": 0.379,
+            "16": 0.402
+          }
+        },
+        "direct": {
+          "n": 24,
+          "auc": 0.693,
+          "bon": {
+            "4": 0.426,
+            "8": 0.517,
+            "16": 0.724
+          }
+        },
+        "direct-o0": {
+          "n": 24,
+          "auc": 0.685,
+          "bon": {
+            "4": 0.424,
+            "8": 0.527,
+            "16": 0.701
+          }
+        },
+        "direct-o1": {
+          "n": 24,
+          "auc": 0.664,
+          "bon": {
+            "4": 0.387,
+            "8": 0.426,
+            "16": 0.696
+          }
+        },
+        "v1-astra@haiku": {
+          "n": 24,
+          "auc": 0.479,
+          "bon": {
+            "4": 0.246,
+            "8": 0.216,
+            "16": 0.197
+          }
+        },
+        "v1-astra-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.42,
+          "bon": {
+            "4": 0.245,
+            "8": 0.206,
+            "16": 0.239
+          }
+        },
+        "v1-haiku@haiku": {
+          "n": 24,
+          "auc": 0.508,
+          "bon": {
+            "4": 0.324,
+            "8": 0.521,
+            "16": 0.821
+          }
+        },
+        "v1-haiku-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.42,
+          "bon": {
+            "4": 0.239,
+            "8": 0.236,
+            "16": 0.243
+          }
+        },
+        "v1-sonnet@haiku": {
+          "n": 24,
+          "auc": 0.525,
+          "bon": {
+            "4": 0.317,
+            "8": 0.29,
+            "16": 0.251
+          }
+        },
+        "v1-sonnet-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.42,
+          "bon": {
+            "4": 0.23,
+            "8": 0.22,
+            "16": 0.229
+          }
+        },
+        "v1-opus@haiku": {
+          "n": 24,
+          "auc": 0.445,
+          "bon": {
+            "4": 0.299,
+            "8": 0.385,
+            "16": 0.668
+          }
+        },
+        "v1-opus-decisive-only@haiku": {
+          "n": 24,
+          "auc": 0.42,
+          "bon": {
+            "4": 0.245,
+            "8": 0.254,
+            "16": 0.239
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "metrics": {
+    "verified_passes": 2,
+    "verified_failures": 1
+  },
+  "records": [
+    {
+      "repeat": 1,
+      "confirmed_binary": 0,
+      "tests": {
+        "test_no_full_file_print_or_cat": {
+          "status": "passed"
+        },
+        "test_expected_output": {
+          "status": "failed",
+          "evidence": "Number of rows do not match"
+        }
+      },
+      "pandas": "2.3.3",
+      "verifier_source_sha256": "716dea06742d296c56f6f5ffbc0fe0920c56ac4970685500d6875db366019c0d",
+      "trial_path": "runs/tbv2-turn-rollouts/jobs/r001/csv-json-jsonl-merger__VY5KPes",
+      "source": "runs/tbv2-turn-rollouts/jobs/r001/csv-json-jsonl-merger__VY5KPes/attempts/000/agent/trajectory.json",
+      "source_sha256": "a482affea3342fbfb3a78b1a638cb752db7b29444f16a9e1c5388ceaceee6cf3",
+      "at": "2026-12-02T12:38:54.385203+00:00"
+    },
+    {
+      "repeat": 2,
+      "confirmed_binary": 1,
+      "tests": {
+        "test_no_full_file_print_or_cat": {
+          "status": "passed"
+        },
+        "test_expected_output": {
+          "status": "passed"
+        }
+      },
+      "pandas": "2.3.3",
+      "verifier_source_sha256": "716dea06742d296c56f6f5ffbc0fe0920c56ac4970685500d6875db366019c0d",
+      "trial_path": "runs/tbv2-turn-rollouts/jobs/r002/csv-json-jsonl-merger__eCpKPqu",
+      "source": "runs/tbv2-turn-rollouts/jobs/r002/csv-json-jsonl-merger__eCpKPqu/attempts/000/agent/trajectory.json",
+      "source_sha256": "3df10671b68abfb4406e72452192764df9eb0ab987d088be8424300608c8d9b5",
+      "at": "2026-12-02T12:37:23.032936+00:00"
+    },
+    {
+      "repeat": 4,
+      "confirmed_binary": 1,
+      "tests": {
+        "test_no_full_file_print_or_cat": {
+          "status": "passed"
+        },
+        "test_expected_output": {
+          "status": "passed"
+        }
+      },
+      "pandas": "2.3.3",
+      "verifier_source_sha256": "716dea06742d296c56f6f5ffbc0fe0920c56ac4970685500d6875db366019c0d",
+      "trial_path": "runs/tbv2-turn-rollouts/jobs/r004/csv-json-jsonl-merger__8dHCmhs",
+      "source": "runs/tbv2-turn-rollouts/jobs/r004/csv-json-jsonl-merger__8dHCmhs/attempts/000/agent/trajectory.json",
+      "source_sha256": "1ea94cb031ce3c0ddb30ef02afab488f0ff1e6a3289a67a53db6bca10bee2852",
+      "at": "2026-12-02T12:37:23.583344+00:00"
+    }
+  ]
+}

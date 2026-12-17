@@ -1,0 +1,125 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-arms-eval",
+ "kind": "evaluation",
+ "status": "succeeded",
+ "created_at": "2026-12-08T20:15:06.683711+00:00",
+ "title": "LoRIF · 关键 turn 提示查询一步臂评测：mlflow 关键 turn 原始提示重采样 96 次（+flood/datacenter 特异性），基座/top/bot/随机（探索性）",
+ "tags": [
+  "keyturn",
+  "hint-query",
+  "causal-test",
+  "one-step",
+  "exploratory",
+  "evaluation",
+  "a100"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-kte-base-1208",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "sources": {
+  "status": "runs/keyturn-arms-eval/state.json",
+  "results": "runs/keyturn-arms-eval/result.json",
+  "evaluation_plan": "runs/keyturn-arms-eval/evaluation-plan.json",
+  "progress": "runs/keyturn-arms-eval/progress.json"
+ },
+ "artifacts": [
+  {
+   "label": "评测计划（冻结）",
+   "path": "runs/keyturn-arms-eval/evaluation-plan.json"
+  },
+  {
+   "label": "修订 5（加特异性上下文）",
+   "path": "runs/keyturn-arms-eval/amendment-5.json"
+  },
+  {
+   "label": "判分规则",
+   "path": "scripts/keyturn_rubrics.py"
+  },
+  {
+   "label": "结果（文本）",
+   "path": "runs/keyturn-arms-eval/result.txt"
+  },
+  {
+   "label": "结果（JSON）",
+   "path": "runs/keyturn-arms-eval/result.json"
+  }
+ ],
+ "parameters": {
+  "protocol": "every arm (base, top_mlflow, bot_mlflow, rand) resamples the ORIGINAL hint-free key-turn prompts: mlflow (primary), flood and datacenter (secondary), 96 samples each, T 0.6 top_p 0.95 top_k 20, max_tokens 16384 capped to 40960 - prompt, seeds 3700000000 + 1000 i + j shared across arms; frozen rubrics (scripts/keyturn_rubrics.py)",
+  "primary": "mlflow scorable pass rate top_mlflow - bot_mlflow, 95% paired bootstrap over j (2,000 draws); success if lower bound > 0. Also pass / all 96, top-rand, rand-bot, specificity (own minus mean of the other contexts)",
+  "baseline": "base = released model (same seeds); on-policy reference from runs/keyturn-probe: mlflow 6/192",
+  "scripts": [
+   "scripts/keyturn_eval.py",
+   "scripts/run_keyturn_eval.sh",
+   "scripts/keyturn_arms.py",
+   "scripts/keyturn_eval_progress.py"
+  ],
+  "status_of_result": "exploratory"
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-kte-base-1208",
+   "arm": "base",
+   "node_pool": "default (A100-80GB)",
+   "stage": "released model, 3 contexts x 96",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:15Z",
+   "ended_at": "2026-12-08T20:27Z",
+   "note": "288/288 generated (514 s); mlflow 2/96 pass, flood 2 pass / 61 fail / 33 none, datacenter 0 / 85 / 11 (3 length-capped)"
+  },
+  {
+   "job": "lorif-c-kte-top-1208",
+   "arm": "top_mlflow",
+   "node_pool": "default (A100-80GB)",
+   "model": "runs/keyturn-arms/ckpt/top_mlflow",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:25Z",
+   "ended_at": "2026-12-08T20:37Z",
+   "note": "288/288; mlflow 3/93/0, flood 6/46/44, datacenter 2/88/6 (pass/fail/none)"
+  },
+  {
+   "job": "lorif-c-kte-bot-1208",
+   "arm": "bot_mlflow",
+   "node_pool": "default (A100-80GB)",
+   "model": "runs/keyturn-arms/ckpt/bot_mlflow",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:33Z",
+   "ended_at": "2026-12-08T20:50Z",
+   "note": "288/288; mlflow 1/95/0, flood 6/50/40, datacenter 2/80/14 (pass/fail/none)"
+  },
+  {
+   "job": "lorif-c-kte-rand-1208",
+   "arm": "rand",
+   "node_pool": "default (A100-80GB)",
+   "model": "runs/keyturn-arms/ckpt/rand",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T20:43Z",
+   "ended_at": "2026-12-08T20:53Z",
+   "note": "288/288; mlflow 7/89/0, flood 7/42/47, datacenter 2/80/14 (pass/fail/none)"
+  }
+ ],
+ "metrics": {
+  "mlflow_top_minus_bot_pp": 2.1,
+  "mlflow_top_minus_bot_ci_lo_pp": -2.1,
+  "mlflow_top_minus_bot_ci_hi_pp": 6.2,
+  "success": false,
+  "mlflow_top_minus_rand_pp": -4.2,
+  "mlflow_rand_minus_bot_pp": 6.2,
+  "top_mlflow_mlflow_pass_pct": 3.1,
+  "top_mlflow_flood_pass_pct": 11.5,
+  "top_mlflow_datacenter_pass_pct": 2.2,
+  "bot_mlflow_mlflow_pass_pct": 1.0,
+  "bot_mlflow_flood_pass_pct": 10.7,
+  "bot_mlflow_datacenter_pass_pct": 2.4,
+  "rand_mlflow_pass_pct": 7.3,
+  "rand_flood_pass_pct": 14.3,
+  "rand_datacenter_pass_pct": 2.4,
+  "base_mlflow_pass_pct": 2.1,
+  "base_flood_pass_pct": 3.2,
+  "base_datacenter_pass_pct": 0.0
+ },
+ "decision": "Exploratory, primary not met: mlflow top_mlflow - bot_mlflow = +2.1 pp (scorable pass 3.1% vs 1.0%, 96 each), 95% paired bootstrap CI [-2.1, +6.25]. rand 7.3% is the highest arm (rand - bot +6.25 pp [1.0, 12.5], secondary); base 2.1%. The Query_H ranking does not predict the one-step effect. Every one-step arm raises the flood key-turn pass rate (base 3.2% -> 10.7-14.3%) and datacenter (0% -> 2.2-2.4%): a generic effect of one SFT step on SWE-smith rows, not query-specific."
+}

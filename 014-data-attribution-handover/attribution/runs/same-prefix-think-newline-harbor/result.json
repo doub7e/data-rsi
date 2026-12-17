@@ -1,0 +1,75 @@
+{
+  "metrics": {
+    "paired_requests": 384,
+    "contexts": 3
+  },
+  "outcomes": {
+    "bash-log-processor-fix": {
+      "outcomes": {
+        "one_lf": {
+          "repeated_rejection": 58,
+          "truncated": 2,
+          "recovered": 4
+        },
+        "two_lf": {
+          "recovered": 4,
+          "repeated_rejection": 53,
+          "truncated": 7
+        }
+      },
+      "accepted_with_command": {
+        "one_lf": 4,
+        "two_lf": 4
+      },
+      "paired_acceptance_p": 1.0,
+      "discordant": {
+        "two_lf": 4,
+        "one_lf": 4
+      }
+    },
+    "jsonl-aggregator": {
+      "outcomes": {
+        "one_lf": {
+          "recovered": 52,
+          "truncated": 12
+        },
+        "two_lf": {
+          "truncated": 20,
+          "recovered": 44
+        }
+      },
+      "accepted_with_command": {
+        "one_lf": 52,
+        "two_lf": 44
+      },
+      "paired_acceptance_p": 0.15158963203430176,
+      "discordant": {
+        "one_lf": 16,
+        "two_lf": 8
+      }
+    },
+    "monorepo-changelog-cli": {
+      "outcomes": {
+        "one_lf": {
+          "recovered": 36,
+          "truncated": 15,
+          "repeated_rejection": 13
+        },
+        "two_lf": {
+          "recovered": 42,
+          "repeated_rejection": 12,
+          "truncated": 10
+        }
+      },
+      "accepted_with_command": {
+        "one_lf": 36,
+        "two_lf": 42
+      },
+      "paired_acceptance_p": 0.28627872467041016,
+      "discordant": {
+        "one_lf": 8,
+        "two_lf": 14
+      }
+    }
+  }
+}

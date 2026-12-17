@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "think-repeat-training-rank-sweep",
+  "title": "LoRIF · 固定索引曲率下真实训练样本的秩扫描",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T20:55:20.904252+00:00",
+  "job": {
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli",
+    "name": "lorif-think-rank-sweep-1205"
+  },
+  "parameters": {
+    "parent_run": "think-repeat-top-training-regions",
+    "training_turns": [
+      7893,
+      1443,
+      890,
+      19657,
+      4778,
+      12578,
+      18697
+    ],
+    "ranks": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "curvature": "Exact inverse of the original rank-4 bank, fixed across all variants"
+  },
+  "sources": {
+    "status": "runs/think-repeat-training-rank-sweep/state.json",
+    "progress": "runs/think-repeat-training-rank-sweep/progress.json",
+    "results": "runs/think-repeat-training-rank-sweep/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "固定原文、秩和数值口径",
+      "path": "runs/think-repeat-training-rank-sweep/protocol.json"
+    },
+    {
+      "label": "所有分数、重构误差、范数及开闭标签损失",
+      "path": "runs/think-repeat-training-rank-sweep/measurements.json"
+    },
+    {
+      "label": "秩效应与同文互换",
+      "path": "runs/think-repeat-training-rank-sweep/REPORT.md"
+    }
+  ]
+}

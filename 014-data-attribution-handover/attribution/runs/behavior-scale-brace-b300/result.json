@@ -1,0 +1,21 @@
+{
+  "metrics": {
+    "aggregate_queries": 4,
+    "elementary_turns": 10,
+    "distinct_scope_backwards": 40,
+    "curvature_trajectories": 9437,
+    "projected_layers": 252,
+    "heldout_local_top_hits_in_12": 1,
+    "heldout_local_bottom_hits_in_12": 9,
+    "heldout_local_random_hits_in_12": 3
+  },
+  "selected_aggregates": [
+    "full__brace_capture__mean",
+    "visible__brace_capture__mean",
+    "local__brace_capture__mean",
+    "action__brace_capture__mean"
+  ],
+  "score_source": "scores.npz",
+  "source_h200": "behavior-scale-brace-attribution",
+  "qualitative_review_status": "pending"
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-trajgrpo-smoke",
+  "kind": "training",
+  "created_at": "2026-12-10T07:50:34.773617+00:00",
+  "status": "succeeded",
+  "title": "LoRIF · 普通（轨迹级）GRPO 冒烟测试 · ColdStart-8B LoRA · 基座从头轨迹快照（约 50 条）· 4×H200 · 1 epoch（accum 24 轨迹，最多 4 步）",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "trajectory-grpo",
+    "smoke",
+    "diagnostic"
+  ],
+  "sources": {
+    "status": "runs/keyturn-trajgrpo-smoke/out/state.json",
+    "metrics": "runs/keyturn-trajgrpo-smoke/out/metrics.jsonl",
+    "training_data": "runs/keyturn-trajgrpo-smoke/data/train.view.jsonl"
+  },
+  "job": {
+    "name": "lorif-c-tg-smoke-1210",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "purpose": "正式的普通 GRPO 对照（第 2 步）开训前的基础设施检查：40,960 token 长 segment 带梯度的显存、4 卡梯度汇总（NCCL）、吞吐、base logprob 缓存。结果不用于任何结论。",
+    "data": "容器内运行 code/traj_grpo_data.py，对 runs/keyturn-scratch-eval-base 当时已完成的 marker 做快照（训练任务 15 个、结局有分歧的任务才用、轨迹切成只追加链、优势 (r-mean)/(pstdev+1e-4)、通过 = reward==1.0、null 丢弃、截断调用保留在 loss）",
+    "config": "runs/keyturn-trajgrpo-smoke/train-config.json（除 data/out/accum/max_steps 外同 A 组）",
+    "code": "runs/keyturn-trajgrpo-smoke/code（Astra 编写，session 见 ~/.cache/codex-collab/runs/20261210-084030-impl-trajgrpo-3777499；Claude 已审；SHA256SUMS）",
+    "base_cache": "runs/keyturn-trajgrpo-base-cache（按 content_sha1 存 base logprob，正式训练复用）",
+    "resources": "RunAI lorif-c-tg-smoke-1210：data-rsi-sft@sha256:d15905bb…，h200，4 GPU，32 CPU，256G，large-shm"
+  },
+  "summary": "基础设施通过：4×H200 每步约 14K token/s，40,960 token 段带梯度无 OOM，4 卡梯度汇总正常，第 1 步 ratio 全为 1.0。但训练动态不可用：截断失控循环占 loss token 约 70%，第 3 步 KL 9.2e6、第 4 步 KL 20。改为截断调用不进 loss（与 A 对齐）后重测。",
+  "attempts": [
+    {
+      "job": "lorif-c-tg-smoke-1210",
+      "submitted_at": "2026-12-10T07:50:48.077480+00:00",
+      "gpu": "4×H200",
+      "entry": "runs/keyturn-trajgrpo-smoke/code/smoke.sh",
+      "status": "succeeded",
+      "finished_at": "2026-12-10T08:08:40.068353+00:00",
+      "note": "4 步完成（max_steps），60 条轨迹 / 330 个 segment，训练循环 637 s；第 1 个 epoch（步 1–3）覆盖全部 segment，含 40,960 token 的最长段，无 OOM；job 已删除"
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "配置",
+      "path": "runs/keyturn-trajgrpo-smoke/train-config.json"
+    },
+    {
+      "label": "代码",
+      "path": "runs/keyturn-trajgrpo-smoke/code"
+    },
+    {
+      "label": "训练数据（token id 原件）",
+      "path": "runs/keyturn-trajgrpo-smoke/data/train.jsonl"
+    }
+  ],
+  "findings": [
+    {
+      "at": "2026-12-10T08:07:52.215254+00:00",
+      "what": "第 3 步 KL 爆炸",
+      "detail": "第 1 步 ratio 全为 1.0（缓存与训练前向一致），吞吐约 14K token/s（4×H200）；第 2 步 grad norm 20（裁到 1），个别 token ratio 1.2e4/0.019；第 3 步每 token 平均 k3 KL 9.16e6、grad norm 4.9e7，最大单 token k3 2.66e12（δ≈-28.6），位于 949155ae-3b77--r01--seg004 pos 6745，是一次 finish_reason=length 的 16,384 token 失控循环输出里的 token；该处缓存的基座 logprob -0.1427 与 vLLM 采样时的 logprob -0.1427 一致（缓存正确）。快照中 71 次截断调用约 116 万 token，占 167 万 loss token 的约 70%，训练被失控循环主导。",
+      "decision": "与 A 组规则对齐（A 丢弃 finish=length 候选）：截断调用的输出不进 loss，仍作为后续调用的上下文；目标函数不变。修改后重跑冒烟测试。"
+    }
+  ],
+  "finished_at": "2026-12-10T08:08:40.068353+00:00",
+  "metrics": {
+    "steps": 4,
+    "tokens_per_s_step1": 14351,
+    "kl_step3": 9156933.4,
+    "grad_norm_step3": 49337364.0,
+    "kl_step4": 20.26,
+    "n_trajectories": 60,
+    "n_segments": 330
+  }
+}

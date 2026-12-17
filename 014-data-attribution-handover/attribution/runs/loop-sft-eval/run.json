@@ -1,0 +1,83 @@
+{
+ "schema_version": 1,
+ "id": "loop-sft-eval",
+ "title": "LoRIF · 思考失控循环 · 因果检验评测：各 SFT 组在留出循环前缀上的失控率",
+ "kind": "evaluation",
+ "status": "succeeded",
+ "created_at": "2026-12-06T08:22:24.645443+00:00",
+ "tags": [
+  "causal-check",
+  "runaway-think",
+  "same-prefix",
+  "heldout"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-sfteval-base-1206",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "conditions": [
+   "base",
+   "top",
+   "bottom",
+   "random",
+   "random_len",
+   "top_short"
+  ],
+  "contexts": {
+   "heldout": 21,
+   "insample": 12
+  },
+  "samples": {
+   "heldout": 24,
+   "insample": 16
+  },
+  "sampling": "temperature 0.6, top_p 0.95, top_k 20, max_tokens 12288, same seeds for every condition",
+  "heldout_rule": "runs/loop-sft/eval-heldout-contexts.json (one loop-capped chatml call per task not used by the attribution query)",
+  "metric": "loop rate = share of samples that reach the cap with sentence-dup>=0.3; also non-loop action rate",
+  "jobs": {
+   "base": "lorif-c-sfteval-base-1206",
+   "top": "lorif-c-sfteval-top-1206",
+   "bottom": "lorif-c-sfteval-bottom-1206",
+   "random": "lorif-c-sfteval-random-1206",
+   "random_len": "lorif-c-sfteval-randomlen-1206",
+   "top_short": "lorif-c-sfteval-topshort-1206"
+  }
+ },
+ "sources": {
+  "status": "runs/loop-sft-eval/state.json",
+  "results": "runs/loop-sft-eval/result.json",
+  "progress": [
+   "runs/loop-sft-eval/base/progress.json",
+   "runs/loop-sft-eval/top/progress.json",
+   "runs/loop-sft-eval/bottom/progress.json",
+   "runs/loop-sft-eval/random/progress.json",
+   "runs/loop-sft-eval/random_len/progress.json",
+   "runs/loop-sft-eval/top_short/progress.json"
+  ],
+  "evaluation_plan": "runs/loop-sft-eval/evaluation-plan.json"
+ },
+ "artifacts": [
+  {
+   "label": "留出前缀",
+   "path": "runs/loop-sft/eval-heldout-contexts.json"
+  },
+  {
+   "label": "判定与配对 bootstrap 结果",
+   "path": "runs/loop-sft-eval/result.json"
+  },
+  {
+   "label": "结果文本摘要",
+   "path": "runs/loop-sft-eval/result.txt"
+  },
+  {
+   "label": "采样计划（base）",
+   "path": "runs/loop-sft-eval/base/resample-plan.json"
+  },
+  {
+   "label": "评分脚本",
+   "path": "scripts/loop_sft_eval.py"
+  }
+ ]
+}

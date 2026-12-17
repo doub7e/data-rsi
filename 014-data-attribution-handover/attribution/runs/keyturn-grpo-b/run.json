@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "id": "keyturn-grpo-b",
+  "created_at": "2026-12-09T13:53:59.504541+00:00",
+  "kind": "training",
+  "status": "succeeded",
+  "title": "LoRIF · 关键 turn 单步 GRPO 可行性 B 组：奖励=定位会话 direct 打分（无需续跑）· LoRA r64 · 离线（与 A 组同一批候选，14 个 context）· A100×1",
+  "tags": [
+    "keyturn",
+    "grpo",
+    "rl",
+    "lora",
+    "feasibility",
+    "training",
+    "judge-reward"
+  ],
+  "sources": {
+    "status": "runs/keyturn-grpo-b/out/state.json",
+    "metrics": "runs/keyturn-grpo-b/out/metrics.jsonl",
+    "training_data": "runs/keyturn-grpo-b/data/train.view.jsonl"
+  },
+  "parameters": {
+    "why": "第一步离线评测中 direct 打分（AUC 0.669，BoN-16 0.456 vs 随机 0.353）优于 v2 rubric 判分（AUC 0.558，BoN≈随机），故 B 组用 direct 打分作奖励（按用户确定的顺序：第一步选出奖励后再跑 B 组）",
+    "data": "同 A 组的行（同一批候选、同样丢弃截断/null），奖励换成 direct 打分（两种顺序 p_pass 平均 /100）；advantage=(r-mean)/(pstdev+1e-4) 组内；无 direct 分数的 context（pandas-etl，K 被 v3 移动）丢弃；307 行，14 个 context",
+    "reward_source": "runs/keyturn-v3-eval/direct/<ctx>--o{0,1}.json（定位 v3 会话 fork 后对 24 个候选整体打分，含事后信息）",
+    "comparison": "与 A 组仅奖励不同（行、超参、代码、种子相同；B 组少 pandas-etl）",
+    "model": "OpenThinkerAgent-8B-ColdStartSFTForRL @5f497cf；LoRA r=64 alpha=128（q,k,v,o,gate,up,down）",
+    "objective": "离线 GRPO：token 级 ratio 对初始 policy（=参考模型），clip ε=0.2，k3 KL β=0.01，序列内 token 平均；logprob 用温度 0.6",
+    "hyperparameters": "epochs 3, accum 32（307 行 = 9×32 + 19，每 epoch 10 步，共 30 步；2026-12-10 更正：原记录误写为每 epoch 11 步、共 33 步，metrics.jsonl 实为 30 步），AdamW lr 5e-5 betas (0.9,0.99) 无 weight decay，grad clip 1.0，seed 20261209",
+    "code": "与 A 组相同（runs/keyturn-grpo-b/code 为副本，SHA256SUMS 一致）；2026-12-09 14:3x UTC 起用 v2（加入每 2 步原子 checkpoint 与断点续训：LoRA 权重+AdamW 状态+步数，数据顺序按 seed 重放；单测验证续训与不中断训练参数一致）；v1 存于 code/v1-no-resume/；14:5x UTC 起用 v3：训练循环抽成 run_steps；metrics 末尾半行容错；elapsed 跨 attempt 累计；每步记录 ratio_min、最大 k3 token（行 id、位置、token id）与 group_sha1；单测以真实循环注入中断后续训，校验数据顺序、步数、token 数、权重与 AdamW 状态与不中断一致。v2 存于 code/v2-superseded/",
+    "train_config": "runs/keyturn-grpo-b/train-config.json",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "status_of_result": "exploratory, in-sample",
+    "kl_spikes_seen": "从头训练的被抢占 attempt 中出现 k3 KL 尖峰：A attempt0 第 13 步 KL 4.8（grad norm 14.3）；A attempt1 第 4 步 KL 557（grad norm 26696，被裁到 1），第 6 步 13.6。同 seed 两次从头跑在第 2 步后即出现 GPU 非确定性导致的分叉。保持 lr 5e-5 与 β=0.01 不变，只加诊断，报告尖峰",
+    "code_review": "Astra 复查 v3（session 01a25b39-042a-7a23-aa16-b2ab1034af1d）：续训正确，单测能发现跳步错误。遗留两处只影响记录：(1) 写 metrics 时被杀留下的半行会原样进入 metrics-recomputed-after-resume.jsonl（该归档文件最后一行可能无法解析）；(2) metrics 中 elapsed_s 与 train-summary 的 train_loop_elapsed_s 只累计已提交 checkpoint 前的训练循环时间，不含被丢弃的重算与重新加载时间。均不影响权重，未为此重启。",
+    "training_data_note": "实际训练读取 runs/keyturn-grpo-b/data/train.jsonl（token id）；看板显示的 train.view.jsonl 是同一批行、同一顺序，用 base vocab.json 字节级 BPE 解码（scripts/keyturn_grpo_view.py），最后一条 assistant 消息即被打分的候选回复，前缀注明 reward/advantage",
+    "per_epoch": {
+      "1": {
+        "kl_median": 0.013,
+        "kl_max": 0.2,
+        "clip_frac_mean": 0.0229,
+        "spikes": 0,
+        "grad_gt1": 0
+      },
+      "2": {
+        "kl_median": 1.9473,
+        "kl_max": 35170.78,
+        "clip_frac_mean": 0.0397,
+        "spikes": 5,
+        "grad_gt1": 5
+      },
+      "3": {
+        "kl_median": 0.0199,
+        "kl_max": 1042.37,
+        "clip_frac_mean": 0.0416,
+        "spikes": 3,
+        "grad_gt1": 3
+      }
+    },
+    "kl_spike_analysis": "尖峰 token 是被判为差的回复里体现关键错误选择的 token（如 43210b08 s019 的 \"proxy_cache_bypass X-Cache-Status\" 的 \" X\"、broken-python s015 的 \"--no-warn-script-location\" 的 \"-w\"、d8d92009 s015 proto 文件中的 \"service\"、1a87dfeb s020 的 \"print('|'.join\"）；这些 token 的概率被压到 base 的约 e^-20，k3 KL 随之爆炸。A 组在相同行、相同位置也出现尖峰，但幅度小得多（最大 20.5 vs B 35170）。平均 ratio 始终≈1，下一步 KL 回到 ~0.02；grad clip 1.0 限制了单步更新量。原因判断：多 epoch 复用同一前缀的过拟合（PPO clip 只限制梯度不限制 Adam 动量带来的继续下压），不是代码错误。按预定协议未改超参，与 A 组保持可比",
+    "merged_note": "out/merged 中 README/run_summary/trainer_state 等文件是从 base snapshot 原样复制的元数据，描述的是 base 的 SFT，不是本次 GRPO",
+    "evaluations": [
+      "keyturn-grpo-eval",
+      "keyturn-grpo-eval-b"
+    ]
+  },
+  "job": {
+    "name": "lorif-c-grpo-b-v3-1209",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-grpo-b-a100-1209",
+      "submitted_at": "2026-12-09T13:53:59.504541+00:00",
+      "node_pool": "default (A100-80GB)",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-b/code/run_keyturn_grpo.sh keyturn-grpo-b",
+      "status": "preempted",
+      "finished_at": "2026-12-09T14:32:32.593168+00:00",
+      "note": "再次被其他部门抢占（A100 over-quota），部分曲线归档到 runs/keyturn-grpo-b/preempted-attempt0/；job 已删除"
+    },
+    {
+      "job": "lorif-c-grpo-b-a100r-1209",
+      "submitted_at": "2026-12-09T14:32:32.593168+00:00",
+      "node_pool": "default (A100-80GB)",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-b/code/run_keyturn_grpo.sh keyturn-grpo-b",
+      "note": "v2 代码只跑完单测即删除：Astra 审查发现 metrics 半行导致重启死循环、跨 pod 计时错误、单测未覆盖真实循环；另发现 KL 尖峰（A 组第二次从头跑第 4 步 KL=557），决定加诊断",
+      "status": "cancelled",
+      "finished_at": "2026-12-09T14:40:10.911669+00:00"
+    },
+    {
+      "job": "lorif-c-grpo-b-v3-1209",
+      "submitted_at": "2026-12-09T14:40:10.911669+00:00",
+      "node_pool": "default or h200",
+      "gpu": 1,
+      "entry": "runs/keyturn-grpo-b/code/run_keyturn_grpo.sh keyturn-grpo-b",
+      "note": "v3 代码；pod 0-0（15:44 UTC 起）跑完第 1 步后、第 2 步 checkpoint 前被抢占，未留下 checkpoint；pod 0-1（16:02 UTC 起，A100-80GB gpu023）从头一次跑完 30 步并合并 LoRA。第 1 步那半行 metrics 归档于 out/metrics-recomputed-after-resume.jsonl。job 已删除",
+      "status": "succeeded",
+      "finished_at": "2026-12-09T17:16:03.823856+00:00"
+    },
+    {
+      "at": "2026-12-09T23:25:44.657322+00:00",
+      "event": "raw training checkpoint out/ckpt.pt (2.0 GB: trainable weights + optimizer state + step, resume only) deleted per AGENTS.md after linked evaluations keyturn-grpo-eval and keyturn-grpo-eval-b were finalized and verified on the board. Kept: adapter-epoch1-3, merged, metrics.jsonl, train-summary.json, base_logprobs."
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "训练曲线 metrics.jsonl（v3，30 步）",
+      "path": "runs/keyturn-grpo-b/out/metrics.jsonl"
+    },
+    {
+      "label": "train-summary.json",
+      "path": "runs/keyturn-grpo-b/out/train-summary.json"
+    },
+    {
+      "label": "合并后模型（评测用）",
+      "path": "runs/keyturn-grpo-b/out/merged"
+    },
+    {
+      "label": "LoRA adapter epoch1",
+      "path": "runs/keyturn-grpo-b/out/adapter-epoch1"
+    },
+    {
+      "label": "LoRA adapter epoch2",
+      "path": "runs/keyturn-grpo-b/out/adapter-epoch2"
+    },
+    {
+      "label": "LoRA adapter epoch3",
+      "path": "runs/keyturn-grpo-b/out/adapter-epoch3"
+    },
+    {
+      "label": "实际训练数据（token id）",
+      "path": "runs/keyturn-grpo-b/data/train.jsonl"
+    },
+    {
+      "label": "可读视图（解码后）",
+      "path": "runs/keyturn-grpo-b/data/train.view.jsonl"
+    },
+    {
+      "label": "被抢占 attempt0（v1 代码，10 步）",
+      "path": "runs/keyturn-grpo-b/preempted-attempt0"
+    },
+    {
+      "label": "v3 pod 0-0 被抢占时的第 1 步记录",
+      "path": "runs/keyturn-grpo-b/out/metrics-recomputed-after-resume.jsonl"
+    },
+    {
+      "label": "各 attempt 日志",
+      "path": "runs/keyturn-grpo-b/attempts"
+    },
+    {
+      "label": "B300 兼容性探针（未运行）",
+      "path": "runs/keyturn-grpo-b/probe-b300"
+    },
+    {
+      "label": "冻结代码与 SHA256SUMS",
+      "path": "runs/keyturn-grpo-b/code"
+    }
+  ],
+  "finished_at": "2026-12-09T17:16:03.823856+00:00",
+  "metrics": {
+    "steps": 30,
+    "n_rows": 307,
+    "total_tokens": 643431,
+    "train_loop_elapsed_s": 4282.7,
+    "final_kl": 0.0118,
+    "final_clip_frac": 0.0359,
+    "epoch1_kl_median": 0.013,
+    "epoch2_kl_median": 1.9473,
+    "epoch3_kl_median": 0.0199,
+    "kl_spike_steps_gt1": 8,
+    "max_step_kl": 35170.78,
+    "n_contexts": 14
+  },
+  "summary": "B 组（奖励=定位会话 direct 打分 p_pass/100，不用续跑）训练完成：307 条候选、14 个 context、3 epoch 共 30 步（A100-80GB，4283 s）。epoch1 KL 中位数 0.013（无尖峰）；epoch2 中位数 1.9473，5 步 KL>1（最大 35170.78，grad norm 80302 被裁到 1）；epoch3 中位数 0.0199，3 步 KL>1（最大 1042.37）。尖峰比 A 组大得多，来自少数被压到 ~e^-20 的关键错误 token；平均 ratio≈1，clip_frac≈0.04。效果评测见 keyturn-grpo-eval。",
+  "updated_at": "2026-12-10T14:25:00.873779+00:00"
+}

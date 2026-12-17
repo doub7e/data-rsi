@@ -1,0 +1,20 @@
+{
+  "benchmark": "OpenThoughts-TB-dev (70 tasks, native images from 009-ota-environment-resampling/tasks/native/dev)",
+  "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+  "served_model": "lorif-audit-coldstart-8b",
+  "serve_image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+  "worker_image": "registry.rcp.epfl.ch/shuli/ota-resample-worker@sha256:9fe543d474e27cd9d29c1f192a4ca8e043a9aaf0aebafde3ba426212829bc6d4",
+  "repeats": 4,
+  "seed_base": 2026120600,
+  "concurrency": 20,
+  "sampling": {"temperature": 0.6, "top_p": 0.95, "top_k": 20},
+  "max_input_tokens": 32768,
+  "max_output_tokens": 16384,
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 1800,
+  "harnesses": {
+    "chatml": "vLLM without reasoning parser; plain ChatML template identical to LLaMA-Factory qwen3_nothink, so earlier assistant turns keep their full <think>...</think>{json} text exactly as in SFT training",
+    "qwen3parser": "stock Qwen3 chat template + vLLM qwen3 reasoning parser (Terminus-2 receives and stores only the post-</think> content); this is the harness used by earlier runs in this node"
+  },
+  "settings_source": "Sampling/context/timeouts follow 010-ota-full70-r4 protocol for comparability"
+}

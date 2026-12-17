@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "elementary_queries": 15,
+    "query_scopes": 5,
+    "aggregate_directions": 60,
+    "curvature_turns": 19968,
+    "layers": 252,
+    "natural_paired_tasks": 2,
+    "pip_positive_top12_explicit_import_success": 8,
+    "pip_negative_top12_explicit_import_success": 3,
+    "pip_random8_explicit_import_success": 0,
+    "natural_two_task_full_cosine": -0.017783203285557977,
+    "controlled_three_task_full_median_cosine": 0.021111021430253136
+  },
+  "score_file": "scores.npz",
+  "qualitative_review": "REPORT.md"
+}

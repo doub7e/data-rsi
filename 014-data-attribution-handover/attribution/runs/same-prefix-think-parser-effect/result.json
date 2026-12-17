@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "total": 336,
+    "fields_verified": 312,
+    "empty_reopen_cases": 104,
+    "empty_reopen__recovered__recovered": 99,
+    "empty_reopen_warning_changed": 97,
+    "empty_reopen_strict_changed": 94,
+    "duplicate_open_cases": 160,
+    "duplicate_open__repeated_rejection__repeated_rejection": 10,
+    "duplicate_open_warning_changed": 0,
+    "duplicate_open_strict_changed": 0,
+    "duplicate_open__recovered__recovered": 150,
+    "empty_reopen__repeated_rejection__repeated_rejection": 4,
+    "nonstop": 24,
+    "empty_reopen__repeated_rejection__recovered": 1
+  },
+  "source_sha256": "78d25f4fee362e1611c7902833bfd755009867803d6280c6722c2130d543fbb2"
+}

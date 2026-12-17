@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "id": "escape-mine",
+ "title": "LoRIF · 新目标行为：动作 JSON 中的非法反斜杠转义 · 每个反斜杠机会的错误率（评测 vs SFT 目标）与训练金标行",
+ "kind": "analysis",
+ "status": "succeeded",
+ "created_at": "2026-12-07T04:29:02.459344+00:00",
+ "tags": [
+  "target-selection",
+  "diagnostic",
+  "invalid-escape",
+  "gold-labels"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-escrelab-1207",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "why": "runs/behavior-decisions: after an Invalid \\escape parse error the model repeats it far more often than the SFT teacher, and only 155 supervised targets (120 rows) drew that error; measure the behaviour per backslash opportunity and fix the training gold set before any attribution",
+  "scanner": "JSON string-literal state machine over the action object; literal backslash written as \\\\ = valid opportunity, backslash + char outside \"/bfnrtu = invalid; checked against the harness Invalid \\escape feedback",
+  "eval_source": "runs/eval-coldstart-{chatml,qwen3parser}, all episodes with response.txt (final attempt per trial)",
+  "training_source": "all supervised assistant messages of the 9,437 SFT trajectories",
+  "script": "scripts/escape_mine.py",
+  "finding": "v2 scanner (open reasoning = no action): per backslash opportunity the model writes an invalid escape 1.23% of the time (109/8,849) vs 0.32% in the SFT targets (524/163,410), 3.8x; per reply with an opportunity 6.2% vs 0.59%. After harness feedback the model repeats in 72/92 cases (mostly three chatml trials with 49, 12 and 9 consecutive invalid replies, all timeouts) vs 13/155 for the teacher (fix 63, avoid 79). 18 trials, 7 with consecutive invalid replies. Scanner catches 90/93 harness flags in eval (3 flags are JSON the chatml parser took from reasoning that never closed), 154/155 in training. v1 (superseded-v1/) also scanned unclosed reasoning: 1.40%, 24 trials."
+ },
+ "sources": {
+  "status": "runs/escape-mine/state.json",
+  "results": "runs/escape-mine/summary.json"
+ },
+ "artifacts": [
+  {
+   "label": "汇总：每个机会/每条回复的错误率、反馈后行为、与 harness 一致性",
+   "path": "runs/escape-mine/summary.json"
+  },
+  {
+   "label": "训练金标行（harness 标记 / 扫描器 / 有反斜杠机会）",
+   "path": "runs/escape-mine/gold-rows.json"
+  },
+  {
+   "label": "评测逐回复记录",
+   "path": "runs/escape-mine/eval-escapes.jsonl"
+  },
+  {
+   "label": "训练逐目标记录",
+   "path": "runs/escape-mine/train-escapes.jsonl"
+  },
+  {
+   "label": "脚本",
+   "path": "scripts/escape_mine.py"
+  },
+  {
+   "label": "v1 输出（扫描器把未闭合推理算作动作，已被 v2 取代）",
+   "path": "runs/escape-mine/superseded-v1/summary.json"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/escape-mine/attempts/lorif-c-esc-1207-0-0-20261207T042908Z.log"
+  },
+  {
+   "label": "作业日志",
+   "path": "runs/escape-mine/attempts/v2-lorif-c-escrelab-1207-0-0-20261207T044643Z.log"
+  }
+ ],
+ "metrics": {
+  "eval_opportunity_invalid_percent": 1.2317776019889253,
+  "train_opportunity_invalid_percent": 0.3206658099259531,
+  "eval_reply_invalid_percent": 6.226415094339623,
+  "train_reply_invalid_percent": 0.5915773443448721,
+  "eval_backslash_opportunities": 8849,
+  "eval_invalid_escapes": 109,
+  "train_backslash_opportunities": 163410,
+  "train_invalid_escapes": 524,
+  "eval_after_feedback_repeat": 72,
+  "eval_after_feedback_fix": 9,
+  "eval_after_feedback_avoid": 11,
+  "train_after_feedback_repeat": 13,
+  "train_after_feedback_fix": 63,
+  "train_after_feedback_avoid": 79,
+  "eval_trials_with_invalid": 18,
+  "eval_trials_with_consecutive_invalid": 7,
+  "gold_rows_harness_flagged": 120,
+  "gold_rows_scanner": 150,
+  "rows_with_backslash_opportunity": 8162,
+  "scanner_recall_of_harness_flags_eval": 0.967741935483871,
+  "scanner_recall_of_harness_flags_train": 0.9935483870967742
+ },
+ "attempts_history": [
+  {
+   "job": "lorif-c-esc-1207",
+   "outcome": "succeeded; superseded by v2 after review (scanner counted reasoning cut inside <think> as action text)",
+   "outputs": "runs/escape-mine/superseded-v1/"
+  }
+ ]
+}

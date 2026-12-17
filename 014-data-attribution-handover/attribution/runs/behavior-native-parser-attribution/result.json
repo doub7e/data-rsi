@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "sampled_responses": 336,
+    "matching_visible_responses": 11,
+    "matching_actual_seeds": 0,
+    "examples_ranked": 19968,
+    "matched_contexts": 5,
+    "matched_tasks": 4,
+    "repeated_rejections": 22,
+    "recoveries": 51,
+    "exact_vs_rank128_top10_overlap": 5,
+    "native_vs_legacy_rank128_top10_overlap": 2
+  },
+  "review": "REVIEW.html",
+  "artifact_sha256": {
+    "audit-evidence.json": "82ff9b5072caffaea3468e439b1490680e935055fcf7215630607dc3166a4cef",
+    "REVIEW.html": "4da95774f9eefef4710be4ac82590b49ae26e996507026aee558fc69e57990a2",
+    "audit-score-check.json": "55c400cc37d24d44ef55a5cd22bb2c41aa2007bdb77067b9ec8b6cbbc262e457",
+    "query-plan.json": "5066e22a5d253f57e09968f7d61b1ff9e2e5208cfa44db81eff7cfa3436a00fa",
+    "sampling-comparison.json": "9cdaf6e47c956ec1561caa0b00061d15a7b6b9a01f305a20b850d64d69350bb8",
+    "native-opening-tokens.json": "8987e787c773dc34c0e63c79c023e507bbe956818f27cd94d3d955a5d159afaa"
+  }
+}

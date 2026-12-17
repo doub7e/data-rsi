@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "rope-precision",
+  "title": "LoRIF · 思考失控循环 · RoPE 频率精度：训练时 bf16（LF/DeepSpeed）vs 推理时 fp32，基座模型 H4 循环风险读数（B300）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-08T04:30:50.910665+00:00",
+  "tags": [
+    "runaway-think",
+    "rope",
+    "numerics",
+    "train-inference-mismatch",
+    "hazard",
+    "b300",
+    "diagnostic"
+  ],
+  "sources": {
+    "results": "runs/rope-precision/readout.json"
+  },
+  "artifacts": [
+    {
+      "label": "读数汇总（fp32 vs bf16 inv_freq 的 H4、各上下文 dH4、M）",
+      "path": "runs/rope-precision/readout.json"
+    },
+    {
+      "label": "逐样本 lse（fp32/bf16）与 M",
+      "path": "runs/rope-precision/readout.npz"
+    },
+    {
+      "label": "读数脚本",
+      "path": "scripts/rope_precision_readout.py"
+    },
+    {
+      "label": "作业日志",
+      "path": "runs/rope-precision/attempts"
+    },
+    {
+      "label": "vLLM 0.32 RoPE 源码副本",
+      "path": "runs/rope-precision/vllm-src"
+    }
+  ],
+  "parameters": {
+    "why": "runs/sgd-adam-step V2 diagnosis: the LLaMA-Factory one-step runs trained with rotary inv_freq in bf16 (DeepSpeed bf16 engine module.bfloat16() casts buffers); LF stack with bf16 inv_freq reproduces their loss, grad_norm and 98.1% of the saved step, fp32 inv_freq only 72% and a 0.1% higher loss on all 9 arms; batch-gradient cosine between the two 0.66. If the released model was trained the same way, inference with fp32 frequencies is a train/inference mismatch growing with position.",
+    "model": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf7 (released checkpoint)",
+    "readout": "scripts/sgd_adam_step.readout: H4 on the 504 base held-out samples of runs/loop-sft-eval/base (21 contexts, prompt KV cached), M vs fp32",
+    "conditions": {
+      "fp32": "checkpoint inv_freq (fp32, transformers default)",
+      "bf16": "inv_freq rounded to bf16, cos/sin computed in fp32 from it (= transformers after module.bfloat16())"
+    },
+    "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+    "next_if_positive": "held-out loop rate of the base model with vLLM using bf16-rounded rotary frequencies (same protocol as runs/loop-sft-eval/base, 35.5%)",
+    "result": "Negative. Computing the rotary angles from bf16-rounded inv_freq (as in the LLaMA-Factory/DeepSpeed training forward) instead of fp32 (inference) leaves the released model's loop hazard unchanged: H4 -1.0994 -> -1.1001 (dH4 -0.0007; per context -0.041..+0.046 over 21 held-out contexts, 504 samples, positions ~4.5K-20K). For scale, one Adam step moves H4 by +0.17 (random) to -7.6 (hz_top). Token distributions do move a little (M 0.012, about 1/3 of a one-step Adam update's M of ~0.04), but not the </think> hazard. The train/inference RoPE-precision mismatch is therefore not a cause of the runaway loop; it matters only for reproducing LF's gradient bit-for-bit (runs/sgd-adam-step amendment_4). The planned vLLM loop-rate follow-up is not run.",
+    "inference_engines": "HF transformers: fp32 inv_freq, cos/sin computed in fp32 then cast to the activation dtype; vLLM 0.32.0: same (runs/rope-precision/vllm-src/rotary_embedding/base.py). Training (DeepSpeed bf16 engine): inv_freq bf16, angles computed in fp32 from the rounded frequencies."
+  },
+  "attempts": [
+    {
+      "job": "lorif-c-rope-readout-1208",
+      "status": "succeeded",
+      "node_pool": "b300",
+      "script": "scripts/rope_precision_readout.py",
+      "updated_at": "2026-12-08T04:37:48.760830+00:00",
+      "pod_log": "runs/rope-precision/attempts/lorif-c-rope-readout-1208-0-0.final.log",
+      "result": "H4 fp32 -1.0994, bf16 -1.1001, dH4 -0.0007 (21 contexts within +-0.046), M 0.0121"
+    },
+    {
+      "job": "lorif-c-rope-vllmsrc-1208",
+      "status": "succeeded",
+      "node_pool": "cpu",
+      "purpose": "copy vLLM 0.32 rotary-embedding and plugin-loader sources (vllm image) to runs/rope-precision/vllm-src, to write a bf16-inv_freq plugin for the loop-rate follow-up",
+      "script": "scripts/vllm_rope_source.sh",
+      "updated_at": "2026-12-08T04:37:48.760830+00:00",
+      "output": "runs/rope-precision/vllm-src",
+      "pod_log": "runs/rope-precision/attempts/lorif-c-rope-vllmsrc-1208-0-0.final.log",
+      "result": "vLLM 0.32.0 (torch 2.13.0+cu130, transformers 5.19.0): inv_freq fp32, angles t*inv_freq in fp32, cos/sin cache cast to the model dtype (bf16), i.e. bounded rounding of cos/sin, no position-growing angle error"
+    }
+  ],
+  "metrics": {
+    "H4_fp32_inv_freq": -1.0994,
+    "H4_bf16_inv_freq": -1.1001,
+    "dH4_bf16_minus_fp32": -0.0007,
+    "max_abs_dH4_context": 0.0455,
+    "contexts": 21,
+    "samples": 504,
+    "M_bf16_vs_fp32": 0.0121
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-rope-readout-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "finished_at": "2026-12-08T04:37:48.760830+00:00"
+}

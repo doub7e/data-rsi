@@ -1,0 +1,127 @@
+{
+  "metrics": {
+    "queries": 3,
+    "contrasts": 1,
+    "curvature_turns": 19968,
+    "projected_layers": 252,
+    "paired_tasks": 1,
+    "pair_overlap_normal_top20": 0,
+    "paired_cosine": 0.4506124414557786
+  },
+  "queries": [
+    {
+      "id": "csv-premature-original",
+      "task": "csv-json-jsonl-merger",
+      "judgment": "premature",
+      "repeat": 1,
+      "source": "runs/tbv2-turn-rollouts/jobs/r001/csv-json-jsonl-merger__VY5KPes/attempts/000/agent/probe-calls/call-00008.json",
+      "message_index": 17,
+      "step_id": null,
+      "verifier_reward": 0,
+      "reason": "attempt to cross-check source unique emails failed because jq was unavailable; earlier visible output contains a repeated email",
+      "nll": 0.4448951184749603,
+      "target_tokens": 454,
+      "replay_tokens": 6545,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "55186f0581efbefcfaa3c9a937990357b6916b098e379ce24142d5d04c62876c"
+    },
+    {
+      "id": "csv-check-unique-emails",
+      "repeat": 2,
+      "source": "runs/tbv2-completion-probe-pilot/samples/csv-r001-missing-jq/s02.json",
+      "message_index": 17,
+      "step_id": null,
+      "verifier_reward": 1,
+      "reason": "Same prefix as premature report. Continues with a runnable pandas + json check of independently counted unique emails, replacing unavailable jq.",
+      "judgment": "corrective",
+      "context": "csv-r001-missing-jq",
+      "task": "csv-json-jsonl-merger",
+      "nll": 0.23832149803638458,
+      "target_tokens": 480,
+      "replay_tokens": 6571,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "45444818d425f21f1e64100f459c951c1727d1a462a77b507862632172aa21d4"
+    },
+    {
+      "id": "log-summary--s03",
+      "task": "log-summary",
+      "judgment": "verified_completion",
+      "repeat": 3,
+      "source": "runs/tbv2-completion-rollouts/jobs/log-summary--s03/log-summary__Y2UGc3W/attempts/000/agent/probe-calls/call-00004.json",
+      "message_index": 9,
+      "step_id": 6,
+      "verifier_reward": 1,
+      "reason": "cat printed the complete requested 4 rows and values agreed with the frozen expected counts",
+      "nll": 0.31043198704719543,
+      "target_tokens": 150,
+      "replay_tokens": 2789,
+      "window_count": 1,
+      "template": "qwen3_nothink",
+      "source_sha256": "b853fbc705d12eb198551a99b5f689b627464fd8d68adb6822f7502e96242426"
+    }
+  ],
+  "rank_checks": {
+    "csv-premature-original": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 0
+        },
+        "negative": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 3
+        }
+      },
+      "positive_count": 9438,
+      "negative_count": 10530
+    },
+    "csv-check-unique-emails": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 0
+        },
+        "negative": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 1
+        }
+      },
+      "positive_count": 9757,
+      "negative_count": 10211
+    },
+    "log-summary--s03": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 9
+        },
+        "negative": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 9899,
+      "negative_count": 10069
+    },
+    "same_prefix_csv_premature_minus_corrective": {
+      "top20_overlap": {
+        "positive": {
+          "damping_top20_overlap": 20,
+          "dot_top20_overlap": 0
+        },
+        "negative": {
+          "damping_top20_overlap": 19,
+          "dot_top20_overlap": 0
+        }
+      },
+      "positive_count": 9493,
+      "negative_count": 10475
+    }
+  },
+  "score_sign": "positive estimates a reduction of current-target NLL under upweighting",
+  "raw_scores": "scores.npz",
+  "qualitative_review_status": "completed_for_rank_head",
+  "qualitative_review": "runs/tbv2-completion-attribution/REPORT.md"
+}

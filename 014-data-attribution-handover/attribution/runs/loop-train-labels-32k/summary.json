@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-06T22:27:02.426598+00:00",
+  "definition": "Training-side loop labels restricted to the text upstream training actually saw (LLaMA-Factory cutoff_len 32768).\n\n    loop_labels_retained.py   (CPU job, needs the tokenizer) -> runs/loop-train-labels-32k/{turns.npz, rows.json, summary.json}\n\nruns/loop-train-labels labels every published assistant turn.  For the 1,879 rows the upstream processor cuts\n(runs/trajectory-index-32k/truncation-plan.json): turns after the boundary pair are dropped (no label, think 0); the\nboundary turn keeps its first max(0, t_upstream - 4) target tokens of the index rendering (the 4 empty-think tokens\ncome first upstream), which are decoded and re-labelled with the same detector (scripts/loop_labels.py); reasoning\nwithout a closing tag counts as reasoning.  All other turns keep their original labels.\n",
+  "truncation_plan_sha256": "fe9c465cc9e60c65a139782be054a8d500d46694143f047962a520f5dd84690b",
+  "turn_status": {
+    "whole": 189587,
+    "boundary_partly_kept": 1879,
+    "dropped": 13927
+  },
+  "labels": {
+    "loop": {
+      "turns": 65,
+      "rows": 64
+    },
+    "loop_strict": {
+      "turns": 13,
+      "rows": 13
+    },
+    "rep3": {
+      "turns": 713,
+      "rows": 621
+    },
+    "prose_loop": {
+      "turns": 53,
+      "rows": 53
+    },
+    "think20k": {
+      "turns": 354,
+      "rows": 323
+    },
+    "think10k": {
+      "turns": 1589,
+      "rows": 1107
+    }
+  },
+  "changed_vs_published_labels": {
+    "loop": {
+      "turns_lost": 6,
+      "turns_gained": 0
+    },
+    "prose_loop": {
+      "turns_lost": 5,
+      "turns_gained": 0
+    },
+    "loop_strict": {
+      "turns_lost": 4,
+      "turns_gained": 0
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-python-specificity",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:20:23.604555+00:00",
+  "title": "LoRIF · 在 Python 工具调用内部检查写法归因",
+  "parameters": {
+    "control": "Python heredoc vs python -c only",
+    "source": "existing source parquet and raw scores"
+  },
+  "job": {
+    "name": "lorif-python-specificity-b-1203",
+    "namespace": "runai-cvlab-shuli",
+    "provider": "runai"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-python-specificity/state.json",
+    "results": "runs/behavior-scale-python-specificity/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "behavior-scale-format-attribution",
+      "path": "runs/behavior-scale-python-specificity/behavior-scale-format-attribution.json"
+    },
+    {
+      "label": "behavior-scale-equivalent-attribution",
+      "path": "runs/behavior-scale-python-specificity/behavior-scale-equivalent-attribution.json"
+    },
+    {
+      "label": "behavior-scale-b300",
+      "path": "runs/behavior-scale-python-specificity/behavior-scale-b300.json"
+    },
+    {
+      "label": "实验结果、分母与限制",
+      "path": "runs/behavior-scale-python-specificity/REPORT.md"
+    }
+  ]
+}

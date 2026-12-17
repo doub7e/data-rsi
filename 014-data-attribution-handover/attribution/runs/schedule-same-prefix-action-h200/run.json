@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "schedule-same-prefix-action-h200",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-05T18:12:47.571232+00:00",
+  "title": "LoRIF · 仅对实际日期结束表达式计算同前缀梯度 · H200",
+  "tags": [
+    "lorif",
+    "same-prefix",
+    "native-tokens",
+    "h200"
+  ],
+  "job": {
+    "provider": "runai",
+    "name": "lorif-schedule-action-1205",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "original_sampling": "schedule-same-prefix-sampling",
+    "whole_reply_reference": "schedule-same-prefix-h200",
+    "model_revision": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "scope": "Unique observed AST producer of the end field. Same rule on both sides; loss averages the exact native token span."
+  },
+  "sources": {
+    "status": "runs/schedule-same-prefix-action-h200/state.json",
+    "progress": "runs/schedule-same-prefix-action-h200/progress.json",
+    "results": "runs/schedule-same-prefix-action-h200/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "逐条原生 token 范围及未对齐原因",
+      "path": "runs/schedule-same-prefix-action-h200/span-audit.json"
+    },
+    {
+      "label": "冻结的同前缀权重",
+      "path": "runs/schedule-same-prefix-action-h200/query-plan.json"
+    },
+    {
+      "label": "全库评分",
+      "path": "runs/schedule-same-prefix-action-h200/scores.npz"
+    },
+    {
+      "label": "原始召回上下文",
+      "path": "runs/schedule-same-prefix-action-h200/retrieval.json"
+    },
+    {
+      "label": "完整结果",
+      "path": "runs/schedule-same-prefix-action-h200/REPORT.md"
+    }
+  ]
+}

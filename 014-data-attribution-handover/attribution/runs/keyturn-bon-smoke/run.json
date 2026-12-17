@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "id": "keyturn-bon-smoke",
+ "kind": "evaluation",
+ "created_at": "2026-12-08T23:32:06.779897+00:00",
+ "status": "succeeded",
+ "title": "LoRIF · 关键 turn Best-of-N · 冒烟测试：回放原轨迹复现观察与 reward（4 题）+ 每题 1 个正则判对的候选放回环境续跑（共 8 条，chatml harness）",
+ "tags": [
+  "keyturn",
+  "best-of-n",
+  "replay",
+  "smoke",
+  "diagnostic",
+  "evaluation"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-bon-smoke-1209",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "sources": {
+  "status": "runs/keyturn-bon-smoke/state.json",
+  "progress": "runs/keyturn-bon-smoke/progress.json",
+  "results": "runs/keyturn-bon-smoke/result.json",
+  "trajectories": "runs/keyturn-bon-smoke/jobs",
+  "evaluation_plan": "runs/keyturn-bon-smoke/evaluation-plan.json"
+ },
+ "artifacts": [
+  {
+   "label": "计划（含每条的回放规格）",
+   "path": "runs/keyturn-bon-smoke/plan.json"
+  },
+  {
+   "label": "回放规格",
+   "path": "runs/keyturn-bon-smoke/specs"
+  },
+  {
+   "label": "回放 agent",
+   "path": "scripts/replay_agent.py"
+  },
+  {
+   "label": "驱动脚本",
+   "path": "scripts/keyturn_bon.py"
+  },
+  {
+   "label": "worker 入口",
+   "path": "scripts/run_keyturn_bon.sh"
+  },
+  {
+   "label": "vLLM 服务脚本",
+   "path": "scripts/serve_audit_eval.sh"
+  },
+  {
+   "label": "回放一致性检查",
+   "path": "runs/keyturn-bon-smoke/replay-check.json"
+  }
+ ],
+ "parameters": {
+  "why": "用户（2026-12-09）：先不跑归因和训练，只做纯推理侧的 Best-of-N 验证，检验关键 turn 定位和打分准不准：把关键 turn 的候选放回环境跑完剩余步骤，比较按 rubric 挑选与随机挑选的 pass rate。正式实验前先用本冒烟测试验证回放机制。",
+  "replay": "scripts/replay_agent.py：Harbor 第 i 次模型调用返回原轨迹录制的第 i 条回复（命令在新沙箱里重新执行）；录制时超长截断的回复以 OutputLengthExceededError 重放；之后交给服务中的 policy。每次回放调用记录实时提示词与录制提示词是否一致。",
+  "controls": "4 条完整回放：原 r1 轨迹的全部回复都回放，检查观察与 reward（原 reward 均为 0）是否复现",
+  "candidates": "每个上下文取第一个正则 rubric（v2）判 1 的候选：mlflow s007、flood s021、datacenter s007、css-retry s024",
+  "policy": "released ColdStart-8B（revision 5f497cf7…），chatml harness，configs/audit-eval.json 的采样设置（T=0.6, top_p 0.95, top_k 20, 输出上限 16384）",
+  "serve_job": "lorif-c-bon-serve-1209（vLLM，1×H200）",
+  "worker_image": "configs/audit-eval.json worker_image",
+  "concurrency": 20
+ },
+ "attempts": [
+  {
+   "job": "lorif-c-bon-serve-1209",
+   "node_pool": "h200",
+   "stage": "vLLM serve (chatml, MAX_NUM_SEQS=64)",
+   "status": "running (shared with keyturn-bon)",
+   "submitted_at": "2026-12-08T23:32:29.617122+00:00"
+  },
+  {
+   "job": "lorif-c-bon-smoke-1209",
+   "node_pool": "default (CPU, 8 cpu / 24G)",
+   "stage": "8 replay continuations",
+   "status": "succeeded",
+   "submitted_at": "2026-12-08T23:32:29.617122+00:00",
+   "finished_at": "2026-12-08T23:51:07+00:00"
+  }
+ ],
+ "finished_at": "2026-12-08T23:51:07+00:00",
+ "metrics": {
+  "trials": 8,
+  "full_pass": 1,
+  "missing_reward": 0,
+  "full_replay_reward_reproduced": 4,
+  "replayed_calls_checked": 55,
+  "prompt_match_after_normalisation": 41
+ },
+ "summary": "回放机制可用：4 条完整回放的 reward 全部复现原轨迹（均为 0）；关键 turn 之前的回放调用，实时提示词与录制提示词在规范化主机名后一致，仅 ls -la 的日期/目录大小不同（41/55 一致，不一致的都在关键 turn 之后或是这类时间戳差异）。4 个候选续跑：css-retry s024 通过；flood s021 修好了插值但计数仍有同位 bug（9 vs 2）；datacenter s007 输出 7672 超过隐藏阈值 7670（正式跑中同一候选通过，关键 turn 之后随机性大）；mlflow s007 失败（真正的根因在 turn 1 的 --no-conda，服务器从未启动）。"
+}

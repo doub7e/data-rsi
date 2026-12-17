@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "outcome-pip-state-attribution",
+  "status": "planned",
+  "created_at": "2026-12-04T13:49:14.093012+00:00",
+  "title": "LoRIF Audit · 安装记录与包文件冲突 · H200 全库归因",
+  "kind": "analysis",
+  "tags": [
+    "lorif",
+    "tool-feedback",
+    "paired-intervention"
+  ],
+  "parameters": {
+    "training_index": "full existing 19968 H200 turns",
+    "checkpoint": "5f497cf74a99f67265ef41a4a91698b3e505c660",
+    "fixture": "outcome-pip-state-verifier",
+    "query_cases": 16,
+    "sft_image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a",
+    "primary_query": "local__interaction__mean",
+    "candidate_policy": "all original indexed turns"
+  },
+  "job": {
+    "provider": "runai",
+    "name": "lorif-pip-state-h200-1204",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/outcome-pip-state-attribution/state.json",
+    "progress": "runs/outcome-pip-state-attribution/progress.json",
+    "results": "runs/outcome-pip-state-attribution/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "对应原题复验",
+      "path": "runs/outcome-pip-state-verifier/REPORT.md"
+    },
+    {
+      "label": "预先冻结的实验口径",
+      "path": "runs/outcome-pip-state-verifier/PROTOCOL.md"
+    },
+    {
+      "label": "实际上下文和对照目标",
+      "path": "runs/outcome-pip-state-attribution/query-input-episodes.json"
+    },
+    {
+      "label": "各目标的梯度权重和损失范围",
+      "path": "runs/outcome-pip-state-attribution/query-plan.json"
+    },
+    {
+      "label": "全库头尾结果",
+      "path": "runs/outcome-pip-state-attribution/head-review.json"
+    },
+    {
+      "label": "真实召回样本分析",
+      "path": "runs/outcome-pip-state-attribution/REPORT.md"
+    }
+  ]
+}

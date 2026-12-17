@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "analysis",
+  "created_at": "2026-12-08T08:09:55.460115+00:00",
+  "tags": [
+    "runaway-think",
+    "turn-level-probe",
+    "reinforce",
+    "scaling",
+    "b300"
+  ],
+  "attempts": [
+    {
+      "job": "lorif-c-reinf-grad-0-1208",
+      "node_pool": "b300",
+      "stage": "first-segment gradients shard 0/4 (+ scoring if last)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T08:09:55Z",
+      "updated_at": "2026-12-08T08:16:13.803375+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T08:16:13Z",
+      "log": "runs/loop-reinforce/attempts/grads-0of4-lorif-c-reinf-grad-0-1208-0-0-20261208T081010Z.log",
+      "note": "306/306 trajectories"
+    },
+    {
+      "job": "lorif-c-reinf-grad-1-1208",
+      "node_pool": "b300",
+      "stage": "first-segment gradients shard 1/4 + 32K index scoring",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T08:09:56Z",
+      "updated_at": "2026-12-08T08:30:59.920398+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T08:30:59Z",
+      "log": "runs/loop-reinforce/attempts/grads-1of4-lorif-c-reinf-grad-1-1208-0-0-20261208T081009Z.log",
+      "note": "306/306 trajectories + 32K scoring"
+    },
+    {
+      "job": "lorif-c-reinf-grad-2-1208",
+      "node_pool": "b300",
+      "stage": "first-segment gradients shard 2/4 (+ scoring if last)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T08:09:56Z",
+      "updated_at": "2026-12-08T08:16:14.581104+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T08:16:14Z",
+      "log": "runs/loop-reinforce/attempts/grads-2of4-lorif-c-reinf-grad-2-1208-0-0-20261208T081010Z.log",
+      "note": "306/306 trajectories"
+    },
+    {
+      "job": "lorif-c-reinf-grad-3-1208",
+      "node_pool": "b300",
+      "stage": "first-segment gradients shard 3/4 (+ scoring if last)",
+      "status": "succeeded",
+      "submitted_at": "2026-12-08T08:09:57Z",
+      "updated_at": "2026-12-08T08:16:15.106248+00:00",
+      "gpu": "NVIDIA B300 SXM6 AC",
+      "finished_at": "2026-12-08T08:16:15Z",
+      "log": "runs/loop-reinforce/attempts/grads-3of4-lorif-c-reinf-grad-3-1208-0-0-20261208T081010Z.log",
+      "note": "306/306 trajectories"
+    }
+  ],
+  "id": "loop-reinforce",
+  "status": "succeeded",
+  "title": "LoRIF · 思考失控循环 · 通用轮级探针扩样：首段 REINFORCE（1,224 条已有生成，33 个上下文）",
+  "job": {
+    "provider": "runai",
+    "name": "lorif-c-reinf-grad-0-1208",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "sources": {
+    "status": "runs/loop-reinforce/state.json",
+    "results": "runs/loop-reinforce/query-pack.json"
+  },
+  "artifacts": [
+    {
+      "label": "轨迹包（冻结）",
+      "path": "runs/loop-reinforce/query-pack.json"
+    }
+  ],
+  "parameters": {
+    "why": "runs/loop-mcadv-32k M2: arm-level prediction works but row ranking is trajectory-noise dominated (split-half 0.073 at 176 trajectories); post hoc the first 512 tokens carry most of the signal. Measure how row reliability scales with trajectories at zero generation cost.",
+    "definition": "scripts/reinforce_probe.py docstring",
+    "scripts": [
+      "scripts/reinforce_probe.py",
+      "scripts/mcadv_grads.py",
+      "scripts/run_reinforce_grads.sh"
+    ],
+    "trajectories": "528 (runs/loop-resample, 11 prefixes x 48, R at E from runs/loop-mcadv/relabel.json) + 696 (runs/loop-onestep-eval/base_b300, 33 contexts); runs/loop-sft-eval/base excluded (same seeds as base_b300, median 129 shared initial tokens)",
+    "pack_sha256": "5c7fe6700f45d509430e9136fcdb59230535f2f0a62b379a1561bc73b346b921",
+    "prespecified": {
+      "at": "before any gradient or score was computed (pack frozen)",
+      "primary": "row-level reliability of the all-33-context probe: Spearman of the probes built from even vs odd trajectories (by id order) within each context, Spearman-Brown to full size",
+      "decision": {
+        "R1": "full-size row reliability >= 0.5: a larger generation run can make the general probe a row-level localizer; plan it with a row-level causal arm",
+        "R2": "0.25 <= reliability < 0.5",
+        "R3": "reliability < 0.25: first-segment REINFORCE at ~1.2K trajectories does not localize rows"
+      },
+      "prior_expectation": "variance model from runs/loop-mcadv (per-trajectory variance ~0.07 with 8-rollout values vs ~0.245 for A = R - V0) predicts ~0.2-0.3, i.e. R2/R3; stated before scoring",
+      "secondary": "arm prediction on the known 12-arm panel (midrank rho12, rho7 over unselected arms, bootstrap intervals, partial | length, random < ctrl_a), and agreement with the hazard query and mcadv_pi; variants: 11 query prefixes, 21 held-out, 12 in-sample contexts. The panel has been used by every earlier probe, so arm numbers are descriptive.",
+      "caveat": "the held-out contexts of the arm benchmark are among the query contexts (base-model generations only; no arm outcome enters the probe)"
+    }
+  },
+  "metrics": {
+    "trajectories": 1224,
+    "contexts": 33,
+    "loops": 536,
+    "gradients": 1224,
+    "pi_tokens_outside_support": 298,
+    "pi_tokens_total": 612043
+  },
+  "finished_at": "2026-12-08T08:30:59.998554+00:00",
+  "result_summary": "1,224/1,224 条首段梯度完成（无新生成）。判定与数值见 runs/loop-reinforce-32k（R3）。"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "behavior-scale-brace-gold",
+  "kind": "analysis",
+  "status": "planned",
+  "created_at": "2026-12-03T00:43:28.906518+00:00",
+  "title": "LoRIF · 全训练侧花括号 parser 复验",
+  "job": {
+    "name": "lorif-brace-gold-cpu-1203",
+    "provider": "runai",
+    "namespace": "runai-cvlab-shuli"
+  },
+  "parameters": {
+    "gpu": 0,
+    "unit": "19968 retained H200 assistant turns",
+    "image": "registry.rcp.epfl.ch/shuli/data-rsi-sft@sha256:d15905bbc491f0f5a7c65e36524b2b83e345e7b7031153824e64667804081d1a"
+  },
+  "sources": {
+    "status": "runs/behavior-scale-brace-gold/state.json",
+    "results": "runs/behavior-scale-brace-gold/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "全库证据与原始 turn 定位",
+      "path": "runs/behavior-scale-brace-retrieval/corpus-labels.jsonl"
+    },
+    {
+      "label": "独立 leave-out 8981",
+      "path": "runs/behavior-scale-brace-retrieval/diagnostic-turn-8981.json"
+    },
+    {
+      "label": "金标首对象类型与字面量迁移",
+      "path": "runs/behavior-scale-brace-gold/captured-fragments.json"
+    }
+  ]
+}

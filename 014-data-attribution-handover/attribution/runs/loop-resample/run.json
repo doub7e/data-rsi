@@ -1,0 +1,70 @@
+{
+ "schema_version": 1,
+ "id": "loop-resample",
+ "title": "LoRIF · 思考失控循环 · 同前缀重采样 · 14 前缀×48 · chatml",
+ "kind": "sampling",
+ "status": "succeeded",
+ "created_at": "2026-12-06T06:44:41.271695+00:00",
+ "tags": [
+  "same-prefix",
+  "runaway-think",
+  "repetition-loop",
+  "chatml",
+  "coldstart",
+  "sampling"
+ ],
+ "job": {
+  "provider": "runai",
+  "name": "lorif-c-resample-loop-1206b",
+  "namespace": "runai-cvlab-shuli"
+ },
+ "parameters": {
+  "behavior": "Runaway reasoning: after the template empty think, the model opens a second <think> and falls into a sentence-level repetition loop until the 16,384-token cap (no action that turn). Secondary: <think>-tag spam.",
+  "model": "open-thoughts/OpenThinkerAgent-8B-ColdStartSFTForRL@5f497cf74a99f67265ef41a4a91698b3e505c660",
+  "image": "vllm/vllm-openai@sha256:6ee133356d49ed24cee03dd0cda3d3980279a11c107ce3e752c89e76540f41c9",
+  "sampling": "temperature 0.6, top_p 0.95, top_k 20, max_tokens min(16384, 40960-prompt), seed = seed_base + j (same as eval request settings)",
+  "contexts": 14,
+  "samples_per_context": 48,
+  "source": "exact prompt_token_ids from runs/eval-coldstart-chatml probe calls that hit the token cap",
+  "plan": "runs/loop-resample/resample-plan.json",
+  "script": "scripts/run_resample_server.sh -> scripts/serve_audit_eval.sh chatml (MAX_NUM_SEQS=128) + scripts/resample.py (128 concurrent /v1/completions with prompt token ids)",
+  "attempt_history": [
+   {
+    "job": "lorif-c-resample-loop-1206",
+    "outcome": "pod 0-0 preempted mid-batch (offline LLM batch of 256 not yet written, 0 samples saved); pod 0-1 failed: a source call path had moved (trial archived by the eval runner). Fixed by freezing source calls and writing every sample on completion."
+   }
+  ]
+ },
+ "sources": {
+  "status": "runs/loop-resample/state.json",
+  "progress": "runs/loop-resample/progress.json",
+  "results": "runs/loop-resample/labels.json"
+ },
+ "artifacts": [
+  {
+   "label": "重采样计划",
+   "path": "runs/loop-resample/resample-plan.json"
+  },
+  {
+   "label": "脚本",
+   "path": "scripts/resample_offline.py"
+  },
+  {
+   "label": "逐样本标签",
+   "path": "runs/loop-resample/labels.json"
+  },
+  {
+   "label": "查询包",
+   "path": "runs/loop-resample/query-pack.json"
+  }
+ ],
+ "metrics": {
+  "samples": 672,
+  "contexts": 14,
+  "loop_contexts": 12,
+  "loop_samples_in_loop_contexts": 305,
+  "nonloop_samples_in_loop_contexts": 250,
+  "excluded": 53,
+  "mean_loop_rate_loop_contexts": 0.53
+ }
+}

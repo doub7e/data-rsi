@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "loop-sf-local",
+  "title": "LoRIF · 思考失控循环 · 通用 turn 级查询（序列总 log-prob 的 score-function 对比）在 12 组一步因果臂上的检验（CPU）",
+  "kind": "analysis",
+  "status": "succeeded",
+  "created_at": "2026-12-08T07:06:22.754359+00:00",
+  "tags": [
+    "runaway-think",
+    "turn-level-probe",
+    "score-function",
+    "local-causal-benchmark",
+    "cpu",
+    "diagnostic"
+  ],
+  "sources": {
+    "status": "runs/loop-sf-local/state.json",
+    "results": "runs/loop-sf-local/result.json"
+  },
+  "artifacts": [
+    {
+      "label": "结果",
+      "path": "runs/loop-sf-local/result.json"
+    },
+    {
+      "label": "结果文本",
+      "path": "runs/loop-sf-local/result.txt"
+    },
+    {
+      "label": "脚本",
+      "path": "scripts/loop_sf_local.py"
+    }
+  ],
+  "parameters": {
+    "why": "User request 2026-12-08: test whether a general turn-level probe (only a per-turn behaviour label, no hand-picked tokens) recovers the causal effect that the hand-built close-hazard query finds. The turn-level contrast used so far (token-mean NLL gradients, qnorm) ranks the 12 one-step arms at Spearman 0.64 vs 0.95 for the hazard query. The principled turn-level target is the score function of the behaviour rate, d/dtheta P(loop) = Cov(loop, grad sum_t log p(y_t)): sequence SUM, not token mean. That query was already built and frozen in runs/loop-sf-query (2026-12-07) but only tested against the 16-step checkpoints (off-policy, rho 0.23); it was never scored on the one-step arms, which did not exist then.",
+    "probes": {
+      "primary": "runs/loop-sf-query/contrast-sf_pq_full.npy: c_i = sum_p w_p [mean_loop_p n_j S_ji - mean_act_p n_j S_ji] / sum_p w_p, w_p = L_p (1 - L_p), scope full (exact LoRIF scores of runs/loop-attr-32k)",
+      "secondary": "sf_eq_full (equal prefix weights), sf_pq_think (think scope), sf_pq_full_relatif",
+      "references": "old turn-level contrast runs/loop-attr-32k/contrast-b300-loop-qnorm-full.npy and contrast-b300-loop-full.npy (token-mean, unnormalised); hand-built hazard query runs/loop-hazard-attr-32k/contrast-hazard-exact.npy",
+      "trivial_baselines": "per-row reasoning length (think_total chars, runs/loop-train-labels-32k) and trained target tokens, aggregated like the probes"
+    },
+    "arm_prediction": "P_arm = 128 * sum_i n_i c_i / sum_i n_i over the arm rows (n_i = trained target tokens), as scripts/loop_hzstep_eval.py; baselines: token-weighted mean of the row feature",
+    "benchmark": {
+      "adam_12": "held-out loop rate of the 12 distinct-row one-step arms (runs/loop-hzstep-eval/result.json conditions: top, ctrl_a, ctrl_b, random, bottom, ctrl_c, ctrl_d, band2, ctrl_band2, hz_top, hz_ctrl, hz_bot)",
+      "sgd_9": "held-out loop rate under one SGD step (runs/sgd-adam-step-eval/result.json, 9 arms)",
+      "dH4_9": "-dH4 of the actual LF one-step checkpoints (runs/sgd-adam-step/result.json table dH4_A_LF)"
+    },
+    "prespecified": {
+      "at": "before any one-step-arm prediction of the SF probes was computed (the SF contrasts themselves are frozen files from 2026-12-07)",
+      "primary_statistic": "Spearman(P_arm(sf_pq_full), held-out Adam loop rate) over the 12 arms",
+      "decision": {
+        "T1": ">= 0.85 and P(random) < P(ctrl_a): the general turn-level probe recovers the effect (report: the earlier failure was the token-mean normalisation)",
+        "T2": "0.70 <= rho < 0.85, or rho >= 0.85 without the length order: partial",
+        "T3": "< 0.70: the turn-level probe does not recover it at this sample size; the hand-built hazard target remains necessary for this behaviour"
+      },
+      "also_reported": "same statistic on sgd_9 and dH4_9; leave-selected-arms-out (excluding arms chosen by the probe being compared: hz_* for hazard, top/bottom for old qnorm); trivial length baselines, so that a probe is only credited beyond what reasoning length alone predicts (partial Spearman controlling for the length baseline)"
+    },
+    "compute": "CPU on the jump host (numpy over stored 762 x 9437 score rows); no GPU",
+    "result_summary": "T3 (negative). The general turn-level probe with the principled normalisation (score function of the loop rate: sequence-sum log p, per-prefix L(1-L) weights) ranks the 12 one-step Adam arms at Spearman 0.650 (old token-mean qnorm 0.636; hand-built close-hazard query 0.951) and gets the length order wrong (predicts random above ctrl_a; observed 29.0% vs 80.6%). On the 9 SGD arms 0.850 vs hazard 0.983. Reasoning length alone does not explain the arms (think_total rho -0.13), so the hazard query adds real information. Exploratory (post hoc, computed after the decision; not used for it): the sum contrast is entirely carried by the loop side (loop-only 0.650 = both sides): each capped loop sample contributes ~16K near-deterministic repeated tokens, so the query is \"rows that make the repeated text likelier\"; the act side alone is negatively related (-0.52). Scope head (first 512 body tokens) 0.727, still with the wrong length order. Interpretation: the behaviour is decided at a few positions (whether to emit </think> after a sentence end), while a turn-level likelihood contrast weights every token of the turn; with ~20 samples per prefix the content tokens swamp the decision tokens. Normalisation was not the problem. A general fix must weight tokens by their effect on the behaviour without naming tokens, e.g. Monte-Carlo advantages from rollouts at checkpoints along each query sample.",
+    "exploratory_post_hoc": {
+      "full sum both": 0.65,
+      "full sum loop-only": 0.65,
+      "full sum act-only": -0.517,
+      "full mean raw": 0.042,
+      "full mean qnorm": 0.636,
+      "head sum/mean": 0.727,
+      "think sum": 0.65,
+      "note": "Spearman over 12 Adam arms; random<ctrl_a only for raw token-mean and act-only variants; computed in-session from runs/loop-attr-32k/scores-b300.npz after the primary decision"
+    },
+    "amendment_ties": {
+      "at": "2026-12-08",
+      "source": "Codex review ~/.cache/codex-collab/runs/20261208-081253-review-mcadv-probe-470083/reply.md item 7, verified by Claude",
+      "finding": "contrast_analysis.spearman uses double argsort, which breaks ties arbitrarily; ctrl_a and ctrl_b have the same held-out loop count (406/504).",
+      "tie_aware_midrank_rho_adam_12": {
+        "sf_pq_full": 0.658,
+        "old_qnorm": 0.641,
+        "hazard": 0.946,
+        "len_think_total": -0.137
+      },
+      "excluding_the_5_probe_selected_arms_(top,bottom,band2,hz_top,hz_bot)_n7": {
+        "sf_pq_full": -0.108,
+        "old_qnorm": -0.198,
+        "hazard": 0.901,
+        "len_think_total": 0.775
+      },
+      "decision": "unchanged: T3 (0.658 < 0.70). The 12-arm rho of the turn-level probes rests on the arms the old turn-level query selected; on the 7 unselected arms they have no predictive value, the hazard query keeps 0.90, and reasoning length alone reaches 0.78 there."
+    }
+  },
+  "attempts": [],
+  "metrics": {
+    "decision_T": 3,
+    "rho12_sf_pq_full": 0.65,
+    "rho12_old_qnorm": 0.636,
+    "rho12_hazard": 0.951,
+    "rho12_len_think_total": -0.133,
+    "rho9_sgd_sf_pq_full": 0.85,
+    "rho9_sgd_hazard": 0.983,
+    "sf_length_order_ok": 0,
+    "rho12_midrank_sf": 0.658,
+    "rho12_midrank_hazard": 0.946,
+    "rho7_unselected_sf": -0.108,
+    "rho7_unselected_hazard": 0.901,
+    "rho7_unselected_length": 0.775
+  },
+  "finished_at": "2026-12-08T07:08:10.766638+00:00"
+}

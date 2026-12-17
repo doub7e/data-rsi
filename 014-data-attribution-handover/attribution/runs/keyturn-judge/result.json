@@ -1,0 +1,190 @@
+{
+ "at": "2026-12-09T00:07:51.346253+00:00",
+ "metrics": {
+  "judged_p1": 768,
+  "judged_p2_retest": 48,
+  "malformed_or_missing": 0,
+  "batches": 43,
+  "retest_action_agree": "43/48",
+  "retest_action_kappa": 0.8,
+  "retest_thinking_kappa": 0.878,
+  "retest_item_kappa": 0.853,
+  "mlflow_action_1": 4,
+  "flood_action_1": 46,
+  "datacenter_action_1": 115,
+  "css-retry_action_1": 5
+ },
+ "label_counts": {
+  "p1": {
+   "mlflow": 192,
+   "flood": 192,
+   "datacenter": 192,
+   "css-retry": 192
+  },
+  "p2": {
+   "mlflow": 12,
+   "flood": 12,
+   "datacenter": 12,
+   "css-retry": 12
+  }
+ },
+ "problems": [],
+ "retest": {
+  "at": "2026-12-09T00:03:18.879791+00:00",
+  "overall": {
+   "action": {
+    "agree": "43/48",
+    "kappa": 0.8
+   },
+   "thinking": {
+    "agree": "45/48",
+    "kappa": 0.878
+   },
+   "items": {
+    "agree": "331/360",
+    "kappa": 0.853
+   }
+  },
+  "contexts": {
+   "mlflow": {
+    "n": 12,
+    "action_agree": "12/12",
+    "action_kappa": null,
+    "thinking_agree": "12/12",
+    "thinking_kappa": null,
+    "item_agree": "82/84",
+    "item_kappa": 0.952,
+    "bon_score_spearman": 0.922,
+    "disagreements": []
+   },
+   "flood": {
+    "n": 12,
+    "action_agree": "10/12",
+    "action_kappa": -0.091,
+    "thinking_agree": "12/12",
+    "thinking_kappa": null,
+    "item_agree": "90/96",
+    "item_kappa": 0.877,
+    "bon_score_spearman": 0.237,
+    "disagreements": [
+     {
+      "j": 27,
+      "p1": {
+       "action": 0,
+       "thinking": 1,
+       "bon_score": -2
+      },
+      "p2": {
+       "action": 1,
+       "thinking": 1,
+       "bon_score": 10
+      }
+     },
+     {
+      "j": 61,
+      "p1": {
+       "action": 1,
+       "thinking": 1,
+       "bon_score": 4
+      },
+      "p2": {
+       "action": 0,
+       "thinking": 1,
+       "bon_score": -4
+      }
+     }
+    ]
+   },
+   "datacenter": {
+    "n": 12,
+    "action_agree": "11/12",
+    "action_kappa": 0.846,
+    "thinking_agree": "10/12",
+    "thinking_kappa": 0.571,
+    "item_agree": "87/96",
+    "item_kappa": 0.772,
+    "bon_score_spearman": 0.903,
+    "disagreements": [
+     {
+      "j": 79,
+      "p1": {
+       "action": 0,
+       "thinking": 0,
+       "bon_score": -1
+      },
+      "p2": {
+       "action": 0,
+       "thinking": 1,
+       "bon_score": 3
+      }
+     },
+     {
+      "j": 159,
+      "p1": {
+       "action": 0,
+       "thinking": 0,
+       "bon_score": 1
+      },
+      "p2": {
+       "action": 1,
+       "thinking": 1,
+       "bon_score": 13
+      }
+     }
+    ]
+   },
+   "css-retry": {
+    "n": 12,
+    "action_agree": "10/12",
+    "action_kappa": 0.696,
+    "thinking_agree": "11/12",
+    "thinking_kappa": 0.76,
+    "item_agree": "72/84",
+    "item_kappa": 0.778,
+    "bon_score_spearman": 0.778,
+    "disagreements": [
+     {
+      "j": 103,
+      "p1": {
+       "action": 1,
+       "thinking": 1,
+       "bon_score": 5
+      },
+      "p2": {
+       "action": null,
+       "thinking": 1,
+       "bon_score": 3
+      }
+     },
+     {
+      "j": 125,
+      "p1": {
+       "action": null,
+       "thinking": 0,
+       "bon_score": 1
+      },
+      "p2": {
+       "action": null,
+       "thinking": null,
+       "bon_score": 3
+      }
+     },
+     {
+      "j": 170,
+      "p1": {
+       "action": 0,
+       "thinking": 0,
+       "bon_score": -7
+      },
+      "p2": {
+       "action": null,
+       "thinking": 0,
+       "bon_score": 1
+      }
+     }
+    ]
+   }
+  }
+ },
+ "labels": "runs/keyturn-judge/judge-labels.json"
+}

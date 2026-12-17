@@ -1,0 +1,14 @@
+{
+  "metrics": {
+    "training_turns": 19968,
+    "sampled_replies": 208,
+    "matched_prompts": 4,
+    "pass_replies": 20,
+    "fail_replies": 4,
+    "reviewed_training_turns": 19
+  },
+  "scores": "scores.npz",
+  "evidence": "audit-evidence.json",
+  "fixture_sha256": "ada87dd19a171c10f75460ea28759917c0bd11f456a83f82991a3946b4954d39",
+  "maximum_sampled_gram_residual": 8.030760437228514e-14
+}
